@@ -1,0 +1,89 @@
+name: Compilar DelfínOS
+
+# Compila DelfínOS en la nube (sin Mac) y publica el paquete .tgz en Releases.
+# Lánzalo desde la pestaña Actions -> "Compilar DelfínOS" -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión (ej. 0.1)"
+        default: "0.1"
+      con_apps:
+        description: "Traducir también las apps externas (más lento)"
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Traer los scripts de DelfínOS
+        uses: actions/checkout@v4
+        with:
+          path: delfinos
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Datos de la versión
+        id: v
+        run: |
+          VER="${{ github.event.inputs.version }}"
+          [ -z "$VER" ] && VER="${GITHUB_REF_NAME#v}"
+          [ -z "$VER" ] && VER="0.1"
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          echo "con_apps=${{ github.event.inputs.con_apps }}" >> "$GITHUB_OUTPUT"
+
+      - name: Clonar Momentum (mntm-012)
+        run: |
+          git clone --depth 1 --branch mntm-012 --recurse-submodules --shallow-submodules \
+            https://github.com/Next-Flip/Momentum-Firmware.git momentum
+
+      - name: Construir DelfínOS en ESPAÑOL
+        run: |
+          APPS=""
+          [ "${{ steps.v.outputs.con_apps }}" = "true" ] && APPS="--con-apps"
+          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/momentum" $APPS
+          cd momentum
+          export DIST_SUFFIX="delfinos-${{ steps.v.outputs.ver }}-es"
+          ./fbt COMPACT=1 DEBUG=0 updater_package
+          mkdir -p "$GITHUB_WORKSPACE/paquetes"
+          cp dist/f7-C/flipper-z-f7-update-$DIST_SUFFIX.tgz "$GITHUB_WORKSPACE/paquetes/delfinos-${{ steps.v.outputs.ver }}-es.tgz"
+
+      - name: Limpiar y construir DelfínOS en INGLÉS
+        run: |
+          cd momentum
+          git checkout -- . ; git clean -fdq
+          git submodule foreach --quiet 'git checkout -- . ; git clean -fdq' || true
+          cd "$GITHUB_WORKSPACE"
+          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/momentum" --idioma en
+          cd momentum
+          export DIST_SUFFIX="delfinos-${{ steps.v.outputs.ver }}-en"
+          ./fbt COMPACT=1 DEBUG=0 updater_package
+          cp dist/f7-C/flipper-z-f7-update-$DIST_SUFFIX.tgz "$GITHUB_WORKSPACE/paquetes/delfinos-${{ steps.v.outputs.ver }}-en.tgz"
+
+      - name: Guardar los paquetes como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: delfinos-${{ steps.v.outputs.ver }}
+          path: paquetes/*.tgz
+
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          VER="${{ steps.v.outputs.ver }}"
+          gh release view "v$VER" >/dev/null 2>&1 \
+            && gh release upload "v$VER" paquetes/*.tgz --clobber \
+            || gh release create "v$VER" paquetes/*.tgz \
+                 --title "DelfínOS $VER" \
+                 --notes "Paquetes de DelfínOS $VER (español e inglés). Instala desde la web o por USB (./fbt flash_usb_full)."

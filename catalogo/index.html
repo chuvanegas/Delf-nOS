@@ -1,0 +1,401 @@
+<title>Catálogo DelfínOS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: cabecera con buscador y filtros fijos; rejilla de tarjetas de apps debajo */
+:root{
+  color-scheme:dark;
+  --bg:#0c0d16; --panel:#151827; --panel2:#1a1d30; --line:#272b44;
+  --fg:#e9eaf3; --mut:#9aa0bf; --accent:#ff7a3c; --accent2:#8b6cff; --cyan:#2fd8c6; --green:#3ad17a; --warn:#ffb84d;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14.5px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:30px 10px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px}
+h1{font-family:var(--f-display);font-size:25px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:4px 0 0;font-size:14px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 4px}
+.stat b{font-family:var(--f-display);font-size:22px;color:var(--cyan)}
+.stat span{color:var(--mut);font-size:12.5px;display:block}
+.controls{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding-block:12px;margin-top:6px}
+#buscar{width:100%;background:#0a0b13;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:15px var(--f-body)}
+#buscar::placeholder{color:var(--mut)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{font:600 12.5px var(--f-body);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--panel2);color:var(--fg);border-color:#3a3f63}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0 50px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.card h3{font-family:var(--f-display);font-size:15px;margin:0;overflow-wrap:anywhere}
+.card p{margin:0;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.tag{font:600 10.5px var(--f-body);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.cat{background:#8b6cff22;color:#b9a6ff}
+.tag.src{background:#ffffff0d;color:var(--mut)}
+.tag.src.m{background:#ff7a3c1f;color:var(--accent)}
+.vacio{color:var(--mut);padding:30px 0;text-align:center;grid-column:1/-1}
+.pie{color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding:16px 0 40px;margin-top:10px}
+.pie a{color:var(--cyan)}
+/* Panel de administrador: agregar app probada */
+.admin{border:1px solid #3ad17a44;border-radius:14px;background:linear-gradient(180deg,#3ad17a10,transparent),var(--panel);padding:16px;margin:12px 0}
+.admin h2{font-family:var(--f-display);font-size:16px;margin:0 0 4px}
+.admin p.ayuda{margin:0 0 12px;color:var(--mut);font-size:13px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.form{grid-template-columns:1fr}}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.form .ancho{grid-column:1/-1}
+.form input,.form select,.form textarea{background:#0a0b13;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13.5px var(--f-body)}
+.form textarea{resize:vertical;min-height:52px}
+.form .acc{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chk{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--fg)}
+.btn{font:600 13.5px var(--f-body);padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer}
+.btn.ok{background:var(--green);border-color:var(--green);color:#06240f}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.aviso{font-size:13px;margin-top:8px}
+.aviso.ok{color:var(--green)}.aviso.err{color:#ffb84d}
+.tag.nueva{background:#3ad17a22;color:var(--green)}
+.card .quitar{align-self:flex-start;background:none;border:none;color:var(--mut);cursor:pointer;font-size:12px;padding:0;margin-top:2px}
+.card .quitar:hover{color:#ff5a6a}
+.compila-res{grid-column:1/-1;margin:6px 0 0;padding:8px 10px;border-radius:8px;background:#0a0b13;border:1px solid var(--line);font:11.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;color:var(--mut)}
+.compila-res.ok{border-color:#3ad17a55;color:var(--green)}
+.compila-res.err{border-color:#ffb84d55;color:var(--warn)}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3c"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M18 40c15-5 28-3 37 6 5-10 14-14 26-14-3 6-3 11-1 15 6 3 10 9 10 16-11-4-18-2-23 3-7 6-16 8-27 4-12-4-19-12-21-24 0-3 0-5-1-6z" fill="#fff"/><circle cx="33" cy="42" r="3.2" fill="#ff7a3c"/></svg>
+      <div><h1>Catálogo DelfínOS</h1><p class="sub">Las mejores apps del Flipper Zero, curadas y sin repetir.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="n-estable">—</b><span>estables</span></div>
+      <div class="stat"><b id="n-pruebas">—</b><span>en pruebas</span></div>
+      <div class="stat"><b id="n-mom">—</b><span>de Momentum</span></div>
+      <div class="stat"><b id="n-vis">—</b><span>se muestran</span></div>
+    </div>
+  </header>
+
+  <section class="admin" id="admin" hidden>
+    <h2>➕ Agregar app a <b>En pruebas</b></h2>
+    <p class="ayuda">Pega el <b>enlace de GitHub</b> de una app que encontraste, o llénalo a mano. Entra a tu lista <b>En pruebas</b>. Cuando la clones, traduzcas y pruebes en tu Flipper, la pasas a <b>Estable</b> con el botón «✓ Pasar a estable». Solo tú (y quien tenga permiso de edición) ves este panel.</p>
+    <form class="form" id="form" autocomplete="off">
+      <label class="ancho">Enlace de GitHub (opcional)<input id="f-github" placeholder="https://github.com/usuario/mi-app-flipper" inputmode="url"></label>
+      <label>ID de la app (carpeta)<input id="f-appid" required placeholder="mi_app" pattern="[A-Za-z0-9_\-]+"></label>
+      <label>Nombre visible<input id="f-name" required placeholder="Mi App"></label>
+      <label class="ancho">Descripción (en español)<textarea id="f-desc" placeholder="Qué hace la app, en una frase."></textarea></label>
+      <label>Categoría<select id="f-cat"></select></label>
+      <label>Fuente<input id="f-fuente" value="GitHub" placeholder="GitHub / Comunidad…"></label>
+      <div class="ancho aviso err" id="f-previo" hidden></div>
+      <div class="acc">
+        <button class="btn ok" type="submit" id="f-guardar">Agregar a pruebas</button>
+        <span class="chk" id="f-forzar-wrap" hidden><input type="checkbox" id="f-forzar"><label for="f-forzar" style="flex-direction:row">Agregar de todos modos</label></span>
+        <span class="aviso" id="f-aviso" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <div class="controls">
+    <div class="chips" id="vistas" role="group" aria-label="Lista" style="margin-bottom:10px">
+      <button class="chip" id="v-estable" aria-pressed="true">✅ Estable</button>
+      <button class="chip" id="v-pruebas" aria-pressed="false">🧪 En pruebas</button>
+    </div>
+    <div class="chips" id="tipos" role="group" aria-label="Filtrar por tipo" style="margin-bottom:10px"></div>
+    <input type="search" id="buscar" placeholder="Buscar app… (nombre o descripción)" aria-label="Buscar app">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+  </div>
+
+  <div class="grid" id="grid"><div class="vacio">Cargando catálogo…</div></div>
+
+  <div class="pie">
+    Fuentes: <b>Momentum</b> (base de DelfínOS) y el <b>catálogo oficial de Flipper</b>, sin apps repetidas.
+    Se irán agregando las mejores de la comunidad después de probarlas.
+    Los nombres y descripciones se traducen al español junto con el firmware.
+    Uso educativo y de laboratorio; revisa las leyes de tu país.
+  </div>
+</div>
+
+<script>
+let base = [], agregadas = {}, lista = [], vista = "estable", cat = "Todas", q = "", tipoF = "todas";
+let db = null, puedeEditar = false;
+// URL de tu servidor de compilación (delfinos/servidor). Vacío = sin servidor aún.
+// Ejemplo: "https://build.tu-dominio.com". Solo funciona si sirves esta web desde tu
+// servidor (los artefactos de claude.ai bloquean llamadas externas por CSP).
+const SERVIDOR = "";
+// Tipos: seguridad (RF/NFC/hardware), utilidad (herramientas útiles) y juegos.
+const TIPOS = [
+  ["todas", "Todas"], ["seguridad", "🛡️ Seguridad"], ["utilidad", "🧰 Utilidad"], ["juego", "🎮 Juegos"],
+];
+const tipoDe = (a) => a.tipo || (a.cat === "🎮 Juegos" ? "juego" : "utilidad");
+const pasaTipo = (a) => tipoF === "todas" || tipoDe(a) === tipoF;
+const CATS = ["🎮 Juegos", "🛠️ Herramientas", "📡 Sub-GHz", "💳 NFC", "💳 RFID", "📺 Infrarrojo",
+  "🎵 Multimedia", "⌨️ USB / BadUSB", "🔵 Bluetooth", "🔌 GPIO / Hardware", "🔑 iButton"];
+const $ = (id) => document.getElementById(id);
+const norm = (s) => (s || "").toLowerCase();
+const limpiarId = (s) => (s || "").trim().replace(/[^A-Za-z0-9_\-]/g, "_").slice(0, 60);
+
+// Estable = base (549) + agregadas marcadas "estable". Pruebas = agregadas "pruebas".
+function listas() {
+  const porId = {};
+  for (const a of base) porId[a.appid] = { ...a, estado: "estable" };
+  const pruebas = [];
+  for (const a of Object.values(agregadas)) {
+    if (a.estado === "estable") porId[a.appid] = a; else pruebas.push(a);
+  }
+  const estable = Object.values(porId).sort(ordena);
+  pruebas.sort(ordena);
+  return { estable, pruebas };
+}
+const ordena = (a, b) => (a.cat + a.name).toLowerCase() < (b.cat + b.name).toLowerCase() ? -1 : 1;
+
+function refrescar() {
+  const { estable, pruebas } = listas();
+  $("n-estable").textContent = estable.length;
+  $("n-pruebas").textContent = pruebas.length;
+  $("n-mom").textContent = estable.filter(a => a.fuente === "Momentum").length;
+  $("v-estable").textContent = "✅ Estable (" + estable.length + ")";
+  $("v-pruebas").textContent = "🧪 En pruebas (" + pruebas.length + ")";
+  lista = vista === "estable" ? estable : pruebas;
+  tipos(); chips(); pintar();
+}
+
+function pintar() {
+  const grid = $("grid");
+  const vis = lista.filter(a => pasaTipo(a) &&
+    (cat === "Todas" || a.cat === cat) &&
+    (!q || norm(a.name).includes(q) || norm(a.desc).includes(q) || norm(a.appid).includes(q)));
+  $("n-vis").textContent = vis.length;
+  grid.replaceChildren();
+  if (!vis.length) {
+    const d = document.createElement("div"); d.className = "vacio";
+    d.textContent = vista === "pruebas" ? "Aún no hay apps en pruebas. Pega un enlace de GitHub arriba para agregar una." : "Ninguna app coincide con la búsqueda.";
+    grid.append(d); return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const a of vis) {
+    const c = document.createElement("div"); c.className = "card";
+    const h = document.createElement("h3"); h.textContent = a.name; c.append(h);
+    if (a.desc) { const p = document.createElement("p"); p.textContent = a.desc; c.append(p); }
+    const m = document.createElement("div"); m.className = "meta";
+    const tc = document.createElement("span"); tc.className = "tag cat"; tc.textContent = a.cat; m.append(tc);
+    const nueva = !!agregadas[a.appid];
+    const ts = document.createElement("span");
+    ts.className = "tag " + (nueva ? "nueva" : a.fuente === "Momentum" ? "src m" : "src");
+    ts.textContent = nueva ? (a.estado === "estable" ? "✓ Estable" : "🧪 Pruebas") : a.fuente; m.append(ts);
+    if (a.github) {
+      const g = document.createElement("a"); g.className = "tag src"; g.href = a.github; g.target = "_blank"; g.rel = "noopener"; g.textContent = "GitHub ↗";
+      m.append(g);
+    }
+    c.append(m);
+    if (nueva && puedeEditar) {
+      const acc = document.createElement("div"); acc.style.cssText = "display:flex;gap:12px;flex-wrap:wrap;margin-top:2px";
+      if (a.github) {
+        const cp = document.createElement("button"); cp.className = "quitar"; cp.style.color = "var(--cyan)"; cp.textContent = "🔨 Compilar y validar";
+        cp.onclick = () => compilar(a, cp, c); acc.append(cp);
+      }
+      if (a.estado !== "estable") {
+        const pr = document.createElement("button"); pr.className = "quitar"; pr.style.color = "var(--green)"; pr.textContent = "✓ Pasar a estable";
+        pr.onclick = () => promover(a.appid); acc.append(pr);
+      } else {
+        const pr = document.createElement("button"); pr.className = "quitar"; pr.textContent = "↩ Volver a pruebas";
+        pr.onclick = () => aPruebas(a.appid); acc.append(pr);
+      }
+      const x = document.createElement("button"); x.className = "quitar"; x.textContent = "Quitar";
+      x.onclick = () => quitar(a.appid); acc.append(x);
+      c.append(acc);
+    }
+    frag.append(c);
+  }
+  grid.append(frag);
+}
+
+function tipos() {
+  const cont = $("tipos"); cont.replaceChildren();
+  for (const [k, etiqueta] of TIPOS) {
+    const n = k === "todas" ? lista.length : lista.filter(a => tipoDe(a) === k).length;
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = etiqueta + " (" + n + ")";
+    b.setAttribute("aria-pressed", k === tipoF);
+    b.onclick = () => { tipoF = k; cat = "Todas"; for (const x of cont.children) x.setAttribute("aria-pressed", "false"); b.setAttribute("aria-pressed", "true"); chips(); pintar(); };
+    cont.append(b);
+  }
+}
+
+function chips() {
+  const porTipo = lista.filter(pasaTipo);
+  const cats = ["Todas", ...[...new Set(porTipo.map(a => a.cat))].sort()];
+  const cont = $("chips"); cont.replaceChildren();
+  if (!cats.includes(cat)) cat = "Todas";
+  for (const c of cats) {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = c === "Todas" ? "Todas" : c + " (" + porTipo.filter(a => a.cat === c).length + ")";
+    b.setAttribute("aria-pressed", c === cat);
+    b.onclick = () => { cat = c; for (const x of cont.children) x.setAttribute("aria-pressed", "false"); b.setAttribute("aria-pressed", "true"); pintar(); };
+    cont.append(b);
+  }
+}
+
+function elegirVista(v) {
+  vista = v;
+  $("v-estable").setAttribute("aria-pressed", v === "estable");
+  $("v-pruebas").setAttribute("aria-pressed", v === "pruebas");
+  cat = "Todas"; refrescar();
+}
+$("v-estable").onclick = () => elegirVista("estable");
+$("v-pruebas").onclick = () => elegirVista("pruebas");
+$("buscar").oninput = (e) => { q = norm(e.target.value); pintar(); };
+
+// ---- cargar base + apps agregadas (base de datos compartida) ----
+fetch("apps.json").then(r => r.json()).then(data => { base = data; refrescar(); })
+  .catch(() => { $("grid").replaceChildren(Object.assign(document.createElement("div"), { className: "vacio", textContent: "No se pudo cargar el catálogo." })); });
+
+for (const c of CATS) { const o = document.createElement("option"); o.value = o.textContent = c; $("f-cat").append(o); }
+
+// Pegar un enlace de GitHub rellena el id y el nombre con el nombre del repo.
+$("f-github").addEventListener("input", (e) => {
+  const m = e.target.value.match(/github\.com\/([^/\s]+)\/([^/\s#?]+)/i);
+  if (!m) return;
+  const repo = m[2].replace(/\.git$/i, "");
+  if (!$("f-appid").value) $("f-appid").value = limpiarId(repo);
+  if (!$("f-name").value) $("f-name").value = repo.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+});
+
+async function conectar() {
+  const cl = window.claude;
+  if (!cl || !cl.use) return;  // sin runtime: solo lectura de la base
+  const [d, u] = await Promise.all([cl.use("db"), cl.use("user")]);
+  puedeEditar = u ? !!u.canEdit() : false;
+  if (puedeEditar) $("admin").hidden = false;
+  if (!d) return;
+  db = d;
+  const t = setTimeout(() => {}, 10000);
+  db.collection("apps").onSnapshot((snap) => {
+    clearTimeout(t);
+    agregadas = {};
+    snap.docs.forEach((s) => { const v = s.data(); if (v && v.appid) agregadas[v.appid] = v; });
+    refrescar();
+  }, () => {});
+}
+
+// ---- detección de duplicados: ¿esta app ya está en el catálogo? ----
+const simplificar = (s) => norm(s).replace(/\[[^\]]*\]/g, "").replace(/\.git$/, "").replace(/[^a-z0-9]+/g, " ")
+  .replace(/\b(flipper|zero|app|fap|the|for|de|la|el)\b/g, " ").replace(/\s+/g, " ").trim();
+const repoDe = (u) => { const m = (u || "").toLowerCase().match(/github\.com[/:]([^/\s]+\/[^/\s#?]+?)(?:\.git)?\/?$/); return m ? m[1] : ""; };
+function fichas(tokens) { return new Set(tokens.split(" ").filter(Boolean)); }
+function parecidoNombre(a, b) {
+  const sa = simplificar(a), sb = simplificar(b);
+  if (!sa || !sb) return 0;
+  if (sa === sb) return 1;
+  const A = fichas(sa), B = fichas(sb);
+  const inter = [...A].filter(x => B.has(x)).length;
+  const jac = inter / Math.max(A.size, B.size);
+  const subconjunto = inter > 0 && inter === Math.min(A.size, B.size);  // el más corto cabe en el otro
+  return subconjunto ? Math.max(jac, 0.7) : jac;
+}
+function buscarDuplicado(appid, name, github) {
+  const todas = [...base, ...Object.values(agregadas)];
+  const repo = repoDe(github);
+  for (const a of todas) {
+    if (a.appid === appid) return { app: a, por: "el mismo id de app (" + appid + ")", fuerte: true };
+    if (repo && repoDe(a.github) === repo) return { app: a, por: "el mismo repositorio de GitHub", fuerte: true };
+  }
+  let mejor = null;
+  for (const a of todas) {
+    const s = parecidoNombre(name, a.name);
+    if (s >= 0.6 && (!mejor || s > mejor.s)) mejor = { app: a, s };
+  }
+  if (mejor) return { app: mejor.app, por: "un nombre muy parecido (" + mejor.app.name + ")", fuerte: mejor.s >= 0.95 };
+  return null;
+}
+function dondeEsta(a) {
+  if (!agregadas[a.appid]) return "Estable";
+  return agregadas[a.appid].estado === "estable" ? "Estable" : "En pruebas";
+}
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const aviso = $("f-aviso");
+  const appid = limpiarId($("f-appid").value);
+  const name = $("f-name").value.trim();
+  if (!appid || !name) { aviso.textContent = "Pon al menos el ID y el nombre."; aviso.className = "aviso err"; return; }
+  const github = $("f-github").value.trim();
+  const forzar = $("f-forzar").checked;
+
+  const dup = buscarDuplicado(appid, name, github);
+  if (dup && !forzar) {
+    aviso.innerHTML = "⚠️ <b>Ya existe una app así</b> en «" + dondeEsta(dup.app) + "»: <b>" +
+      dup.app.name.replace(/[<>&]/g, "") + "</b>, por " + dup.por + "." +
+      (dup.fuerte ? " No se agregó para no repetir." : " Si de verdad es distinta, marca «Agregar de todos modos».");
+    aviso.className = "aviso err";
+    $("f-forzar-wrap").hidden = false;
+    return;
+  }
+
+  const app = { appid, name, cat: $("f-cat").value, desc: $("f-desc").value.trim(),
+                fuente: $("f-fuente").value.trim() || "GitHub", github,
+                estado: "pruebas", fecha: Date.now() };
+  if (!db || !puedeEditar) { aviso.textContent = "Abre esta página en claude.ai con permiso de edición para guardar."; aviso.className = "aviso err"; return; }
+  $("f-guardar").disabled = true;
+  try {
+    await db.collection("apps").doc(appid).set(app);
+    aviso.textContent = "✓ " + name + " es nueva — agregada a En pruebas. Ahora clónala y tradúcela con clonar_app.py.";
+    aviso.className = "aviso ok";
+    $("form").reset(); $("f-fuente").value = "GitHub"; $("f-forzar-wrap").hidden = true;
+    if (vista !== "pruebas") elegirVista("pruebas");
+  } catch (err) {
+    aviso.textContent = "No se pudo guardar: " + (err.message || err.code); aviso.className = "aviso err";
+  } finally { $("f-guardar").disabled = false; }
+});
+// Al cambiar id/nombre/github, aviso en vivo si ya existe (sin guardar).
+for (const id of ["f-appid", "f-name", "f-github"]) $(id).addEventListener("input", () => {
+  const dup = buscarDuplicado(limpiarId($("f-appid").value), $("f-name").value.trim(), $("f-github").value.trim());
+  const pre = $("f-previo");
+  if (dup) { pre.textContent = "⚠️ Parece que ya existe: " + dup.app.name + " (" + dondeEsta(dup.app) + ")"; pre.hidden = false; }
+  else { pre.hidden = true; $("f-forzar-wrap").hidden = true; $("f-forzar").checked = false; }
+});
+
+async function cambiarEstado(appid, estado) {
+  if (!db || !puedeEditar) return;
+  const a = agregadas[appid]; if (!a) return;
+  try { await db.collection("apps").doc(appid).set({ ...a, estado, fecha: Date.now() }); } catch (e) {}
+}
+const promover = (id) => cambiarEstado(id, "estable");
+const aPruebas = (id) => cambiarEstado(id, "pruebas");
+
+// Compila la app en tu servidor y muestra el resultado/errores en la misma tarjeta.
+async function compilar(a, boton, tarjeta) {
+  let caja = tarjeta.querySelector(".compila-res");
+  if (!caja) { caja = document.createElement("pre"); caja.className = "compila-res"; tarjeta.append(caja); }
+  if (!SERVIDOR) {
+    caja.className = "compila-res err";
+    caja.textContent = "Para compilar desde la web necesitas tu servidor de compilación (ver delfinos/servidor) y poner su URL en SERVIDOR. Compilar un .fap no se puede dentro de una página web sola.";
+    return;
+  }
+  boton.disabled = true; const antes = boton.textContent; boton.textContent = "Compilando…";
+  caja.className = "compila-res"; caja.textContent = "Clonando y compilando en el servidor…";
+  try {
+    const r = await fetch(SERVIDOR.replace(/\/$/, "") + "/compilar-app", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ github_url: a.github }),
+    });
+    const d = await r.json();
+    if (d.ok) {
+      caja.className = "compila-res ok";
+      caja.textContent = "✓ Compiló: " + (d.nombre || "app.fap") + "\n" + (d.errores || "").slice(-1500);
+    } else {
+      caja.className = "compila-res err";
+      caja.textContent = "✗ No compiló:\n" + (d.errores || d.detail || "error desconocido").slice(-2500);
+    }
+  } catch (e) {
+    caja.className = "compila-res err";
+    caja.textContent = "No pude hablar con el servidor de compilación (" + (e.message || e) + "). ¿Está encendido y la web servida desde tu dominio?";
+  } finally { boton.disabled = false; boton.textContent = antes; }
+}
+async function quitar(appid) { if (db && puedeEditar) { try { await db.collection("apps").doc(appid).delete(); } catch (e) {} } }
+
+conectar();
+</script>

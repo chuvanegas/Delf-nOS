@@ -1,0 +1,464 @@
+<title>Traductor DelfínOS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+/* Layout: banco de trabajo de dos columnas — app a la izquierda, glosario a la derecha; una columna en celular */
+:root{
+  color-scheme:dark;
+  --bg:#0c0d16; --panel:#141626; --panel2:#1a1d30; --line:#272b44;
+  --fg:#e9eaf3; --mut:#9a9fbd; --accent:#ff7a3c; --accent2:#8b6cff;
+  --lcd:#f3a81c; --lcd-ink:#1a1205; --ok:#3ad17a; --warn:#ffb84d; --bad:#ff5a6a;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14.5px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+header svg{width:44px;height:44px;flex-shrink:0}
+h1{font-family:var(--f-display);font-size:26px;margin:0;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+h2{font-family:var(--f-display);font-size:17px;margin:0 0 12px;letter-spacing:-.005em}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:600 13px var(--f-body);padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--panel2);color:var(--fg);border-color:#3a3f63}
+.drop{border:1.5px dashed #3a3f63;border-radius:12px;padding:22px;text-align:center;background:#ffffff04;transition:.15s}
+.drop.over{border-color:var(--accent);background:#ff7a3c10}
+.drop p{margin:0 0 10px;color:var(--mut)}
+.drop b{color:var(--fg)}
+input[type=file]{color:var(--mut);font-size:13px;max-width:100%}
+textarea{width:100%;min-height:150px;resize:vertical;background:#0a0b13;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 var(--f-mono)}
+input[type=text],input[type=search]{background:#0a0b13;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:13px var(--f-body);min-width:0;width:100%}
+button{font-family:var(--f-body)}
+.btn{font-weight:600;font-size:13.5px;padding:9px 15px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#4a5080}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1b0c03}
+.btn.small{padding:6px 10px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--f-body);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#ffffff06}
+.pill.ok{color:var(--ok);border-color:#3ad17a44}.pill.warn{color:var(--warn);border-color:#ffb84d44}
+.pill.ex{color:var(--lcd);border-color:#f3a81c55}
+/* LCD resumen */
+.lcd{background:var(--lcd);color:var(--lcd-ink);border-radius:10px;padding:14px 16px;font-family:var(--f-mono);box-shadow:inset 0 0 0 3px #00000022;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lcd div{min-width:0}
+.lcd b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.lcd span{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;opacity:.8}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 12px;border-top:1px solid var(--line);align-items:center;font-size:13.5px}
+.item:first-child{border-top:none}
+.item .en,.item .es{font-family:var(--f-mono);font-size:12.5px;overflow-wrap:anywhere}
+.item .es{color:var(--lcd)}
+.item .meta{grid-column:1/-1;font-size:11.5px;color:var(--mut);margin-top:-4px;overflow-wrap:anywhere}
+.pend{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto}
+@media(max-width:560px){.pend{grid-template-columns:minmax(0,1fr)}.pend .acts{justify-content:flex-start}}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.count{font:600 11px var(--f-mono);color:var(--mut);margin-left:6px}
+.scroll{max-height:420px;overflow-y:auto}
+.empty{padding:16px;color:var(--mut);font-size:13.5px;text-align:center}
+.gl-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;padding:7px 12px;border-top:1px solid var(--line);font:12.5px var(--f-mono);align-items:center}
+.gl-item:first-child{border-top:none}
+.gl-item .es{color:var(--lcd);overflow-wrap:anywhere}.gl-item .en{overflow-wrap:anywhere}
+.tag{font:600 10.5px var(--f-body);padding:2px 7px;border-radius:999px;background:#8b6cff22;color:#b9a6ff;white-space:nowrap}
+.tag.nt{background:#ffffff10;color:var(--mut)}
+.x{background:none;border:none;color:var(--mut);cursor:pointer;font-size:15px;padding:0 4px}
+.x:hover{color:var(--bad)}
+.status{font-size:13px;min-height:20px;margin-top:10px}
+.status.ok{color:var(--ok)}.status.err{color:var(--warn)}
+.steps{margin:0;padding-left:20px;color:var(--mut);font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.steps code,.note code{font-family:var(--f-mono);color:var(--fg);font-size:12.5px}
+pre.code{background:#0a0b13;border:1px solid var(--line);border-radius:10px;padding:12px;font:12.5px/1.5 var(--f-mono);overflow-x:auto;margin:0;max-height:300px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3c"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M18 40c15-5 28-3 37 6 5-10 14-14 26-14-3 6-3 11-1 15 6 3 10 9 10 16-11-4-18-2-23 3-7 6-16 8-27 4-12-4-19-12-21-24 0-3 0-5-1-6z" fill="#fff"/><circle cx="33" cy="42" r="3.2" fill="#ff7a3c"/></svg>
+    <div>
+      <h1>Traductor DelfínOS</h1>
+      <p>Carga una app del Flipper Zero en inglés y te la devuelve en español, lista para compilar con <span style="font-family:var(--f-mono)">ufbt</span>.</p>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="stack">
+      <section class="panel" aria-labelledby="h-cargar">
+        <h2 id="h-cargar">1. Carga la app</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tab-zip" aria-selected="true" data-modo="zip">Archivo .zip</button>
+          <button class="tab" role="tab" id="tab-carpeta" aria-selected="false" data-modo="carpeta">Carpeta</button>
+          <button class="tab" role="tab" id="tab-pegar" aria-selected="false" data-modo="pegar">Pegar código</button>
+        </div>
+        <div id="modo-zip" class="drop">
+          <p>Arrastra aquí el <b>.zip</b> de la app, o archivos <b>.c / .h / .fam</b></p>
+          <input type="file" id="in-zip" accept=".zip,.c,.h,.cpp,.hpp,.fam" multiple>
+        </div>
+        <div id="modo-carpeta" class="drop" hidden>
+          <p>Elige la <b>carpeta</b> de la app (la que tiene <b>application.fam</b>)</p>
+          <input type="file" id="in-carpeta" webkitdirectory directory multiple>
+        </div>
+        <div id="modo-pegar" hidden>
+          <textarea id="in-pegar" spellcheck="false" placeholder='submenu_add_item(menu, "Read", 0, cb, app);'></textarea>
+          <div class="row" style="margin-top:10px"><button class="btn primary" id="btn-pegar">Traducir código</button></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <span class="pill ex" id="pill-ejemplo">Ejemplo cargado: mi_control (app de muestra)</span>
+          <span class="muted" style="font-size:12.5px" id="origen"></span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-res">
+        <h2 id="h-res">2. Resultado</h2>
+        <div class="lcd" aria-live="polite">
+          <div><b id="n-trad">0</b><span>Traducidos</span></div>
+          <div><b id="n-arch">0</b><span>Archivos</span></div>
+          <div><b id="n-pend">0</b><span>Pendientes</span></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn primary" id="btn-zip">Descargar app traducida (.zip)</button>
+          <button class="btn" id="btn-copiar" hidden>Copiar código traducido</button>
+        </div>
+        <div class="status" id="st-desc"></div>
+        <div id="salida-pegar" hidden><pre class="code" id="out-pegar"></pre></div>
+        <h2 style="margin-top:18px;font-size:15px">Cambios <span class="count" id="c-cambios"></span></h2>
+        <div class="list scroll" id="cambios"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-pend">
+        <h2 id="h-pend">3. Pendientes <span class="count" id="c-pend"></span></h2>
+        <p class="muted" style="margin:-4px 0 12px;font-size:13px">Textos que parecen de la pantalla y no están en el glosario. Escribe la traducción y pulsa <b>Agregar</b>. Si es una marca o un término técnico, pulsa <b>No traducir</b>.</p>
+        <div class="list scroll" id="pendientes"></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="h-glo">
+        <h2 id="h-glo">Glosario <span class="count" id="c-glo"></span></h2>
+        <input type="search" id="buscar" placeholder="Buscar término…" aria-label="Buscar en el glosario">
+        <div class="row" style="margin:10px 0">
+          <span class="pill" id="pill-db">Conectando…</span>
+        </div>
+        <div class="list scroll" id="glosario" style="max-height:520px"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn small" id="btn-glo">Descargar glosario_es.json</button>
+        </div>
+        <p class="note">Reemplaza con este archivo el <code>glosario_es.json</code> del proyecto para que el traductor de la Mac use los mismos términos.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-sig">
+        <h2 id="h-sig">Después: compilar en tu Mac</h2>
+        <ol class="steps">
+          <li>Descomprime el <code>.zip</code> traducido.</li>
+          <li>En la Terminal: <code>cd mi_app_es</code></li>
+          <li>Compila: <code>ufbt</code> (el <code>.fap</code> sale en <code>dist/</code>)</li>
+          <li>Pruébalo en el Flipper: <code>ufbt launch</code></li>
+          <li>Si funciona, súbelo al panel de administrador para staging.</li>
+        </ol>
+        <p class="note">El original nunca se modifica. Solo se cambian textos que coinciden exacto con el glosario; los <code>#include</code>, los identificadores y en <code>application.fam</code> todo menos <code>name</code> quedan igual.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const GLOSARIO_BASE = {"_info": "Glosario base de DelfínOS (inglés -> español). Solo textos de interfaz. Coincidencia exacta del texto completo entre comillas.", "terminos": {"Read": "Leer", "Saved": "Guardados", "Add Manually": "Agregar manual", "Frequency": "Frecuencia", "Send": "Enviar", "Repeat": "Repetir", "Save": "Guardar", "Delete": "Borrar", "Rename": "Renombrar", "Edit": "Editar", "Emulate": "Emular", "Info": "Info", "Back": "Atrás", "Retry": "Reintentar", "Exit": "Salir", "Cancel": "Cancelar", "OK": "OK", "Yes": "Sí", "No": "No", "Settings": "Ajustes", "Config": "Configuración", "Options": "Opciones", "Start": "Iniciar", "Stop": "Detener", "Scan": "Escanear", "Scanning...": "Escaneando...", "Reading...": "Leyendo...", "Saving...": "Guardando...", "Loading...": "Cargando...", "Please wait...": "Espera un momento...", "Success!": "¡Listo!", "Error": "Error", "Failed": "Falló", "Not found": "No encontrado", "Name the key": "Nombra la llave", "Name the card": "Nombra la tarjeta", "Name the signal": "Nombra la señal", "Universal Remotes": "Mandos universales", "Learn New Remote": "Aprender mando nuevo", "Detect Reader": "Detectar lector", "Extract MF Keys": "Extraer llaves MF", "Unlock": "Desbloquear", "Hold card next to Flipper's back": "Acerca la tarjeta a la parte trasera del Flipper", "Apply card to\nFlipper's back": "Acerca la tarjeta\na la parte trasera", "Region": "Región", "Display": "Pantalla", "Language": "Idioma", "About": "Acerca de", "Keyboard Layout": "Diseño de teclado", "Run": "Ejecutar", "Running": "Ejecutando", "Paused": "En pausa", "Done": "Hecho", "Games": "Juegos", "Apps": "Apps", "Tools": "Herramientas", "Score": "Puntaje", "Game Over": "Fin del juego", "Level": "Nivel", "Volume": "Volumen", "Brightness": "Brillo", "Battery": "Batería", "Storage": "Almacenamiento", "Power": "Energía", "Reboot": "Reiniciar", "Power Off": "Apagar", "1. Hold card next to Flipper\n": "1. Acerca la tarjeta\n", "2. Press OK\n": "2. Pulsa OK\n", "3. Wait until data is read": "3. Espera a que se lea", "5V on GPIO": "5V en GPIO", "90 minutes": "90 minutos", "<Empty>": "<Vacío>", "<none>": "<ninguno>", "= clear": "= borrar", "APP:%i %c FW:%i\nThis app might not work\nContinue anyways?": "APP:%i %c FW:%i\nPuede que no funcione\n¿Continuar igual?", "About Internal Storage": "Info memoria interna", "About SD Card": "Info tarjeta SD", "Actions:": "Acciones:", "Add": "Agregar", "Add Button": "Agregar botón", "Add Hopper Freq": "Agregar frec. hopper", "Add Item": "Agregar elemento", "Add Manually [Advanced]": "Agregar [Avanzado]", "Add Menu Item:": "Agregar al menú:", "Add Static Freq": "Agregar frec. fija", "After": "Después", "Alarm": "Alarma", "All Blocks Are Unlocked": "Bloques desbloqueados", "All data will be lost!": "¡Se borrarán datos!", "All data will be lost!\n%d presses left": "¡Se borrarán datos!\nQuedan %d pulsaciones", "All previous pairings\nwill be lost!": "¡Se perderán todos\nlos emparejamientos!", "All unsaved data\nwill be lost!": "¡Se perderá lo\nno guardado!", "All unsaved data will be lost": "Se perderá lo no guardado", "All unsaved data will be lost!": "¡Se perderá lo no guardado!", "Allow BLE RPC While Locked": "RPC BLE con bloqueo", "Allow Poweroff": "Permitir apagar", "Allow USB RPC While Locked": "RPC USB con bloqueo", "Always ON": "Siempre encendido", "And don't move it\nwhile process is running": "Y no la muevas\nmientras trabaja", "Anim Speed": "Vel. animación", "App Not Found": "App no encontrada", "App info": "Info de la app", "App started": "App iniciada", "Apply card\nto the back": "Acerca la tarjeta\natrás", "Apply tag to\nFlipper's back": "Acerca la etiqueta\natrás del Flipper", "Apply the initial\ncard only": "Usa solo la\ntarjeta original", "Applying asset pack...": "Aplicando paquete...", "Applying changes...": "Aplicando cambios...", "Apps Menu": "Menú de apps", "Aqua": "Agua", "Are you sure?": "¿Estás seguro?", "Asset Pack": "Paquete visual", "Auth required to read file data\n": "Se requiere auth para leer\n", "Authenticated sectors:": "Sectores autenticados:", "Authentication successful!": "¡Autenticación exitosa!", "Auto Lock Pin": "PIN de bloqueo auto", "Auto Lock Time": "Tiempo de bloqueo", "Auto PowerOff": "Apagado auto", "Autosave": "Autoguardado", "Azure": "Celeste", "Backdoor Read": "Lectura backdoor", "Background": "Fondo", "Backlight Time": "Tiempo de luz", "Bar Background": "Fondo de barra", "Bar Borders": "Bordes de barra", "Battery Icon": "Ícono de batería", "Battery Info": "Info de batería", "Battery low!": "¡Batería baja!", "Before": "Antes", "Benchmark SD Card": "Probar velocidad SD", "Benchmark SD Card?": "¿Probar velocidad SD?", "Benchmarking...": "Midiendo...", "Black": "Negro", "Blue": "Azul", "Bluetooth Name": "Nombre Bluetooth", "Bluetooth Remote Name": "Nombre del mando BT", "Bluetooth Unpairing": "Desemparejar BT", "Broadcast Active": "Emisión activa", "Broadcast Inactive": "Emisión inactiva", "Broadcast Interval": "Intervalo de emisión", "Broken": "Dañado", "Brown": "Café", "Butthurt Timer": "Temporizador enojo", "Buttons Vibro": "Vibrar botones", "Calibration": "Calibración", "Can format SD\n": "Puedes formatear SD\n", "Can't move\nwith less\nthan 2 apps!": "¡No se mueve\ncon menos\nde 2 apps!", "Cannot %s:\n%s": "No se pudo %s:\n%s", "Cannot Format SD Card": "Error al formatear SD", "Cannot Mount SD Card": "No se pudo montar SD", "Cannot Unmount SD Card": "Error al desmontar SD", "Cannot mkdir:\n%s": "No se creó carpeta:\n%s", "Cannot rename:\n%s": "No se renombró:\n%s", "Card info": "Info de tarjeta", "Card of the same\ntype should be\n presented": "Acerca una tarjeta\ndel mismo\n tipo", "Card protected by\npassword, AUTH0\nor lock bits": "Tarjeta protegida\npor clave, AUTH0\no bits de bloqueo", "Card: %s\n": "Tarjeta: %s\n", "Certificate error": "Error de certificado", "Change PIN": "Cambiar PIN", "Change UID": "Cambiar UID", "Charge me!\nDon't forget!": "¡Cárgame!\n¡No lo olvides!", "Charge me!\nOff in %lus!": "¡Cárgame!\n¡Me apago en %lus!", "Charged!": "¡Cargado!", "Charging at": "Cargando a", "Choose Asset Pack:": "Elige paquete visual:", "Choose Menu Style:": "Elige estilo de menú:", "Choose file type": "Elige tipo de archivo", "Choose tag type": "Tipo de etiqueta", "Clear T5577 Password": "Borrar clave T5577", "Clock": "Reloj", "Clock Midnight Format": "Formato medianoche", "Collecting from sector: %d": "Recolectando sector: %d", "Collecting...": "Recolectando...", "Completed!": "¡Completado!", "Confirm Factory Reset?": "¿Reset de fábrica?", "Confirm full Wipe": "¿Borrar todo?", "Confirm your PIN:": "Confirma tu PIN:", "Connect": "Conectar", "Connect key\nwith pogo pins": "Conecta la llave\na los pines", "Connect to a device": "Conecta un equipo", "Connected!": "¡Conectado!", "Connection": "Conexión", "Consumption is": "El consumo es", "Continue": "Continuar", "Copy": "Copiar", "Counter Incr.": "Incr. contador", "Counter Mode": "Modo contador", "Country: %s\n": "País: %s\n", "Crack nonces in MFKey32": "Nonces en MFKey32", "Credits": "Créditos", "Custom password": "Clave propia", "Cut": "Cortar", "Cycle Anims": "Rotar animaciones", "DFU file CRC mismatch": "CRC del DFU erróneo", "DFU file read error": "Error al leer DFU", "Dark Mode": "Modo oscuro", "Data Info": "Info de datos", "Data management\nis only possible\nwith source card": "Solo se gestionan\ndatos con la\ntarjeta original", "Date": "Fecha", "Date Format": "Formato de fecha", "Debug": "Depuración", "Debug Pin": "Pin de depuración", "Decode": "Decodif.", "Decoding...": "Decodificando...", "Default": "Predeterminado", "Delay %lus": "Espera %lus", "Delete Button": "Borrar botón", "Delete Button?": "¿Borrar botón?", "Delete Old Signals on Full Memory": "Borrar viejas si se llena", "Delete Remote": "Borrar mando", "Delete Remote?": "¿Borrar mando?", "Delete this key?": "¿Borrar esta llave?", "Deleted": "Borrado", "Desktop >\n": "Escritorio >\n", "Digital Signs": "Señales digitales", "Directory": "Carpeta", "Disable": "Desactivar", "Disable DeepSleep?": "¿Quitar DeepSleep?", "Disabling will consume 400%\n": "Desactivarlo gasta 400%\n", "Discard Signals?": "¿Descartar señales?", "Dolphin": "Delfín", "Dolphin Angry": "Delfín enojado", "Dolphin Level": "Nivel del delfín", "Dolphin XP": "XP del delfín", "Don't enable without a\n": "No lo actives sin\n", "Don't move": "No la muevas", "Don't move\nfor 5 sec.": "No la muevas\npor 5 seg.", "Don't move card": "No muevas la tarjeta", "Done!": "¡Hecho!", "Down": "Abajo", "ERROR:": "ERROR:", "Easy": "Fácil", "Edit Counter": "Editar contador", "Edit UID": "Editar UID", "Empty": "Vacío", "Emulate RAW RFID data": "Emular datos RFID RAW", "Emulate UID": "Emular UID", "Emulating": "Emulando", "Emulating\nRAW RFID": "Emulando\nRFID RAW", "Emulating\nRAW RFID\nFile error": "Emulando\nRFID RAW\nError de archivo", "Emulating UID": "Emulando UID", "Emulating...": "Emulando...", "Enable": "Activar", "Enable\n": "Activar\n", "Enable Debug?": "¿Activar depuración?", "Enable Heap Trace?": "¿Activar Heap Trace?", "End": "Fin", "Enter ": "Ingresa ", "Enter ATQA in hex": "ATQA en hex", "Enter BUTTON in hex": "BOTÓN en hex", "Enter Bluetooth MAC:": "MAC Bluetooth:", "Enter Bluetooth Payload:": "Payload Bluetooth:", "Enter COUNTER in hex": "CONTADOR en hex", "Enter Dolphin XP value": "XP del delfín", "Enter KEY in hex": "LLAVE en hex", "Enter PIN:": "Ingresa el PIN:", "Enter Password Manually": "Ingresar clave manual", "Enter SAK in hex": "SAK en hex", "Enter SEED in hex": "SEMILLA en hex", "Enter SERIAL in hex": "SERIAL en hex", "Enter UID in hex": "UID en hex", "Enter from 4 to 10 arrows:": "Ingresa de 4 a 10 flechas:", "Enter key in hex": "Llave en hex", "Enter the data in hex": "Datos en hex", "Enter the key": "Ingresa la llave", "Enter the key in hex": "Llave en hex", "Enter the password in hex": "Clave en hex", "Enter your current PIN:": "Ingresa tu PIN actual:", "Erase": "Borrar", "Error history parse.": "Error en historial.", "Error!": "¡Error!", "Error: %s": "Error: %s", "Error: NFC Chip Failed": "Error: falló chip NFC", "Error: Out of Memory": "Error: sin memoria", "Exit USB-UART?": "¿Salir de USB-UART?", "Exit to Infrared Menu?": "¿Volver a Infrarrojo?", "Exit to NFC Menu?": "¿Volver a NFC?", "Exit to RFID Menu?": "¿Volver a RFID?", "Exit to Remote Menu?": "¿Volver al mando?", "Exit to iButton Menu?": "¿Volver a iButton?", "External App": "App externa", "Extra Actions": "Más acciones", "Extract MFC Keys": "Extraer llaves MFC", "FS Read error": "Error al leer FS", "FUS operation failed": "Falló operación FUS", "Factory Reset": "Restablecer fábrica", "Failed to open DFU file": "No se abrió el DFU", "Failed to start C2": "No arrancó C2", "Fans": "Ventiladores", "Fare: %s": "Tarifa: %s", "Favorite": "Favorito", "Favorite Timeout": "Tiempo de favorito", "Field": "Campo", "Field is on\nDon't leave device\nin this mode for too long.": "Campo encendido\nNo dejes el equipo\nmucho en este modo.", "File": "Archivo", "File %d": "Archivo %d", "File %d\n": "Archivo %d\n", "File Browser": "Explorador", "File Naming": "Nombres de archivo", "File Naming Prefix": "Prefijo de nombre", "Finish": "Terminar", "Firmware Info:": "Info del firmware:", "Firmware Upgrade": "Actualizar firmware", "Fixed scan...": "Escaneo fijo...", "Flash compare error": "Error comparar flash", "Flash write error": "Error escribir flash", "Flash: %.2f KiB free": "Flash: %.2f KiB lib.", "Flash: %lu B free": "Flash: %lu B libres", "Flipper Name": "Nombre del Flipper", "Flipper can use\nSD card now.": "El Flipper ya puede\nusar la SD.", "Flipper crashed\n and was rebooted": "El Flipper falló\n y se reinició", "Folders Above Files": "Carpetas primero", "Foreground": "Primer plano", "Forgotten PIN can only be\n": "Un PIN olvidado solo\n", "Format": "Formatear", "Format SD": "Formatear SD", "Format SD Card": "Formatear tarjeta SD", "Format SD Card?": "¿Formatear la SD?", "Format on 10 Bad PINs": "Formatear tras 10 PIN", "Formatted": "Formateada", "Formatting...": "Formateando...", "Free: %.2f GiB": "Libre: %.2f GiB", "Free: %.2f MiB": "Libre: %.2f MiB", "Free: %lu KiB": "Libre: %lu KiB", "Frequency Analyzer": "Analizador de frec.", "Fuchsia": "Fucsia", "Full Write on Same Type": "Escribir mismo tipo", "Full Writing": "Escritura total", "Function requires\nSD card with fresh\ndatabases.": "Requiere una SD\ncon bases de datos\nactualizadas.", "Function requires\nan SD card with\nfresh databases.": "Requiere una SD\ncon bases de\ndatos al día.", "Function requires\nan SD card.": "Requiere una\ntarjeta SD.", "GPIO Manual Control": "Control manual GPIO", "GPIO Output Mode Test": "Prueba salida GPIO", "GPIO Pins": "Pines GPIO", "GPIO Settings": "Ajustes GPIO", "GPS Baudrate": "Baudios GPS", "GPS time: %02d:%02d:%02d UTC": "Hora GPS: %02d:%02d:%02d UTC", "General": "General", "Geographic info": "Info geográfica", "Go back": "Volver", "Graphics": "Gráficos", "Green": "Verde", "Ground": "Tierra", "HW Target\nMismatch": "Hardware\nno coincide", "HW Target mismatch": "Hardware no coincide", "Hand Orient": "Orientación mano", "Happy Mode": "Modo feliz", "Happy Mode\n": "Modo feliz\n", "Hardware Info:": "Info del hardware:", "Hide": "Ocultar", "Hold": "Mantener", "Hold < to open this help.\n": "Mantén < para esta ayuda.\n", "Hold > to change mic status.\n": "Mantén > para el micrófono.\n", "Hold BACK to exit.": "ATRÁS para salir.", "Hold a second...": "Un segundo...", "Hold card next\nto Flipper's back": "Acerca la tarjeta\natrás del Flipper", "Hold to exit": "Mantén para salir", "Hold to repeat": "Mantén para repetir", "Hopper Freq": "Frec. hopper", "Hopper Freqs": "Frecs. hopper", "Hopper scan...": "Escaneo hopper...", "Hopping": "Saltando", "Ignore Alarms": "Ignorar alarmas", "Ignore Cars": "Ignorar carros", "Ignore Sensors": "Ignorar sensores", "Ignore Weather": "Ignorar clima", "Imported!": "¡Importado!", "Insert an SD card\n": "Inserta una SD\n", "Install": "Instalar", "Installing": "Instalando", "Interface": "Interfaz", "Internal": "Interna", "Internal Storage Error": "Error memoria interna", "Interval (ms):": "Intervalo (ms):", "Invalid File": "Archivo inválido", "Invalid Manifest": "Manifiesto inválido", "Invalid frequency!": "¡Frecuencia inválida!", "Invalid manifest": "Manifiesto inválido", "It will be accessible from the\nFavorites menu": "Estará disponible en\nel menú Favoritos", "It will be returned\nto its original state.": "Volverá a su\nestado original.", "It will no longer be\naccessible from the\nFavorites menu": "Ya no estará\ndisponible en el\nmenú Favoritos", "It's now safe to unplug\nthe USB cable": "Ya puedes desconectar\nel cable USB", "Item": "Elemento", "Keep enabled": "Mantener activo", "Keep pinned": "Mantener fijado", "Key A sector %d": "Llave A sector %d", "Key Already Exists!": "¡La llave ya existe!", "Key B sector %d": "Llave B sector %d", "Key found: %s": "Llave hallada: %s", "Key:": "Llave:", "Keybind action:": "Acción del atajo:", "Keybind key:": "Tecla del atajo:", "Keybind type:": "Tipo de atajo:", "Keybinds Setup": "Configurar atajos", "Keyboard": "Teclado", "Keyboard Layout (global)": "Teclado (global)", "Keypad Lock": "Bloqueo de teclas", "LCD Backlight": "Luz de pantalla", "LCD Contrast": "Contraste", "LED Brightness": "Brillo LED", "Label: %s\nType: %s\n": "Etiqueta: %s\nTipo: %s\n", "Leave empty for real name": "Vacío = nombre real", "Left": "Izquierda", "Left Handed": "Zurdo", "Level %i": "Nivel %i", "Level: %hu": "Nivel: %hu", "Lime": "Lima", "Limit Charge": "Limitar carga", "Limited to": "Limitado a", "List": "Lista", "Listen UART": "Escuchar UART", "Load from Library File": "Cargar de biblioteca", "Lock Keyboard": "Bloquear teclado", "Lock on Boot if PIN set": "Bloquear al iniciar", "Locked": "Bloqueado", "Locked!": "¡Bloqueado!", "Lockscreen": "Pantalla de bloqueo", "Log": "Registro", "Log Baud Rate": "Baudios registro", "Log Device": "Equipo de registro", "Log Level": "Nivel de registro", "Lost the tag!": "¡Etiqueta perdida!", "MF Classic CUID Dictionary": "Dicc. CUID MFC", "MF Classic System Dictionary": "Dicc. sistema MFC", "MF Classic User Dictionary": "Dicc. usuario MFC", "MFUL C System Dictionary": "Dicc. sistema MFUL C", "MFUL C User Dictionary": "Dicc. usuario MFUL C", "MIFARE Classic Keys": "Llaves MIFARE Classic", "MIFARE Ultralight C Keys": "Llaves MIFARE UL C", "Main App": "App principal", "Mainmenu": "Menú principal", "Make sure the tag is\npositioned correctly.": "Revisa que la tarjeta\nesté bien ubicada.", "Make sure this\n": "Revisa que esta\n", "Make sure this\ncard is writable\nand not\nprotected.": "Revisa que la\ntarjeta se pueda\nescribir y no\nesté protegida.", "Manage:": "Gestionar:", "Manifest load error": "Error de manifiesto", "Manifest pointer error": "Error de puntero", "Manual": "Manual", "Maroon": "Granate", "Marquee": "Desplazar texto", "Max Level!": "¡Nivel máximo!", "Max: %d min": "Máx: %d min", "May help with some firmware\n issues": "Puede ayudar con fallas\n del firmware", "Media": "Multimedia", "Memory Size: unknown": "Memoria: desconocida", "Menu Style": "Estilo de menú", "Metric": "Métrico", "Migrate Scripts?": "¿Migrar scripts?", "Min: %d min": "Mín: %d min", "Misc": "Varios", "Missing Imports": "Faltan imports", "Model: %s": "Modelo: %s", "Modulation": "Modulación", "Module": "Módulo", "Momentum uses the 'badusb'\n": "DelfínOS usa la carpeta\n", "Monitors": "Monitores", "More": "Más", "More Actions": "Más acciones", "Mount": "Montar", "Mount SD Card?": "¿Montar la SD?", "Mouse": "Ratón", "Mouse Clicker": "Clic automático", "Mouse Jiggler": "Mover ratón", "Mouse Jiggler Stealth": "Mover ratón oculto", "Move": "Mover", "Move Button": "Mover botón", "Move Item": "Mover elemento", "Move the Flipper away": "Aleja el Flipper", "Move up for alternate input": "Arriba: entrada alterna", "Movie": "Película", "Multi-protocol card": "Tarjeta multiprot.", "Music": "Música", "Must be 281-361,\n": "Debe ser 281-361,\n", "Must bypass\nregion lock\nfirst!": "¡Primero quita\nel bloqueo\nde región!", "Name signal": "Nombra la señal", "Name the button": "Nombra el botón", "Name the raw file": "Nombra el archivo RAW", "Name the remote": "Nombra el mando", "Name: %s\n": "Nombre: %s\n", "Napping...": "Durmiendo...", "Navy": "Azul marino", "Needed for device maintenance\nor firmware upgrades": "Necesario para mantenimiento\no actualizar firmware", "Needs RGB\nBacklight!": "¡Requiere luz\nRGB!", "Nested Dictionary": "Diccionario anidado", "New": "Nuevo", "New Dir": "Nueva carpeta", "New directory:": "Nueva carpeta:", "Next": "Siguiente", "No DFU file": "No hay archivo DFU", "No Factory Keys Found": "Sin llaves de fábrica", "No NDEF data to show": "Sin datos NDEF", "No Radio file": "Sin archivo de radio", "No SD Card!": "¡No hay tarjeta SD!", "No info\n": "Sin info\n", "No keycode defined for %s": "Sin código para %s", "No name file": "Archivo sin nombre", "No services or areas found.\n": "Sin servicios ni áreas.\n", "No transactions info\n": "Sin transacciones\n", "Nonce Collection": "Recolectar nonces", "Nonce pairs saved: %zu\n": "Pares nonce: %zu\n", "None": "Ninguno", "Not all sectors\nwere written\ncorrectly": "No todos los\nsectores se\nescribieron bien", "Not available\nfor this\nprotocol !": "¡No disponible\npara este\nprotocolo!", "Not enough RAM to run the\napp. Please reboot the device": "No hay RAM para la app.\nReinicia el equipo", "Now run Mfkey32\n to extract \nkeys": "Ahora usa Mfkey32\n para extraer\nllaves", "Now you can analyze files or\n": "Ya puedes analizar o\n", "Number: %010lu\n": "Número: %010lu\n", "Numpad": "Teclado numérico", "Off": "Apagado", "Oh no!": "¡Ay no!", "Olive": "Oliva", "Om-nom-nom!": "¡Ñam-ñam-ñam!", "Orange": "Naranja", "Original file\nrestored": "Archivo original\nrestaurado", "Outdated\nFirmware": "Firmware\ndesactualizado", "Outdated App": "App desactualizada", "PIN Activated!": "¡PIN activado!", "PIN Code Lock": "Bloqueo con PIN", "PIN Code Settings": "Ajustes de PIN", "PIN Lock + OFF": "Bloquear PIN + apagar", "PIN Setup": "Configurar PIN", "PIN mismatch!": "¡El PIN no coincide!", "PRNG Analysis": "Análisis PRNG", "Pagers": "Buscapersonas", "Pairing Mode": "Modo emparejar", "Pairing code\n%06lu": "Código\n%06lu", "Parsing": "Analizando", "Pass %d of %d": "Pasada %d de %d", "Paste": "Pegar", "Pause": "Pausa", "Persist Pairing": "Guardar emparejado", "Pin This Setting?": "¿Fijar este ajuste?", "Ping Interval: %ds": "Intervalo ping: %ds", "Pink": "Rosado", "Please enter a\n": "Ingresa un\n", "Please only\nenter letters\nand numbers!": "¡Solo letras\ny números,\npor favor!", "Point the remote at IR port\nand press button:": "Apunta el mando al IR\ny pulsa el botón:", "Point the remote at IR port\nand press the button": "Apunta el mando al IR\ny pulsa el botón", "Popup Overlay": "Ventana emergente", "Power OFF": "APAGAR", "Prepare to use\narrows as\nPIN symbols": "Usarás las\nflechas como\nsímbolos del PIN", "Preparing Data...": "Preparando datos...", "Press": "Pulsa", "Press 3x      \n  to unlock!": "Pulsa 3x      \n  ¡para abrir!", "Press < or > to change pin": "< o > para cambiar pin", "Press <- to run in background": "<- para segundo plano", "Press OK to authenticate": "OK para autenticar", "Press OK to register": "OK para registrar", "Press Start\nto jiggle": "Pulsa Iniciar\npara mover", "Press to continue": "Pulsa para seguir", "Prev.": "Ant.", "Product: %s\n": "Producto: %s\n", "Projectors": "Proyectores", "Protocol Names": "Nombres de protocolo", "Protocol not\nfound!": "¡Protocolo no\nencontrado!", "Protocols": "Protocolos", "Purple": "Morado", "Quit": "Salir", "RAW Reading error!": "¡Error leyendo RAW!", "RAW signal": "Señal RAW", "RGB Backlight": "Luz RGB", "RSSI Threshold:": "Umbral RSSI:", "Radio Settings": "Ajustes de radio", "Rainbow": "Arcoíris", "Rainbow Interval": "Intervalo arcoíris", "Rainbow LCD": "Pantalla arcoíris", "Rainbow Saturation": "Saturación arcoíris", "Rainbow Speed": "Vel. arcoíris", "Randomize MAC Address": "MAC aleatoria", "Randomize VID and PID": "VID y PID aleatorios", "Raw Data": "Datos RAW", "Read ASK (FDX,Regular)": "Leer ASK (FDX,Normal)", "Read PSK (Indala)": "Leer PSK (Indala)", "Read RAW": "Leer RAW", "Read RAW RFID data": "Leer datos RFID RAW", "Read Specific Card Type": "Leer tipo específico", "Read docs: How to reset PIN.": "Mira la guía para el PIN.", "Reading": "Leyendo", "Reading ASK": "Leyendo ASK", "Reading PSK": "Leyendo PSK", "Real": "Real", "Reboot Flipper": "Reiniciar Flipper", "Reboot Flipper?": "¿Reiniciar Flipper?", "Reboot Type": "Tipo de reinicio", "Reboot to DFU Mode?": "¿Reiniciar en DFU?", "Rebooting...": "Reiniciando...", "Received signals\nwill appear here": "Las señales\naparecerán aquí", "Red": "Rojo", "Register Tag": "Registrar etiqueta", "Register Tag Manually": "Registrar manual", "Reinstall firmware\n": "Reinstala el firmware\n", "Reloading...": "Recargando...", "Remember or write it down": "Recuérdalo o anótalo", "Remove BLE Pairing": "Quitar emparejado BLE", "Remove Duplicates": "Quitar duplicados", "Remove Hopper Freq": "Quitar frec. hopper", "Remove Item": "Quitar elemento", "Remove Keybind": "Quitar atajo", "Remove PIN": "Quitar PIN", "Remove Static Freq": "Quitar frec. fija", "Removed": "Quitado", "Removing\npassword": "Quitando\nclave", "Rename Button": "Renombrar botón", "Rename Remote": "Renombrar mando", "Rename directory:": "Renombrar carpeta:", "Rename file:": "Renombrar archivo:", "Repeater": "Repetidor", "Repeater...": "Repetidor...", "Reset": "Restablecer", "Reset Desktop Keybinds?": "¿Restablecer atajos?", "Reset Keybinds to Default": "Atajos por defecto", "Reset Menu": "Restablecer menú", "Reset Menu Items?": "¿Restablecer el menú?", "Reset to Default": "Valores por defecto", "Restore": "Restaurar", "Restore BLE Defaults": "BLE por defecto", "Restore Card Data?": "¿Restaurar tarjeta?", "Restore USB Defaults": "USB por defecto", "Restore to Original State": "Volver al original", "Resume": "Reanudar", "Retry Reading?": "¿Leer de nuevo?", "Right": "Derecha", "Righty": "Diestro", "Risky action!": "¡Acción riesgosa!", "Run In App": "Ejecutar en app", "Run anyway": "Ejecutar igual", "Running %s": "Ejecutando %s", "SD Card Mounted": "SD montada", "SD Card Not Mounted": "SD no montada", "SD Card Unmounted": "SD desmontada", "SD card will be\nunavailable": "La SD no estará\ndisponible", "SLIX Unlocked!": "¡SLIX desbloqueado!", "Save the Key?": "¿Guardar la llave?", "Saved Remotes": "Mandos guardados", "Screen": "Pantalla", "Search for files:": "Buscar archivos:", "Sector %d, key %c\n": "Sector %d, llave %c\n", "Secure Enclave is damaged.\n": "Enclave seguro dañado.\n", "Select a Button to Move": "Elige botón a mover", "Select key to delete:": "Llave a borrar:", "Selecting...": "Seleccionando...", "Send error photo via\nsupport.flipper.net": "Envía foto del error\nsupport.flipper.net", "Sending...": "Enviando...", "Serial Number:\n": "Número de serie:\n", "Set BLE MAC address": "MAC de BLE", "Set BLE device name": "Nombre BLE", "Set Device Name": "Nombre del equipo", "Set LCD Color (#RRGGBB)": "Color LCD (#RRGGBB)", "Set MAC Address": "Fijar MAC", "Set Manufacturer Name": "Nombre fabricante", "Set PIN": "Fijar PIN", "Set Product Name": "Nombre producto", "Set USB VID:PID": "USB VID:PID", "Set USB manufacturer name": "Fabricante USB", "Set USB product name": "Producto USB", "Set VGM Color (#RRGGBB)": "Color VGM (#RRGGBB)", "Set VID and PID": "Fijar VID y PID", "Setting Up PIN": "Configurando PIN", "Settings >\n": "Ajustes >\n", "Shell Color": "Color carcasa", "Show": "Mostrar", "Show Clock": "Mostrar reloj", "Show Date": "Mostrar fecha", "Show Hidden Files": "Archivos ocultos", "Show Internal Tab": "Pestaña interna", "Show Keys": "Mostrar llaves", "Show MAC": "Mostrar MAC", "Show Momentum Intro": "Mostrar intro", "Show Path": "Mostrar ruta", "Show Seconds": "Mostrar segundos", "Show Statusbar": "Barra de estado", "Show Time": "Mostrar hora", "Signal Output": "Salida de señal", "Signal Settings": "Ajustes de señal", "Single": "Uno", "Skip": "Omitir", "Skip Sliding Animation": "Sin animación deslizar", "Sleep Method": "Modo de reposo", "Snooze": "Posponer", "Some Blocks Are Locked": "Hay bloques bloqueados", "Some apps will not work.": "Algunas apps fallarán.", "Sound": "Sonido", "Space": "Espacio", "Spoofing Options": "Opciones de suplantar", "Standard": "Estándar", "Start scan": "Iniciar escaneo", "Static Freq": "Frec. fija", "Static Freqs": "Frecs. fijas", "Status Icons": "Íconos de estado", "Statusbar": "Barra de estado", "Stay": "Quedarse", "Stealth": "Sigilo", "Still Trying to Write...": "Aún escribiendo...", "Still trying to write...": "Aún escribiendo...", "SubGHz Bypass Region Lock": "SubGHz sin bloqueo región", "SubGHz Extend Freq Bands": "SubGHz bandas extendidas", "SubGHz Freqs": "Frecs. SubGHz", "Successfully\nwritten!": "¡Escrito\ncon éxito!", "Successfully written!": "¡Escrito con éxito!", "System": "Sistema", "System >\n": "Sistema >\n", "Systems found: %lu \n": "Sistemas: %lu \n", "TVs": "Televisores", "Teal": "Verde azulado", "Text Scroll": "Desplazar texto", "This %s": "Este %s", "This consumes 400% more\n": "Esto gasta 400% más\n", "This may be\ncaused by SD\ncard issues": "Puede ser por\nfallas de la\ntarjeta SD", "This may turn off power\nfor external modules": "Puede apagar los\nmódulos externos", "This name\nexists!\nChoose\nanother one.": "¡Ese nombre\nya existe!\nElige\notro.", "This protocol\ncannot be written": "Este protocolo\nno se escribe", "This script may not\nwork as expected": "Este script podría\nno funcionar bien", "Time": "Hora", "Time Format": "Formato de hora", "Timeout: %lus": "Tiempo: %lus", "To unlock\npress:": "Para abrir\npulsa:", "Total: %.2f GiB\n": "Total: %.2f GiB\n", "Total: %.2f MiB\n": "Total: %.2f MiB\n", "Total: %lu KiB\n": "Total: %lu KiB\n", "Touch the\nreader to get\npassword...": "Toca el lector\npara obtener\nla clave...", "Touch the reader": "Toca el lector", "Touch the reader again": "Toca otra vez", "Transactions": "Transacciones", "Transactions count: %d\n": "Transacciones: %d\n", "Transactions:\n": "Transacciones:\n", "Transmit Power": "Potencia TX", "Transparent (see animation)": "Transparente", "Trips left: %d": "Viajes: %d", "Trips left: %d\n": "Viajes: %d\n", "Trips: %d\n": "Viajes: %d\n", "Try to reinsert\nor format SD\ncard.": "Reinserta o\nformatea la\ntarjeta SD.", "Try to unlock the card with\npassword: ": "Desbloquear tarjeta con\nclave: ", "Trying keys": "Probando llaves", "Turn Off Device?": "¿Apagar el equipo?", "Turn off\nRepeater\nto do that!": "¡Apaga el\nrepetidor\nprimero!", "UART Pins": "Pines UART", "USB Channel": "Canal USB", "USB Serial": "Serial USB", "USB-UART Bridge": "Puente USB-UART", "Unfavorite": "Quitar favorito", "Units": "Unidades", "Unknown": "Desconocido", "Unknown\n(RAW)": "Desconocido\n(RAW)", "Unknown or unspecified": "Desconocido", "Unlock Anims": "Desbloq. animaciones", "Unlock Prompt": "Aviso de desbloqueo", "Unlock SLIX-L": "Desbloquear SLIX-L", "Unlock With Reader": "Desbloq. con lector", "Unlock with Dictionary": "Desbloq. con dicc.", "Unlock with key: ": "Desbloq. con llave: ", "Unlocked": "Desbloqueado", "Unlocking": "Desbloqueando", "Unlocking sector: %d": "Desbloqueando: %d", "Unlocks TX to 300-350,\n": "Abre TX a 300-350,\n", "Unmount": "Desmontar", "Unmount SD Card": "Desmontar tarjeta SD", "Unmount SD Card?": "¿Desmontar la SD?", "Unpair": "Desemparejar", "Unpair All Devices": "Desemparejar todos", "Unpair All Devices?": "¿Desemparejar todos?", "Unpin": "Desfijar", "Unpin This Setting?": "¿Desfijar ajuste?", "Unsaved\n%s": "Sin guardar\n%s", "Unsaved Key": "Llave sin guardar", "Unsaved Tag": "Etiqueta sin guardar", "Update": "Actualizar", "Update Failed!": "¡Error al actualizar!", "Update from Initial Card": "Actualizar de original", "Update needed": "Requiere actualizar", "Updated": "Actualizado", "Updating\nDon't move...": "Actualizando\nNo la muevas...", "Use Defaults": "Usar por defecto", "Use at own risk, may\n": "Bajo tu riesgo, puede\n", "Use before: %02d.%02d.%04d\n": "Usar antes: %02d.%02d.%04d\n", "Use kHz values, like 433920": "Usa kHz, como 433920", "Use responsibly, check\n": "Con cuidado, revisa\n", "Use source card!\nTo write blanks\nuse NFC Magic app": "¡Usa la original!\nPara vírgenes\nusa NFC Magic", "Use the source\ncard only": "Usa solo la\ntarjeta original", "VGM Options": "Opciones VGM", "Valid from: %02d.%02d.%04d": "Desde: %02d.%02d.%04d", "Valid from: %02d.%02d.%04d\n": "Desde: %02d.%02d.%04d\n", "Valid to: %02d.%02d.%04d": "Hasta: %02d.%02d.%04d", "Valid to: %02d.%02d.%04d\n": "Hasta: %02d.%02d.%04d\n", "Vendor: %s": "Fabricante: %s", "Verify code\n%06lu": "Verifica código\n%06lu", "Vibro": "Vibración", "Vibro Trigger": "Vibrar al disparar", "Waiting for\nConnection...": "Esperando\nconexión...", "Waiting for Connection...": "Esperando conexión...", "Waiting for SD card": "Esperando tarjeta SD", "Want to migrate from\n": "¿Migrar desde\n", "White": "Blanco", "Will run": "Se ejecutará", "Will use more RAM and might\n": "Usará más RAM y puede\n", "Wipe Device": "Borrar equipo", "Write": "Escribir", "Write ID": "Escribir ID", "Write and set password": "Escribir y poner clave", "Write to Initial Card": "Escribir en original", "Writing": "Escribiendo", "Writing\nDon't move...": "Escribiendo\nNo la muevas...", "Writing\nwith\npassword": "Escribiendo\ncon\nclave", "Writing ID": "Escribiendo ID", "Writing gone wrong!": "¡Falló la escritura!", "Wrong Attempts: %lu": "Fallidos: %lu", "Wrong Card!": "¡Tarjeta incorrecta!", "Wrong PIN try again:": "PIN mal, otra vez:", "Wrong PIN!": "¡PIN incorrecto!", "Wrong Updater HW": "Hardware incompatible", "Wrong card!": "¡Tarjeta incorrecta!", "Wrong package version": "Versión incorrecta", "Wrong password\ncan block your\ncard.": "Una clave mala\npuede bloquear\nla tarjeta.", "Yellow": "Amarillo", "You can remove\nSD card now.": "Ya puedes sacar\nla tarjeta SD.", "Your edits will be lost!": "¡Perderás los cambios!", "Yummy!": "¡Delicioso!", "[%s]\nUnsaved Tag": "[%s]\nSin guardar", "and not protected": "y no esté protegida", "at %s": "a %s", "back to keyboard": "volver al teclado", "battery life. Don't use unless\n": "batería. No lo uses salvo que\n", "card is writable\n": "se puede escribir\n", "cause Out Of Memory errors.\n": "causar errores de memoria.\n", "damage Flipper": "dañar el Flipper", "different key.": "otra llave.", "disable if you have a\n": "desactiva si tienes\n", "folder for compatibility.\n": "'badusb' por compat.\n", "here if needed.": "aquí si hace falta.", "is enabled!": "¡está activo!", "local laws": "las leyes locales", "more battery life. Only\n": "más batería. Solo\n", "on connect": "al conectar", "reset with entire device.\n": "se borra con el equipo.\n", "send them to developers": "envíalos a los devs", "specific reason.": "una razón específica.", "to device": "al equipo", "to retry, hold       to abort": "reintentar, mantén   cancelar", "to run this app.\n": "para usar esta app.\n", "to use this function": "para esta función", "you know exactly what\n": "sepas bien lo que\n", "you're doing.": "estás haciendo."}, "no_traducir": ["Sub-GHz", "NFC", "RFID", "iButton", "GPIO", "BadUSB", "Bluetooth", "BLE", "USB", "UART", "I2C", "SPI", "Beninca", "Sommer", "Nice", "Came", "Princeton", "KeeLoq", "Somfy", "AM270", "AM650", "FM238", "FM476", "Mifare", "NTAG", "Picopass", "DESFire", "EM4100", "HID", "Indala", "FDX-B", "Flipper", "Momentum", "DelfínOS"]};
+const EXTENSIONES = [".c",".h",".cpp",".hpp",".fam"];
+const EJEMPLO = {
+  nombre: "mi_control",
+  archivos: {
+    "mi_control/application.fam": 'App(\n    appid="mi_control",\n    name="Universal Remotes",\n    apptype=FlipperAppType.EXTERNAL,\n    entry_point="mi_control_app",\n    fap_category="Infrared",\n)\n',
+    "mi_control/mi_control.c": '#include <furi.h>\n#include <gui/modules/submenu.h>\n#define TAG "mi_control"\n\nstatic void menu_init(Submenu* menu, void* app) {\n    submenu_add_item(menu, "Learn New Remote", 0, cb, app);\n    submenu_add_item(menu, "Saved", 1, cb, app);\n    submenu_add_item(menu, "Settings", 2, cb, app);\n    submenu_add_item(menu, "About", 3, cb, app);\n}\n\nstatic void scene_send(Widget* w) {\n    widget_add_string_element(w, 64, 10, AlignCenter, AlignTop, FontPrimary, "Send");\n    widget_add_string_element(w, 64, 30, AlignCenter, AlignTop, FontSecondary, "Hold to repeat signal");\n    widget_add_button_element(w, GuiButtonTypeLeft, "Back", cb, w);\n    widget_add_button_element(w, GuiButtonTypeRight, "Retry", cb, w);\n    FURI_LOG_I(TAG, "scene_send");\n}\n\nstatic const char* brands[] = {"Samsung", "LG", "Sony"};\n'
+  }
+};
+
+const $ = (id) => document.getElementById(id);
+let extras = new Map();   // id -> {en, es, tipo}
+let entrada = { nombre: EJEMPLO.nombre, archivos: { ...EJEMPLO.archivos }, modo: "archivos" };
+let resultado = null;
+let db = null, puedeEditar = false;
+
+// ---- glosario ----
+function glosario() {
+  const terminos = { ...GLOSARIO_BASE.terminos };
+  const noTrad = new Set(GLOSARIO_BASE.no_traducir);
+  for (const t of extras.values()) {
+    if (t.tipo === "no_traducir") { noTrad.add(t.en); delete terminos[t.en]; }
+    else { terminos[t.en] = t.es; noTrad.delete(t.en); }
+  }
+  return { terminos, noTrad };
+}
+function idDe(en) { // FNV-1a -> id seguro para db
+  let h = 0x811c9dc5;
+  for (const ch of en) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  return "t" + h.toString(16) + "-" + en.length;
+}
+
+// ---- traducción (mismo criterio que delfin_traductor.py) ----
+const LITERAL = /"((?:[^"\\\n]|\\.)*)"/g;
+const dec = (s) => s.replace(/\\(n|"|\\)/g, (m, c) => c === "n" ? "\n" : c);
+const enc = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
+function pareceInterfaz(texto) {
+  const t = texto.trim();
+  if (t.length < 3 || t.length > 60) return false;
+  if (!/[A-Za-z]{2,}/.test(t)) return false;
+  if (/[\/\\_]|\.(c|h|fap|txt|sub|nfc|ir|rfid|ibtn)\b|^%|^[A-Z0-9_]+$/.test(t)) return false;
+  if (/^[a-z0-9_.\-]+$/.test(t)) return false;
+  return true;
+}
+// Textos que NO son de pantalla: claves de archivos guardados, comparaciones, rutas, logs,
+// nombres internos de apps. Mismas reglas que delfin_traductor.py.
+const PROHIBIDAS = /(?<![\w])(flipper_format_\w+|FURI_LOG_\w+|furi_log_\w+|strn?cmp|strn?casecmp|strstr|strchr|sscanf|furi_string_(?:cmp|equal|search|start_with|end_with)\w*|storage_\w+|furi_record_\w+|furi_thread_\w+|furi_hal_\w+|furi_check|furi_assert|furi_crash|furi_pubsub_\w+|path_\w+|args_\w+|cli_\w+|rpc_\w+|loader_\w+|infrared_brute_force_\w+|subghz_environment_\w+|printf|fopen|archive_favorites_\w+|\.?app_name|\w*button_names|\w*keybind\w*|(?:EXT|INT|ANY|APP_DATA|APP_ASSETS)_PATH)\b/;
+const COMPARA = /(?<![\w])(strn?cmp|strn?casecmp|strstr|furi_string_(?:cmp|equal|search|start_with|end_with)\w*)\b/;
+const DEFINE_CLAVE = /^\s*#\s*define\s+\w*(KEY|PATH|FOLDER|DIR|EXT|FILE|TAG|APPID|APP_ID|HEADER|FILETYPE|FORMAT|PREFIX|MAGIC|PROTOCOL)\w*\s/i;
+const ARCH_PROHIBIDOS = /(^|[_\/])(cli|rpc)([_.\/]|$)|unit_test|(^|\/)tests?\//i;
+function inicioSentencia(codigo, pos) {
+  const ini = Math.max(codigo.lastIndexOf(";", pos - 1), codigo.lastIndexOf("{", pos - 1), codigo.lastIndexOf("}", pos - 1));
+  if (ini >= 0 && codigo[ini] === "{" && /[=,{]\s*$/.test(codigo.slice(0, ini))) return codigo.lastIndexOf(";", ini - 1) + 1;
+  return ini + 1;
+}
+function protegidos(archivos) { // textos comparados en cualquier archivo de la app
+  const s = new Set();
+  for (const [ruta, codigo] of Object.entries(archivos)) {
+    if (typeof codigo !== "string" || ruta.endsWith(".fam")) continue;
+    if (!COMPARA.test(codigo)) continue;
+    for (const m of codigo.matchAll(LITERAL)) {
+      if (COMPARA.test(codigo.slice(inicioSentencia(codigo, m.index), m.index))) s.add(dec(m[1]));
+    }
+  }
+  return s;
+}
+function traducirArchivo(ruta, codigo, g, pendientes, cambios) {
+  const ext = ruta.slice(ruta.lastIndexOf(".")).toLowerCase();
+  if (ARCH_PROHIBIDOS.test(ruta)) return { codigo, n: 0 };
+  let n = 0, base = 0;
+  const lineas = codigo.split("\n");
+  lineas.forEach((linea, i) => {
+    const inicioLinea = base; base += linea.length + 1;
+    if (linea.trimStart().startsWith("#include") || DEFINE_CLAVE.test(linea)) return;
+    if (ext === ".fam" && !/^\s*name\s*=/.test(linea)) return;
+    lineas[i] = linea.replace(LITERAL, (m, cuerpo, off) => {
+      if (/\\[^n"\\]/.test(cuerpo)) return m;
+      if (ext !== ".fam") {
+        const abs = inicioLinea + off;
+        if (PROHIBIDAS.test(codigo.slice(inicioSentencia(codigo, abs), abs))) return m;
+      }
+      const orig = dec(cuerpo);
+      if (Object.prototype.hasOwnProperty.call(g.terminos, orig)) {
+        n++; cambios.push({ ruta, linea: i + 1, en: orig, es: g.terminos[orig] });
+        return '"' + enc(g.terminos[orig]) + '"';
+      }
+      if (!g.noTrad.has(orig) && pareceInterfaz(orig)) {
+        const p = pendientes.get(orig) || { n: 0, donde: ruta.split("/").pop() + ":" + (i + 1) };
+        p.n++; pendientes.set(orig, p);
+      }
+      return m;
+    });
+  });
+  return { codigo: lineas.join("\n"), n };
+}
+function traducir() {
+  const g = glosario();
+  const prot = protegidos(entrada.archivos);
+  for (const t of prot) { g.noTrad.add(t); delete g.terminos[t]; }
+  const pendientes = new Map(), cambios = [], salida = {};
+  let total = 0, archivos = 0;
+  for (const [ruta, codigo] of Object.entries(entrada.archivos)) {
+    const esCodigo = EXTENSIONES.some((e) => ruta.toLowerCase().endsWith(e)) || entrada.modo === "pegar";
+    if (!esCodigo) { salida[ruta] = codigo; continue; }
+    const r = traducirArchivo(entrada.modo === "pegar" ? "codigo.c" : ruta, codigo, g, pendientes, cambios);
+    salida[ruta] = r.codigo; total += r.n; if (r.n) archivos++;
+  }
+  resultado = { salida, total, archivos, pendientes, cambios };
+  pintar();
+}
+
+// ---- interfaz ----
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function pintar() {
+  const r = resultado;
+  $("n-trad").textContent = r.total;
+  $("n-arch").textContent = entrada.modo === "pegar" ? "—" : r.archivos;
+  $("n-pend").textContent = r.pendientes.size;
+  $("c-cambios").textContent = r.cambios.length ? `(${r.cambios.length})` : "";
+  $("c-pend").textContent = r.pendientes.size ? `(${r.pendientes.size})` : "";
+  const esPegar = entrada.modo === "pegar";
+  $("btn-zip").hidden = esPegar; $("btn-copiar").hidden = !esPegar; $("salida-pegar").hidden = !esPegar;
+  if (esPegar) $("out-pegar").textContent = Object.values(r.salida)[0] || "";
+
+  const lc = $("cambios"); lc.replaceChildren();
+  if (!r.cambios.length) lc.append(el("div", "empty", "Ningún texto coincidió con el glosario todavía."));
+  for (const c of r.cambios) {
+    const it = el("div", "item");
+    it.append(el("div", "en", c.en), el("div", "es", "→ " + c.es),
+      el("div", "meta", esPegar ? `línea ${c.linea}` : `${c.ruta} · línea ${c.linea}`));
+    lc.append(it);
+  }
+
+  const lp = $("pendientes"); lp.replaceChildren();
+  if (!r.pendientes.size) lp.append(el("div", "empty", "Sin pendientes. Todo lo que parece de pantalla ya está en el glosario."));
+  const orden = [...r.pendientes.entries()].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
+  orden.forEach(([en, p], k) => {
+    const it = el("div", "item pend");
+    const izq = el("div", "en", en); izq.append(el("span", "count", `${p.n}× · ${p.donde}`));
+    const inp = el("input"); inp.type = "text"; inp.id = "pend-" + k; inp.placeholder = "Traducción al español"; inp.setAttribute("aria-label", "Traducción de " + en);
+    const acts = el("div", "acts");
+    const bA = el("button", "btn small primary", "Agregar");
+    const bN = el("button", "btn small", "No traducir");
+    bA.onclick = () => { const es = inp.value.trim(); if (!es) { inp.focus(); return; } guardarTermino({ en, es, tipo: "traducir" }); };
+    inp.onkeydown = (e) => { if (e.key === "Enter") bA.click(); };
+    bN.onclick = () => guardarTermino({ en, es: "", tipo: "no_traducir" });
+    acts.append(bA, bN); it.append(izq, inp, acts); lp.append(it);
+  });
+  pintarGlosario();
+}
+function pintarGlosario() {
+  const q = $("buscar").value.trim().toLowerCase();
+  const lista = $("glosario"); lista.replaceChildren();
+  const filas = [];
+  for (const t of extras.values()) filas.push({ ...t, extra: true });
+  for (const [en, es] of Object.entries(GLOSARIO_BASE.terminos)) if (!extras.has(idDe(en))) filas.push({ en, es, tipo: "traducir" });
+  for (const en of GLOSARIO_BASE.no_traducir) if (!extras.has(idDe(en))) filas.push({ en, es: "", tipo: "no_traducir" });
+  const vis = filas.filter((f) => !q || f.en.toLowerCase().includes(q) || f.es.toLowerCase().includes(q));
+  const g = glosario();
+  $("c-glo").textContent = `(${Object.keys(g.terminos).length} términos · ${g.noTrad.size} sin traducir)`;
+  if (!vis.length) lista.append(el("div", "empty", "Nada coincide con la búsqueda."));
+  for (const f of vis.slice(0, 400)) {
+    const it = el("div", "gl-item");
+    it.append(el("div", "en", f.en.replace(/\n/g, "⏎")));
+    if (f.tipo === "no_traducir") { const c = el("div"); c.append(el("span", "tag nt", "no traducir")); it.append(c); }
+    else it.append(el("div", "es", f.es.replace(/\n/g, "⏎")));
+    const der = el("div", "acts");
+    if (f.extra) {
+      der.append(el("span", "tag", "agregado"));
+      if (puedeEditar || !db) { const x = el("button", "x", "×"); x.title = "Quitar"; x.setAttribute("aria-label", "Quitar " + f.en); x.onclick = () => borrarTermino(f.en); der.append(x); }
+    }
+    it.append(der); lista.append(it);
+  }
+}
+
+// ---- persistencia: db compartida (editores) o este navegador ----
+const LS = "delfinos-glosario-extra";
+function guardarLocal() { try { localStorage.setItem(LS, JSON.stringify([...extras.values()])); } catch (e) {} }
+function cargarLocal() { try { (JSON.parse(localStorage.getItem(LS) || "[]")).forEach((t) => extras.set(idDe(t.en), t)); } catch (e) {} }
+async function guardarTermino(t) {
+  const id = idDe(t.en);
+  extras.set(id, t); traducir();
+  if (db && puedeEditar) {
+    try { await db.collection("glosario").doc(id).set({ en: t.en, es: t.es, tipo: t.tipo, fecha: Date.now() }); }
+    catch (e) { estadoDb("No se pudo guardar en la nube: " + (e.message || e.code), "warn"); }
+  } else guardarLocal();
+}
+async function borrarTermino(en) {
+  const id = idDe(en);
+  extras.delete(id); traducir();
+  if (db && puedeEditar) { try { await db.collection("glosario").doc(id).delete(); } catch (e) {} }
+  else guardarLocal();
+}
+function estadoDb(txt, cls) { const p = $("pill-db"); p.textContent = txt; p.className = "pill " + (cls || ""); }
+
+async function conectar() {
+  const c = window.claude;
+  if (!c || !c.use) { cargarLocal(); estadoDb("Términos nuevos se guardan en este navegador"); traducir(); return; }
+  const [d, u] = await Promise.all([c.use("db"), c.use("user")]);
+  puedeEditar = u ? !!u.canEdit() : false;
+  if (!d) { db = null; cargarLocal(); estadoDb("Términos nuevos se guardan en este navegador"); traducir(); return; }
+  db = d;
+  estadoDb(puedeEditar ? "Glosario compartido · puedes agregar" : "Glosario compartido · solo lectura (tus términos quedan en este navegador)", puedeEditar ? "ok" : "warn");
+  if (!puedeEditar) cargarLocal();
+  const timer = setTimeout(() => estadoDb("El glosario compartido tarda en responder", "warn"), 10000);
+  db.collection("glosario").onSnapshot((snap) => {
+    clearTimeout(timer);
+    if (puedeEditar) extras = new Map();
+    snap.docs.forEach((s) => { const v = s.data(); if (v && typeof v.en === "string") extras.set(s.id, { en: v.en, es: String(v.es || ""), tipo: v.tipo === "no_traducir" ? "no_traducir" : "traducir" }); });
+    if (!puedeEditar) cargarLocal();
+    traducir();
+  }, () => { clearTimeout(timer); estadoDb("Sin glosario compartido · se guarda en este navegador", "warn"); });
+}
+
+// ---- carga de archivos ----
+function setOrigen(txt, ejemplo) { $("origen").textContent = txt; $("pill-ejemplo").hidden = !ejemplo; }
+async function cargarArchivos(lista) {
+  const archivos = {}; let nombre = "app";
+  for (const f of lista) {
+    if (f.name.toLowerCase().endsWith(".zip")) {
+      const zip = await JSZip.loadAsync(f);
+      nombre = f.name.replace(/\.zip$/i, "");
+      for (const [ruta, z] of Object.entries(zip.files)) {
+        if (z.dir || ruta.startsWith("__MACOSX/") || ruta.split("/").pop().startsWith("._")) continue;
+        archivos[ruta] = EXTENSIONES.some((e) => ruta.toLowerCase().endsWith(e)) ? await z.async("string") : await z.async("uint8array");
+      }
+    } else {
+      const ruta = f.webkitRelativePath || f.name;
+      if (f.webkitRelativePath) nombre = f.webkitRelativePath.split("/")[0];
+      archivos[ruta] = EXTENSIONES.some((e) => ruta.toLowerCase().endsWith(e)) ? await f.text() : new Uint8Array(await f.arrayBuffer());
+    }
+  }
+  const nCod = Object.keys(archivos).filter((r) => EXTENSIONES.some((e) => r.toLowerCase().endsWith(e))).length;
+  if (!nCod) { $("st-desc").textContent = "No encontré archivos .c, .h o .fam. Revisa que sea la carpeta o el .zip de una app."; $("st-desc").className = "status err"; return; }
+  entrada = { nombre, archivos, modo: "archivos" };
+  setOrigen(`${nombre} · ${nCod} archivos de código`, false);
+  $("st-desc").textContent = ""; traducir();
+}
+document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x === t));
+  ["zip", "carpeta", "pegar"].forEach((m) => $("modo-" + m).hidden = m !== t.dataset.modo);
+});
+$("in-zip").onchange = (e) => e.target.files.length && cargarArchivos([...e.target.files]).catch(errCarga);
+$("in-carpeta").onchange = (e) => e.target.files.length && cargarArchivos([...e.target.files]).catch(errCarga);
+function errCarga(e) { $("st-desc").textContent = "No pude leer ese archivo: " + (e.message || e); $("st-desc").className = "status err"; }
+const drop = $("modo-zip");
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files.length) cargarArchivos([...e.dataTransfer.files]).catch(errCarga); });
+$("btn-pegar").onclick = () => {
+  const txt = $("in-pegar").value; if (!txt.trim()) { $("in-pegar").focus(); return; }
+  entrada = { nombre: "codigo", archivos: { "codigo.c": txt }, modo: "pegar" };
+  setOrigen("código pegado", false); traducir();
+};
+$("buscar").oninput = pintarGlosario;
+
+// ---- descargas ----
+async function guardar(filename, data) {
+  const st = $("st-desc");
+  const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+  if (!dl) { st.textContent = "Las descargas no están disponibles en esta vista. Abre la página en claude.ai desde un navegador."; st.className = "status err"; return; }
+  try { await dl.save({ filename, data }); st.textContent = "✓ " + filename + " guardado."; st.className = "status ok"; }
+  catch (e) { st.textContent = e.code === "declined" ? "Descarga cancelada." : "No se pudo descargar (" + (e.code || e.message) + ")."; st.className = "status err"; }
+}
+$("btn-zip").onclick = async () => {
+  if (!resultado) return;
+  const zip = new JSZip();
+  for (const [ruta, cont] of Object.entries(resultado.salida)) {
+    const partes = ruta.split("/");
+    const r = partes.length > 1 ? [partes[0] + "_es", ...partes.slice(1)].join("/") : entrada.nombre + "_es/" + ruta;
+    zip.file(r, cont);
+  }
+  const blob = await zip.generateAsync({ type: "blob" });
+  guardar(entrada.nombre + "_es.zip", blob);
+};
+$("btn-copiar").onclick = () => {
+  const txt = $("out-pegar").textContent;
+  navigator.clipboard.writeText(txt).then(() => { $("st-desc").textContent = "✓ Copiado."; $("st-desc").className = "status ok"; })
+    .catch(() => { const r = document.createRange(); r.selectNodeContents($("out-pegar")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("st-desc").textContent = "Selecciona y copia con Cmd+C."; });
+};
+$("btn-glo").onclick = () => {
+  const g = glosario();
+  const out = { _info: GLOSARIO_BASE._info, terminos: g.terminos, no_traducir: [...g.noTrad] };
+  guardar("glosario_es.json", JSON.stringify(out, null, 2) + "\n");
+};
+
+setOrigen("", true);
+traducir();
+conectar();
+</script>

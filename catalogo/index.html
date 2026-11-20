@@ -207,6 +207,12 @@ function pintar() {
     const ts = document.createElement("span");
     ts.className = "tag " + (nueva ? "nueva" : a.fuente === "Momentum" ? "src m" : "src");
     ts.textContent = nueva ? (a.estado === "estable" ? "✓ Estable" : "🧪 Pruebas") : a.fuente; m.append(ts);
+    if (!nueva && a.en_base !== undefined) {
+      const eb = document.createElement("span"); eb.className = "tag src";
+      if (a.en_base) { eb.textContent = "🐬 En RogueMaster"; }
+      else { eb.textContent = "✨ Añadida"; eb.style.color = "var(--cyan)"; eb.style.borderColor = "var(--cyan)"; }
+      m.append(eb);
+    }
     if (a.github) {
       const g = document.createElement("a"); g.className = "tag src"; g.href = a.github; g.target = "_blank"; g.rel = "noopener"; g.textContent = "GitHub ↗";
       m.append(g);

@@ -71,6 +71,35 @@ def cambiar_version(fw, version):
     print("   ✓", git(fw, "log", "--oneline", "-1").stdout.strip())
 
 
+def relajar_werror_apps(fw):
+    """Solo en apps externas: degrada de error a aviso los warnings de truncado. Una
+    traducción en español más larga que el texto original puede, en código de terceros,
+    fluir hasta una salida de tamaño fijo (snprintf/strncpy) y disparar
+    -Werror=format-truncation / stringop-*. En 949 apps eso es incontrolable caso por
+    caso; el core del firmware conserva -Werror completo. El peor efecto es un texto
+    recortado en pantalla, nunca un build roto."""
+    paso("2b", "Relajando -Werror de truncado solo en apps externas")
+    ruta = fw / "site_scons/extapps.scons"
+    if not ruta.exists():
+        print("   ! no encontré site_scons/extapps.scons, se omite")
+        return
+    txt = ruta.read_text(encoding="utf-8")
+    if "-Wno-error=format-truncation" in txt:
+        print("   = ya estaba aplicado")
+        return
+    flags = ('"-Wno-error=format-truncation",\n'
+             '        "-Wno-error=stringop-truncation",\n'
+             '        "-Wno-error=stringop-overflow",\n'
+             '        "-Wno-error=array-bounds",\n'
+             '        "-mword-relocations",')
+    nuevo = txt.replace('"-mword-relocations",', flags, 1)
+    if nuevo == txt:
+        print("   ! no ubiqué el punto de inserción en extapps.scons, se omite")
+        return
+    ruta.write_text(nuevo, encoding="utf-8")
+    print("   ✓ apps externas: truncación degradada a aviso (el core mantiene -Werror)")
+
+
 def aplicar_parches(fw):
     paso(2, "Aplicando parches de código (opcionales)")
     for p in sorted((AQUI / "parches").glob("*.patch")):
@@ -219,6 +248,8 @@ def main():
     else:
         paso(2, "Idioma inglés: se omite la traducción (se mantiene el texto original)")
         paso(3, "DelfínOS en inglés: solo marca, fuentes y animaciones")
+    if a.con_apps:
+        relajar_werror_apps(fw)
     instalar_fuentes(fuentes)
     animaciones(fw, a.idioma)
     paso(6, "Payloads BadUSB de demostración")

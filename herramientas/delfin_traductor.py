@@ -67,6 +67,23 @@ def parece_interfaz(texto):
     return True
 
 
+# Declaración de arreglo char de tamaño fijo: `char x[N] = ...` o `char x[A][N] = {...}`.
+# La última dimensión numérica es la capacidad de cada cadena (incluye el \0).
+# Un arreglo de punteros (`char *x[]`) NO limita la longitud, así que se ignora.
+_DECL_CHAR = re.compile(r'\bchar\b([^\[\]=;{}()]*?)\b\w+\s*((?:\[\s*\d*\s*\])+)\s*=\s*\{?[^;=]*$')
+
+
+def _capacidad_char_array(prefijo):
+    """Si el texto es un inicializador de un arreglo char de tamaño fijo, devuelve la
+    capacidad (bytes, incluido el \\0) de cada cadena; si no hay límite, None."""
+    m = _DECL_CHAR.search(prefijo)
+    if not m or "*" in m.group(1):
+        return None
+    dims = re.findall(r"\[\s*(\d*)\s*\]", m.group(2))
+    ult = dims[-1] if dims else ""
+    return int(ult) if ult.isdigit() and ult else None
+
+
 def _inicio_sentencia(codigo, pos):
     """Inicio de la sentencia que contiene pos. Si el texto está dentro de una lista
     inicializada (`x[] = {...}`, `.campo = {...}` o `{...}, {...}`), incluye la declaración
@@ -93,16 +110,25 @@ def traducir_texto(codigo, terminos, no_traducir, pendientes, extension, fam_nom
 
         def reemplazo(m):
             nonlocal n
+            prefijo = None
             if extension != ".fam":
                 ini = _inicio_sentencia(codigo, base + m.start())
-                if LLAMADAS_PROHIBIDAS.search(codigo[ini:base + m.start()]):
+                prefijo = codigo[ini:base + m.start()]
+                if LLAMADAS_PROHIBIDAS.search(prefijo):
                     return m.group(0)
             original = _decodificar(m.group(1))
             if original in terminos:
+                traduccion = terminos[original]
+                # No romper arreglos char de tamaño fijo: si la traducción no cabe
+                # (longitud + \0 > capacidad), se deja el texto original.
+                if prefijo is not None:
+                    cap = _capacidad_char_array(prefijo)
+                    if cap is not None and len(traduccion) + 1 > cap:
+                        return m.group(0)
                 n += 1
                 if cambios is not None:
-                    cambios.append((original, terminos[original]))
-                return '"' + _codificar(terminos[original]) + '"'
+                    cambios.append((original, traduccion))
+                return '"' + _codificar(traduccion) + '"'
             if original not in no_traducir and parece_interfaz(original):
                 pendientes[original] = pendientes.get(original, 0) + 1
             return m.group(0)

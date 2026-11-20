@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Convierte una copia de Momentum en DelfínOS.
+"""Convierte un firmware base de Flipper (RogueMaster, Momentum, Unleashed…) en DelfínOS.
 
-Uso (en la Mac):
-    python3 aplicar_delfinos.py ~/Documents/DelfinOS
-    python3 aplicar_delfinos.py ~/Documents/DelfinOS --version mntm-012
+Uso:
+    python3 aplicar_delfinos.py ruta/al/firmware
+    python3 aplicar_delfinos.py ruta/al/firmware --version mntm-012   # fija una etiqueta
 
 Pasos, en orden:
   1. (opcional) cambia a la versión estable de Momentum indicada con --version
@@ -64,7 +64,7 @@ def paso(n, texto):
 
 
 def cambiar_version(fw, version):
-    paso(1, f"Cambiando a Momentum {version}")
+    paso(1, f"Fijando la versión base: {version}")
     git(fw, "fetch", "--tags", "origin")
     git(fw, "checkout", version)
     subprocess.run(["git", "-C", str(fw), "submodule", "update", "--init", "--recursive"], check=True)
@@ -72,15 +72,20 @@ def cambiar_version(fw, version):
 
 
 def aplicar_parches(fw):
-    paso(2, "Aplicando parches de código")
+    paso(2, "Aplicando parches de código (opcionales)")
     for p in sorted((AQUI / "parches").glob("*.patch")):
         if git(fw, "apply", "--reverse", "--check", str(p), check=False).returncode == 0:
             print(f"   = {p.name} (ya estaba aplicado)")
             continue
+        # Los parches se escribieron contra una base concreta; en otra base pueden no
+        # aplicar. No es fatal: los nombres de menú también los cubre la traducción.
+        if git(fw, "apply", "--check", str(p), check=False).returncode != 0:
+            print(f"   ~ {p.name}: no aplica en esta base, se omite (la traducción cubre los menús)")
+            continue
         r = git(fw, "apply", str(p), check=False)
         if r.returncode:
-            sys.exit(f"   ✗ No se pudo aplicar {p.name}:\n{r.stderr}\n"
-                     "   ¿Es otra versión de Momentum? Prueba con --version mntm-012")
+            print(f"   ~ {p.name}: no se pudo aplicar, se omite\n{r.stderr.strip()}")
+            continue
         print(f"   ✓ {p.name}")
 
 
@@ -201,7 +206,7 @@ def main():
     a = ap.parse_args()
     fw = a.firmware.expanduser().resolve()
     if not (fw / "fbt").exists() or not (fw / "applications").is_dir():
-        sys.exit(f"{fw} no parece una copia de Momentum (no encuentro fbt ni applications/).")
+        sys.exit(f"{fw} no parece un firmware base de Flipper (no encuentro fbt ni applications/).")
     if git(fw, "status", "--porcelain", "--untracked-files=no").stdout.strip():
         sys.exit("La copia tiene cambios sin guardar. Para empezar limpio:\n"
                  f"  cd {fw} && git checkout -- . && git clean -fd assets applications")

@@ -1,6 +1,6 @@
 # DelfínOS 🐬
 
-**El sistema operativo del Flipper Zero, en español, para todo el mundo.** Basado en Momentum (`mntm-012`), con las mejores apps curadas, traducidas y probadas. Uso educativo y de laboratorio.
+**El sistema operativo del Flipper Zero, en español, para todo el mundo.** Basado en RogueMaster (rama `420`, la que más trae), con las mejores apps curadas, traducidas y probadas. Uso educativo y de laboratorio.
 
 Este repo tiene **todo**: la app web, el sistema (firmware), el compilador y el traductor.
 
@@ -18,13 +18,16 @@ El catálogo y el panel de admin son privados (solo el dueño). Para que el bot�
 
 ## 2. 📟 El sistema (firmware)
 
-Convierte una copia de Momentum en DelfínOS. En tu Mac, dentro de `firmware/`:
+Convierte una copia del firmware base (RogueMaster) en DelfínOS. Lo más fácil es dejar que lo compile GitHub Actions en la nube (ver abajo). A mano, dentro de `firmware/`:
 
 ```bash
-python3 aplicar_delfinos.py ~/Documents/DelfinOS --version mntm-012 --con-apps   # español
-python3 aplicar_delfinos.py ~/Documents/DelfinOS --idioma en                      # inglés
+git clone --branch 420 --recurse-submodules https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git ~/Documents/DelfinOS
+python3 aplicar_delfinos.py ~/Documents/DelfinOS --con-apps   # español
+python3 aplicar_delfinos.py ~/Documents/DelfinOS --idioma en  # inglés
 ./compilar_delfinos.sh ~/Documents/DelfinOS 0.1-es
 ```
+
+**En la nube (recomendado, sin Mac):** pestaña **Actions → Compilar DelfínOS → Run workflow**. Clona RogueMaster, aplica DelfínOS y publica los `.tgz` (español e inglés) en Releases.
 
 Hace: traducción del sistema, fuentes con tildes y ñ, animaciones del delfín, nombres de menú en español y payloads BadUSB educativos. Detalle en `firmware/README.md`. Usa `glosario_es.json`, `glosario/`, `fuentes/`, `animaciones/` y `payloads/`.
 

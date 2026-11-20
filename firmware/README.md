@@ -1,22 +1,24 @@
-# DelfínOS · armar el firmware en tu Mac
+# DelfínOS · armar el firmware
 
-DelfínOS = **Momentum `mntm-012` (la última versión estable)** + sistema en español + fuentes con tildes y ñ + animaciones del delfín.
+DelfínOS = **RogueMaster (rama `420`, la que más apps y animaciones trae)** + sistema en español + fuentes con tildes y ñ + animaciones del delfín.
 
-## 1. Convertir tu copia de Momentum en DelfínOS
+> Lo normal es compilarlo en la nube con GitHub Actions (**Actions → Compilar DelfínOS → Run workflow**): clona RogueMaster, aplica DelfínOS y publica los `.tgz` en Releases, sin Mac. Lo de abajo es para hacerlo a mano.
 
-Tu copia está en `~/Documents/DelfinOS`. Desde esta carpeta (`delfinos/firmware`):
+## 1. Convertir una copia de RogueMaster en DelfínOS
+
+Primero clona la base (una sola vez) y luego aplica DelfínOS. Desde esta carpeta (`delfinos/firmware`):
 
 ```bash
-python3 aplicar_delfinos.py ~/Documents/DelfinOS --version mntm-012
+git clone --branch 420 --recurse-submodules https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git ~/Documents/DelfinOS
+python3 aplicar_delfinos.py ~/Documents/DelfinOS
 ```
 
 Qué hace, en orden:
 
 | Paso | Qué cambia |
 |---|---|
-| Versión | Pasa tu copia a `mntm-012`, la estable (la que tienes ahora es `dev`, menos probada) |
-| Parches | Nombres del menú principal y de Ajustes en español (solo lo que se ve) |
-| Traducción | 1.261 textos del sistema, con el glosario; con `--con-apps` también las apps externas |
+| Parches | Nombres del menú en español si la base lo admite; si no, se omiten (la traducción los cubre) |
+| Traducción | ~1.287 textos del sistema, con el glosario; con `--con-apps` también las apps externas |
 | Fuentes | Las 4 fuentes de pantalla con á é í ó ú ü ñ ¿ ¡ (+734 bytes) |
 | Animaciones | 2 animaciones de DelfínOS en el escritorio y las burbujas del delfín en español |
 
@@ -24,8 +26,9 @@ Opciones:
 - `--idioma es` (por defecto): DelfínOS en español.
 - `--idioma en`: DelfínOS en **inglés** — con el logo, las fuentes y las animaciones de DelfínOS, pero sin traducir los textos. Para ofrecer las dos versiones en la web.
 - `--con-apps`: traduce también las apps externas con lo que haya en el glosario (lo que falte queda en inglés, sin romper nada).
+- `--version <etiqueta>`: fija una etiqueta/rama concreta de la base antes de convertir (opcional).
 
-Para deshacer todo y volver a Momentum limpio:
+Para deshacer todo y volver a la base limpia:
 
 ```bash
 cd ~/Documents/DelfinOS && git checkout -- . && git clean -fd assets applications
@@ -33,7 +36,7 @@ cd ~/Documents/DelfinOS && git checkout -- . && git clean -fd assets application
 
 ## 2. Traducir las apps externas (opcional, una sola vez)
 
-Momentum trae 237 apps y el catálogo oficial aporta otras 312 (ver `delfinos/catalogo/`). Para traducir sus textos de pantalla al español, usa Claude por lotes:
+RogueMaster trae cientos de apps precargadas y el catálogo oficial aporta otras 312 (ver `delfinos/catalogo/`). Para traducir sus textos de pantalla al español, usa Claude por lotes:
 
 ```bash
 pip install anthropic
@@ -49,7 +52,7 @@ python3 ../herramientas/traducir_con_claude.py ~/Documents/DelfinOS/applications
 
 ```bash
 # Español
-python3 aplicar_delfinos.py ~/Documents/DelfinOS --version mntm-012 --con-apps
+python3 aplicar_delfinos.py ~/Documents/DelfinOS --con-apps
 ./compilar_delfinos.sh ~/Documents/DelfinOS 0.1-es
 
 # Inglés (empieza de una copia limpia)
@@ -90,15 +93,15 @@ Falta: el `./fbt` completo, que el firmware quepa en la memoria y una vuelta por
 
 ## Regenerar piezas
 
-- Fuentes: `python3 ../fuentes/generar_fuentes.py <Momentum>/lib/u8g2/u8g2_fonts.c <u8g2>/csrc/u8g2_fonts.c ../fuentes/u8g2_fuentes_es.c`
+- Fuentes: `python3 ../fuentes/generar_fuentes.py <base>/lib/u8g2/u8g2_fonts.c <u8g2>/csrc/u8g2_fonts.c ../fuentes/u8g2_fuentes_es.c`
 - Animaciones: `python3 ../animaciones/generar_animaciones.py ../animaciones/dolphin` (requiere Pillow)
 
 ## 4. Probar apps nuevas desde GitHub (zona de pruebas)
 
 Hay dos zonas, igual que en el catálogo web:
 
-- **Estable**: las apps de Momentum (y las que promuevas). Es lo que instala la gente.
-- **Pruebas**: lo que vas encontrando y clonando. Viven en `applications_user/` y no tocan las de Momentum.
+- **Estable**: las apps que trae RogueMaster (y las que promuevas). Es lo que instala la gente.
+- **Pruebas**: lo que vas encontrando y clonando. Viven en `applications_user/` y no tocan las de la base.
 
 Encontraste una app en GitHub y la quieres probar:
 

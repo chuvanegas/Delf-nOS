@@ -1,6 +1,7 @@
 name: Compilar DelfínOS
 
 # Compila DelfínOS en la nube (sin Mac) y publica el paquete .tgz en Releases.
+# Base: RogueMaster (flipperzero-firmware-wPlugins, rama 420).
 # Lánzalo desde la pestaña Actions -> "Compilar DelfínOS" -> Run workflow.
 
 on:
@@ -42,17 +43,23 @@ jobs:
           echo "ver=$VER" >> "$GITHUB_OUTPUT"
           echo "con_apps=${{ github.event.inputs.con_apps }}" >> "$GITHUB_OUTPUT"
 
-      - name: Clonar Momentum (mntm-012)
+      - name: Liberar disco del runner
         run: |
-          git clone --depth 1 --branch mntm-012 --recurse-submodules --shallow-submodules \
-            https://github.com/Next-Flip/Momentum-Firmware.git momentum
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost || true
+          df -h / | tail -1
+
+      - name: Clonar RogueMaster (rama 420)
+        run: |
+          git clone --depth 1 --branch 420 --recurse-submodules --shallow-submodules \
+            https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git base
+          git -C base log --oneline -1
 
       - name: Construir DelfínOS en ESPAÑOL
         run: |
           APPS=""
           [ "${{ steps.v.outputs.con_apps }}" = "true" ] && APPS="--con-apps"
-          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/momentum" $APPS
-          cd momentum
+          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" $APPS
+          cd base
           export DIST_SUFFIX="delfinos-${{ steps.v.outputs.ver }}-es"
           ./fbt COMPACT=1 DEBUG=0 updater_package
           mkdir -p "$GITHUB_WORKSPACE/paquetes"
@@ -60,12 +67,12 @@ jobs:
 
       - name: Limpiar y construir DelfínOS en INGLÉS
         run: |
-          cd momentum
+          cd base
           git checkout -- . ; git clean -fdq
           git submodule foreach --quiet 'git checkout -- . ; git clean -fdq' || true
           cd "$GITHUB_WORKSPACE"
-          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/momentum" --idioma en
-          cd momentum
+          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" --idioma en
+          cd base
           export DIST_SUFFIX="delfinos-${{ steps.v.outputs.ver }}-en"
           ./fbt COMPACT=1 DEBUG=0 updater_package
           cp dist/f7-C/flipper-z-f7-update-$DIST_SUFFIX.tgz "$GITHUB_WORKSPACE/paquetes/delfinos-${{ steps.v.outputs.ver }}-en.tgz"
@@ -86,4 +93,4 @@ jobs:
             && gh release upload "v$VER" paquetes/*.tgz --clobber \
             || gh release create "v$VER" paquetes/*.tgz \
                  --title "DelfínOS $VER" \
-                 --notes "Paquetes de DelfínOS $VER (español e inglés). Instala desde la web o por USB (./fbt flash_usb_full)."
+                 --notes "Paquetes de DelfínOS $VER (español e inglés), base RogueMaster. Instala desde la web o por USB (./fbt flash_usb_full)."

@@ -2166,7 +2166,7 @@
     "fuente": "Momentum",
     "github": "https://github.com/DarkFlippers/SubGHz_Remote",
     "tipo": "seguridad",
-    "en_base": false
+    "en_base": true
   },
   {
     "appid": "subghz_remote",
@@ -2967,7 +2967,7 @@
     "fuente": "Momentum",
     "github": "https://github.com/nmrr/flipperzero-geigercounter",
     "tipo": "seguridad",
-    "en_base": false
+    "en_base": true
   },
   {
     "appid": "fmtx_app",
@@ -3154,7 +3154,7 @@
     "desc": "",
     "fuente": "Momentum",
     "tipo": "seguridad",
-    "en_base": false
+    "en_base": true
   },
   {
     "appid": "radar_scanner",
@@ -3373,7 +3373,7 @@
     "desc": "Juego de memoria Simón para el FlipBoard.",
     "fuente": "Momentum",
     "tipo": "seguridad",
-    "en_base": false
+    "en_base": true
   },
   {
     "appid": "flip_downloader",
@@ -4188,7 +4188,7 @@
     "fuente": "Catálogo oficial",
     "github": "https://github.com/flipperdevices/flipperzero-good-faps",
     "tipo": "utilidad",
-    "en_base": false
+    "en_base": true
   },
   {
     "appid": "clock_o_dial",
@@ -4890,7 +4890,7 @@
     "fuente": "Catálogo oficial",
     "github": "https://github.com/gbritoda/flipper0-prime_factors",
     "tipo": "utilidad",
-    "en_base": false
+    "en_base": true
   },
   {
     "appid": "programmercalc",
@@ -5889,7 +5889,7 @@
     "fuente": "Comunidad",
     "github": "https://github.com/nmatt0/telecrane-contol",
     "tipo": "seguridad",
-    "en_base": false
+    "en_base": true
   },
   {
     "appid": "droidbeacon",
@@ -6131,5 +6131,4255 @@
     "github": "https://github.com/Gerijacki/random_decision_maker",
     "tipo": "juego",
     "en_base": false
+  },
+  {
+    "appid": "1d_pacman",
+    "name": "1D Pacman",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/easiwork/1dpacman",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "2048",
+    "name": "2048 (Original)",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/OlegSchwann/flipperzero-firmware/tree/hackaton/game_2048/applications/game-2048",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "2048_improved",
+    "name": "2048 (Improved)",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "5ghost_wifi_lab",
+    "name": "5Ghost WiFi Lab",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/pingequalab/5ghost-wifi-lab",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "99",
+    "name": "99 Bottles",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/bolknote/99-Flipper",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "about",
+    "name": "About",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "aic",
+    "name": "Amusement IC",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/object-Object/flip_aic",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "air_level",
+    "name": "Air Level",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/vgm/air_level",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "air_stats",
+    "name": "Air Stats",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/thevan4/flipper-air-stats",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "alcohol_calc",
+    "name": "Alcohol Calc",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/vtlklr/alcohol_calc",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "amiibo_browser",
+    "name": "Amiibo Browser",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/AzzureSkyy/flipper-amiibo-browser",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "amiibo_emulator",
+    "name": "Amiibo Emulator",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Soap-n-Cartridge/flipper_amiibo",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "analog_output",
+    "name": "Analog Output",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/gpio/dac",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "answer_book",
+    "name": "Answer Book",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/redbson/The-Book-of-Answers",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "api_caller",
+    "name": "Api Caller",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/todtge/flipper_api_caller",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "archive_browser",
+    "name": "Archive",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "arduventure_ex",
+    "name": "Arduventure experemental",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/apfxtech/FlipperArduventure.git",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "argus",
+    "name": "Argus",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/Argus-FlipperZero",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "atomicdiceroller",
+    "name": "Atomic Dice Roller",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/nmrr/flipperzero-atomicdiceroller",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "avr_flasher",
+    "name": "AVR Flasher",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "avr_updi",
+    "name": "AVR UPDI",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/gztproject/avr-updi",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "azerty_mouse_jacker",
+    "name": "AZERTY Mouse Jacker",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "bad_duck3",
+    "name": "Bad Duck3",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/dutchpatriot/unleashed-firmware",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "bad_kb",
+    "name": "Bad KB",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "badge_audit",
+    "name": "Badge Audit",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ViperDroid/flipper-badge-audit",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "badge_wallet",
+    "name": "Badge Wallet",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/lewisQ17/Momentum-Firmware",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "badusb_msc",
+    "name": "BadUSB MSC",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ZombieDolphin/BadUSB_MSC",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "badusb_ph",
+    "name": "BadUSB wPlaceholders",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/whitewhidow/flipper-badusb-ph",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "badusb_pro",
+    "name": "BadUSB Pro",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "bambu_rfid",
+    "name": "Bambu RFID",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DanTheMan827/bambu-rfid-flipper",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "banana",
+    "name": "Banana",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DrEverr/FlipperApps",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "batch",
+    "name": "Batch",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/vad7/nrf24scan",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "battery_checker",
+    "name": "Battery Checker",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Programistich/battery_checker",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "big_clock",
+    "name": "Big Clock",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Eris-Margeta/flipper-apps",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "blackjack_counter_21",
+    "name": "BlackJack Counter",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/grugnoymeme/flipperzero-blackjack_counter-fap",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "blackjack_rg",
+    "name": "Blackjack By RocketGod",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RocketGod-Git/Flipper-Zero-Blackjack",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "ble_clicker",
+    "name": "BLE Clicker",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/random1st/flipper-ble-clicker",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ble_clipboard",
+    "name": "BLE Clipboard",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/otcan/ble-clipboard",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ble_killer",
+    "name": "BLE Killer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/H4lo/flipper_zero_ble_killer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "ble_scanner",
+    "name": "BLE Scanner",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "bleepsentry",
+    "name": "Bleepsentry",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/hdyrawan/bleepsentry",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "bluetooth_bridge",
+    "name": "Bluetooth Bridge",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/excitoon/zero-bluetooth-bridge",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "bmi160_air_mouse",
+    "name": "[BMI160] Air Mouse",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ginkage/FlippAirMouse",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "bomberfox",
+    "name": "Bomber Fox",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ashleyhuxley/bomber",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "breach_map",
+    "name": "BreachMap",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Gerijacki/BreachMap",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "bt_audio",
+    "name": "BT Audio",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/FatherDivine/flipperzero-mayhem/tree/bt_audio/flipper_companion_apps/applications/external/bt_audio",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "bt_settings",
+    "name": "Bluetooth",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "bunnyconnect",
+    "name": "BunnyConnect",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/C0d3-5t3w/flipper-bunnyconnect",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "busterman_decoder",
+    "name": "BusterMan Decoder",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Mr-Nobody88/BusterMan",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "c5_lab",
+    "name": "C5 Lab",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/C5Lab/projectZero",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "cal_weeks",
+    "name": "Calendar of weeks",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-cal-weeks",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "cam_camera",
+    "name": "[CAM] Camera",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Z4urce/flipper-camera",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "cam_marauder",
+    "name": "[CAM] Marauder",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/eried/flipperzero-mayhem",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "cam_morse_flasher",
+    "name": "[CAM] Morse Flash v0.1",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/eried/flipperzero-mayhem",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "cam_motion",
+    "name": "[CAM] Motion Detection",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/eried/flipperzero-mayhem",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "cam_nannycam",
+    "name": "[CAM] Nanny Cam v0.1",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/eried/flipperzero-mayhem",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "cam_qrcode",
+    "name": "[CAM] QR Code v0.1",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/eried/flipperzero-mayhem",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "camera",
+    "name": "Camera",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Z4urce/flipper-camera",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "can_transceiver",
+    "name": "CAN Transceiver [MCP2515]",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Chainmanner/Flipper-CAN-Transceiver",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "canbus",
+    "name": "CANBUS",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ElectronicCats/flipper-MCP2515-CANBUS",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "canbus_attack_app",
+    "name": "CANBUS ATTACK",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/jorgepnaranjo25/CAN-Bus-Attack",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "canonivm",
+    "name": "Canon Intervalometer",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/TravisCG/canonivm",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "carjacker",
+    "name": "CarJacker",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RocketGod-git/Flipper-Zero-CarJacker",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "catdriver",
+    "name": "CatDriver [ESP32]",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/EVL87/catwardrive",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "ccid_emulator",
+    "name": "CCID Emulator",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "cerberus",
+    "name": "Cerberus",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/flipper-cerberus",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "cfw_app",
+    "name": "CFW Settings",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "chameleon_ultra",
+    "name": "Chameleon Ultra",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/muylder/Chameleon_Flipper",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "channel_scan",
+    "name": "Channel Scan",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/htotoo/NRF24ChannelScanner",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "cigarette",
+    "name": "Cigarette",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fuckmaz/flipper-cigarette",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "ck42x_wakeup",
+    "name": "CK42X WakeUp",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://ck42x.com/tools/ck42x-wakeup/uploader",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "clayloop",
+    "name": "ClayLoop",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/b0bby225/ClayLoop",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "clippy",
+    "name": "Clippy",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/mtormento/clippy",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "clock_led",
+    "name": "Clock LED",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/TONYIVCZ1/tiv_led_hodiny",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "clock_settings",
+    "name": "Clock & Alarm",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "cocktail_book",
+    "name": "Cocktail Book",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/resu95/flipper_cocktail_book",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "codex_meter",
+    "name": "Codex Monitor",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kamylwnb/codex-monitor",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "cognizantflipper",
+    "name": "Cognizant Flipper",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/TunnelDog/Cognizant-Flipper",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "cogs_mikai",
+    "name": "COGS MyKey",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/lupettohf/mykey",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "continuity",
+    "name": "Continuity Tester",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "controller_ducky",
+    "name": "Controller Ducky",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/eric-m-holub/controller-ducky",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "cookie_clicker",
+    "name": "Cookie Clicker",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/hid/hid_cookie",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "crossy_road",
+    "name": "Crossy Road",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Mikael098/CrossyRoad-FlipperZero-",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dallas_tester",
+    "name": "Dallas Tester",
+    "cat": "🔑 iButton",
+    "desc": "Utilidad iButton para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/flipper-dallas-tester",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "deauther",
+    "name": "Deauther",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "debug_mode",
+    "name": "Debug Mode",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/deanmachinedev/debug_mode",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "decision_maker",
+    "name": "Decision Maker",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Gerijacki/random_decision_maker",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "delfyrtl",
+    "name": "DelfiRTL",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/gorebrau/delfyRTL",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "desktop_settings",
+    "name": "Desktop",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "device_info",
+    "name": "Device Info",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "dice_rm",
+    "name": "Dice [RM]",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-dabtimer",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "digipet",
+    "name": "DigiPet",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/AzzureSkyy/flipper-games",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "digital_kaleidoscope",
+    "name": "Digital Kaleidoscope",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/JamesR555/digital_kaleidoscope",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "disney_toolbox",
+    "name": "Disney Toolbox",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://gitlab.com/Nathaniel.Belles/flipper-disney-toolbox",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "dnd_dice_app",
+    "name": "DnD Dice",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Ka3u6y6a/flipper-zero-dice",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndadventure",
+    "name": "DNDAdventure",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndbackup",
+    "name": "DNDBackup & Restore",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndbestiary",
+    "name": "DNDBestiary",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndcharactersheet",
+    "name": "DNDCharacter Sheet",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndcombat",
+    "name": "DNDCombat",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndgrants",
+    "name": "DNDGrants",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndinitiative",
+    "name": "DNDInitiative",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndinventory",
+    "name": "DNDInventory",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndjournal",
+    "name": "DNDJournal",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndolphins",
+    "name": "DNDolphins",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dndspellbook",
+    "name": "DNDSpellbook",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "docviewlite",
+    "name": "Doc Viewer Lite",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/C0d3-5t3w/docviewlite",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "dolphin_dash",
+    "name": "Dolphin Dash",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/rasulkireev/dolphin-dash",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dooya_remote",
+    "name": "Dooya Remote",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Lechnio/Dooya-Remote",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "dopewars",
+    "name": "DopeWars",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://www.ck42x.com/dopeflipper",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dragotchi",
+    "name": "Dragotchi",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/MrModd/Matagotchi",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "drmosfet_can",
+    "name": "DrMosfetCan",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kamylwnb/DrMosfetCan",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "drop_detect_live",
+    "name": "DropDetect Live",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/TheRealLuro/Flipper-zero-drop-detector.-",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "ducobox",
+    "name": "Ducobox Ventilation",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/martinelsner/flipper-zero-ducobox",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "dvd_bouncer",
+    "name": "DVD Bouncer",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "dvd_screensaver",
+    "name": "DVD Screensaver",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/shantih19/flipper_dvd_screensaver",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "e220_lora_config",
+    "name": "E220 LoRa Configurator",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/crackerjacques/Flipper_E220_Lora_Module_Configurator",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "e6b_flight_computer",
+    "name": "E6B Flight Computer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-E6B-Flight-Computer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "eightball",
+    "name": "Magic 8-ball",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/stevenquinn/flipper-8-ball",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "embraco_starter",
+    "name": "Embraco Starter",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://experthub.app/",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "emv_reader",
+    "name": "EMV Reader",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/AmsaOne/Flipper-EMV-Reader",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "enc_reader",
+    "name": "Encoder Reader",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Engineegor/Enc_reader",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "ereader",
+    "name": "eReader",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/daniebker/flipper_ereader",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "esp32_gravity",
+    "name": "Gravity",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/chris-bc/Flipper-Gravity",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "etchasketch",
+    "name": "Etch A Sketch",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/SimplyMinimal/FlipperZero-Etch-A-Sketch",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "ethernet_enc28j60",
+    "name": "Ethernet ENC28J60",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ElectronicCats/flipper-ENC28J60-ethernet/tree/f3b79ffc670f3f7b61dafe98a933f49e5d344e65",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "evil_ble",
+    "name": "Evil BLE",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "evil_bw16",
+    "name": "Evil BW16 Controller",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/dagnazty/Flipper_Apps",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "expansion_settings",
+    "name": "Expansion Modules",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "f0_claude_remote",
+    "name": "Claude Remote",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/petr-korobeinikov/f0-claude-remote",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "fap_boilerplate",
+    "name": "FAP Boilerplate",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/leedave/flipper-zero-fap-boilerplate",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "fart",
+    "name": "Fart Sound Generator",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-windbreak",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "fcc_id_lookup",
+    "name": "FCC ID Lookup",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/lrehmann/fcc-id-lookup-flipper",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "findmy",
+    "name": "FindMy Flipper",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/MatthewKuKanich/FindMyFlipper",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "flibuddy",
+    "name": "FliBuddy",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/sokogen/flipperzero-flibuddy",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "flipagotchi",
+    "name": "Flipagotchi",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Matt-London/pwnagotchi-flipper",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flipdeck",
+    "name": "FlipDeck",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ismail-oe/flipdeck",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "flipdeflock",
+    "name": "FlipDeFlock",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ReconGrunt/FlipDeFlock",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flipfetch",
+    "name": "Flipfetch",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/alexroses47/flipper-flipfetch",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "fliport",
+    "name": "FliPort",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/TheRealLuro/Flipper-zero-drop-detector.-",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flipper_aid",
+    "name": "Flipper Aid",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/spaghety/flipper-aid",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flipper_ascii",
+    "name": "ASCII Table",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/x10102/flipper_ascii",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flipper_printer",
+    "name": "Flipper Printer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/alxcrt/flipper-zero-thermal-printer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flipper_share_ibutton",
+    "name": "Flipper Share iButton",
+    "cat": "🔑 iButton",
+    "desc": "Utilidad iButton para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/lomalkin/flipper-zero-apps/blob/-/flipper_share_ibutton",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "flipper_share_rfid",
+    "name": "Flipper Share RFID",
+    "cat": "💳 RFID",
+    "desc": "Utilidad RFID (125 kHz) para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/lomalkin/flipper-zero-apps/blob/-/flipper_share_rfid",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "flipperfire",
+    "name": "FlipperFire",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/jankammerath/FlipperFire",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flipperpose",
+    "name": "Flipper Poser",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/MrNull1/flipperpose",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "flipperpwn",
+    "name": "FlipperPwn",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flippertag",
+    "name": "Flipper Tag",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/thejudge156/flippertag",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "flippy_temp",
+    "name": "Flippy Temp",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/n0ciple/flippy_sensors",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flipwind",
+    "name": "FlipWind",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-FlipWind",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "flo_tracker",
+    "name": "Flo Period Tracker",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/harimwoo/flipper-flo-tracker",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "fmatrix",
+    "name": "FMatrix",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/misterwaztaken/fmatrix",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "fmf2usb_midi",
+    "name": "FMF2USBMIDI",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/crackerjacques/Flipper_Zero_FMF2USBMIDI",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "fmradio_controller_pt2257",
+    "name": "FM Radio w Vol [TEA+PT]",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/pchmielewski1/tea5767-pt2257-fm-radio-with-volume-control",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "fortune_cookie",
+    "name": "Fortune Cookie",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/evillero/fortune_cookie",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "fortune_spinner",
+    "name": "Fortune Spinner",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/xantopren/fortune-spinner",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "freestyle_libre_cgm",
+    "name": "FreeStyle Libre CGM",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/darendarrow/flipnCGM",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "frsscan",
+    "name": "FRSScan",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/thecybermind/frsscan",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "fusezero",
+    "name": "FuseZero",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-FuseZero",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "fz_nrf24_jammer",
+    "name": "FZ nRF24 Jammer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/W0rthlessS0ul/FZ_nRF24_jammer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gameboy",
+    "name": "GameBoy Emu",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/D4C1-Labs/Flipper-ARF",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "gas_sensor",
+    "name": "Gas Sensor",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/iancohee/gas_sensor_fap",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gatekeeper",
+    "name": "Gatekeeper",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/enexis1337/Gatekeeper",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "gauge_tool",
+    "name": "Gauge Tool",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skotopes/flipperzero_gauge_tool",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gauntlet",
+    "name": "Gauntlet",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/Gauntlet-FlipperZero",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "gb_printer",
+    "name": "GB Printer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kbembedded/flipper-gb-printer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gbhobbytech_ac_multi_remote",
+    "name": "A/C Master",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/gbhobbytech/flipper-ac-multi-remote",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "geometry_dash",
+    "name": "Geometry Dash",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/goosedev72-projects/flipperzero-geometryflip",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "ghost_tracker",
+    "name": "Ghost Tracker",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Zinetick/ghost_tracker",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "ghostbook",
+    "name": "GhostBook",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/digitard/ghostbook",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ghosttag",
+    "name": "GhostTag",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/GhostTag-FlipperZero",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "glitch_trigger",
+    "name": "Glitch Trigger",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/GlitchTrigger-FlipperZero",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gnomishtool",
+    "name": "GnomishTool",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Andreeved88/GnomishTool",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "govee_control",
+    "name": "Govee Control",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/devdotbo/GlowFin",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "gpio",
+    "name": "GPIO",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gpio_freq_counter",
+    "name": "GPIO Frequency Counter",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/lewisQ17/Momentum-Firmware",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gpio_intervalometer",
+    "name": "[GPIO] Intervalometer",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/theageoflove/flipperzero-zeitraffer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gpio_pins_reader",
+    "name": "[GPIO] Pins Reader",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/aureli1c/flipperzero_GPIO_read",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gpio_rgb_led",
+    "name": "[GPIO] RGB LED",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gpio_wi2c",
+    "name": "GPIO with I2C",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gps_nmea_marauder",
+    "name": "GPS Marauder [NMEA]",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/AzzureSkyy/flipper-gps-marauder-c5",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "grimoire",
+    "name": "Grimoire",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/rseufert/grimoire",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "grokadven",
+    "name": "Groks Adventure",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DigiMancer3D/Groks_Adventure",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "gs1_rfid_parser",
+    "name": "GS1 Parser [UHF]",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kdiller713/public-FlipperApps/tree/main/gs1_rfid_parser",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "gta_vi_cheats",
+    "name": "GTA VI Cheats",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/external/gta_vi_cheats",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "guess_the_number",
+    "name": "Guess The Number",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kWAYTV/guess-the-number-fz",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "guido",
+    "name": "Guido Music Score Reader",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-guido",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "haier_ac",
+    "name": "Haier AC YR-HE2",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-Haier-AC",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ham_scanner",
+    "name": "HAM Scanner",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Clawzman/Flipper-HAM-Scanner",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "hamcram",
+    "name": "Ham Cram",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/NicPWNs/HamCram",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "hc_sr04_dist_sensor",
+    "name": "[HC-SR04] Dist. Sensor",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "hermes",
+    "name": "Hermes",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/Hermes-FlipperZero",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "hhb_ir_app",
+    "name": "Hard Hat Brigade IR",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Anomalous68/HHB-Flipper-App",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "hid_ble",
+    "name": "Bluetooth Remote",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/flipperdevices/flipperzero-firmware/pull/1330",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "hid_exfil",
+    "name": "HID Exfil",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "hid_usb",
+    "name": "USB Remote",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/flipperdevices/flipperzero-firmware/pull/1330",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "hirn",
+    "name": "Hirn - Crack Color Codes",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-hirn",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "hunter_flipper",
+    "name": "Hunter Killer",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/josephburnett/hunter-flipper",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "i2c_explorer",
+    "name": "I2C Explorer",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/4mb3rz/Flipper-I2C-Explorer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "i2c_tools",
+    "name": "i2c Tools",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "ibutton",
+    "name": "iButton",
+    "cat": "🔑 iButton",
+    "desc": "Utilidad iButton para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "id_card",
+    "name": "ID Card",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/evillero/ID_card_v2",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "identity",
+    "name": "IDentity",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/daniqed/flipper-identity",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ifttt_button",
+    "name": "IFTTT Btn",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "image_scroller",
+    "name": "Image Scroller",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-scroller",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "impostor",
+    "name": "Impostor",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Endika/flipper-impostor-game",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "infinite_tic_tac_toe",
+    "name": "Infinite Tic Tac Toe",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kdiller713/public-FlipperApps/tree/main/infinite_tic_tac_toe",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "infrared",
+    "name": "Infrared",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "infrared_playback",
+    "name": "Infrared Playback",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kdiller713/public-FlipperApps",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "input_settings",
+    "name": "Input",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "insults",
+    "name": "Insults",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ERSUCC/Flipper-Insults",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "ir_decoder",
+    "name": "IR Decoder",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/prplecake/f0/tree/master/infrared/apps/ir_decoder",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ir_identifier",
+    "name": "IR Identifier",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-IR-Identifier",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ir_jammer",
+    "name": "IR Jammer",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Clawzman/flipper-ir-jammer",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ir_raw_edit",
+    "name": "IR RAW Edit",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Lechnio/IR-RAW-Edit",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ir_remote_maker",
+    "name": "IR Remote Maker",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/lewisQ17/Momentum-Firmware",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ir_signal_generator",
+    "name": "IR Signal Generator",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/temboohms68/Flipper-Zero-IR-Signal-Generator",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ir_transfer",
+    "name": "IR Transfer",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/WBP20/ir_transfer",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "irblaster",
+    "name": "IR Blaster",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/mateusz-szafraniec/flipperzero-IR_Blaster",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "jayx",
+    "name": "JAYX PC Monitor",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/contactjayclatty/JAYX",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "jetpack",
+    "name": "Jetpack",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/unleashed-firmware/tree/dev/applications/external/jetpack_joyride",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "js_app",
+    "name": "JS Runner",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "jumping_pawns",
+    "name": "Jumping Pawns",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Tyl3rA/Jumping-Pawns",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "karl_edio",
+    "name": "Karl Eido",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-karl-eido",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "keilerei",
+    "name": "Keilerei",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/boeheimjonas-rgb/keilerei-flipper",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "keylogger",
+    "name": "Keylogger",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/dagnazty/Flipper_Keylogger",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "keytool",
+    "name": "KeyRecoveryTool",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-KeyRecoveryTool",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "lasercat",
+    "name": "LaserCat",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DroWez/LaserCat",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "led_pulsator",
+    "name": "LED Pulsator",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/leedave/Leeds-Flipper-Zero-Applications",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "led_remote",
+    "name": "LED Remote",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/AugustinKrb/flipper-led-remote",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "led_ring_matrix_studio",
+    "name": "LED Ring & Matrix Studio",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/xfwluna/led_ring_matrix_studio",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "lfrfid",
+    "name": "125 kHz RFID",
+    "cat": "💳 RFID",
+    "desc": "Utilidad RFID (125 kHz) para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "lgt_isp",
+    "name": "LGT ISP (SWD)",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/mkrasem/flipper_lgt_isp",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "lightning_distance",
+    "name": "Lightning Distance",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/HyperMuffin12/Flipper-Lightning-Distance",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "listem",
+    "name": "ListEM",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Clawzman/Flipper_ListEM",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "lofz",
+    "name": "Lights Out Flipper Zero",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DigiMancer3D/LOFZ",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "lora_app",
+    "name": "LoRa Sample",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ElectronicCats/flipper-SX1262-LoRa",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "loradar_app",
+    "name": "LoRadar",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/baptleduc/flipper-loradar-app",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "loteria_zero",
+    "name": "Loteria Zero",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/databrainsco/Loteria_Zero",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "mancala",
+    "name": "Mancala",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-mancala",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "marmalade_app",
+    "name": "Marmalade",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RocketGod-git/flipper-zero-rf-jammer",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "matagotchi",
+    "name": "Matagotchi",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/MrModd/Matagotchi",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "math_wiz",
+    "name": "Math Wiz",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ImPapaGhost/math_wiz",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "maze3d",
+    "name": "Maze 3D",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/k20120509/flipper-release",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "mdc1200",
+    "name": "MDC1200",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-MDC1200-beta-testing-",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "meshcore_cfg",
+    "name": "MeshCore Config",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/hleserg/flipperMeshCoreConfig/tree/main",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "mfdesfire_auth",
+    "name": "MFDesfire Auth",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Gatorixx/flipper-zero-legacy-authentication",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "midea_ac",
+    "name": "Midea AC",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/xMasterX/flipper_ac",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "midea_ac_remote_full",
+    "name": "Midea AC (Full)",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/xMasterX/all-the-plugins/tree/213baa6e872d1db597a25d2c16e81406e9634440/non_catalog_apps/midea_ac_remote",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "midi_player",
+    "name": "MIDI Player",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Aspenini/flipmidi",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "midi_rx",
+    "name": "MIDI RX",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/crackerjacques/flipper_zero_midi_rx",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "midiocarina",
+    "name": "MIDI Ocarina",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/crackerjacques/Flipper_Zero_MIDI_Ocarina",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "mind_probe",
+    "name": "Mind Probe",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Miksang/flipper_guessing_game",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "mitsubishi_ac_remote_full",
+    "name": "Mitsubishi AC (Full)",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/xMasterX/all-the-plugins/tree/213baa6e872d1db597a25d2c16e81406e9634440/non_catalog_apps/mitsubishi_ac_remote",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "mitzi_tyaid",
+    "name": "Mitzi Type Aid Demo",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-tyaid",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "mizip_balance_editor",
+    "name": "MiZip Balance Editor",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/teohumeau/MiZipBalanceEditor",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "modbus",
+    "name": "MODBUS",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ElectronicCats/flipper-rs485modbus",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "mode7_demo",
+    "name": "Mode 7 Demo",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/CookiePLMonster/flipper-bakery/mode7_demo",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "monster_slayer",
+    "name": "Monster Slayer",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ratmanZorry/monster_slayer_flipper_zero",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "morse_radio_tx",
+    "name": "MorseTX",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-MorseTX",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "mouse_jacker",
+    "name": "Mouse Jacker",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "mr60fda_radar",
+    "name": "MR60FDA Radar",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/adamaratski/flipperzero-r60afd1",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "multitimerext",
+    "name": "MultiTimer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/C0d3-5t3w/flipper-multitimer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "music_tracker",
+    "name": "Music Tracker",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DrZlo13/flipper-zero-music-tracker",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "nah2nah3",
+    "name": "Nah 2 da Nah Nah Nah",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DigiMancer3D/nah2nah3",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "namechanger",
+    "name": "Name Changer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "nest_bridge",
+    "name": "NestBridge",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Bibfortuna5057/NestBridge-Flipper",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "netflixtvremote",
+    "name": "Netflix TV Remote",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ablaran/NetflixTvRemote",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nfc",
+    "name": "NFC",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nfc_compare",
+    "name": "NFC Compare",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/lewisQ17/Momentum-Firmware",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nfc_dict_manager",
+    "name": "NFC Dict Manager",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/grugnoymeme/Flipper-Zero-NFC-Dicts-Manager",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nfc_fuzzer",
+    "name": "NFC Fuzzer",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nfc_keyboard",
+    "name": "NFC Keyboard",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Patrick762/flipper-nfc-keyboard",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nfc_relay",
+    "name": "NFC Relay",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/leommxj/nfc_relay",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nfc_sniffer",
+    "name": "NFC Sniffer",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kdiller713/public-FlipperApps/tree/main/nfc_sniffer",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nfc_usb_bridge",
+    "name": "NFC USB Bridge",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Space-Raler/nfc_bridge",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nice_o_code",
+    "name": "Nice O-Code",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/unleashed-firmware/commit/e6ded9b108454b30a3e710295e6d2b7fd146e188",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "nissan_dashboard",
+    "name": "Nissan TPMS Dashboard",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-Nissan-TPMS-Dashboard",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "notes",
+    "name": "Notes for FZ (WIP)",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "notification_settings",
+    "name": "LCD and Notifications",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "nrf24_jammer",
+    "name": "NRF24 Jammer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/huuck/FlipperZeroNRFJammer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "nrf24_monitor",
+    "name": "NRF24 Monitor",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/CyberDemon73/flipperzero-nrf24monitor",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "nyx",
+    "name": "Nyx",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/Nyx-FlipperZero",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "openshock_app",
+    "name": "OpenShock",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/OpenShock/FlipperZero",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "optimal_blackjack",
+    "name": "Optimal Blackjack",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/blackjackprostudio/optimal-blackjack-flipper",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "orgasmotron",
+    "name": "Orgasmotron",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/leedave/Leeds-Flipper-Zero-Applications",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "oscilloscope",
+    "name": "Oscilloscope",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "osm_logger",
+    "name": "OSM Logger GPS",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/simongrossi/flipperzero-osm-logger-gps",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "p1x_adventure",
+    "name": "P1X Adventure",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/w84death/flipper_zero_apps/p1x_adventure",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "p1x_network_defender",
+    "name": "Network Defender",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/w84death/network-defender",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "p1x_your_own_adventure",
+    "name": "P1X Your Own Adventure",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/w84death/flipper-zero-apps",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "pacman",
+    "name": "PacMan WIP",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DanieleMaffi/flipper-pacman",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "panis",
+    "name": "Panis - A Grumpy Bread",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-panis",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "paranoia",
+    "name": "Paranoia",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/C0d3-5t3w/flipper-paranoia",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "partition_panic",
+    "name": "Partition Panic",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/slavik0329/partition-panic-flipper",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "passport",
+    "name": "Passport",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "password_keyboard",
+    "name": "Password Keyboard",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/evgeniyraev/password_keyboard",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "payto",
+    "name": "PayTo Wallets",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/rastislavcore/flipper_payto",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "pet_your_dolphin",
+    "name": "Pet Your Dolphin",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/dwight9339/pet_your_dolphin",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "piano",
+    "name": "Piano",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/bergr22/FlipPiano",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "pingequa_rf_toolkit",
+    "name": "PINGEQUA RF Lab",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/pingequalab/rf-lab",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "pkmn_battle",
+    "name": "Pokemon Battle [GBC]",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/cycalo/Flipper-Zero-Game-Boy-Pokemon-Battle",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "plantower_pmsx003_sensor_reader",
+    "name": "Plantower PMSx003 sensor reader",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/3cky/flipperzero-airmon",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "platformer_game",
+    "name": "Devillier's Platformer",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/adevil5/flipper-platformer-game",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "plugin_demo",
+    "name": "Plugin Demo",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/csBlueChip/FlipperZero_plugin_howto",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "pocket_battle",
+    "name": "Pocket Battle+",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/HermeticCode/showdown-current",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "pocket_chords",
+    "name": "Pocket Chords",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/rvonsch/flipper-pocket-chords",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "pokemon_trading",
+    "name": "Pokemon Trading",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/EstebanFuentealba/Flipper-Zero-Game-Boy-Pokemon-Trading",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "pomodoro2",
+    "name": "Pomodoro 2",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Th3Un1q3/flipp_pomodoro",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "postman",
+    "name": "Postman",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/MassivDash/flipper-postman",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "power_settings",
+    "name": "Power",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "princeofarabia_ex",
+    "name": "Prince Of Arabia Experemental",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "puck",
+    "name": "Puck Girl",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-puck",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "radio",
+    "name": "FM Radio RDS [TEA5767/Si4703]",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/victormico/flipperzero-radio",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "rayhunter_client",
+    "name": "Ray Hunter Client",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "rcwl_0516_motion_sensor",
+    "name": "[RCWL-516] Motion Sensor",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "reaction_time_luvrltop",
+    "name": "Reaction Time Stats",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/luvrltop/ReactionTime",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "reality_clock",
+    "name": "Reality Clock",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Eris-Margeta/flipper-apps",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "remote_analyzer",
+    "name": "Remote Analyzer",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/unleashed-firmware/tree/dev/applications/system/remote_analyzer",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "remote_caixianlin",
+    "name": "Remote for CaiXianlin",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/anty-ce/flipper_zero_caixianlin_remote",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "remote_kodi",
+    "name": "Remote for Kodi",
+    "cat": "🔵 Bluetooth",
+    "desc": "Herramienta Bluetooth para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/coded-with-claws/flipperzero-tools/tree/main/applications_user/bt_hid_kodi",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "rfid_duplicates",
+    "name": "RFIDduplicates",
+    "cat": "💳 RFID",
+    "desc": "Utilidad RFID (125 kHz) para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-RFIDduplicates",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "rfidentifier",
+    "name": "RFidentifier",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-RFidentifier",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "rock_paper_scissors_2",
+    "name": "Rock Paper Scissors 2",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/benwoo1110/rps-FlipperZero",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "rock_paper_scissors_3",
+    "name": "Rock Paper Scissors 3",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/xantopren/rock-paper-scissors",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "rogue_ap_detector",
+    "name": "Rogue AP Detector",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "rollcall",
+    "name": "RollCall",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/RollCall-FlipperZero",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "rosetta",
+    "name": "Rosetta",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/Rosetta-FlipperZero",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "rubiks_timer",
+    "name": "Rubiks Cube Timer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/KHOPAN/Cuber-Zero",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "rush_hour",
+    "name": "Rush Hour",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Endika/flipper-tutu",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "sam",
+    "name": "SAM AYBABTU",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sam_no",
+    "name": "SAM NO",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sam_wtf",
+    "name": "SAM WTF",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sam_yes",
+    "name": "SAM YES",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "samsung_ac_remote_full",
+    "name": "Samsung AC (Full)",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/xMasterX/all-the-plugins/tree/213baa6e872d1db597a25d2c16e81406e9634440/non_catalog_apps/samsung_ac_remote",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "scanner",
+    "name": "Scanner",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/vad7/nRF24-Batch",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sd_mounter",
+    "name": "SD Card Mounter",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/aaronjamt/flipper_sd_mounters",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "secplus_pin",
+    "name": "Security+ PIN",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/unleashed-firmware/commit/e6ded9b108454b30a3e710295e6d2b7fd146e188",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "seed_capturer",
+    "name": "Seed Capturer",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/unleashed-firmware/commit/64d285c8e2a7eeef5f34cd5988d8506e2d730743",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "serial_chat",
+    "name": "Serial Chat",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/osmangokc",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "si4713tuner",
+    "name": "SI4713 Tuner",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/rullinoiz/flipper-si4713",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sigdiary",
+    "name": "Sig Diary",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/C0d3-5t3w/flipper-sigdiary",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sigroam",
+    "name": "SigRoam Wardriving",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/pingequalab/sigroam-wardriving",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sim800",
+    "name": "SIM800",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/unleashed-firmware/tree/62ed7711ef072a9d0929225b74c68838fbb779e2/applications/system/sim800",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "skeleton_app",
+    "name": "[WIP] Skeleton Sample App",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/ui/skeleton_app",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sleep_counter",
+    "name": "[RCWL0516] Sleep Counter",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/silverwolf2r/flipper-sleep-counter",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sli_writer",
+    "name": "SLI Writer",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Julienbxl/SLI-Writer",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "smack_my_dolphin_up",
+    "name": "Smack My Dolphin Up!",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/siberianbot/smack-my-dolphin-up",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "smartra",
+    "name": "Smartra VIN2PIN",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/evillero/smartra_vin2pin",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "snake",
+    "name": "Snake Game",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "sniffer",
+    "name": "Sniffer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "sniffer_card",
+    "name": "Sniffer Card",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/super-sniffer-card",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "snowflake",
+    "name": "Snowflake",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-snowflake",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "solar_compass",
+    "name": "Solar Compass",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-Solar-Compass",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "space_impact",
+    "name": "Space Impact",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Ka3u6y6a/flipper-zero-space-impact",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "space_invaders",
+    "name": "Space Invaders",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/PavelZurek/flipperzero-space-invaders",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "space_travel_calculator",
+    "name": "Space Travel Calculator",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ejfox/flipper-space-calculators",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "spectre",
+    "name": "Spectre",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/rseufert/spectre",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "spi_flash_dump",
+    "name": "SPI Flash Dump",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "spindle_calc",
+    "name": "Spindle Calculator",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Minto97/spindle-calc-flipper",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "stopwatch_flipper",
+    "name": "Stopwatch",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/bergr22/Stopwatch-Flipper",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "storage_settings",
+    "name": "Storage",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "stratagem",
+    "name": "Stratagem Zero",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/nymda/StratagemZero",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "strobometer",
+    "name": "StroboMeter",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/LeanderJDev/FlipperStroboMeterApp",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "subghz",
+    "name": "Sub-GHz",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "subghz_add_manually",
+    "name": "Sub-GHz Add Manually",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "subghz_jammer_detect",
+    "name": "Sub-GHz Jammer Detect",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "subghz_keystore_decryptor",
+    "name": "Sub-GHz Keystore Decryptor",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Lechnio/KeeLoq-Keystore-Decryptor",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "subghz_spectrum",
+    "name": "Sub-GHz Spectrum",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "subghz_toolkit",
+    "name": "Sub-GHz Toolkit",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RocketGod-git/RocketGods-SubGHz-Toolkit",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "survival_manual",
+    "name": "Survival Manual",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/Radiomanrf/Survival_manual",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "switch_controller",
+    "name": "Switch Controller",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ccyyturralde/Flipper-Zero-Joycon",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "system_settings",
+    "name": "System",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "t5577",
+    "name": "T5577",
+    "cat": "💳 RFID",
+    "desc": "Utilidad RFID (125 kHz) para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/unleashed-firmware",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "t_union_master",
+    "name": "T-Union Master (China)",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/SocialSisterYi/T-Union_Master",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "tag_duplicate",
+    "name": "TagDuplicate",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-TagDuplicate",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "tama_p1",
+    "name": "TAMA P1",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "tarot",
+    "name": "Tarot",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/pionaiki/fz-tarot",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "tea_timer",
+    "name": "Tea Timer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/polarikus/FlipperZero-TeaTimer",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "temp_sensors_reader",
+    "name": "Temp Sensors Reader",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/quen0n/Unitemp-Flipper-Zero-Plugin",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "tetris_modern",
+    "name": "Tetris Modern",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "theme_player",
+    "name": "Theme Player",
+    "cat": "🎵 Multimedia",
+    "desc": "Herramienta multimedia para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/AzzureSkyy/flipper-theme-player",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "thermometer",
+    "name": "Thermometer",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/niki-timofe/flipperzero-app-onewire",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "tic_tac_toe_multi",
+    "name": "Tic-Tac-Toe Multi",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RouNNdeL/flipper-tictactoe-multi",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "time_dilation_calc",
+    "name": "Time Dilation Calculator",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ejfox/flipper-space-calculators",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "time_tracker",
+    "name": "Time Tracker",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/MassivDash/flipper-tracker",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "timer_app",
+    "name": "Timer",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/nagamine-git/flipperzero_timer_app",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "tone_tx",
+    "name": "Tone TX",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-Tone-TX",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "tricorder",
+    "name": "Tricorder",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/rseufert/tricorder",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "trident",
+    "name": "Trident",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/Trident-FlipperZero",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "tullave",
+    "name": "TuLlave",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/zqu4rtz/FlipperApp-TuLlave",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "tv_off",
+    "name": "TV Off",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/ryanneufeld/flipper-tv-off",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "u2f",
+    "name": "U2F",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/lewisQ17/Momentum-Firmware",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "u2f_over_nfc",
+    "name": "U2F over NFC",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/asaldele1/u2f_over_nfc",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "uart_echo",
+    "name": "UART Echo",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "uart_pong",
+    "name": "UART Pong",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/TheSainEyereg/flipper-uart-pong",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "uart_sniff",
+    "name": "UART Sniff",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/barkandbite/flipper_suite",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "uid_brute_smarter",
+    "name": "UID Brute Smarter",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fbettag/uid_brute_smarter",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ulcbrute_opt",
+    "name": "UL-C Bruteforce Optimized",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/noproto",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "ulcfkey_recovery",
+    "name": "ULCFKey Recovery",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/rohanday3/ulcfkey-recovery",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "unbank_ln_qr",
+    "name": "Unbank LN QR",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/shanzy39/Unbank-BTCLN-QR-Generator",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "universal_tpms_dashboard",
+    "name": "Universal TPMS Dashboard",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/skylovervibecoder/Flipper-Zero-Universal-TPMS-Dashboard",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "usb_midi_capturing",
+    "name": "USB Midi Capturing",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/fgreil/mitzi-midi",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "usb_purplecheck",
+    "name": "USB PurpleCheck",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogerF5-Security/USB-PurpleCheck",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "usping_dist_sensor",
+    "name": "[USPING] Dist. Sensor",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/privet971/FlipperZeroApps/tree/main/usping",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "varta",
+    "name": "Varta",
+    "cat": "💳 RFID",
+    "desc": "Utilidad RFID (125 kHz) para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DarkFlippers/varta",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "vaultflipper",
+    "name": "VaultFlipper",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/its-sven/vaultflipper",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "vl6180x",
+    "name": "VL6180X Distance Sensor [I2C]",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kdiller713/public-FlipperApps/tree/main/vl6180x",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "vl6180x_pong",
+    "name": "VL6180X Pong",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/kdiller713/public-FlipperApps/tree/main/vl6180x_pong",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "voyah_pass",
+    "name": "Voyah Password",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/bolknote/Flipper-Zero-Voyah-Password",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "walkman",
+    "name": "Walkman",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://ryno.sh",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "wanbo_rc",
+    "name": "Wanbo RC",
+    "cat": "📺 Infrarrojo",
+    "desc": "Herramienta de infrarrojos para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/yurimonteir0/wanbo-rc-flipper",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "warden",
+    "name": "Warden",
+    "cat": "💳 NFC",
+    "desc": "Utilidad NFC para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/at0m-b0mb/Warden-FlipperZero",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "wav_recorder",
+    "name": "WAV Recorder",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/scrolltex/flipper-wav-recorder",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "wendigo",
+    "name": "Wendigo BT+BLE+WiFi Monitor",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/chris-bc/wendigo",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "wifi_deauther_v2",
+    "name": "Deauther v2",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/gpio",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "wifi_marauder",
+    "name": "WiFi Marauder",
+    "cat": "🛠️ Herramientas",
+    "desc": "Herramienta para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/0xchocolate/flipperzero-wifi-marauder",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "wii_ec_analyzer",
+    "name": "Wii EC Analyzer",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/csBlueChip/FlipperZero_WiiEC",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "wmbus_decoder",
+    "name": "WM-Bus Decoder",
+    "cat": "📡 Sub-GHz",
+    "desc": "Herramienta Sub-GHz para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/maresmar/wmbus-decoder",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "yulia_cats",
+    "name": "Yulia's Cats",
+    "cat": "🎮 Juegos",
+    "desc": "Juego para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/rseufert/yulia_cats",
+    "tipo": "juego",
+    "en_base": true
+  },
+  {
+    "appid": "yuricable_pro_max",
+    "name": "YuriCable Pro Max",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Herramienta de hardware / GPIO para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/arag0re/fz-iphone-dcsd",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "zero_buster",
+    "name": "Zero Buster",
+    "cat": "⌨️ USB / BadUSB",
+    "desc": "Utilidad USB / BadUSB para Flipper Zero.",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/DonJulve/Zero_Buster",
+    "tipo": "seguridad",
+    "en_base": true
+  },
+  {
+    "appid": "servo_motor",
+    "name": "Servo Motor",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Controla un servomotor desde el Flipper (GPIO).",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
+  },
+  {
+    "appid": "uart_logger",
+    "name": "UART Logger",
+    "cat": "🔌 GPIO / Hardware",
+    "desc": "Registra datos por UART desde el Flipper (GPIO).",
+    "fuente": "RogueMaster",
+    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+    "tipo": "utilidad",
+    "en_base": true
   }
 ]

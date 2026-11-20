@@ -15,7 +15,7 @@
               "url": "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.1/delfinos-0.1-es.tgz",
               "target": "f7",
               "type": "update_tgz",
-              "sha256": "3eb66bb74f225f70dee9e103b57e0ad09d0279a90d3ebda6991dc8efa156c810"
+              "sha256": "e009fd0dc325ebeeb07ed0998e72b46ba6e84aadcb1ba1504d6c4a3122d91e70"
             }
           ]
         }
@@ -36,7 +36,7 @@
               "url": "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.1/delfinos-0.1-en.tgz",
               "target": "f7",
               "type": "update_tgz",
-              "sha256": "649f6efad5a61607eae94a9c12a831605a542cff7374b08399a3ec28f91dca36"
+              "sha256": "dbd3d7ae1b2eadf745408b36277595d55e187cce52af42d71c14d9ad90ccd0be"
             }
           ]
         }

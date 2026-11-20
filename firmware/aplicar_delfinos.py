@@ -111,7 +111,7 @@ def traducir(fw, apps=False):
             n_app, n, archivos = 0, 0, 0
             for app in sorted(p for p in (fw / c).iterdir() if p.is_dir()):
                 nn, na, _ = dt.traducir_carpeta(app, terminos, no_traducir, fam_nombre=True,
-                                                raiz_comparaciones=app)
+                                                raiz_comparaciones=app, conservador=True)
                 if nn:
                     n_app += 1; n += nn; archivos += na
             print(f"   ✓ {c}: {n} textos en {archivos} archivos de {n_app} apps")

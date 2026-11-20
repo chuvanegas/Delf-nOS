@@ -35,6 +35,12 @@ LLAMADAS_PROHIBIDAS = re.compile(
     r"loader_\w+|infrared_brute_force_\w+|subghz_environment_\w+|printf|fopen|archive_favorites_\w+|"
     r"\.?app_name|\w*button_names|\w*keybind\w*|"
     r"(?:EXT|INT|ANY|APP_DATA|APP_ASSETS)_PATH)\b")
+# Modo conservador (apps de terceros): funciones que copian o formatean hacia un buffer
+# de tamaño fijo. Una traducción más larga que el original desborda y rompe el build con
+# -Werror=stringop-truncation / format-truncation. En apps se deja el texto original.
+LLAMADAS_BUFFER = re.compile(
+    r"(?<![\w])(strn?cpy|strlcpy|strn?cat|strlcat|memn?cpy|memccpy|"
+    r"snprintf|vsnprintf|strlcpy_\w+)\s*\(")
 DEFINE_CLAVE = re.compile(
     r"^\s*#\s*define\s+\w*(KEY|PATH|FOLDER|DIR|EXT|FILE|TAG|APPID|APP_ID|HEADER|FILETYPE|FORMAT|PREFIX|MAGIC|PROTOCOL)\w*\s",
     re.I)
@@ -94,8 +100,11 @@ def _inicio_sentencia(codigo, pos):
     return ini + 1
 
 
-def traducir_texto(codigo, terminos, no_traducir, pendientes, extension, fam_nombre=True, cambios=None):
-    """Devuelve (codigo_traducido, n_traducidos). Llena `pendientes` {texto: n}."""
+def traducir_texto(codigo, terminos, no_traducir, pendientes, extension, fam_nombre=True, cambios=None,
+                   conservador=False):
+    """Devuelve (codigo_traducido, n_traducidos). Llena `pendientes` {texto: n}.
+    conservador=True (apps de terceros): además salta textos dentro de copias/formatos
+    a buffers de tamaño fijo (strncpy, snprintf…), que una traducción más larga rompería."""
     n = 0
     salida, desplaz = [], 0
     for linea in codigo.split("\n"):
@@ -115,6 +124,8 @@ def traducir_texto(codigo, terminos, no_traducir, pendientes, extension, fam_nom
                 ini = _inicio_sentencia(codigo, base + m.start())
                 prefijo = codigo[ini:base + m.start()]
                 if LLAMADAS_PROHIBIDAS.search(prefijo):
+                    return m.group(0)
+                if conservador and LLAMADAS_BUFFER.search(prefijo):
                     return m.group(0)
             original = _decodificar(m.group(1))
             if original in terminos:
@@ -167,7 +178,8 @@ def textos_comparados(raiz):
     return vistos
 
 
-def traducir_carpeta(destino, terminos, no_traducir, fam_nombre=True, raiz_comparaciones=None):
+def traducir_carpeta(destino, terminos, no_traducir, fam_nombre=True, raiz_comparaciones=None,
+                     conservador=False):
     comparados = textos_comparados(raiz_comparaciones or destino)
     no_traducir = no_traducir | comparados
     terminos = {k: v for k, v in terminos.items() if k not in comparados}
@@ -179,7 +191,8 @@ def traducir_carpeta(destino, terminos, no_traducir, fam_nombre=True, raiz_compa
             continue
         with open(f, encoding="utf-8", errors="surrogateescape", newline="") as fh:
             codigo = fh.read()  # newline="" conserva los finales de línea (CRLF o LF)
-        nuevo, n = traducir_texto(codigo, terminos, no_traducir, pendientes, f.suffix, fam_nombre)
+        nuevo, n = traducir_texto(codigo, terminos, no_traducir, pendientes, f.suffix, fam_nombre,
+                                  conservador=conservador)
         if n:
             with open(f, "w", encoding="utf-8", errors="surrogateescape", newline="") as fh:
                 fh.write(nuevo)

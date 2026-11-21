@@ -14,6 +14,9 @@ on:
         description: "Traducir también las apps externas (más lento)"
         type: boolean
         default: false
+      commit:
+        description: "Commit exacto de RogueMaster (vacío = lo último de la rama 420)"
+        default: ""
   push:
     tags: ["v*"]
 
@@ -52,6 +55,12 @@ jobs:
         run: |
           git clone --depth 1 --branch 420 --recurse-submodules --shallow-submodules \
             https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git base
+          COMMIT="${{ github.event.inputs.commit }}"
+          if [ -n "$COMMIT" ] && [ "$(git -C base rev-parse HEAD)" != "$COMMIT" ]; then
+            git -C base fetch --depth 1 origin "$COMMIT"
+            git -C base checkout --quiet "$COMMIT"
+            git -C base submodule update --init --recursive --depth 1
+          fi
           git -C base log --oneline -1
 
       - name: Construir DelfínOS en ESPAÑOL

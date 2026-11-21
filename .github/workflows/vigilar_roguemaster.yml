@@ -1,0 +1,120 @@
+name: Vigilar RogueMaster
+
+# Revisa cada día si RogueMaster (rama 420) tiene cambios nuevos. Si los hay:
+#   1. clona esa versión,
+#   2. traduce con Claude SOLO los textos nuevos (lo ya traducido sale del glosario, gratis),
+#   3. guarda el glosario actualizado en este repo,
+#   4. lanza "Compilar DelfínOS" con esa misma versión de RogueMaster.
+#
+# Necesita el secreto ANTHROPIC_API_KEY (Settings -> Secrets and variables -> Actions).
+# Sin el secreto, compila igual con el glosario actual y lo nuevo queda en inglés.
+# También se puede lanzar a mano: Actions -> "Vigilar RogueMaster" -> Run workflow.
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # todos los días, 6:17 a. m. hora Colombia
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Traducir y compilar aunque no haya cambios"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: vigilar-roguemaster
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git
+  RAMA: "420"
+  ESTADO: estado/roguemaster_420.txt
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Traer DelfínOS
+        uses: actions/checkout@v4
+        with:
+          path: delfinos
+
+      - name: ¿Hay versión nueva de RogueMaster?
+        id: revisar
+        run: |
+          NUEVO=$(git ls-remote "$UPSTREAM" "refs/heads/$RAMA" | cut -f1)
+          [ -z "$NUEVO" ] && { echo "No pude leer la rama $RAMA de RogueMaster"; exit 1; }
+          ANTERIOR=$(cat "delfinos/$ESTADO" 2>/dev/null || echo "ninguno")
+          echo "RogueMaster $RAMA: anterior=$ANTERIOR nuevo=$NUEVO"
+          echo "commit=$NUEVO" >> "$GITHUB_OUTPUT"
+          if [ "$NUEVO" = "$ANTERIOR" ] && [ "${{ github.event.inputs.forzar }}" != "true" ]; then
+            echo "hay_cambios=false" >> "$GITHUB_OUTPUT"
+            echo "Sin cambios: no se traduce ni se compila."
+          else
+            echo "hay_cambios=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Clonar esa versión de RogueMaster
+        if: steps.revisar.outputs.hay_cambios == 'true'
+        run: |
+          COMMIT="${{ steps.revisar.outputs.commit }}"
+          git clone --depth 1 --branch "$RAMA" --recurse-submodules --shallow-submodules "$UPSTREAM" base
+          if [ "$(git -C base rev-parse HEAD)" != "$COMMIT" ]; then
+            git -C base fetch --depth 1 origin "$COMMIT"
+            git -C base checkout --quiet "$COMMIT"
+            git -C base submodule update --init --recursive --depth 1
+          fi
+          git -C base log --oneline -1
+
+      - name: Preparar Python
+        if: steps.revisar.outputs.hay_cambios == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Traducir con Claude los textos nuevos
+        if: steps.revisar.outputs.hay_cambios == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::Falta el secreto ANTHROPIC_API_KEY: se compila con el glosario actual y lo nuevo queda en inglés."
+            exit 0
+          fi
+          pip install --quiet anthropic
+          CARPETAS=""
+          for c in applications/main applications/services applications/settings applications/system applications/external; do
+            [ -d "base/$c" ] && CARPETAS="$CARPETAS $PWD/base/$c"
+          done
+          python3 delfinos/herramientas/traducir_con_claude.py $CARPETAS --hilos 4
+
+      - name: Guardar glosario y versión traducida
+        if: steps.revisar.outputs.hay_cambios == 'true'
+        run: |
+          cd delfinos
+          mkdir -p "$(dirname "$ESTADO")"
+          echo "${{ steps.revisar.outputs.commit }}" > "$ESTADO"
+          git config user.name "DelfínOS bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$ESTADO" glosario_es.json glosario/apps.json glosario/apps_revisar.json 2>/dev/null || git add "$ESTADO" glosario_es.json
+          if git diff --cached --quiet; then
+            echo "Nada que guardar."
+          else
+            git commit -m "Traducción automática: RogueMaster $RAMA @ ${{ steps.revisar.outputs.commit }}"
+            git push
+          fi
+
+      - name: Lanzar la compilación
+        if: steps.revisar.outputs.hay_cambios == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          COMMIT="${{ steps.revisar.outputs.commit }}"
+          VER="$(date -u +%Y.%m.%d)-${COMMIT:0:7}"
+          gh workflow run build.yml --ref "${{ github.ref_name }}" \
+            -f version="$VER" -f con_apps=true -f commit="$COMMIT"
+          echo "Compilación lanzada: DelfínOS $VER"

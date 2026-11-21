@@ -29,6 +29,8 @@ python3 aplicar_delfinos.py ~/Documents/DelfinOS --idioma en  # inglés
 
 **En la nube (recomendado, sin Mac):** pestaña **Actions → Compilar DelfínOS → Run workflow**. Clona RogueMaster, aplica DelfínOS y publica los `.tgz` (español e inglés) en Releases.
 
+**Automático:** el flujo **Vigilar RogueMaster** revisa todos los días la rama `420`. Si hay cambios, traduce con Claude solo los textos nuevos (lo ya traducido sale del glosario), guarda el glosario en este repo, anota la versión en `estado/roguemaster_420.txt` y lanza la compilación con esa misma versión. Necesita el secreto `ANTHROPIC_API_KEY` en *Settings → Secrets and variables → Actions*; sin él compila igual y lo nuevo queda en inglés. Los textos que no pasan la validación quedan en `glosario/apps_revisar.json` para revisarlos a mano.
+
 Hace: traducción del sistema, fuentes con tildes y ñ, animaciones del delfín, nombres de menú en español y payloads BadUSB educativos. Detalle en `firmware/README.md`. Usa `glosario_es.json`, `glosario/`, `fuentes/`, `animaciones/` y `payloads/`.
 
 ## 3. 🔨 El compilador (servidor)

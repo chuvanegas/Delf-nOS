@@ -1,0 +1,109 @@
+# DelfínOS Conectado — Diseño
+
+Fecha: 2026-11-23 · Estado: borrador para aprobación
+
+## Intención y porqué
+
+Hoy DelfínOS (base RogueMaster) se instala y usa, pero para actualizar apps o
+el firmware hay que pasar por qFlipper/celular, y no hay forma de preguntar ni
+buscar información desde el propio Flipper. El dueño quiere que el Flipper sea
+más autónomo y "como un teléfono": que avise cuándo hay apps por actualizar y
+las actualice solo, y poder hacer consultas sencillas sin costo.
+
+El Flipper Zero no tiene internet propio (ni WiFi ni TLS). Todo lo conectado
+pasa por una **placa ESP32** unida por los pines GPIO, que hace el WiFi+HTTPS y
+habla con el Flipper por un cable interno (UART). Se usará el firmware
+**FlipperHTTP** en la ESP32 (ya probado en el ecosistema, compatible con
+RogueMaster), que da GET/POST genéricos sobre HTTPS desde las apps `.fap`.
+
+## Objetivos
+
+- **Tienda/Actualizador DelfínOS (prioridad #1):** app `.fap` que lista las apps
+  de DelfínOS, marca las que tienen actualización ("⬆️ N por actualizar"),
+  instala/actualiza por WiFi, y avisa si hay firmware nuevo.
+- **Consultas (prioridad #2):** app `.fap` que busca "cosas sencillas" con APIs
+  públicas gratis (Wikipedia, DuckDuckGo, Open-Meteo, Wiktionary) a **costo $0**,
+  con un **Modo IA** opcional (Claude) apagado por defecto.
+- **Firmware OTA completo (prioridad #3, futuro):** bajar el `.tgz` de ~30 MB por
+  WiFi a la SD y aplicarlo desde el Flipper.
+
+## No-objetivos
+
+- No sustituye a qFlipper para el flasheo de firmware en la fase #1 (modo "avisar").
+- No se construye un modelo de IA dentro del Flipper ni de la ESP32: imposible
+  por RAM/flash; la inteligencia vive fuera (APIs o Claude).
+- Nada de jammers ni señales de bloqueo, en ninguna parte.
+
+## Anti-objetivos (qué sería un fracaso aunque "funcione")
+
+- Que la clave de la API de Claude termine en el dispositivo o la placa (se puede
+  extraer). Debe vivir solo en el servidor del dueño.
+- Que el modo de consultas sencillas cueste dinero: su camino por defecto es $0.
+- Que una actualización de firmware deje el Flipper inservible.
+
+## Restricciones
+
+- Pantalla 128×64 monocromo; respuestas cortas y con scroll.
+- Teclear en el Flipper es lento (teclado con cruceta).
+- Enlace Flipper↔ESP32 por UART: suficiente para apps `.fap` y JSON; lento para
+  transferir 30 MB (de ahí que el firmware OTA completo sea fase #3).
+- El dueño despliega en su servidor; el asistente prepara el código y él lo pega.
+  El asistente nunca accede al servidor ni maneja la clave.
+
+## Arquitectura (compartida por las tres apps)
+
+```
+ App .fap (Flipper) ──UART──► ESP32 (FlipperHTTP, WiFi+HTTPS) ──► internet
+   • Tienda/Consultas-gratis → APIs públicas / catálogo DelfínOS (sin clave) → $0
+   • Consultas Modo IA        → servidor del dueño (proxy con la clave) → Claude
+```
+
+- **Sin secreto → sin servidor:** la Tienda y el modo de consultas gratis llaman
+  directo a APIs públicas y al catálogo (GitHub Releases / `apps.json`). No hay
+  clave que esconder, así que no necesitan el servidor del dueño.
+- **Con secreto → proxy:** solo el Modo IA pasa por un pequeño proxy en el
+  servidor del dueño, que guarda la clave de Claude, pone el prompt (español,
+  ~60 palabras, sin formato) y llama a la API.
+
+## Enfoques considerados
+
+1. **Companion en celular/PC (descartado como base):** el Flipper manda por USB
+   a un programa que hace todo. Sencillo, pero el Flipper no queda autónomo y no
+   da la experiencia "tienda que avisa". Útil solo como respaldo del Modo IA.
+2. **ESP32 + FlipperHTTP (elegido):** el Flipper queda autónomo por WiFi; encaja
+   con RogueMaster; reutilizable por las tres apps. Requiere la placa.
+3. **IA dentro del dispositivo (imposible):** 256 KB de RAM no sostienen ni el
+   modelo más pequeño; descartado por hardware.
+
+**Elegido: enfoque 2.** El 1 queda como respaldo opcional del Modo IA.
+
+## Decisiones tomadas (del asistente, a confirmar por el dueño)
+
+- **Orden de construcción:** ① Tienda/Actualizador → ② Consultas → ③ Firmware OTA.
+- **Firmware fase #1 = modo A (avisar):** la tienda detecta versión nueva y avisa;
+  el flasheo de ~30 MB se hace por qFlipper/celular. Las **apps** sí se actualizan
+  completas desde el Flipper. El OTA completo (modo B) es la fase #3.
+- **Consultas por defecto $0:** Wikipedia, DuckDuckGo, Open-Meteo, Wiktionary,
+  conversiones. Sin clave ni servidor.
+- **Modo IA opcional, apagado por defecto:** Claude vía proxy; modelo **Haiku 5.5**
+  (el más barato; fracciones de centavo por consulta). Se enciende solo si el
+  dueño pone su clave. Puede incluir búsqueda web de la API cuando esté encendido.
+- **Entrada de texto:** lista de consultas rápidas + teclado para texto libre.
+- **Detección de "pendiente por actualizar":** el catálogo publica la última
+  versión de cada app; la tienda compara con la versión instalada en la SD.
+
+## Lo que queda para la fase de plan / al constructor
+
+- Formato exacto del índice de versiones que publica el catálogo (y de dónde:
+  Releases vs servidor del dueño).
+- Protocolo app↔ESP32 concreto (comandos FlipperHTTP) y manejo de respuestas
+  largas en la pantalla (paginado/scroll).
+- Lista inicial de APIs gratis por categoría y sus endpoints.
+- Diseño de las pantallas (menús, tarjeta de app, pantalla de respuesta).
+- Código del proxy (fase del Modo IA) para que el dueño lo pegue en su servidor.
+
+## Dependencias de hardware/servicios
+
+- Placa ESP32 (WiFi Dev Board oficial del Flipper o ESP32 genérico) con FlipperHTTP.
+- Catálogo DelfínOS (ya existe: `apps.json` + GitHub Releases).
+- (Solo Modo IA) servidor del dueño + clave de API de Anthropic.

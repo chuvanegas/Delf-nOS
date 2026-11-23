@@ -4,7 +4,7 @@
     "name": "Agentic Remote USB",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Control de una mano para agentes de IA (Claude Code). Pad direccional, macros, manual y quiz sin conexión.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Wet-wr-Labs/claupper",
     "tipo": "seguridad",
     "en_base": true
@@ -14,7 +14,7 @@
     "name": "BarCode ScannerE",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Emula un lector de códigos de barras para probar cajas registradoras. ¿Para qué comprar un lector si tienes un Flipper?",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/polarikus/flipper-zero_bc_scanner_emulator",
     "tipo": "seguridad",
     "en_base": true
@@ -24,7 +24,7 @@
     "name": "Better Mouse",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Control de ratón USB para el Flipper que de verdad se siente como un ratón.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Timon-sys/Bettermouse",
     "tipo": "seguridad",
     "en_base": true
@@ -34,7 +34,7 @@
     "name": "CCID",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Convierte tu Flipper en un lector de tarjetas inteligentes por USB. Mientras la app está abierta, el",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kidbomb/flipper-ccid-app",
     "tipo": "seguridad",
     "en_base": true
@@ -44,7 +44,7 @@
     "name": "Click Recorder",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Convierte tu Flipper en una potente herramienta de automatización de ratón. Graba, repite, aleatoriza o repite en ráfaga clics por USB o Bluetooth. Sin software en el equ",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/0x78f1935/Click-Recorder",
     "tipo": "seguridad",
     "en_base": true
@@ -54,7 +54,7 @@
     "name": "FlipBase",
     "cat": "⌨️ USB / BadUSB",
     "desc": "FlipBase hace que el Flipper actúe como una base de Disney Infinity por USB, para que el juego vea personajes, play sets y discos sin base física. Probado",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Space-Raler/FlipBase",
     "tipo": "seguridad",
     "en_base": true
@@ -64,7 +64,7 @@
     "name": "HAM",
     "cat": "⌨️ USB / BadUSB",
     "desc": "HAM - imita actividad humana",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/lumen-rot/flipper-ham",
     "tipo": "seguridad",
     "en_base": true
@@ -74,7 +74,7 @@
     "name": "Jiggler",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Mueve el ratón para mantener el computador despierto sin estorbarte.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/rseufert/jiggler",
     "tipo": "seguridad",
     "en_base": true
@@ -84,7 +84,7 @@
     "name": "LEGO Dimensions Toy Pad",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Emulador de Toy Pad USB para Lego Dimensions",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/SegerEnd/Flipper-Zero-LD-Toypad-Emulator",
     "tipo": "seguridad",
     "en_base": true
@@ -94,7 +94,7 @@
     "name": "Mass Storage",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Implementa un dispositivo de almacenamiento masivo por USB para imágenes de disco",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -103,7 +103,7 @@
     "name": "Mouse Jiggler",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Movedor de ratón sencillo para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/DavidBerdik/flipper-mouse-jiggler",
     "tipo": "seguridad",
     "en_base": true
@@ -113,7 +113,7 @@
     "name": "MTP",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Usa el Flipper como dispositivo MTP.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Alex4386/f0-mtp",
     "tipo": "seguridad",
     "en_base": true
@@ -123,7 +123,7 @@
     "name": "PC Monitor USB",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Monitor de recursos del PC y pad de sonidos por USB",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/DonJulve/Flipper-Zero-PC-Monitor-USB",
     "tipo": "seguridad",
     "en_base": true
@@ -133,7 +133,7 @@
     "name": "Portal Of Flipper",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Emulador USB",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sanjay900/portal_of_flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -143,7 +143,7 @@
     "name": "USB CD-ROM",
     "cat": "⌨️ USB / BadUSB",
     "desc": "USB CD-ROM hace que el Flipper aparezca ante el computador como una unidad CD/DVD. El disco es una imagen ISO de la SD y puedes cambiarla",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/piersroberts/flippercd",
     "tipo": "seguridad",
     "en_base": true
@@ -153,7 +153,7 @@
     "name": "USB Consumer Control",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Control de consumo USB",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -162,7 +162,7 @@
     "name": "USB Floppy",
     "cat": "⌨️ USB / BadUSB",
     "desc": "USB Floppy hace que el Flipper aparezca como una disquetera USB. Elige una imagen de 720K o 1.44M de la SD y el equipo la lee y escribe",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/piersroberts/flipperfloppy",
     "tipo": "seguridad",
     "en_base": true
@@ -172,7 +172,7 @@
     "name": "USB Game Controller",
     "cat": "⌨️ USB / BadUSB",
     "desc": "App que emula controles XInput",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -181,7 +181,7 @@
     "name": "20 Questions",
     "cat": "🎮 Juegos",
     "desc": "Piensa en algo real: un animal, una comida, un objeto, un lugar. El Flipper hace hasta 20 preguntas de sí/no y trata de adivinarlo. Sin red, sin celular, sin nube.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Cheesedog223/20Q_Flipper0",
     "tipo": "juego",
     "en_base": true
@@ -191,7 +191,7 @@
     "name": "2048",
     "cat": "🎮 Juegos",
     "desc": "Juega el port del 2048 en el Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -200,7 +200,7 @@
     "name": "4 in a Row",
     "cat": "🎮 Juegos",
     "desc": "Juego 4 en raya",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/leo-need-more-coffee/flipperzero-4inrow",
     "tipo": "juego",
     "en_base": true
@@ -210,7 +210,7 @@
     "name": "Air Arkanoid",
     "cat": "🎮 Juegos",
     "desc": "Arkanoid con soporte del sensor de movimiento del Video Game Module",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -219,7 +219,7 @@
     "name": "Air Labyrinth",
     "cat": "🎮 Juegos",
     "desc": "Juego de laberinto v0.1 con soporte del sensor de movimiento del Video Game Module. Por @CodeAllNight (",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -228,7 +228,7 @@
     "name": "Apple Grabber",
     "cat": "🎮 Juegos",
     "desc": "Juego de atrapar manzanas; el modo por defecto es vertical",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/d7d8/apple-grabber",
     "tipo": "juego",
     "en_base": true
@@ -238,7 +238,7 @@
     "name": "Ardudrivin",
     "cat": "🎮 Juegos",
     "desc": "Juego de carreras adaptado al Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperDrivin",
     "tipo": "juego",
     "en_base": true
@@ -248,7 +248,7 @@
     "name": "ArduGolf",
     "cat": "🎮 Juegos",
     "desc": "Minigolf 3D adaptado al Flipper Zero.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperGolf",
     "tipo": "juego",
     "en_base": true
@@ -258,7 +258,7 @@
     "name": "Arduventure",
     "cat": "🎮 Juegos",
     "desc": "Aventura de acción con vista cenital, adaptada al Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperArduventure",
     "tipo": "juego",
     "en_base": true
@@ -268,7 +268,7 @@
     "name": "Arkanoid",
     "cat": "🎮 Juegos",
     "desc": "Juego Arkanoid",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -277,7 +277,7 @@
     "name": "Asteroids",
     "cat": "🎮 Juegos",
     "desc": "Juego Asteroids",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/antirez/flipper-asteroids",
     "tipo": "juego",
     "en_base": true
@@ -287,7 +287,7 @@
     "name": "Avocado Zero",
     "cat": "🎮 Juegos",
     "desc": "Simulador de cuidar una semilla de aguacate: agua limpia, echa raíces, evita la suciedad.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Endika/flipper-avocado-zero",
     "tipo": "juego",
     "en_base": true
@@ -297,7 +297,7 @@
     "name": "BEEPBACK",
     "cat": "🎮 Juegos",
     "desc": "Juego de memoria. Cinco botones, cinco tonos. El Flipper toca",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/h4sw5q2wr9-byte/BEEPBACK",
     "tipo": "juego",
     "en_base": true
@@ -307,7 +307,7 @@
     "name": "BlackJack",
     "cat": "🎮 Juegos",
     "desc": "Juego de Blackjack",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -316,7 +316,7 @@
     "name": "Bomberduck",
     "cat": "🎮 Juegos",
     "desc": "Juego Bomberduck (tipo Bomberman)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -325,7 +325,7 @@
     "name": "Bounce",
     "cat": "🎮 Juegos",
     "desc": "Homenaje al clásico Nokia Bounce. Rueda una pelota por ocho niveles de ladrillos,",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/tomxposed/flipper-bounce",
     "tipo": "juego",
     "en_base": true
@@ -335,7 +335,7 @@
     "name": "Brainy",
     "cat": "🎮 Juegos",
     "desc": "Clásico Simón dice con una mascota cerebro en pixel-art. ¡Sigue la secuencia de botones que parpadean tanto como puedas!",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/deya-eldeen/flipperzero-brainy",
     "tipo": "juego",
     "en_base": true
@@ -345,7 +345,7 @@
     "name": "BzzBzz",
     "cat": "🎮 Juegos",
     "desc": "Juego háptico de seguir el ritmo",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/ikiruneo/bzzbzz",
     "tipo": "juego",
     "en_base": true
@@ -355,7 +355,7 @@
     "name": "Catacombs Of The Damned!",
     "cat": "🎮 Juegos",
     "desc": "Diez pisos de una mazmorra generada, que limpias con bolas de fuego",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperCatacombs",
     "tipo": "juego",
     "en_base": true
@@ -365,7 +365,7 @@
     "name": "Cell Lab",
     "cat": "🎮 Juegos",
     "desc": "Pequeño simulador de vida en un mundo de píxeles.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/PilotOfAsuka/cell_lab_fliperzero",
     "tipo": "juego",
     "en_base": true
@@ -375,7 +375,7 @@
     "name": "Checkers",
     "cat": "🎮 Juegos",
     "desc": "Damas para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/H4W9/FlipCheckers",
     "tipo": "juego",
     "en_base": true
@@ -385,7 +385,7 @@
     "name": "Chess",
     "cat": "🎮 Juegos",
     "desc": "Ajedrez para el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/xtruan/flipper-chess",
     "tipo": "juego",
     "en_base": true
@@ -395,7 +395,7 @@
     "name": "CIDR Challenge",
     "cat": "🎮 Juegos",
     "desc": "Entrenador de subneteo IPv4 para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/AlastorApps/cidrchallengef0",
     "tipo": "juego",
     "en_base": true
@@ -405,7 +405,7 @@
     "name": "City Bloxx",
     "cat": "🎮 Juegos",
     "desc": "Juego basado en City Bloxx",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Milk-Cool/fz-citybloxx",
     "tipo": "juego",
     "en_base": true
@@ -415,7 +415,7 @@
     "name": "Color Guess",
     "cat": "🎮 Juegos",
     "desc": "Juego de adivinar el color",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/leedave/Leeds-Flipper-Zero-Applications",
     "tipo": "juego",
     "en_base": true
@@ -425,7 +425,7 @@
     "name": "Connect Wires",
     "cat": "🎮 Juegos",
     "desc": "Un famoso juego de rompecabezas",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/AlexTaran/flipperzero",
     "tipo": "juego",
     "en_base": true
@@ -435,7 +435,7 @@
     "name": "CountDown",
     "cat": "🎮 Juegos",
     "desc": "Resuelve el número objetivo con 6 cifras, como en el programa CountDown",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sistemasorp/flipper-countdown",
     "tipo": "juego",
     "en_base": true
@@ -445,7 +445,7 @@
     "name": "Cribbage Calc",
     "cat": "🎮 Juegos",
     "desc": "Cuenta rápido una mano de cribbage",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/dchristiansen/cribCalc",
     "tipo": "juego",
     "en_base": true
@@ -455,7 +455,7 @@
     "name": "DeadZone",
     "cat": "🎮 Juegos",
     "desc": "¡Supera retos difíciles, esquiva el fuego enemigo y evita los obstáculos que caen para sobrevivir!",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/retrooper/deadzone",
     "tipo": "juego",
     "en_base": true
@@ -475,7 +475,7 @@
     "name": "DOOM",
     "cat": "🎮 Juegos",
     "desc": "¿Correrá Doom?",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -484,7 +484,7 @@
     "name": "Drifter",
     "cat": "🎮 Juegos",
     "desc": "Drifter es un juego de barcos para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jean-edouard/flipperzero-drifter",
     "tipo": "juego",
     "en_base": true
@@ -494,7 +494,7 @@
     "name": "Elementis Zeta",
     "cat": "🎮 Juegos",
     "desc": "Elementis Zeta es un RPG de capturar criaturas para el Flipper. Explora pueblos, rutas, cuevas y gimnasios, captura y entrena criaturas originales, gana ocho medallas y",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jahziel1/Elementis-Zeta",
     "tipo": "juego",
     "en_base": true
@@ -504,7 +504,7 @@
     "name": "Fighter Jet",
     "cat": "🎮 Juegos",
     "desc": "Juego de pilotar un caza y cazar enemigos.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Erbonator3000/flipper-fighter-jet",
     "tipo": "juego",
     "en_base": true
@@ -514,7 +514,7 @@
     "name": "Five Nights at Flipper's",
     "cat": "🎮 Juegos",
     "desc": "Five Nights at Flipper's",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sillygir1/flipperzero-fnaf",
     "tipo": "juego",
     "en_base": true
@@ -524,7 +524,7 @@
     "name": "Flappy Bird",
     "cat": "🎮 Juegos",
     "desc": "Juego Flappy Bird",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -533,7 +533,7 @@
     "name": "Flight Assault",
     "cat": "🎮 Juegos",
     "desc": "Flight Assault es un juego de acción: controlas una nave en combate contra naves enemigas que llegan desde distintas direcciones",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/evillero/flight_assault",
     "tipo": "juego",
     "en_base": true
@@ -543,7 +543,7 @@
     "name": "Flipcraft",
     "cat": "🎮 Juegos",
     "desc": "Flipcraft es un sandbox de supervivencia con voxels para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/Flipcraft",
     "tipo": "juego",
     "en_base": true
@@ -553,7 +553,7 @@
     "name": "Flipper Hero",
     "cat": "🎮 Juegos",
     "desc": "Juego Flipper Hero",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mentoster/flipper-hero",
     "tipo": "juego",
     "en_base": true
@@ -563,7 +563,7 @@
     "name": "Flippy Road",
     "cat": "🎮 Juegos",
     "desc": "Cruza calles y ríos en un plataformas inspirado en Frogger",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/rkilpadi/flippy-road",
     "tipo": "juego",
     "en_base": true
@@ -573,7 +573,7 @@
     "name": "FlipRogue",
     "cat": "🎮 Juegos",
     "desc": "Pequeño RPG roguelike: mazmorras ASCII, amuletos, peligros y monstruos.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Abzac/fliprogue",
     "tipo": "juego",
     "en_base": true
@@ -583,7 +583,7 @@
     "name": "Furious Birds",
     "cat": "🎮 Juegos",
     "desc": "Juego Furious Birds",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/bmstr-ru/furious-birds",
     "tipo": "juego",
     "en_base": true
@@ -593,7 +593,7 @@
     "name": "Game 15",
     "cat": "🎮 Juegos",
     "desc": "Juego de lógica",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -602,7 +602,7 @@
     "name": "Game of Life",
     "cat": "🎮 Juegos",
     "desc": "Life, el autómata celular ideado por el matemático británico John Horton Conway en 1970.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -621,7 +621,7 @@
     "name": "Gurpil",
     "cat": "🎮 Juegos",
     "desc": "Scroller lateral sin fin: elige la forma de tu rueda y el terreno decide tu velocidad.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Endika/flipper-gurpil",
     "tipo": "juego",
     "en_base": true
@@ -631,7 +631,7 @@
     "name": "Hangman",
     "cat": "🎮 Juegos",
     "desc": "El ahorcado: el Flipper piensa una palabra y tú tratas de adivinarla sugiriendo letras en un número de intentos.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/bolknote/Flipper-Zero-Hangman-Game",
     "tipo": "juego",
     "en_base": true
@@ -641,7 +641,7 @@
     "name": "Hanoi Towers",
     "cat": "🎮 Juegos",
     "desc": "Rompecabezas: mueve la torre de discos a otra varilla",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/AlexTaran/flipperzero",
     "tipo": "juego",
     "en_base": true
@@ -651,7 +651,7 @@
     "name": "Hazke",
     "cat": "🎮 Juegos",
     "desc": "Juego 3D de comercio y combate espacial en wireframe. Vuela entre dieciséis sistemas, comercia 17 bienes, toma trabajos de planetas y pelea con piratas. Hazke empezó en la M",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/therezor/hazke-flipper",
     "tipo": "juego",
     "en_base": true
@@ -661,7 +661,7 @@
     "name": "Heap Defence",
     "cat": "🎮 Juegos",
     "desc": "Juego Heap Defence de una hackathon (alias Stack Attack)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -670,7 +670,7 @@
     "name": "Hold 'em",
     "cat": "🎮 Juegos",
     "desc": "Hold 'em es un Texas Hold'em de un jugador para el Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/code-phreak/flipper-holdem",
     "tipo": "juego",
     "en_base": true
@@ -690,7 +690,7 @@
     "name": "IRONWYRM",
     "cat": "🎮 Juegos",
     "desc": "¡Mechas gigantes dominan el páramo; engancha placas modulares a tu WYRM y sobrevive lo más posible! Me encantaría tu opinión o reseña",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Atompunk78/IRONWYRM",
     "tipo": "juego",
     "en_base": true
@@ -719,7 +719,7 @@
     "name": "KC Line",
     "cat": "🎮 Juegos",
     "desc": "Juego sencillo de una línea de comer bits.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/HappyAmos/Flipper_FAPS",
     "tipo": "juego",
     "en_base": true
@@ -729,7 +729,7 @@
     "name": "Laser Tag",
     "cat": "🎮 Juegos",
     "desc": "Juego de Láser Tag para el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/RocketGod-Git/Flipper-Zero-Laser-Tag",
     "tipo": "juego",
     "en_base": true
@@ -739,7 +739,7 @@
     "name": "Lettercade",
     "cat": "🎮 Juegos",
     "desc": "Tres juegos arcade con letras: Letters Rain, Snake Letters y Tennis Letters.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/andreimagic/flipper-lettercade",
     "tipo": "juego",
     "en_base": true
@@ -749,7 +749,7 @@
     "name": "Lifecounter",
     "cat": "🎮 Juegos",
     "desc": "Marcador de vidas para juegos de cartas como Flesh and Blood, Magic, Sorcery, Lorcana, etc.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/antsy/Lifecounter",
     "tipo": "juego",
     "en_base": true
@@ -759,7 +759,7 @@
     "name": "MicroCity",
     "cat": "🎮 Juegos",
     "desc": "MicroCity es un constructor de ciudades estilo SimCity para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperMicroCity",
     "tipo": "juego",
     "en_base": true
@@ -769,7 +769,7 @@
     "name": "Mine Sweeper",
     "cat": "🎮 Juegos",
     "desc": "Buscaminas para el Flipper Zero",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/squee72564/F0_Minesweeper_Fap",
     "tipo": "juego",
     "en_base": true
@@ -779,7 +779,7 @@
     "name": "Morse Trainer",
     "cat": "🎮 Juegos",
     "desc": "Aprende código Morse desde cero con niveles progresivos",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/barismert98/flipper-morse-trainer",
     "tipo": "juego",
     "en_base": true
@@ -798,7 +798,7 @@
     "name": "Mystic Balloon",
     "cat": "🎮 Juegos",
     "desc": "Plataformas sencillo donde el personaje flota por los niveles con globos, adaptado al Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperMysticBalloon",
     "tipo": "juego",
     "en_base": true
@@ -808,7 +808,7 @@
     "name": "Nu pogodi",
     "cat": "🎮 Juegos",
     "desc": "Elektronika IM-02 - ¡Nu, Pogodi!",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sionyx/flipper_nupogodi",
     "tipo": "juego",
     "en_base": true
@@ -818,7 +818,7 @@
     "name": "NW Crawl",
     "cat": "🎮 Juegos",
     "desc": "Roguelike pequeño en las calles con nombres del abecedario del NW de Portland. Empiezas en Burnside y subes una calle por piso (Couch, Davis, Everett... Thurman) hasta que",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/rseufert/nw_crawl",
     "tipo": "juego",
     "en_base": true
@@ -828,7 +828,7 @@
     "name": "Pinball0",
     "cat": "🎮 Juegos",
     "desc": "Juego de pinball",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/rdefeo/pinball0",
     "tipo": "juego",
     "en_base": true
@@ -838,7 +838,7 @@
     "name": "Pod",
     "cat": "🎮 Juegos",
     "desc": "Pod convierte tu Flipper en una tarjeta de presentación. Déjalo corriendo al caminar: emite quién eres por Sub-GHz y escucha a otros",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/thecoolguy2001/flipper-pod",
     "tipo": "juego",
     "en_base": true
@@ -848,7 +848,7 @@
     "name": "Pong",
     "cat": "🎮 Juegos",
     "desc": "Juego de Pong simple",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/nmrr/flipperzero-pong",
     "tipo": "juego",
     "en_base": true
@@ -858,7 +858,7 @@
     "name": "Portal Putt",
     "cat": "🎮 Juegos",
     "desc": "Minigolf en dos mundos: nueve hoyos que alternan fantasía y ciencia ficción, con portales, pozos de gravedad, ríos de lava, cintas, topes de cristal y una patrul",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/rseufert/portal_putt",
     "tipo": "juego",
     "en_base": true
@@ -868,7 +868,7 @@
     "name": "Quadrastic",
     "cat": "🎮 Juegos",
     "desc": "Quadrastic es un juego simple y adictivo inspirado en el juego de Arduboy del mismo nombre",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -877,7 +877,7 @@
     "name": "Questions",
     "cat": "🎮 Juegos",
     "desc": "Juego con preguntas para conocer mejor a un amigo, tu pareja o alguien nuevo en una fiesta.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/nikilark/flipper_questions",
     "tipo": "juego",
     "en_base": true
@@ -887,7 +887,7 @@
     "name": "Race Game",
     "cat": "🎮 Juegos",
     "desc": "Juego de carreras de 3 carriles con potenciadores, combos y modo nocturno",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mrc19056/flipper-race-game",
     "tipo": "juego",
     "en_base": true
@@ -897,7 +897,7 @@
     "name": "Reaction Time",
     "cat": "🎮 Juegos",
     "desc": "Juego de tiempo de reacción: espera la señal y pulsa OK lo más rápido que puedas.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/luvrltop/ReactionTime",
     "tipo": "juego",
     "en_base": true
@@ -907,7 +907,7 @@
     "name": "Reversi",
     "cat": "🎮 Juegos",
     "desc": "Juego Reversi con controles intuitivos. Mantén OK para abrir el menú y empezar otra partida.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/dimat/flipperzero-reversi",
     "tipo": "juego",
     "en_base": true
@@ -917,7 +917,7 @@
     "name": "Rock Paper Scissors",
     "cat": "🎮 Juegos",
     "desc": "Juega piedra, papel o tijera",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/xantopren/rock-paper-scissors",
     "tipo": "juego",
     "en_base": true
@@ -927,7 +927,7 @@
     "name": "Roots of Life",
     "cat": "🎮 Juegos",
     "desc": "Rompecabezas zen, hecho en la GlobalGameJam23 (tema: Raíces)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Xorboo/root-of-life",
     "tipo": "juego",
     "en_base": true
@@ -937,7 +937,7 @@
     "name": "Roulette",
     "cat": "🎮 Juegos",
     "desc": "Roulette es un juego de revólver de seis recámaras para el Flipper. Una bala, seis recámaras y un cilindro que avanza con cada disparo. Sobrev",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/thecoolguy2001/flipper-roulette",
     "tipo": "juego",
     "en_base": true
@@ -947,7 +947,7 @@
     "name": "Rubik's Cube Scrambler",
     "cat": "🎮 Juegos",
     "desc": "Genera movimientos aleatorios para mezclar un cubo de Rubik.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/RaZeSloth/flipperzero-rubiks-cube-scrambler",
     "tipo": "juego",
     "en_base": true
@@ -957,7 +957,7 @@
     "name": "Scorched Tanks",
     "cat": "🎮 Juegos",
     "desc": "Juego inspirado en Scorched Earth",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jasniec/flipper-scorched-tanks-game",
     "tipo": "juego",
     "en_base": true
@@ -967,7 +967,7 @@
     "name": "SecretToggle",
     "cat": "🎮 Juegos",
     "desc": "Un juego para el Flipper Zero.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/nostrumuva/secret_toggle",
     "tipo": "juego",
     "en_base": true
@@ -977,7 +977,7 @@
     "name": "Simon Says",
     "cat": "🎮 Juegos",
     "desc": "Juego de Simón dice",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/SimplyMinimal/FlipperZero-SimonSays",
     "tipo": "juego",
     "en_base": true
@@ -987,7 +987,7 @@
     "name": "Slot Machine",
     "cat": "🎮 Juegos",
     "desc": "Juego simulador de tragamonedas sencillo",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Daniel-dev-s/flipperzero-slots",
     "tipo": "juego",
     "en_base": true
@@ -997,7 +997,7 @@
     "name": "Slots",
     "cat": "🎮 Juegos",
     "desc": "Tragamonedas de alta fidelidad para tu Flipper. Cuando estés aburrido y con suerte, entra al simulador y busca el premio mayor.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/vh8t/flipperzero-slots",
     "tipo": "juego",
     "en_base": true
@@ -1007,7 +1007,7 @@
     "name": "Snake 2.0",
     "cat": "🎮 Juegos",
     "desc": "Snake avanzado (nueva versión del Snake original)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Willzvul/Snake_2.0",
     "tipo": "juego",
     "en_base": true
@@ -1017,7 +1017,7 @@
     "name": "Sokoban",
     "cat": "🎮 Juegos",
     "desc": "Sokoban, un rompecabezas clásico. Empuja todas las cajas hasta los objetivos.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Racso/fzero-apps",
     "tipo": "juego",
     "en_base": true
@@ -1027,7 +1027,7 @@
     "name": "Solitaire",
     "cat": "🎮 Juegos",
     "desc": "Solitario Klondike",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/doofy-dev/flipper_solitaire",
     "tipo": "juego",
     "en_base": true
@@ -1037,7 +1037,7 @@
     "name": "Space Impact II",
     "cat": "🎮 Juegos",
     "desc": "Clon de Space Impact II",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Erbonator3000/Flipper-Zero-Space-Impact-II",
     "tipo": "juego",
     "en_base": true
@@ -1047,7 +1047,7 @@
     "name": "Stack",
     "cat": "🎮 Juegos",
     "desc": "Juego clásico de habilidad y tiempo: apila bloques que caen para levantar la torre más alta.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/bergr22/Stack",
     "tipo": "juego",
     "en_base": true
@@ -1057,7 +1057,7 @@
     "name": "Stack Attack",
     "cat": "🎮 Juegos",
     "desc": "Empuja cajas, llena filas, no te aplasten. Nueva versión del legendario juego de móviles Siemens",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Negenii/flipper-stack-attack",
     "tipo": "juego",
     "en_base": true
@@ -1067,7 +1067,7 @@
     "name": "Stratagem Hero",
     "cat": "🎮 Juegos",
     "desc": "Juego Stratagem Hero, basado en el minijuego del mismo nombre de Helldivers 2.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/maximkulkin/flipper-zero-stratagem-hero",
     "tipo": "juego",
     "en_base": true
@@ -1077,7 +1077,7 @@
     "name": "Sudoku",
     "cat": "🎮 Juegos",
     "desc": "- ok - aumentar número",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/profelis/fz-sudoku",
     "tipo": "juego",
     "en_base": true
@@ -1087,7 +1087,7 @@
     "name": "Swimmy Fish",
     "cat": "🎮 Juegos",
     "desc": "Un juego sobre un pez",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Invizabel/fish",
     "tipo": "juego",
     "en_base": true
@@ -1097,7 +1097,7 @@
     "name": "T-Rex Runner",
     "cat": "🎮 Juegos",
     "desc": "Juega el port del juego del T-Rex del navegador Chrome en tu Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Rrycbarm/t-rex-runner",
     "tipo": "juego",
     "en_base": true
@@ -1107,7 +1107,7 @@
     "name": "Tanks",
     "cat": "🎮 Juegos",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -1116,7 +1116,7 @@
     "name": "Tetris",
     "cat": "🎮 Juegos",
     "desc": "Juego Tetris",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -1125,7 +1125,7 @@
     "name": "Tic Tac Toe",
     "cat": "🎮 Juegos",
     "desc": "Tres en raya para 2 jugadores en un mismo equipo",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -1134,7 +1134,7 @@
     "name": "Trivia Zero",
     "cat": "🎮 Juegos",
     "desc": "Trivia con tarjetas bilingües: preguntas al azar que se revelan con OK, en dos idiomas.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Endika/flipper-trivia-zero",
     "tipo": "juego",
     "en_base": true
@@ -1154,7 +1154,7 @@
     "name": "Ultimate Tic-Tac-Toe",
     "cat": "🎮 Juegos",
     "desc": "Tres en raya definitivo (Ultimate Tic-Tac-Toe)",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Racso/fzero-apps",
     "tipo": "juego",
     "en_base": true
@@ -1164,7 +1164,7 @@
     "name": "Umpire Indicator",
     "cat": "🎮 Juegos",
     "desc": "Indicadores de árbitro que llevan la cuenta de bolas, strikes y outs para béisbol y softbol",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/RocketGod-Git/Flipper-Zero-Umpire-Indicator",
     "tipo": "juego",
     "en_base": true
@@ -1174,7 +1174,7 @@
     "name": "Vexed",
     "cat": "🎮 Juegos",
     "desc": "Vexed es un rompecabezas donde debes limpiar el nivel de ladrillos en la menor cantidad de movimientos. Fácil de aprender, difícil de dominar",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/dlvoy/flipper-zero-vexed",
     "tipo": "juego",
     "en_base": true
@@ -1184,7 +1184,7 @@
     "name": "Video Poker",
     "cat": "🎮 Juegos",
     "desc": "Video poker, un juego de casino basado en el póker de cinco cartas",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -1193,7 +1193,7 @@
     "name": "Volor Savanna",
     "cat": "🎮 Juegos",
     "desc": "Juego de aventura de texto",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Invizabel/VolorSavanna",
     "tipo": "juego",
     "en_base": true
@@ -1203,7 +1203,7 @@
     "name": "Wave",
     "cat": "🎮 Juegos",
     "desc": "Juego generado por IA que imita la jugabilidad de una wave de Geometry Dash",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Sladkisnovraper/Wave-game-for-Flipper-Zero",
     "tipo": "juego",
     "en_base": true
@@ -1213,7 +1213,7 @@
     "name": "Yappy Invaders",
     "cat": "🎮 Juegos",
     "desc": "Versión ladradora de Space Invaders.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -1222,7 +1222,7 @@
     "name": "Yatzee",
     "cat": "🎮 Juegos",
     "desc": "Juego Yahtzee",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/emfleak/flipperzero-yatzee",
     "tipo": "juego",
     "en_base": true
@@ -1232,7 +1232,7 @@
     "name": "ZERO!",
     "cat": "🎮 Juegos",
     "desc": "¡ZERO! es un juego de cartas donde ganas al quedarte sin cartas antes que tus rivales! Implementa las reglas del clásico UNO, con adapt",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Racso/fzero-apps",
     "tipo": "juego",
     "en_base": true
@@ -1242,7 +1242,7 @@
     "name": "Zombiez",
     "cat": "🎮 Juegos",
     "desc": "Defiende tus muros de los zombis",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -1251,7 +1251,7 @@
     "name": "AI Composer",
     "cat": "🎵 Multimedia",
     "desc": "Una pequeña red neuronal que compone melodías nuevas en tu Flipper y las toca por el altavoz. Todo corre en el equipo: sin internet, sin computador",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/TheProductAgency/flipper-ai-composer",
     "tipo": "utilidad",
     "en_base": true
@@ -1261,7 +1261,7 @@
     "name": "ATM player",
     "cat": "🎵 Multimedia",
     "desc": "Reproductor ATM",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperATM",
     "tipo": "utilidad",
     "en_base": true
@@ -1271,7 +1271,7 @@
     "name": "Bible [BSB]",
     "cat": "🎵 Multimedia",
     "desc": "Lee la Biblia Berean Standard en el Flipper. El texto va dentro de la app, así que funciona sin conexión y sin descargas.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/dpshde/bible-bsb",
     "tipo": "utilidad",
     "en_base": true
@@ -1281,7 +1281,7 @@
     "name": "BPM Tapper",
     "cat": "🎵 Multimedia",
     "desc": "Toca el botón central para medir los BPM",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/panki27/bpm-tapper",
     "tipo": "utilidad",
     "en_base": true
@@ -1291,7 +1291,7 @@
     "name": "Ear Trainer",
     "cat": "🎵 Multimedia",
     "desc": "Aprende intervalos, acordes y escalas de oído",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/barismert98/flipper-ear-trainer",
     "tipo": "utilidad",
     "en_base": true
@@ -1301,7 +1301,7 @@
     "name": "Flipper Keyller",
     "cat": "🎵 Multimedia",
     "desc": "Flipper Keyller emula los sonidos icónicos del clásico llavero de los años 80.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/EstebanFuentealba/Flipper-Keyller",
     "tipo": "utilidad",
     "en_base": true
@@ -1321,7 +1321,7 @@
     "name": "Flizzer Tracker",
     "cat": "🎵 Multimedia",
     "desc": "Tracker de chiptune avanzado con 4 canales",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/LTVA1/flizzer_tracker",
     "tipo": "utilidad",
     "en_base": true
@@ -1331,7 +1331,7 @@
     "name": "Handpan Chords",
     "cat": "🎵 Multimedia",
     "desc": "Muestra qué parches tocar para cualquier acorde en tu handpan",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/NoodleNugget-com/handpan_chords",
     "tipo": "utilidad",
     "en_base": true
@@ -1341,7 +1341,7 @@
     "name": "Image Viewer",
     "cat": "🎵 Multimedia",
     "desc": "¡Visor de imágenes para el Flipper!",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/polioan/flipper-zero-image-viewer",
     "tipo": "utilidad",
     "en_base": true
@@ -1351,7 +1351,7 @@
     "name": "Metronome",
     "cat": "🎵 Multimedia",
     "desc": "App de metrónomo",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -1360,7 +1360,7 @@
     "name": "Morse Code",
     "cat": "🎵 Multimedia",
     "desc": "Analizador de código Morse simple",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -1369,7 +1369,7 @@
     "name": "Morse Master",
     "cat": "🎵 Multimedia",
     "desc": "App completa para aprender y practicar código Morse.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/w84death/morse-master",
     "tipo": "utilidad",
     "en_base": true
@@ -1379,7 +1379,7 @@
     "name": "MP3 Player",
     "cat": "🎵 Multimedia",
     "desc": "Reproduce cualquier MP3 de la SD por el altavoz interno, un amplificador MAX98357A o una placa PAM8403 con filtro.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/coolshrimp/flipperzero-mp3-player",
     "tipo": "utilidad",
     "en_base": true
@@ -1389,7 +1389,7 @@
     "name": "Music Player",
     "cat": "🎵 Multimedia",
     "desc": "App para reproducir música en formato RTTTL",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -1398,7 +1398,7 @@
     "name": "Paint",
     "cat": "🎵 Multimedia",
     "desc": "App de dibujo básica: OK para un punto, mantén OK para dibujar seguido, mantén Atrás para borrar",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -1407,7 +1407,7 @@
     "name": "Space Playground",
     "cat": "🎵 Multimedia",
     "desc": "Patio de juego de simulación espacial sencillo",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/alanfortlink/fzspground",
     "tipo": "utilidad",
     "en_base": true
@@ -1417,7 +1417,7 @@
     "name": "Step Seq",
     "cat": "🎵 Multimedia",
     "desc": "Secuenciador por pasos para el altavoz piezo del Flipper, con rejilla de melodía y fila de batería.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/rseufert/step_seq",
     "tipo": "utilidad",
     "en_base": true
@@ -1427,7 +1427,7 @@
     "name": "Taiko Player",
     "cat": "🎵 Multimedia",
     "desc": "Reproductor ligero de partituras TJA: suena la música por el altavoz, ves las notas desplazarse y puede enviar pulsos de tambor a",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/ZeroNinx/flipper-zero-taiko-player",
     "tipo": "utilidad",
     "en_base": true
@@ -1437,7 +1437,7 @@
     "name": "Text to SAM",
     "cat": "🎵 Multimedia",
     "desc": "Convierte texto a voz en tu Flipper con SAM (Software Automatic Mouth).",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Round-Pi/flipperzero-text2sam",
     "tipo": "utilidad",
     "en_base": true
@@ -1447,7 +1447,7 @@
     "name": "Tuning Fork",
     "cat": "🎵 Multimedia",
     "desc": "Diapasón para afinar instrumentos musicales y más",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/besya/flipperzero-tuning-fork",
     "tipo": "utilidad",
     "en_base": true
@@ -1457,7 +1457,7 @@
     "name": "USB-MIDI",
     "cat": "🎵 Multimedia",
     "desc": "Convierte el Flipper en un instrumento MIDI",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -1466,7 +1466,7 @@
     "name": "Video Player",
     "cat": "🎵 Multimedia",
     "desc": "App que reproduce video con sonido en el Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/LTVA1/flipper_video_player",
     "tipo": "utilidad",
     "en_base": true
@@ -1476,7 +1476,7 @@
     "name": "WAV Player",
     "cat": "🎵 Multimedia",
     "desc": "Reproductor de archivos WAV; se recomienda convertirlos a PCM estéreo 8-bit sin signo, aunque puede funcionar con otros",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -1485,7 +1485,7 @@
     "name": "Amiibo Toolkit",
     "cat": "💳 NFC",
     "desc": "Kit de herramientas Amiibo",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Firefox2100/flipper-amiibo-toolkit",
     "tipo": "seguridad",
     "en_base": true
@@ -1495,7 +1495,7 @@
     "name": "BioVault",
     "cat": "💳 NFC",
     "desc": "BioVault guarda un baúl de contraseñas cifrado en un implante NFC, que se desbloquea",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/flamebarke/biovault-flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -1505,7 +1505,7 @@
     "name": "CFS RFID",
     "cat": "💳 NFC",
     "desc": "Lector, grabador y emulador de carretes RFID Creality K2/K1/CFS",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mitchsurp/K2-RFID-Flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -1515,7 +1515,7 @@
     "name": "CFS Tag Writer",
     "cat": "💳 NFC",
     "desc": "Lee, escribe, clona y borra etiquetas NFC de carretes de filamento CFS en el Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/pwschattenberg/cfs-tag-writer",
     "tipo": "seguridad",
     "en_base": true
@@ -1525,7 +1525,7 @@
     "name": "CFS Tag Writer+",
     "cat": "💳 NFC",
     "desc": "Lee, escribe, clona y borra etiquetas NFC de carretes de filamento CFS en el Flipper, con",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/BaniMun/cfs-tag-writer",
     "tipo": "seguridad",
     "en_base": true
@@ -1535,7 +1535,7 @@
     "name": "ChaosID",
     "cat": "💳 NFC",
     "desc": "Análisis forense de tarjetas + clasificación de riesgo + ataque de diccionario MIFARE Classic",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/cybersantana83/ChaosID",
     "tipo": "seguridad",
     "en_base": true
@@ -1545,7 +1545,7 @@
     "name": "Cyborg Detector",
     "cat": "💳 NFC",
     "desc": "Genera un campo NFC continuo para encender los LED de un implante. Probado en un Dangerous Things xSIID.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/RocketGod-Git/Flipper-Zero-Cyborg-Detector",
     "tipo": "seguridad",
     "en_base": true
@@ -1555,7 +1555,7 @@
     "name": "DFC",
     "cat": "💳 NFC",
     "desc": "Lee y emula credenciales NFC compatibles con MIFARE DESFire en el Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/cindersocket/dfc-flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -1565,7 +1565,7 @@
     "name": "eMRTD Reader",
     "cat": "💳 NFC",
     "desc": "Lee el chip sin contacto de un documento de identidad electrónico: un pasaporte, un",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/filipsedivy/emrtd-flipperzero",
     "tipo": "seguridad",
     "en_base": true
@@ -1585,7 +1585,7 @@
     "name": "HID iClass (PicoPass)",
     "cat": "💳 NFC",
     "desc": "App para comunicarse con etiquetas PicoPass (iClass)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1594,7 +1594,7 @@
     "name": "Metroflip",
     "cat": "💳 NFC",
     "desc": "Una implementación de Metrodroid en el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1603,7 +1603,7 @@
     "name": "MFKey",
     "cat": "💳 NFC",
     "desc": "Herramienta para recuperar llaves de MIFARE Classic",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1612,7 +1612,7 @@
     "name": "MFP Reader",
     "cat": "💳 NFC",
     "desc": "App independiente para leer, volcar y emular tarjetas MIFARE Plus SL3 en el Flipper. Implementa el protocolo MFP SL3 completo sobre ISO 14443",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Defensor7/flipperzero-mfp-reader",
     "tipo": "seguridad",
     "en_base": true
@@ -1622,7 +1622,7 @@
     "name": "Mi Band NFC",
     "cat": "💳 NFC",
     "desc": "Lee, escribe y emula datos NFC de pulseras Xiaomi Mi Band con el Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/LucaTomei/flipper-miband-nfc-writer",
     "tipo": "seguridad",
     "en_base": true
@@ -1632,7 +1632,7 @@
     "name": "MIFARE Classic Editor",
     "cat": "💳 NFC",
     "desc": "App para ver y editar archivos .nfc de MIFARE Classic",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1641,7 +1641,7 @@
     "name": "Mifare Fuzzer",
     "cat": "💳 NFC",
     "desc": "Emula tarjetas Mifare Classic con varios UID para ver cómo reacciona el lector",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/spheeere98/mifare_fuzzer",
     "tipo": "seguridad",
     "en_base": true
@@ -1651,7 +1651,7 @@
     "name": "MTools",
     "cat": "💳 NFC",
     "desc": "Herramientas para tarjetas mágicas MIFARE Classic e ISO15693",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mtoolstec/flipper-mtools",
     "tipo": "seguridad",
     "en_base": true
@@ -1661,7 +1661,7 @@
     "name": "Networking NFC + QR",
     "cat": "💳 NFC",
     "desc": "Emula NFC y muestra códigos QR a la vez",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/DonJulve/Networking_NFC_QR_Flipper_Zero",
     "tipo": "seguridad",
     "en_base": true
@@ -1671,7 +1671,7 @@
     "name": "NFC APDU Runner",
     "cat": "💳 NFC",
     "desc": "Ejecuta comandos APDU desde archivos de script",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/SpenserCai/nfc_apdu_runner",
     "tipo": "seguridad",
     "en_base": true
@@ -1681,7 +1681,7 @@
     "name": "NFC Magic",
     "cat": "💳 NFC",
     "desc": "App para escribir en etiquetas NFC con sector 0 modificable",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1690,7 +1690,7 @@
     "name": "NFC Maker",
     "cat": "💳 NFC",
     "desc": "Crea archivos NFC para MAC Bluetooth, contactos, enlaces, correos, teléfonos, texto y WiFi",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1699,7 +1699,7 @@
     "name": "NFC PC Login",
     "cat": "💳 NFC",
     "desc": "Inicio de sesión en el escritorio por NFC usando HID USB o HID BLE",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1708,7 +1708,7 @@
     "name": "NFC Playlist",
     "cat": "💳 NFC",
     "desc": "Herramienta para recorrer una lista de tarjetas NFC",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1717,7 +1717,7 @@
     "name": "NFC Stock Manager",
     "cat": "💳 NFC",
     "desc": "Inventario por NFC: escanea una etiqueta para abrir o crear un artículo, edita stock, ubicación y mínimo, con base multi-almacén y exportación a CSV.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Endika/flipper-nfc-stock",
     "tipo": "seguridad",
     "en_base": true
@@ -1727,7 +1727,7 @@
     "name": "NFC Tools",
     "cat": "💳 NFC",
     "desc": "NFC Tools lee y escribe tus etiquetas NFC",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/wakdev/nfctools-fz",
     "tipo": "seguridad",
     "en_base": true
@@ -1737,7 +1737,7 @@
     "name": "NFC URL",
     "cat": "💳 NFC",
     "desc": "App que genera y emula etiquetas NFC que apuntan a URLs.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/y-dejong/nfcurl",
     "tipo": "seguridad",
     "en_base": true
@@ -1747,7 +1747,7 @@
     "name": "NFC-Eink",
     "cat": "💳 NFC",
     "desc": "App para emular y escribir etiquetas NFC de tinta electrónica (Eink)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1756,7 +1756,7 @@
     "name": "OpenPrintTag",
     "cat": "💳 NFC",
     "desc": "OpenPrintTag para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Houzvicka/FlipperPrintTag",
     "tipo": "seguridad",
     "en_base": true
@@ -1766,7 +1766,7 @@
     "name": "Passport Reader",
     "cat": "💳 NFC",
     "desc": "Lector eMRTD",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/bettse/passy",
     "tipo": "seguridad",
     "en_base": true
@@ -1776,7 +1776,7 @@
     "name": "SaFlip",
     "cat": "💳 NFC",
     "desc": "SaFlip, herramienta de hostelería para el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/aaronjamt/saflip",
     "tipo": "seguridad",
     "en_base": true
@@ -1786,7 +1786,7 @@
     "name": "Seader",
     "cat": "💳 NFC",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1795,7 +1795,7 @@
     "name": "Seos Compatible",
     "cat": "💳 NFC",
     "desc": "Lector/emulador compatible con Seos",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1804,7 +1804,7 @@
     "name": "Specter",
     "cat": "💳 NFC",
     "desc": "Detecta de forma pasiva lectores y skimmers NFC activos de 13,56 MHz con el chip NFC interno. Sin hardware extra, nunca transmite.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/at0m-b0mb/Specter-FlipperZero",
     "tipo": "seguridad",
     "en_base": true
@@ -1814,7 +1814,7 @@
     "name": "TonUINO Writer",
     "cat": "💳 NFC",
     "desc": "Grabador de tarjetas NFC para cajas de audio TonUINO",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Bastelsaal/tonuino-flipper-zero",
     "tipo": "seguridad",
     "en_base": true
@@ -1824,7 +1824,7 @@
     "name": "UDECard",
     "cat": "💳 NFC",
     "desc": "Analiza carnets de estudiante de la Universidad de Duisburg-Essen (Intercard).",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/hahnworks/UDECard",
     "tipo": "seguridad",
     "en_base": true
@@ -1834,7 +1834,7 @@
     "name": "VB Migration Assistant",
     "cat": "💳 NFC",
     "desc": "Asistente de migración de VB Lab para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/GMMan/flipperzero-vb-migrate",
     "tipo": "seguridad",
     "en_base": true
@@ -1844,7 +1844,7 @@
     "name": "VK Thermo",
     "cat": "💳 NFC",
     "desc": "Lee la temperatura de tu VivoKey Thermo por NFC. Soporta varios Thermo, historial y gráficas.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/VivoKey/vkthermo-flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -1854,7 +1854,7 @@
     "name": "Weebo",
     "cat": "💳 NFC",
     "desc": "Analiza, escribe, emula, remezcla y duplica NTAG215",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/bettse/weebo",
     "tipo": "seguridad",
     "en_base": true
@@ -1864,7 +1864,7 @@
     "name": "Xiaomi Filter Reset",
     "cat": "💳 NFC",
     "desc": "Reinicia o consulta el contador de vida del filtro en los purificadores Xiaomi por NFC.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/khmm12/flipper-xiaomi-filter-reset",
     "tipo": "seguridad",
     "en_base": true
@@ -1874,7 +1874,7 @@
     "name": "EM4100 Key Generator",
     "cat": "💳 RFID",
     "desc": "Genera listas de llaves EM4100 desde un archivo RFID para la app RFID fuzzer",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Milk-Cool/fz-em4100-generator",
     "tipo": "seguridad",
     "en_base": true
@@ -1884,7 +1884,7 @@
     "name": "FDX-B Maker",
     "cat": "💳 RFID",
     "desc": "¡Crea datos de microchip animal FDX-B totalmente compatibles con ISO en tu Flipper! Se guardan como archivos RFID en la SD, que luego puedes",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/snowsign/fdxb-maker",
     "tipo": "seguridad",
     "en_base": true
@@ -1894,7 +1894,7 @@
     "name": "H10301 Writer",
     "cat": "💳 RFID",
     "desc": "Grabador H10301 para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Zacvr/h10301_writer",
     "tipo": "seguridad",
     "en_base": true
@@ -1904,7 +1904,7 @@
     "name": "RFID Fuzzer",
     "cat": "💳 RFID",
     "desc": "Fuzzer para lectores de RFID (LF)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/DarkFlippers/Multi_Fuzzer",
     "tipo": "seguridad",
     "en_base": true
@@ -1914,7 +1914,7 @@
     "name": "RFID Maker",
     "cat": "💳 RFID",
     "desc": "Creado por: KindaCharming",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jeremydbean/FlipperRFIDMaker",
     "tipo": "seguridad",
     "en_base": true
@@ -1924,7 +1924,7 @@
     "name": "Simultaneous UHF RFID Reader",
     "cat": "💳 RFID",
     "desc": "Lector RFID UHF simultáneo compatible con M6E Nano, M7E Hecto y YRM1000. ¡Lee hasta 150 etiquetas UHF por segundo con lectores ThingMagic!",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/haffnerriley/Simultaneous-UHF-RFID-FlipperZero",
     "tipo": "seguridad",
     "en_base": true
@@ -1934,7 +1934,7 @@
     "name": "T5577 Multiwriter",
     "cat": "💳 RFID",
     "desc": "App para escribir varias llaves en un t5577",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Leptopt1los/t5577_multiwriter",
     "tipo": "seguridad",
     "en_base": true
@@ -1944,7 +1944,7 @@
     "name": "T5577 Raw Writer",
     "cat": "💳 RFID",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1953,7 +1953,7 @@
     "name": "YRM100 UHF RFID",
     "cat": "💳 RFID",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -1962,7 +1962,7 @@
     "name": "Chief Cooker",
     "cat": "📡 Sub-GHz",
     "desc": "Una app sencilla",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/denr01/FZ-ChiefCooker",
     "tipo": "seguridad",
     "en_base": true
@@ -1972,7 +1972,7 @@
     "name": "Enhanced Sub-Ghz Chat",
     "cat": "📡 Sub-GHz",
     "desc": "Envía mensajes de texto por radio Sub-GHz a otros Flippers",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/twisted-pear/esubghz_chat",
     "tipo": "seguridad",
     "en_base": true
@@ -1982,7 +1982,7 @@
     "name": "Flipper ham APRS TX",
     "cat": "📡 Sub-GHz",
     "desc": "Transmisor APRS de radioaficionado (ham) para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/yo3gnd/flipper-zero-aprs-tx",
     "tipo": "seguridad",
     "en_base": true
@@ -1992,7 +1992,7 @@
     "name": "Flipper Share",
     "cat": "📡 Sub-GHz",
     "desc": "Transferencia directa de archivos entre Flippers por Sub-GHz",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2001,7 +2001,7 @@
     "name": "HC-11 Modem",
     "cat": "📡 Sub-GHz",
     "desc": "Módem inalámbrico HC-11",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Giraut/flipper_zero_hc11_wireless_modem",
     "tipo": "seguridad",
     "en_base": true
@@ -2011,7 +2011,7 @@
     "name": "Morse Beacon",
     "cat": "📡 Sub-GHz",
     "desc": "Identificador de estación Morse y baliza de texto por Sub-GHz",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jdmills-edu/flipper-morse-beacon",
     "tipo": "seguridad",
     "en_base": true
@@ -2021,7 +2021,7 @@
     "name": "Music to Sub-GHz Radio",
     "cat": "📡 Sub-GHz",
     "desc": "Convierte archivos de música del Flipper (.FMF y .TXT) en archivos Sub-GHz (.SUB).",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2030,7 +2030,7 @@
     "name": "POCSAG Pager",
     "cat": "📡 Sub-GHz",
     "desc": "Captura mensajes POCSAG 1200 en las frecuencias que soporta el CC1101.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2039,7 +2039,7 @@
     "name": "ProtoView",
     "cat": "📡 Sub-GHz",
     "desc": "Herramienta para detectar, visualizar, editar y responder señales digitales",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2048,7 +2048,7 @@
     "name": "Radio Scanner",
     "cat": "📡 Sub-GHz",
     "desc": "Escáner para el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/RocketGod-Git/Flipper-Zero-Radio-Scanner",
     "tipo": "seguridad",
     "en_base": true
@@ -2058,7 +2058,7 @@
     "name": "Restaurant Pager",
     "cat": "📡 Sub-GHz",
     "desc": "Dispara buscapersonas de restaurante por fuerza bruta, útil para probar si los equipos siguen funcionando.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/leedave/flipper-zero-meal-pager",
     "tipo": "seguridad",
     "en_base": true
@@ -2068,7 +2068,7 @@
     "name": "RF Survey",
     "cat": "📡 Sub-GHz",
     "desc": "Barre un rango de frecuencias, registra el RSSI a CSV, localiza una fuente y la captura.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/tbelbek/flipper-rf-survey",
     "tipo": "seguridad",
     "en_base": true
@@ -2078,7 +2078,7 @@
     "name": "Rolling Flaws",
     "cat": "📡 Sub-GHz",
     "desc": "Receptor de código rodante (v1.5), para aprender sobre fallos del código rodante. Mira el video en",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2087,7 +2087,7 @@
     "name": "RS41 Tracker",
     "cat": "📡 Sub-GHz",
     "desc": "Receptor y decodificador de radiosonda RS41",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/yeckel/RS41flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -2097,7 +2097,7 @@
     "name": "Spectrum Analyzer",
     "cat": "📡 Sub-GHz",
     "desc": "Muestra un espectrograma para representar visualmente las señales de radio a tu alrededor.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2106,7 +2106,7 @@
     "name": "Sub Analyzer",
     "cat": "📡 Sub-GHz",
     "desc": "Analiza archivos .sub de Sub-GHz para extraer todas las propiedades de la señal",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2115,7 +2115,7 @@
     "name": "Sub Duplicate Finder",
     "cat": "📡 Sub-GHz",
     "desc": "Identifica, gestiona y limpia de forma segura archivos Sub-GHz (.sub) duplicados.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Endika/flipper-sub-dup",
     "tipo": "seguridad",
     "en_base": true
@@ -2125,7 +2125,7 @@
     "name": "Sub-GHz Bruteforcer",
     "cat": "📡 Sub-GHz",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2134,7 +2134,7 @@
     "name": "Sub-GHz Playlist",
     "cat": "📡 Sub-GHz",
     "desc": "Trabaja con una lista de archivos Sub-GHz desde un .txt con las rutas de los archivos.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2143,7 +2143,7 @@
     "name": "Sub-GHz Playlist Creator",
     "cat": "📡 Sub-GHz",
     "desc": "App para crear o editar listas de reproducción Sub-GHz",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/coolerUA/Sub-Ghz-Playlist-Creator",
     "tipo": "seguridad",
     "en_base": true
@@ -2153,7 +2153,7 @@
     "name": "Sub-GHz RAW Edit",
     "cat": "📡 Sub-GHz",
     "desc": "Editor de onda pequeño que recorta capturas RAW .sub a solo la parte que te importa.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Lechnio/SubGHz-RAW-Edit",
     "tipo": "seguridad",
     "en_base": true
@@ -2163,7 +2163,7 @@
     "name": "Sub-GHz Remote",
     "cat": "📡 Sub-GHz",
     "desc": "Mando Sub-GHz, usa hasta 5 archivos .sub",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/DarkFlippers/SubGHz_Remote",
     "tipo": "seguridad",
     "en_base": true
@@ -2183,7 +2183,7 @@
     "name": "Sub-GHz Scheduler",
     "cat": "📡 Sub-GHz",
     "desc": "Envía una señal Sub-GHz repetidamente a un intervalo dado.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/shalebridge/flipper-subghz-scheduler",
     "tipo": "seguridad",
     "en_base": true
@@ -2193,7 +2193,7 @@
     "name": "Subhound",
     "cat": "📡 Sub-GHz",
     "desc": "Clasificador automático de capturas BinRAW '.sub'. Identifica 17 tipos de señal de banda ISM: mandos de garaje, TPMS, estaciones de clima, medidores, alar",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/maxwalks/subhound",
     "tipo": "seguridad",
     "en_base": true
@@ -2203,7 +2203,7 @@
     "name": "TPMS Bridge",
     "cat": "📡 Sub-GHz",
     "desc": "Lee los sensores de presión de las llantas del carro y muestra lo que reportan",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/VishovVladimir/flipper-zero-tpms",
     "tipo": "seguridad",
     "en_base": true
@@ -2213,7 +2213,7 @@
     "name": "TPMS Reader",
     "cat": "📡 Sub-GHz",
     "desc": "Usa Sub-GHz y RFID para leer o activar sensores TPMS",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/wosk/flipperzero-tpms",
     "tipo": "seguridad",
     "en_base": true
@@ -2223,7 +2223,7 @@
     "name": "Walkie Talkie",
     "cat": "📡 Sub-GHz",
     "desc": "Escáner de actividad y RSSI de canales FRS (solo recepción)",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/coolshrimp/flipperzero-walkie-talkie",
     "tipo": "seguridad",
     "en_base": true
@@ -2233,7 +2233,7 @@
     "name": "Weather Station",
     "cat": "📡 Sub-GHz",
     "desc": "Recibe datos de clima de una amplia gama de sensores remotos Sub-1GHz",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2242,7 +2242,7 @@
     "name": "AC Fujitsu General Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Mando a distancia para el aire Fujitsu General ASHG12KPCE",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/j-stud-res/flipper-ac-fujitsu-general-remote",
     "tipo": "seguridad",
     "en_base": true
@@ -2252,7 +2252,7 @@
     "name": "Cross Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Un clic, envía varios comandos",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/leedave/flipper-zero-cross-remote",
     "tipo": "seguridad",
     "en_base": true
@@ -2262,7 +2262,7 @@
     "name": "Daikin64 AC Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Control de aire acondicionado compatible con Daikin64 APGS02",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mrcalifornium/flipperzero-daikin64-ac-remote",
     "tipo": "seguridad",
     "en_base": true
@@ -2272,7 +2272,7 @@
     "name": "Flame RNG",
     "cat": "📺 Infrarrojo",
     "desc": "Generador de números aleatorios pensado para llamas y otras fuentes IR.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/OrionW06/Flame-RNG",
     "tipo": "seguridad",
     "en_base": true
@@ -2282,7 +2282,7 @@
     "name": "FlipIRFreq",
     "cat": "📺 Infrarrojo",
     "desc": "Envía IR en modos de portadora o pulso de baja frecuencia, con frecuencia, ciclo de trabajo y salida ajustables.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jsammarco/FlipIRFreq",
     "tipo": "seguridad",
     "en_base": true
@@ -2292,7 +2292,7 @@
     "name": "Hitachi AC Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Mando del aire acondicionado Hitachi",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2301,7 +2301,7 @@
     "name": "HTW AC Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aire acondicionado HTW",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sokogen/flipperzero-htw-ac-remote",
     "tipo": "seguridad",
     "en_base": true
@@ -2311,7 +2311,7 @@
     "name": "InfraFi",
     "cat": "📺 Infrarrojo",
     "desc": "Transmite credenciales WiFi por IR a un servidor Linux",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/amd989/InfraFi",
     "tipo": "seguridad",
     "en_base": true
@@ -2321,7 +2321,7 @@
     "name": "IR Builder",
     "cat": "📺 Infrarrojo",
     "desc": "Guarda mandos de TV a partir de las posiciones del Mando Universal.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sanoobis/IR-Builder",
     "tipo": "seguridad",
     "en_base": true
@@ -2331,7 +2331,7 @@
     "name": "IR Intervalometer",
     "cat": "📺 Infrarrojo",
     "desc": "Intervalómetro para cámaras Pentax, Canon, Nikon y Sony. Dispara por IR.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Nitepone/flipper-intervalometer",
     "tipo": "seguridad",
     "en_base": true
@@ -2341,7 +2341,7 @@
     "name": "IR Pad",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR vertical personalizable, con editor en el equipo.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/tbelbek/flipper-ir-pad",
     "tipo": "seguridad",
     "en_base": true
@@ -2351,7 +2351,7 @@
     "name": "IR Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Asigna cualquier botón de un control IR a cada botón del pad del Flipper; otra forma de usarlo como control IR.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Hong5489/ir_remote",
     "tipo": "seguridad",
     "en_base": true
@@ -2361,7 +2361,7 @@
     "name": "IR Scope",
     "cat": "📺 Infrarrojo",
     "desc": "Permite ver las señales IR entrantes.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2370,7 +2370,7 @@
     "name": "Lasko 2519 Timer",
     "cat": "📺 Infrarrojo",
     "desc": "Automatiza ciertos ventiladores de torre Lasko (p. ej. 2519) encendiéndolos y apagándolos en intervalos. Permite duraciones ON/OFF propias (por defecto 20m",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/LN4CY/lasko-2519-timer",
     "tipo": "seguridad",
     "en_base": true
@@ -2380,7 +2380,7 @@
     "name": "LIDAR Emulator",
     "cat": "📺 Infrarrojo",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/regaly/flipperzero-lidar_emulator",
     "tipo": "seguridad",
     "en_base": true
@@ -2390,7 +2390,7 @@
     "name": "Midea AC Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Mando del aire acondicionado eléctrico Midea",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2399,7 +2399,7 @@
     "name": "Miele Scout RX2",
     "cat": "📺 Infrarrojo",
     "desc": "Miele Scout RX2 - mando para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kallevaravas/flipper-miele-scout",
     "tipo": "seguridad",
     "en_base": true
@@ -2409,7 +2409,7 @@
     "name": "Mitsubishi AC Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Mando del aire acondicionado Mitsubishi Electric",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2418,7 +2418,7 @@
     "name": "Mitsubishi AC Remote(New)",
     "cat": "📺 Infrarrojo",
     "desc": "Mando de aire Mitsubishi para modelos nuevos",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Str4ch/flipperzero-mitsubishi-ac-remote-new-protocol",
     "tipo": "seguridad",
     "en_base": true
@@ -2428,7 +2428,7 @@
     "name": "Onkyo Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Control infrarrojo dedicado para el Onkyo GX-30ARC. En vez de pasar páginas por un",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/gergely-xyz/OnkyoRemote",
     "tipo": "seguridad",
     "en_base": true
@@ -2438,7 +2438,7 @@
     "name": "Pause Timer",
     "cat": "📺 Infrarrojo",
     "desc": "Reanuda tu programa cuando termina la tanda de anuncios",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Matt-London/pause_timer",
     "tipo": "seguridad",
     "en_base": true
@@ -2448,7 +2448,7 @@
     "name": "Polk MagnifiMini Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para la barra de sonido Polk MagnifiMini",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/varunyellina/flipper-ir-remote-polkmagnifi",
     "tipo": "seguridad",
     "en_base": true
@@ -2458,7 +2458,7 @@
     "name": "Roku App",
     "cat": "📺 Infrarrojo",
     "desc": "Controla tu TV Roku desde una sola interfaz",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sifi11/Flipper-Roku-App",
     "tipo": "seguridad",
     "en_base": true
@@ -2468,7 +2468,7 @@
     "name": "Samsung AC Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Mando del aire acondicionado eléctrico Samsung",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/dappermint/samsung-ac-remote-flipper-app",
     "tipo": "seguridad",
     "en_base": true
@@ -2478,7 +2478,7 @@
     "name": "TamaConnect",
     "cat": "📺 Infrarrojo",
     "desc": "Compañero infrarrojo para mascotas virtuales",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/s2013p/TamaConnect",
     "tipo": "seguridad",
     "en_base": true
@@ -2498,7 +2498,7 @@
     "name": "Timed Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Envía comandos IR tras un tiempo definido.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/anders-dc/timed-remote",
     "tipo": "seguridad",
     "en_base": true
@@ -2508,7 +2508,7 @@
     "name": "TV Remote",
     "cat": "📺 Infrarrojo",
     "desc": "Convierte tu Flipper en un control de TV completo. Graba botones de cualquier control IR y repítelos desde el Flipper, sin el control original.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jmanion0139/flipper_tv_remote",
     "tipo": "seguridad",
     "en_base": true
@@ -2518,7 +2518,7 @@
     "name": "Xbox Controller",
     "cat": "📺 Infrarrojo",
     "desc": "Control infrarrojo para Xbox One",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/gebeto/flipper-xbox-controller",
     "tipo": "seguridad",
     "en_base": true
@@ -2528,7 +2528,7 @@
     "name": "XRemote",
     "cat": "📺 Infrarrojo",
     "desc": "App avanzada de control infrarrojo",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kala13x/flipper-xremote",
     "tipo": "seguridad",
     "en_base": true
@@ -2538,7 +2538,7 @@
     "name": "24cxxprog",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Programador de EEPROM 24Cxx por I2C",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kamylwnb/24cxxprog",
     "tipo": "seguridad",
     "en_base": true
@@ -2548,7 +2548,7 @@
     "name": "401/DigiLab",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App compañera del Lab401 DigiLab",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/lab-401/fzDigiLab",
     "tipo": "seguridad",
     "en_base": true
@@ -2558,7 +2558,7 @@
     "name": "[A33] Flipper Blackhat",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Control del dispositivo blackhat del Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2567,7 +2567,7 @@
     "name": "[AS7331] UV Meter",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Mide radiación UV con el sensor AS7331",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/michaelbaisch/uv_meter",
     "tipo": "seguridad",
     "en_base": true
@@ -2586,7 +2586,7 @@
     "name": "[BH1750] Lightmeter",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App de fotómetro para fotografía",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/oleksiikutuzov/flipperzero-lightmeter",
     "tipo": "seguridad",
     "en_base": true
@@ -2605,7 +2605,7 @@
     "name": "[DIAG] GPIO Badge",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2614,7 +2614,7 @@
     "name": "[ESP32] Evil Portal",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Crea un punto de acceso Wi-Fi con portal cautivo malicioso (demostración de phishing)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2623,7 +2623,7 @@
     "name": "[ESP32] Gemini IA",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App compañera para usar la IA Gemini con el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/d4rks1d33/Gemini-Flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -2633,7 +2633,7 @@
     "name": "[ESP32] Ghost ESP",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2642,7 +2642,7 @@
     "name": "[ESP32] Hotspot Arcade",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Juegos de fiesta multijugador sin conexión en una placa ESP32 WiFi; tus amigos entran a tu WiFi y juegan desde el navegador del celular.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/tarikbc/hotspot-arcade",
     "tipo": "seguridad",
     "en_base": true
@@ -2652,7 +2652,7 @@
     "name": "[ESP32] WiFi Census",
     "cat": "🔌 GPIO / Hardware",
     "desc": "WiFi Census escucha las peticiones de sondeo que emiten celulares y portátiles al buscar redes conocidas. No transmite ni se conecta a nada:",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Endika/flipper-wifi-census",
     "tipo": "seguridad",
     "en_base": true
@@ -2671,7 +2671,7 @@
     "name": "[ESP32CAM] Camera Suite",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Suite de cámara para el módulo ESP32-CAM del Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/CodyTolene/Flipper-Zero-Cam",
     "tipo": "seguridad",
     "en_base": true
@@ -2681,7 +2681,7 @@
     "name": "[ESP32GPS] Wardriver",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Detecta puntos de acceso WiFi con coordenadas GPS",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2718,7 +2718,7 @@
     "name": "[ESP] ESP Flasher",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2727,7 +2727,7 @@
     "name": "[ESP] WiFi Scanner",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Interfaz del módulo escáner WiFi, basado en ESP8266",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2736,7 +2736,7 @@
     "name": "[FTDI232H] FlipTDI",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Emulador FTDI232H para el Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2745,7 +2745,7 @@
     "name": "[GB/GBC] Cartridge",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/EstebanFuentealba/MALVEKE-Flipper-Zero",
     "tipo": "seguridad",
     "en_base": true
@@ -2755,7 +2755,7 @@
     "name": "[GB] Emulator",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Emulador de GAME BOY (prueba de concepto).",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/EstebanFuentealba/MALVEKE-Flipper-Zero",
     "tipo": "seguridad",
     "en_base": true
@@ -2765,7 +2765,7 @@
     "name": "[GB] Link-Camera",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Extrae la foto de tu GAME BOY Camera por WiFi para compartirla fácil con tu celular, tablet o PC. Fácil de usar: conéctalo a tu GAME BOY e imprime",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/EstebanFuentealba/MALVEKE-Flipper-Zero",
     "tipo": "seguridad",
     "en_base": true
@@ -2775,7 +2775,7 @@
     "name": "[GB] Live Camera",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Inserta un cartucho de GAME BOY Camera y úsalo como cámara para tomar fotos desde el Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/EstebanFuentealba/MALVEKE-Flipper-Zero",
     "tipo": "seguridad",
     "en_base": true
@@ -2785,7 +2785,7 @@
     "name": "[GB] Photo",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Guarda en BMP las fotos de la RAM de la Game Boy Camera desde el Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/EstebanFuentealba/MALVEKE-Flipper-Zero",
     "tipo": "seguridad",
     "en_base": true
@@ -2795,7 +2795,7 @@
     "name": "[GB] PIN Test",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Transmisión en vivo y captura de fotos con ESP32 GAME BOY CAMERA: izquierda/derecha para la exposición y centro para guardar una captura.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/EstebanFuentealba/MALVEKE-Flipper-Zero",
     "tipo": "seguridad",
     "en_base": true
@@ -2815,7 +2815,7 @@
     "name": "[GBA] Cartridge",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/EstebanFuentealba/MALVEKE-Flipper-Zero",
     "tipo": "seguridad",
     "en_base": true
@@ -2825,7 +2825,7 @@
     "name": "[GPIO] Controller",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2834,7 +2834,7 @@
     "name": "[GPIO] Explorer",
     "cat": "🔌 GPIO / Hardware",
     "desc": "La app más completa para empezar a explorar las funciones del GPIO",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2843,7 +2843,7 @@
     "name": "[GPIO] Longwave Clock",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Decodifica o demuestra señales horarias de onda larga",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2871,7 +2871,7 @@
     "name": "[GPIO] Reader (biotinker)",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2880,7 +2880,7 @@
     "name": "[GPIO] Sentry Safe",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App que aprovecha una vulnerabilidad para abrir cajas fuertes electrónicas Sentry Safe y Master Lock sin PIN.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2889,7 +2889,7 @@
     "name": "[GPIO] Signal Generator",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Controla los pines GPIO para generar señales digitales",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2918,7 +2918,7 @@
     "name": "[GPIO] Wire Tester",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Pita si un cable tiene continuidad",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2936,7 +2936,7 @@
     "name": "[I2C] i2c Tools",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Conjunto de herramientas I2C",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2945,7 +2945,7 @@
     "name": "[INA2xx] INA Meter",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App para leer sensores TI INAxxx.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/cepetr/flipper-tina",
     "tipo": "seguridad",
     "en_base": true
@@ -2964,7 +2964,7 @@
     "name": "[J305] Geiger Counter",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Funciona con un tubo Geiger J305 en placa externa",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/nmrr/flipperzero-geigercounter",
     "tipo": "seguridad",
     "en_base": true
@@ -2974,7 +2974,7 @@
     "name": "[KT0803] FM Transmitter",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -2983,7 +2983,7 @@
     "name": "[LED] Flashlight",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Activa 3.3V en el pin 7/C3 al pulsar OK y lo deja encendido al salir",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/xMasterX/flipper-flashlight",
     "tipo": "seguridad",
     "en_base": true
@@ -2993,7 +2993,7 @@
     "name": "[MAG] MagSpoof",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Permite transmitir datos de banda magnética de forma inalámbrica",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/zacharyweiss/magspoof_flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -3058,7 +3058,7 @@
     "name": "[MH-Z19] CO2 Logger",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Registrador de CO2 con exportación a CSV",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/harryob2/co2_logger",
     "tipo": "seguridad",
     "en_base": true
@@ -3068,7 +3068,7 @@
     "name": "[MH-Z19] CO2 sensor",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Mide dióxido de carbono (CO2) con el MH-Z19",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/meshchaninov/flipper-zero-mh-z19",
     "tipo": "seguridad",
     "en_base": true
@@ -3078,7 +3078,7 @@
     "name": "[Mx2125] Step Counter",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Cuentapasos (podómetro) con el módulo Memsic2125.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/grugnoymeme/flipperzero-StepCounter-fap",
     "tipo": "seguridad",
     "en_base": true
@@ -3088,7 +3088,7 @@
     "name": "[NMEA] GPS",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Funciona con módulos GPS por UART, usando el protocolo NMEA.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3097,7 +3097,7 @@
     "name": "[NMEA] Nearby Files",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Explorador de archivos con GPS que los ordena por distancia desde tu ubicación.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3152,7 +3152,7 @@
     "name": "[RC2014] ColecoVision",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3161,7 +3161,7 @@
     "name": "[RCWL0516] Radar Scan",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Detecta el movimiento de seres vivos con radar",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/MatthewKuKanich/flipper-radar",
     "tipo": "seguridad",
     "en_base": true
@@ -3171,7 +3171,7 @@
     "name": "[SPI] SPI Mem Manager",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App para leer y escribir chips de memoria SPI de la serie 25",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3180,7 +3180,7 @@
     "name": "[SPI] Terminal",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Terminal para la interfaz SPI",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/janwiesemann/flipper-spi-terminal",
     "tipo": "seguridad",
     "en_base": true
@@ -3190,7 +3190,7 @@
     "name": "[SWD-JTAG] DAP Link",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Usa el Flipper como sonda de depuración para dispositivos ARM; implementa el protocolo CMSIS-DAP",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3199,7 +3199,7 @@
     "name": "[SWD] SWD Probe",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Sonda ARM SWD (depuración de un solo cable)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3208,7 +3208,7 @@
     "name": "[TEA5767] FM Radio",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App de radio FM",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3217,7 +3217,7 @@
     "name": "[UART] UART Terminal",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Controla varios dispositivos por la interfaz UART del Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3226,7 +3226,7 @@
     "name": "[VGM] Air Mouse",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Convierte el Flipper con el Video Game Module en un ratón de aire",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3235,7 +3235,7 @@
     "name": "[VGM] Game Remote",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App compañera del motor de juegos VGM",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/pico-game-engine",
     "tipo": "seguridad",
     "en_base": true
@@ -3245,7 +3245,7 @@
     "name": "[VGM] Video Game Module Tool",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App para actualizar/instalar el firmware del Video Game Module",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3254,7 +3254,7 @@
     "name": "[W5500] Ethernet",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Prueba tu conexión Ethernet con el módulo W5500 y el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/xMasterX/all-the-plugins",
     "tipo": "seguridad",
     "en_base": true
@@ -3274,7 +3274,7 @@
     "name": "Atari SIO Emulator",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Emulador de periférico Atari SIO",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/cepetr/sio2flip",
     "tipo": "seguridad",
     "en_base": true
@@ -3284,7 +3284,7 @@
     "name": "BME680",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Sensor BME680 por I2C",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kamylwnb/bme680_flipper_zero",
     "tipo": "seguridad",
     "en_base": true
@@ -3294,7 +3294,7 @@
     "name": "CAN-FD-HS",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Implementa un puente USB-CAN compatible con can-utils de Linux y el driver slcan.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/serma-safety-security/Flipper-Zero-CAN-FD-HS-SW",
     "tipo": "seguridad",
     "en_base": true
@@ -3314,7 +3314,7 @@
     "name": "Digimon F-Com",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App para interactuar con mascotas virtuales Digimon",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/TylerWilley/flipper-f-com",
     "tipo": "seguridad",
     "en_base": true
@@ -3324,7 +3324,7 @@
     "name": "Fake Chip Detector",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Comprueba si un sensor I2C es de verdad el chip que te vendieron, antes de soldarlo.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/hleserg/flipper-fake-chip-detector",
     "tipo": "seguridad",
     "en_base": true
@@ -3334,7 +3334,7 @@
     "name": "Fencing Test Box",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Emulador sencillo de una caja de esgrima (testbox).",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/aarjaneiro/fencing_testbox",
     "tipo": "seguridad",
     "en_base": true
@@ -3344,7 +3344,7 @@
     "name": "FlipBoard Blinky",
     "cat": "🔌 GPIO / Hardware",
     "desc": "FlipBoard Blinky convierte tu FlipBoard en una chapa con luces.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3353,7 +3353,7 @@
     "name": "FlipBoard Keyboard",
     "cat": "🔌 GPIO / Hardware",
     "desc": "FlipBoard Keyboard convierte tu FlipBoard en un teclado.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3362,7 +3362,7 @@
     "name": "FlipBoard Signal",
     "cat": "🔌 GPIO / Hardware",
     "desc": "FlipBoard Signal convierte tu FlipBoard en un emisor de señales.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3371,7 +3371,7 @@
     "name": "FlipBoard Simon",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Juego de memoria Simón para el FlipBoard.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3380,7 +3380,7 @@
     "name": "FlipDownloader",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Descarga apps y recursos por WiFi directo a tu Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipDownloader",
     "tipo": "seguridad",
     "en_base": true
@@ -3390,7 +3390,7 @@
     "name": "FlipGemini",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Chatea con la IA Gemini de Google en tu Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipGemini",
     "tipo": "seguridad",
     "en_base": true
@@ -3400,7 +3400,7 @@
     "name": "FlipLibrary",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Usa WiFi para traer datos de 20 APIs distintas",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipLibrary",
     "tipo": "seguridad",
     "en_base": true
@@ -3410,7 +3410,7 @@
     "name": "FlipMap",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Encuentra usuarios de Flipper Zero",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipMap",
     "tipo": "seguridad",
     "en_base": true
@@ -3420,7 +3420,7 @@
     "name": "Flipper Blinker",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Transmite código Morse con un LED externo conectado al GPIO PC3.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/T3chieJack/FlipperBlinker",
     "tipo": "seguridad",
     "en_base": true
@@ -3440,7 +3440,7 @@
     "name": "FlipperHTTP",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App compañera de FlipperHTTP",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipperHTTP-App",
     "tipo": "seguridad",
     "en_base": true
@@ -3450,7 +3450,7 @@
     "name": "FlipRPI",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Usa tu Flipper para controlar tu Raspberry Pi.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipRPI",
     "tipo": "seguridad",
     "en_base": true
@@ -3460,7 +3460,7 @@
     "name": "FlipSocial",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Red social para el Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipSocial",
     "tipo": "seguridad",
     "en_base": true
@@ -3470,7 +3470,7 @@
     "name": "FlipTelegram",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Cliente de Telegram para el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipTelegram",
     "tipo": "seguridad",
     "en_base": true
@@ -3480,7 +3480,7 @@
     "name": "FlipTrader",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Usa WiFi para ver el precio de acciones y pares de divisas en tu Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipTrader",
     "tipo": "seguridad",
     "en_base": true
@@ -3490,7 +3490,7 @@
     "name": "FlipWeather",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Usa WiFi para obtener GPS y clima en tu Flipper.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipWeather",
     "tipo": "seguridad",
     "en_base": true
@@ -3500,7 +3500,7 @@
     "name": "FlipWiFi",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App compañera de FlipperHTTP.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipWiFi",
     "tipo": "seguridad",
     "en_base": true
@@ -3510,7 +3510,7 @@
     "name": "FlipWorld",
     "cat": "🔌 GPIO / Hardware",
     "desc": "El primer juego multijugador de mundo abierto, mejor con el VGM.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FlipWorld",
     "tipo": "seguridad",
     "en_base": true
@@ -3520,7 +3520,7 @@
     "name": "FN Tester",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App para probar la unidad fiscal (solo para el mercado ruso)",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/polarikus/flipper-zero_fn_tester",
     "tipo": "seguridad",
     "en_base": true
@@ -3540,7 +3540,7 @@
     "name": "Free Roam",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Juego multijugador 3D de mundo abierto",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/Free-Roam",
     "tipo": "seguridad",
     "en_base": true
@@ -3550,7 +3550,7 @@
     "name": "Ghouls",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Juego de supervivencia 3D por rondas",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/Ghouls-Flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -3560,7 +3560,7 @@
     "name": "I2C Tools CLI",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Escáner/emisor/sniffer I2C con lectura de N bytes, vista HEX/ASCII y consola (i2c scan/probe/read/write).",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Tristus1er/flipperzero-i2c-tools-cli",
     "tipo": "seguridad",
     "en_base": true
@@ -3570,7 +3570,7 @@
     "name": "Lab401/Light Messenger",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App compañera del Lab401 Light Messenger",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/lab-401/fzLightMessenger",
     "tipo": "seguridad",
     "en_base": true
@@ -3580,7 +3580,7 @@
     "name": "LAN Tester",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Probador de LAN portátil: escaneo ARP, ping, traceroute, DHCP, LLDP/CDP, escaneo de puertos y captura de paquetes con W5500",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/dok2d/fz-W5500-lan-analyse",
     "tipo": "seguridad",
     "en_base": true
@@ -3590,7 +3590,7 @@
     "name": "LD2410 Human Detector",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Detección de presencia humana con el sensor mmWave HLK-LD2410",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sistemasorp/flipper-ld2410_human_detector",
     "tipo": "seguridad",
     "en_base": true
@@ -3600,7 +3600,7 @@
     "name": "Marauder GUI",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Marauder GUI es una app compañera bilingüe para controlar un ESP32 Marauder",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mel4mi/Marauder-GUI-Flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -3610,7 +3610,7 @@
     "name": "MAX31855",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App del sensor de termopar MAX31855",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/skotopes/flipperzero_max31855",
     "tipo": "seguridad",
     "en_base": true
@@ -3620,7 +3620,7 @@
     "name": "MH-Z19 UART",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App del sensor MH-Z19. Usa UART para recibir los datos.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/skotopes/flipperzero_mhz19_uart",
     "tipo": "seguridad",
     "en_base": true
@@ -3630,7 +3630,7 @@
     "name": "Moisture Sensor",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Lee valores de un sensor de humedad capacitivo v1.2",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/smallwat3r/flipperzero-moisture-sensor",
     "tipo": "seguridad",
     "en_base": true
@@ -3640,7 +3640,7 @@
     "name": "MQ-3 Alcometer",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Medidor de alcohol (alcoholímetro) con sensor MQ-3",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/serjantlk/MQ-3-Alcometer",
     "tipo": "seguridad",
     "en_base": true
@@ -3650,7 +3650,7 @@
     "name": "Noptel LRF sampler",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Muestreador del telémetro Noptel LRF",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Giraut/flipper_zero_noptel_lrf_sampler",
     "tipo": "seguridad",
     "en_base": true
@@ -3660,7 +3660,7 @@
     "name": "PIR HC-SR501 Alarm",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App sencilla de alarma de proximidad con sensor PIR HC-SR501.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/ku6a-cj/-PIR-HC-SR501-Proximity-alarm-Flipper-zero",
     "tipo": "seguridad",
     "en_base": true
@@ -3680,7 +3680,7 @@
     "name": "SD SPI",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Bloquea y desbloquea tarjetas SD / microSD por el protocolo SPI.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Gl1tchub/Flipperzero-SD-SPI",
     "tipo": "seguridad",
     "en_base": true
@@ -3690,7 +3690,7 @@
     "name": "Servo Tester",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App para probar servos con el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kaklik/ServoTesterApp",
     "tipo": "seguridad",
     "en_base": true
@@ -3700,7 +3700,7 @@
     "name": "Servo Tester+",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Servo Tester+ prueba servos con el conector GPIO del Flipper. Modos manual, centro y barrido; ajustes manuales de 10 grados; diagrama de cableado en pantalla",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/gbhobbytech/flipper-servo-tester",
     "tipo": "seguridad",
     "en_base": true
@@ -3710,7 +3710,7 @@
     "name": "ServoTester",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/ThunderFly-aerospace/flipper-servotester",
     "tipo": "seguridad",
     "en_base": true
@@ -3720,7 +3720,7 @@
     "name": "SH1106 Test",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Prueba y diagnostica pantallas OLED externas SH1106 I2C de 128x64",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/gbhobbytech/ssd1306_test",
     "tipo": "seguridad",
     "en_base": true
@@ -3730,7 +3730,7 @@
     "name": "Smart Home",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Controla dispositivos de Home Assistant mediante una placa Wi-Fi Developer Board",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/biotechnicallc/SmartHome",
     "tipo": "seguridad",
     "en_base": true
@@ -3740,7 +3740,7 @@
     "name": "SSD1306 Test",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Herramienta de diagnóstico para pantallas OLED I2C SSD1306 (128x64, barra amarilla y mono)",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/martinbogo/ssd1306_test",
     "tipo": "seguridad",
     "en_base": true
@@ -3750,7 +3750,7 @@
     "name": "SSH Runner",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Ejecuta comandos y scripts SSH en tus servidores desde el Flipper, por LAN o WiFi.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/SeanChangX/flipper-ssh-runner",
     "tipo": "seguridad",
     "en_base": true
@@ -3760,7 +3760,7 @@
     "name": "Telink SWS",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Telink SWS: lee y programa dispositivos Telink TLSR825x con los pines GPIO del Flipper y el protocolo de un solo cable SWire. Monitoreo de contacto en vivo",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/ngxson/flipper-telink",
     "tipo": "seguridad",
     "en_base": true
@@ -3770,7 +3770,7 @@
     "name": "Tesla Mod",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Kit de código abierto para el bus CAN de Tesla. Necesita un módulo CAN MCP2515 (por ejemplo el Electronic Cats CAN Bus Add-On) conectado al bus CAN del carro",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/hypery11/flipper-tesla-fsd",
     "tipo": "seguridad",
     "en_base": true
@@ -3780,7 +3780,7 @@
     "name": "u-blox GPS",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Muestra y registra datos de un módulo GPS u-blox conectado por",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/liamhays/ublox",
     "tipo": "seguridad",
     "en_base": true
@@ -3790,7 +3790,7 @@
     "name": "UHF Expansion",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Lector de inventario RFID UHF por GPIO UART",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mtoolstec/fz-uhf-expansion",
     "tipo": "seguridad",
     "en_base": true
@@ -3800,7 +3800,7 @@
     "name": "VEML7700 Lux Meter",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Luxómetro con sensor VEML7700 para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kamylwnb/Flipper-zero-app-VEML7700",
     "tipo": "seguridad",
     "en_base": true
@@ -3810,7 +3810,7 @@
     "name": "Video Game Module Console",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Consola del Flipper: maneja el dibujo del juego y la entrada de botones",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/Video-Game-Module-Console",
     "tipo": "seguridad",
     "en_base": true
@@ -3820,7 +3820,7 @@
     "name": "Water Sensor reader",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Lector de sensor de agua para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/MatveyStrelov/flipper-water-sensor",
     "tipo": "seguridad",
     "en_base": true
@@ -3830,7 +3830,7 @@
     "name": "Web Crawler",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Navega la web, consulta APIs y más.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/WebCrawler-FlipperZero",
     "tipo": "seguridad",
     "en_base": true
@@ -3840,7 +3840,7 @@
     "name": "WiFi Internet Watch",
     "cat": "🔌 GPIO / Hardware",
     "desc": "WiFi Internet Watch conecta una placa WiFi del Flipper a una red elegida y revisa el internet cada 60 segundos. Características",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/DruzhininPavel/wifi-internet-watch-flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -3850,7 +3850,7 @@
     "name": "WoL Flipper",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Wake-on-LAN por la placa WiFi ESP32-S2, con grabador incluido",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/keetsta/wol-flipper",
     "tipo": "seguridad",
     "en_base": true
@@ -3860,7 +3860,7 @@
     "name": "Xbox POST Code Reader",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Lee los códigos POST de arranque de la Xbox por I2C y los decodifica sin conexión",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/coolshrimp/flipperzero-xbox-post-code-reader",
     "tipo": "seguridad",
     "en_base": true
@@ -3870,7 +3870,7 @@
     "name": "YRM100XPRO",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Kit de lector, grabador, clonador y etiquetas RFID UHF.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/AlexeySmirnov74/YRM100X_PRO",
     "tipo": "seguridad",
     "en_base": true
@@ -3880,7 +3880,7 @@
     "name": "ZeroMesh",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Cliente Meshtastic con mapas vectoriales sin conexión, por serie o Bluetooth",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/SAMS0N1TE/ZeroMesh",
     "tipo": "seguridad",
     "en_base": true
@@ -3890,7 +3890,7 @@
     "name": "iButton Converter",
     "cat": "🔑 iButton",
     "desc": "Conversor de Cyfral y Metakom a Dallas",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Leptopt1los/ibutton_converter",
     "tipo": "seguridad",
     "en_base": true
@@ -3900,7 +3900,7 @@
     "name": "iButton Fuzzer",
     "cat": "🔑 iButton",
     "desc": "Fuzzer para lectores de iButton",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/DarkFlippers/Multi_Fuzzer",
     "tipo": "seguridad",
     "en_base": true
@@ -3910,7 +3910,7 @@
     "name": "Android KB Bridge",
     "cat": "🔵 Bluetooth",
     "desc": "Puente de teclado para Android (Flipper)",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/andybeg/AndroidFlipperZeroKBD",
     "tipo": "seguridad",
     "en_base": true
@@ -3920,7 +3920,7 @@
     "name": "Anki Remote",
     "cat": "🔵 Bluetooth",
     "desc": "¿Qué hace Anki-Remote?",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Blue5GD/Anki-Remote",
     "tipo": "seguridad",
     "en_base": true
@@ -3930,7 +3930,7 @@
     "name": "BLE Beacon",
     "cat": "🔵 Bluetooth",
     "desc": "Simula beacons BLE sin cifrar para probar escáneres y apps de hogar inteligente",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/steanlab/BLE-Beacon",
     "tipo": "seguridad",
     "en_base": true
@@ -3940,7 +3940,7 @@
     "name": "BLE Spam",
     "cat": "🔵 Bluetooth",
     "desc": "Satura anuncios BLE para provocar ventanas molestas (prueba de ruido BLE)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -3949,7 +3949,7 @@
     "name": "BT Trigger",
     "cat": "🔵 Bluetooth",
     "desc": "Controla la cámara de tu celular desde el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Nem0oo/flipper-zero-bluetooth-trigger",
     "tipo": "seguridad",
     "en_base": true
@@ -3959,7 +3959,7 @@
     "name": "BTHome",
     "cat": "🔵 Bluetooth",
     "desc": "Convierte el Flipper en un beacon BTHome para integrarlo con sistemas de domótica que soporten BTHome, como",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/ghedo/flipper-playground",
     "tipo": "seguridad",
     "en_base": true
@@ -3969,7 +3969,7 @@
     "name": "Claude Buddy",
     "cat": "🔵 Bluetooth",
     "desc": "Compañero de Claude Code: control físico con respuesta de audio",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jxw1102/flipper-claude-buddy",
     "tipo": "seguridad",
     "en_base": true
@@ -3979,7 +3979,7 @@
     "name": "Flight Monitor",
     "cat": "🔵 Bluetooth",
     "desc": "Monitor de parámetros de vuelo de War Thunder con conexión BLE",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kamylwnb/flight_monitor",
     "tipo": "seguridad",
     "en_base": true
@@ -3989,7 +3989,7 @@
     "name": "FlipTok Live",
     "cat": "🔵 Bluetooth",
     "desc": "Muestra el chat en vivo de FlipTok en el Flipper por Bluetooth",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kamylwnb/FlipTok_Live_Chat",
     "tipo": "seguridad",
     "en_base": true
@@ -3999,7 +3999,7 @@
     "name": "Kindle Click",
     "cat": "🔵 Bluetooth",
     "desc": "Convierte el Flipper en un control que el Kindle acepta: pasar página adelante y atrás, subir y bajar la luz, y dormir. El Kindle también muestra el del Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/zuyan9/Flipper-Zero-Kindle-Click",
     "tipo": "seguridad",
     "en_base": true
@@ -4009,7 +4009,7 @@
     "name": "Kota",
     "cat": "🔵 Bluetooth",
     "desc": "Uso del plan de Claude (límites de sesión y semanales) por Bluetooth",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/cobanov/kota",
     "tipo": "seguridad",
     "en_base": true
@@ -4019,7 +4019,7 @@
     "name": "MagicBand Plus Lights (Unofficial)",
     "cat": "🔵 Bluetooth",
     "desc": "MagicBand de Disney + luces en casa",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Haw8411/magic-band-plus-lights",
     "tipo": "seguridad",
     "en_base": true
@@ -4029,7 +4029,7 @@
     "name": "Now Playing",
     "cat": "🔵 Bluetooth",
     "desc": "Muestra lo que suena en Mac y control por BLE",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Vchekryzhov/mac-media-remote",
     "tipo": "seguridad",
     "en_base": true
@@ -4039,7 +4039,7 @@
     "name": "PC Health Remote",
     "cat": "🔵 Bluetooth",
     "desc": "Mando de salud del PC",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/vladatman/pc-health-remote",
     "tipo": "seguridad",
     "en_base": true
@@ -4049,7 +4049,7 @@
     "name": "PC Monitor",
     "cat": "🔵 Bluetooth",
     "desc": "App para monitorear los recursos del PC",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -4058,7 +4058,7 @@
     "name": "Access Audit",
     "cat": "🛠️ Herramientas",
     "desc": "Auditoría de acceso del Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/matthewkayne/flipper-access-audit",
     "tipo": "utilidad",
     "en_base": true
@@ -4078,7 +4078,7 @@
     "name": "Anim Previewer",
     "cat": "🛠️ Herramientas",
     "desc": "Explora y previsualiza las animaciones del delfín directamente en el equipo.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/H4W9/AnimationPreviewerFlipperApp",
     "tipo": "utilidad",
     "en_base": true
@@ -4088,7 +4088,7 @@
     "name": "Animation Switcher",
     "cat": "🛠️ Herramientas",
     "desc": "¡Cambia las animaciones de fondo al vuelo!",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/lsalik2/FlipperAnimationSwitcher",
     "tipo": "utilidad",
     "en_base": true
@@ -4098,7 +4098,7 @@
     "name": "App Search",
     "cat": "🛠️ Herramientas",
     "desc": "Abre cualquier app o herramienta instalada, las más usadas primero.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/tbelbek/flipper-app-search",
     "tipo": "utilidad",
     "en_base": true
@@ -4108,7 +4108,7 @@
     "name": "Authenticator",
     "cat": "🛠️ Herramientas",
     "desc": "Autenticador TOTP/HOTP por software para el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/akopachov/flipper-zero_authenticator",
     "tipo": "utilidad",
     "en_base": true
@@ -4118,7 +4118,7 @@
     "name": "Barcode",
     "cat": "🛠️ Herramientas",
     "desc": "Permite mostrar varios códigos de barras en la pantalla del Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Kingal1337/flipper-barcode-generator",
     "tipo": "utilidad",
     "en_base": true
@@ -4128,7 +4128,7 @@
     "name": "Caesar Cipher",
     "cat": "🛠️ Herramientas",
     "desc": "Cifra y descifra texto con el cifrado César",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/panki27/caesar-cipher",
     "tipo": "utilidad",
     "en_base": true
@@ -4138,7 +4138,7 @@
     "name": "Calculator",
     "cat": "🛠️ Herramientas",
     "desc": "Calculadora que resuelve expresiones simples",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4147,7 +4147,7 @@
     "name": "Calendar",
     "cat": "🛠️ Herramientas",
     "desc": "App de calendario",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/techartdev/Calendar",
     "tipo": "utilidad",
     "en_base": true
@@ -4157,7 +4157,7 @@
     "name": "CAN Tools",
     "cat": "🛠️ Herramientas",
     "desc": "Herramientas CAN: creación de DBC y decodificación de datos",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4166,7 +4166,7 @@
     "name": "CK42X PassVault",
     "cat": "🛠️ Herramientas",
     "desc": "Baúl de contraseñas cifrado de CK42X.com con PIN, generador aleatorio y escritura opcional por HID.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/lordbuffcloud/flipper-ck42x-passvault",
     "tipo": "utilidad",
     "en_base": true
@@ -4176,7 +4176,7 @@
     "name": "CLI-GUI Bridge",
     "cat": "🛠️ Herramientas",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4185,7 +4185,7 @@
     "name": "Clock",
     "cat": "🛠️ Herramientas",
     "desc": "Reloj sencillo para el Flipper. Muestra la hora y la fecha.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/flipperdevices/flipperzero-good-faps",
     "tipo": "utilidad",
     "en_base": true
@@ -4195,7 +4195,7 @@
     "name": "Clock'o'Dial",
     "cat": "🛠️ Herramientas",
     "desc": "¡Fichar la salida antes de quemarte!",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/ManeFunction/clock-o-dial--fz",
     "tipo": "utilidad",
     "en_base": true
@@ -4205,7 +4205,7 @@
     "name": "Coach Watch",
     "cat": "🛠️ Herramientas",
     "desc": "Cronómetro de entrenador: OK inicia, para y reinicia; Derecha marca vueltas. Las sesiones se guardan como texto en la microSD.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/alaviation/flipper-coach-watch",
     "tipo": "utilidad",
     "en_base": true
@@ -4215,7 +4215,7 @@
     "name": "Combo Cracker",
     "cat": "🛠️ Herramientas",
     "desc": "Abre candados de combinación en 8 intentos o menos",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4224,7 +4224,7 @@
     "name": "Count Down Timer",
     "cat": "🛠️ Herramientas",
     "desc": "Temporizador de cuenta atrás simple",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/0w0mewo/fpz_cntdown_timer",
     "tipo": "utilidad",
     "en_base": true
@@ -4234,7 +4234,7 @@
     "name": "Counter",
     "cat": "🛠️ Herramientas",
     "desc": "Contador simple",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Krulknul/dolphin-counter",
     "tipo": "utilidad",
     "en_base": true
@@ -4244,7 +4244,7 @@
     "name": "Cube Timer",
     "cat": "🛠️ Herramientas",
     "desc": "Cronómetro de speedcubing y mezclador 3x3: obtén una mezcla, inspecciona con cuenta atrás estilo WCA de 15 s y mide tu resolución con el botón central. Tu sesión qu",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/navarr393/CubeTimer",
     "tipo": "utilidad",
     "en_base": true
@@ -4254,7 +4254,7 @@
     "name": "DCF77 Clock Spoof",
     "cat": "🛠️ Herramientas",
     "desc": "Simula una señal horaria DCF77 con una hora a elegir en la antena RFID y el pin GPIO A4",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/molodos/dcf77-clock-spoof",
     "tipo": "utilidad",
     "en_base": true
@@ -4274,7 +4274,7 @@
     "name": "DCF77 Transmitter",
     "cat": "🛠️ Herramientas",
     "desc": "Laboratorio emulador de reloj por radio / navaja suiza.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/arha/flipper-dcf77",
     "tipo": "utilidad",
     "en_base": true
@@ -4284,7 +4284,7 @@
     "name": "DTMF Dolphin",
     "cat": "🛠️ Herramientas",
     "desc": "Marcador DTMF (multifrecuencia), Bluebox y Redbox.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4293,7 +4293,7 @@
     "name": "Enigma",
     "cat": "🛠️ Herramientas",
     "desc": "Simulador de la máquina de cifrado Enigma",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/xtruan/flipper-enigma",
     "tipo": "utilidad",
     "en_base": true
@@ -4303,7 +4303,7 @@
     "name": "Eye Saver",
     "cat": "🛠️ Herramientas",
     "desc": "Herramienta sencilla contra la fatiga visual con la regla 20-20-20.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/paul-sopin/flipper-eye-saver",
     "tipo": "utilidad",
     "en_base": true
@@ -4313,7 +4313,7 @@
     "name": "Faraday",
     "cat": "🛠️ Herramientas",
     "desc": "Mide cuánto bloquea de verdad una funda anti-señal, en decibeles reales, y la califica de A+ a F. Mando Sub-GHz y tarjeta NFC, más una búsqueda de fugas.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/at0m-b0mb/Faraday-FlipperZero",
     "tipo": "utilidad",
     "en_base": true
@@ -4323,7 +4323,7 @@
     "name": "FastJS",
     "cat": "🛠️ Herramientas",
     "desc": "Guarda de antemano tus archivos JavaScript para ejecutarlos rápido.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jblanked/FastJS-FlipperZero",
     "tipo": "utilidad",
     "en_base": true
@@ -4333,7 +4333,7 @@
     "name": "Fav Launcher",
     "cat": "🛠️ Herramientas",
     "desc": "Lanzador en rejilla de íconos para tus favoritos del Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/tbelbek/flipper-fav-launcher",
     "tipo": "utilidad",
     "en_base": true
@@ -4343,7 +4343,7 @@
     "name": "Financial Calculator",
     "cat": "🛠️ Herramientas",
     "desc": "Calculadora financiera (TVM) simple",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/schaene/Flipper-Financial-Calculator",
     "tipo": "utilidad",
     "en_base": true
@@ -4353,7 +4353,7 @@
     "name": "Fire String",
     "cat": "🛠️ Herramientas",
     "desc": "Genera cadenas realmente aleatorias usando el sensor IR del Flipper. Capta los destellos infrarrojos de una llama como fuente de entropía impredecible.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/RyanAboueljoud/Fire-String",
     "tipo": "utilidad",
     "en_base": true
@@ -4363,7 +4363,7 @@
     "name": "FlipBIP Crypto Wallet",
     "cat": "🛠️ Herramientas",
     "desc": "Billetera cripto para el Flipper",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/xtruan/FlipBIP",
     "tipo": "utilidad",
     "en_base": true
@@ -4373,7 +4373,7 @@
     "name": "FlipCrypt",
     "cat": "🛠️ Herramientas",
     "desc": "Cifra, descifra y aplica hash a texto con muchas herramientas criptográficas clásicas y modernas.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Tyl3rA/FlipCrypt",
     "tipo": "utilidad",
     "en_base": true
@@ -4383,7 +4383,7 @@
     "name": "FlipFlash",
     "cat": "🛠️ Herramientas",
     "desc": "FlipFlash es una app de tarjetas de estudio que las lee de un archivo de texto y permite quitar tarjetas del mazo. Útil para aprender idiomas,",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Mushi0/FlippFlash",
     "tipo": "utilidad",
     "en_base": true
@@ -4393,7 +4393,7 @@
     "name": "FlipNote",
     "cat": "🛠️ Herramientas",
     "desc": "Editor de texto de verdad para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/morty517/flipnote",
     "tipo": "utilidad",
     "en_base": true
@@ -4412,7 +4412,7 @@
     "name": "FlipPar",
     "cat": "🛠️ Herramientas",
     "desc": "Lleva la cuenta de rondas de golf y disc golf en el Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/jsammarco/FlipPar",
     "tipo": "utilidad",
     "en_base": true
@@ -4422,7 +4422,7 @@
     "name": "FlipPass",
     "cat": "🛠️ Herramientas",
     "desc": "Gestor de contraseñas basado en KeePass, con escritura por HID vía USB y Bluetooth.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Arckanos/FlipPass",
     "tipo": "utilidad",
     "en_base": true
@@ -4432,7 +4432,7 @@
     "name": "Flipper Elements",
     "cat": "🛠️ Herramientas",
     "desc": "Flipper Elements",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/steanlab/flipper-elements",
     "tipo": "utilidad",
     "en_base": true
@@ -4442,7 +4442,7 @@
     "name": "Flipper Lotto",
     "cat": "🛠️ Herramientas",
     "desc": "Generador de números de lotería",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/molykima/Flipper-Lottery-Number-Generator",
     "tipo": "utilidad",
     "en_base": true
@@ -4462,7 +4462,7 @@
     "name": "Flipper Wedge",
     "cat": "🛠️ Herramientas",
     "desc": "Lee etiquetas RFID/NFC y escribe los UID como teclado HID por USB o Bluetooth. Soporta registros de texto NDEF. Inspirado en el Dangerous Things KBR1",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/DangerousThings/flipper-wedge",
     "tipo": "utilidad",
     "en_base": true
@@ -4472,7 +4472,7 @@
     "name": "Flipper WiFi Radio",
     "cat": "🛠️ Herramientas",
     "desc": "Convierte tu Flipper y una placa WiFi ESP32 en una emisora de radio de bolsillo.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/thecoolguy2001/flipper-wifi-radio",
     "tipo": "utilidad",
     "en_base": true
@@ -4482,7 +4482,7 @@
     "name": "Flipper95",
     "cat": "🛠️ Herramientas",
     "desc": "App que exige al Flipper buscando primos de Mersenne con el test de Lucas-Lehmer,",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/CookiePLMonster/flipper-bakery",
     "tipo": "utilidad",
     "en_base": true
@@ -4492,7 +4492,7 @@
     "name": "FlipperTrack",
     "cat": "🛠️ Herramientas",
     "desc": "Simulador de actividad HID para investigación de monitoreo de productividad",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/pinkpwningclub/flipperTrack",
     "tipo": "utilidad",
     "en_base": true
@@ -4502,7 +4502,7 @@
     "name": "FlipperZero Clock",
     "cat": "🛠️ Herramientas",
     "desc": "Reloj personalizable para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mdaskalov/flipperzero-clock",
     "tipo": "utilidad",
     "en_base": true
@@ -4512,7 +4512,7 @@
     "name": "Ford Radio Codes",
     "cat": "🛠️ Herramientas",
     "desc": "¡Generador del código de desbloqueo 'M' y 'V' de radios Ford!",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/DavidB445/fz_fordradiocodes",
     "tipo": "utilidad",
     "en_base": true
@@ -4522,7 +4522,7 @@
     "name": "Gitphin",
     "cat": "🛠️ Herramientas",
     "desc": "Alojamiento Git de bolsillo. Gitphin convierte tu Flipper en un servidor Git con interfaz web. Tus repositorios viven en la SD y los usas desde tu PC",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Adhamura/gitphin",
     "tipo": "utilidad",
     "en_base": true
@@ -4532,7 +4532,7 @@
     "name": "Guitar Chords",
     "cat": "🛠️ Herramientas",
     "desc": "Guitar Chords convierte tu Flipper en una guía de acordes y un metrónomo de práctica.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/NoodleNugget-com/flipper-guitar-chords",
     "tipo": "utilidad",
     "en_base": true
@@ -4542,7 +4542,7 @@
     "name": "HabitFlow",
     "cat": "🛠️ Herramientas",
     "desc": "Rastreador de hábitos sin conexión: metas, rachas, progreso, guardado automático y avisos opcionales al avanzar el calendario.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Endika/flipper-habit-flow",
     "tipo": "utilidad",
     "en_base": true
@@ -4552,7 +4552,7 @@
     "name": "Hanzi Cards",
     "cat": "🛠️ Herramientas",
     "desc": "Tarjetas de estudio de mandarín: caracteres simplificados o tradicionales, pinyin con tonos, y los tonos sonando por el altavoz.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/rseufert/hanzi_cards",
     "tipo": "utilidad",
     "en_base": true
@@ -4562,7 +4562,7 @@
     "name": "HEX Editor",
     "cat": "🛠️ Herramientas",
     "desc": "Lee archivos de texto línea por línea y edítalos sin computador ni celular.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/dunaevai135/flipper-zero-hex_editor",
     "tipo": "utilidad",
     "en_base": true
@@ -4572,7 +4572,7 @@
     "name": "HEX Viewer",
     "cat": "🛠️ Herramientas",
     "desc": "Permite ver varios archivos en HEX",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4581,7 +4581,7 @@
     "name": "HyperFocus Calc",
     "cat": "🛠️ Herramientas",
     "desc": "Calculadora de hiperfocal para fotografía: distancia focal, apertura por pasos y círculo de confusión (CoC) por sensor, con CoC manual opcional.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Endika/flipper-hyper-focus-calc",
     "tipo": "utilidad",
     "en_base": true
@@ -4591,7 +4591,7 @@
     "name": "IconEdit",
     "cat": "🛠️ Herramientas",
     "desc": "Editor de íconos",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/rdefeo/iconedit",
     "tipo": "utilidad",
     "en_base": true
@@ -4601,7 +4601,7 @@
     "name": "Internet Bridge",
     "cat": "🛠️ Herramientas",
     "desc": "Puente HTTPS por USB o Bluetooth",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mete888/flipper_usb_to_wifi",
     "tipo": "utilidad",
     "en_base": true
@@ -4611,7 +4611,7 @@
     "name": "Internet Time",
     "cat": "🛠️ Herramientas",
     "desc": "Swatch Internet Time (@beats), reloj local y sincronización opcional con DCF77",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sureserverman/internet-time-screen",
     "tipo": "utilidad",
     "en_base": true
@@ -4621,7 +4621,7 @@
     "name": "Key Copier",
     "cat": "🛠️ Herramientas",
     "desc": "",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4630,7 +4630,7 @@
     "name": "Key Copier Italia",
     "cat": "🛠️ Herramientas",
     "desc": "KeyCopier Italia",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Maranello89/KeyCopier-Italia",
     "tipo": "utilidad",
     "en_base": true
@@ -4640,7 +4640,7 @@
     "name": "Key Wizard",
     "cat": "🛠️ Herramientas",
     "desc": "Asistente universal de llaves (Key Wizard)",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/vazgen3201/flipper-key-wizard",
     "tipo": "utilidad",
     "en_base": true
@@ -4650,7 +4650,7 @@
     "name": "KneeFlip Rehab",
     "cat": "🛠️ Herramientas",
     "desc": "Temporizador y contador para rutinas de rehabilitación de rodilla prescritas por un médico",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/daryalok/KneeFlip-Rehab",
     "tipo": "utilidad",
     "en_base": true
@@ -4660,7 +4660,7 @@
     "name": "Knit Counter",
     "cat": "🛠️ Herramientas",
     "desc": "Contador que se guarda al salir",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/fridgepoet/knit-counter",
     "tipo": "utilidad",
     "en_base": true
@@ -4670,7 +4670,7 @@
     "name": "LED Blinker",
     "cat": "🛠️ Herramientas",
     "desc": "Parpadea LEDs con una frecuencia que baja con el tiempo",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Cupprum/Blinker",
     "tipo": "utilidad",
     "en_base": true
@@ -4680,7 +4680,7 @@
     "name": "Lishi",
     "cat": "🛠️ Herramientas",
     "desc": "App para guardar los valores obtenidos con la herramienta Lishi, usada para decodificar cerraduras. Permite ingresar, ver y guardar los valores de la decodificación",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/evillero/lishi",
     "tipo": "utilidad",
     "en_base": true
@@ -4690,7 +4690,7 @@
     "name": "Mayan Decoder",
     "cat": "🛠️ Herramientas",
     "desc": "Conversor de decimal a números mayas con entrada numérica directa",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/RogerF5-Security/Mayan_decoder",
     "tipo": "utilidad",
     "en_base": true
@@ -4700,7 +4700,7 @@
     "name": "Moon Phases",
     "cat": "🛠️ Herramientas",
     "desc": "App sencilla que muestra la fase actual de la luna e información lunar.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/w84death/moon-phases",
     "tipo": "utilidad",
     "en_base": true
@@ -4710,7 +4710,7 @@
     "name": "Morse Flipper",
     "cat": "🛠️ Herramientas",
     "desc": "Morse Flipper: entrenador de CW, keyer, adaptador de hardware, ayudante ham portátil y banco de pruebas de Morse por Sub-GHz.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/yo3gnd/morse-flipper",
     "tipo": "utilidad",
     "en_base": true
@@ -4720,7 +4720,7 @@
     "name": "Motion Lab",
     "cat": "🛠️ Herramientas",
     "desc": "Convierte tu Flipper y el Video Game Module en un instrumento para medir movimiento.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/thecoolguy2001/flipper-motion-lab",
     "tipo": "utilidad",
     "en_base": true
@@ -4730,7 +4730,7 @@
     "name": "Multi Converter",
     "cat": "🛠️ Herramientas",
     "desc": "Conversor de unidades, con un sistema fácil y ampliable para añadir nuevas unidades y métodos",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4739,7 +4739,7 @@
     "name": "Multi Counter",
     "cat": "🛠️ Herramientas",
     "desc": "Multi-contador para el Flipper: app sencilla (basada en VS Counter) que te da hasta 4 contadores",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/JadePossible/Flipper-Multi-Counter",
     "tipo": "utilidad",
     "en_base": true
@@ -4749,7 +4749,7 @@
     "name": "Multi Tally",
     "cat": "🛠️ Herramientas",
     "desc": "Seis contadores independientes, uno por botón físico",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/aseypalich1/flipper-multi-counter",
     "tipo": "utilidad",
     "en_base": true
@@ -4759,7 +4759,7 @@
     "name": "Net Calculator",
     "cat": "🛠️ Herramientas",
     "desc": "Calculadora de subredes IPv4 VLSM sin conexión",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/WolfRorDev/Net-Calculator-for-Flipper-Zero",
     "tipo": "utilidad",
     "en_base": true
@@ -4769,7 +4769,7 @@
     "name": "Network Subnet Helper",
     "cat": "🛠️ Herramientas",
     "desc": "Herramienta para ver subredes y otros detalles de red.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/aaumkar/network_subnet",
     "tipo": "utilidad",
     "en_base": true
@@ -4779,7 +4779,7 @@
     "name": "NFC QR Presenter",
     "cat": "🛠️ Herramientas",
     "desc": "Presentador de QR por NFC",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/RogerF5-Security/NFC_QR_Presenter",
     "tipo": "utilidad",
     "en_base": true
@@ -4789,7 +4789,7 @@
     "name": "NFC/RFID Detector",
     "cat": "🛠️ Herramientas",
     "desc": "Identifica el tipo de lector: NFC (13 MHz) o RFID (125 kHz).",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4798,7 +4798,7 @@
     "name": "Nightstand Clock",
     "cat": "🛠️ Herramientas",
     "desc": "Reloj con control de brillo de pantalla",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/nymda/FlipperNightStand",
     "tipo": "utilidad",
     "en_base": true
@@ -4808,7 +4808,7 @@
     "name": "Pack Track",
     "cat": "🛠️ Herramientas",
     "desc": "Pack Track sigue tus envíos en el Flipper. Agregas un número de guía en el equipo y, con una placa WiFi, la app consulta el estado real:",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/thecoolguy2001/flipper-pack-track",
     "tipo": "utilidad",
     "en_base": true
@@ -4818,7 +4818,7 @@
     "name": "Password Generator",
     "cat": "🛠️ Herramientas",
     "desc": "Generador de contraseñas simple",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4827,7 +4827,7 @@
     "name": "Password Manager",
     "cat": "🛠️ Herramientas",
     "desc": "Guarda tus usuarios y contraseñas y los escribe en tu PC actuando como teclado",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Rrycbarm/flipperZeroPasswordManager",
     "tipo": "utilidad",
     "en_base": true
@@ -4837,7 +4837,7 @@
     "name": "Period Tracker",
     "cat": "🛠️ Herramientas",
     "desc": "Registro de ciclo menstrual: sigue ciclos de varias personas con predicciones, alertas y aprendizaje estadístico. Los datos quedan en la SD.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/gorshunovr/period_tracker",
     "tipo": "utilidad",
     "en_base": true
@@ -4847,7 +4847,7 @@
     "name": "Persian Calendar",
     "cat": "🛠️ Herramientas",
     "desc": "Calendario persa (Jalali) con conversor de fechas y día de la semana",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/AmirNcode/flipper-persian-calendar",
     "tipo": "utilidad",
     "en_base": true
@@ -4857,7 +4857,7 @@
     "name": "Pet Thermometer",
     "cat": "🛠️ Herramientas",
     "desc": "Lector de etiquetas implantables NXP NTAG5 y RFID de 134 kHz (animal/humano) con termómetro. Probado con parche BeUno e implante de 134 kHz",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Manawyrm/ntag5_thermometer",
     "tipo": "utilidad",
     "en_base": true
@@ -4867,7 +4867,7 @@
     "name": "Pocket CVSS",
     "cat": "🛠️ Herramientas",
     "desc": "Pocket CVSS es una app para puntuar y aprender CVSS v3.1 Base sin conexión.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/vavkamil/pocket-cvss",
     "tipo": "utilidad",
     "en_base": true
@@ -4877,7 +4877,7 @@
     "name": "PocketLab",
     "cat": "🛠️ Herramientas",
     "desc": "Aprende a usar tu Flipper con prácticas cortas y entretenidas.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/PerfectoWeb/flipper-pocketlab",
     "tipo": "utilidad",
     "en_base": true
@@ -4887,7 +4887,7 @@
     "name": "Prime Factorization",
     "cat": "🛠️ Herramientas",
     "desc": "Factorización en primos de un entero por división de prueba",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/gbritoda/flipper0-prime_factors",
     "tipo": "utilidad",
     "en_base": true
@@ -4897,7 +4897,7 @@
     "name": "Programmer Calculator",
     "cat": "🛠️ Herramientas",
     "desc": "¡Calculadora para programadores!",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/armixz/Flipper-Zero-Programmer-Calculator",
     "tipo": "utilidad",
     "en_base": true
@@ -4907,7 +4907,7 @@
     "name": "Pulse BPM",
     "cat": "🛠️ Herramientas",
     "desc": "Marca el pulso con toques para medir el ritmo cardíaco; BPM en vivo, se fija tras 20 segundos",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/alaviation/flipper-pulse",
     "tipo": "utilidad",
     "en_base": true
@@ -4917,7 +4917,7 @@
     "name": "QR Code",
     "cat": "🛠️ Herramientas",
     "desc": "Muestra códigos QR",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/bmatcuk/flipperzero-qrcode",
     "tipo": "utilidad",
     "en_base": true
@@ -4927,7 +4927,7 @@
     "name": "QRCode Generator",
     "cat": "🛠️ Herramientas",
     "desc": "Genera y muestra códigos QR en el Flipper.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/qw3rtty/flipperzero-qrcode-generator",
     "tipo": "utilidad",
     "en_base": true
@@ -4937,7 +4937,7 @@
     "name": "Quac!",
     "cat": "🛠️ Herramientas",
     "desc": "App de control remoto de acción rápida",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/rdefeo/quac",
     "tipo": "utilidad",
     "en_base": true
@@ -4947,7 +4947,7 @@
     "name": "Quadratic Solver",
     "cat": "🛠️ Herramientas",
     "desc": "App sencilla que resuelve ecuaciones cuadráticas",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/paul-sopin/flipper-quadratic-solver",
     "tipo": "utilidad",
     "en_base": true
@@ -4957,7 +4957,7 @@
     "name": "Resistance Calculator",
     "cat": "🛠️ Herramientas",
     "desc": "Cálculos de resistencias",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -4966,7 +4966,7 @@
     "name": "Roman decoder",
     "cat": "🛠️ Herramientas",
     "desc": "App que convierte números romanos a decimales.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/evillero/roman_decoder",
     "tipo": "utilidad",
     "en_base": true
@@ -4976,7 +4976,7 @@
     "name": "ROT13",
     "cat": "🛠️ Herramientas",
     "desc": "Cifra texto con ROT13",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/nothingbutlucas/flipperzero_rot13",
     "tipo": "utilidad",
     "en_base": true
@@ -4986,7 +4986,7 @@
     "name": "San Morse",
     "cat": "🛠️ Herramientas",
     "desc": "Entrenador de código Morse con guía de árbol de decisión y reproducción de texto a Morse",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sanjorgek/san-morse-flipper",
     "tipo": "utilidad",
     "en_base": true
@@ -4996,7 +4996,7 @@
     "name": "SKIDcity",
     "cat": "🛠️ Herramientas",
     "desc": "Educativo: ¡no seas un script kiddie!",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/H4W9/SKIDcity_App",
     "tipo": "utilidad",
     "en_base": true
@@ -5006,7 +5006,7 @@
     "name": "Smoke Free",
     "cat": "🛠️ Herramientas",
     "desc": "Cuenta el tiempo sin fumar con registro persistente en la SD",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/kamylwnb/smoke_free",
     "tipo": "utilidad",
     "en_base": true
@@ -5016,7 +5016,7 @@
     "name": "Staff Time Clock",
     "cat": "🛠️ Herramientas",
     "desc": "Reloj de fichaje de personal por NFC, RFID o iButton, con registro a una planilla CSV.",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/vladpereverzyev/flipper-staff-time-clock",
     "tipo": "utilidad",
     "en_base": true
@@ -5026,7 +5026,7 @@
     "name": "Subscriber Counter",
     "cat": "🛠️ Herramientas",
     "desc": "Contador de suscriptores",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/TheProductAgency/flipper-subscriber-counter",
     "tipo": "utilidad",
     "en_base": true
@@ -5036,7 +5036,7 @@
     "name": "Talk Timer",
     "cat": "🛠️ Herramientas",
     "desc": "Pasador de diapositivas con temporizador discreto de charla. El Flipper actúa como teclado USB o Bluetooth, pasa tus slides y te avisa el tiempo vibrando",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Mableton/talk_timer",
     "tipo": "utilidad",
     "en_base": true
@@ -5046,7 +5046,7 @@
     "name": "Tasks",
     "cat": "🛠️ Herramientas",
     "desc": "App sencilla de tareas pendientes.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/MadLadSquad/FlipperTasks",
     "tipo": "utilidad",
     "en_base": true
@@ -5056,7 +5056,7 @@
     "name": "Telemeter",
     "cat": "🛠️ Herramientas",
     "desc": "Mide la distancia por el retardo entre rayo y trueno, o entre fogonazo y estampido",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/alaviation/flipper-telemeter",
     "tipo": "utilidad",
     "en_base": true
@@ -5066,7 +5066,7 @@
     "name": "Text Viewer",
     "cat": "🛠️ Herramientas",
     "desc": "App para ver texto",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -5075,7 +5075,7 @@
     "name": "Theme Manager",
     "cat": "🛠️ Herramientas",
     "desc": "Gestiona temas de animación del delfín desde la SD",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Hoasker/flipper-theme-manager",
     "tipo": "utilidad",
     "en_base": true
@@ -5085,7 +5085,7 @@
     "name": "Tone Generator",
     "cat": "🛠️ Herramientas",
     "desc": "App sencilla para generar tonos.",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/GEMISIS/tone_gen",
     "tipo": "utilidad",
     "en_base": true
@@ -5095,7 +5095,7 @@
     "name": "Tree Identification",
     "cat": "🛠️ Herramientas",
     "desc": "La app ayuda a identificar árboles con preguntas guiadas. Usa un árbol de decisión para reducir las especies posibles según lo que observas",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/fgreil/mitzi-tree-ident",
     "tipo": "utilidad",
     "en_base": true
@@ -5105,7 +5105,7 @@
     "name": "uPython",
     "cat": "🛠️ Herramientas",
     "desc": "Compila y ejecuta scripts de MicroPython",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "github": "https://github.com/ofabel/mp-flipper",
     "tipo": "utilidad",
     "en_base": true
@@ -5115,7 +5115,7 @@
     "name": "VIN decoder",
     "cat": "🛠️ Herramientas",
     "desc": "Decodificador de VIN para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/evillero/vin_decoder",
     "tipo": "utilidad",
     "en_base": true
@@ -5125,7 +5125,7 @@
     "name": "Voltage Calculator",
     "cat": "🛠️ Herramientas",
     "desc": "Cálculos de voltaje (VRI)",
-    "fuente": "Momentum",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -5134,7 +5134,7 @@
     "name": "WHC SWIO Flasher",
     "cat": "🛠️ Herramientas",
     "desc": "Grabador y depurador WCH SWIO para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sukvojte/wch_swio_flasher",
     "tipo": "utilidad",
     "en_base": true
@@ -5144,7 +5144,7 @@
     "name": "WikiFlip",
     "cat": "🛠️ Herramientas",
     "desc": "Diccionario de ciberseguridad sin conexión para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/RogerF5-Security/WikiFlip",
     "tipo": "utilidad",
     "en_base": true
@@ -5154,7 +5154,7 @@
     "name": "ZeroFIDO",
     "cat": "🛠️ Herramientas",
     "desc": "FIDO2 para el Flipper",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/MinorGlitch/zerofido",
     "tipo": "utilidad",
     "en_base": true
@@ -5164,7 +5164,7 @@
     "name": "Zoom Remote",
     "cat": "🛠️ Herramientas",
     "desc": "Control remoto para Zoom Workplace en macOS y Windows. Conecta por USB o",
-    "fuente": "Catálogo oficial",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Mableton/zoom_remote",
     "tipo": "utilidad",
     "en_base": true
@@ -5174,7 +5174,7 @@
     "name": "Toshiba",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Toshiba",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5183,7 +5183,7 @@
     "name": "Coolix",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Coolix",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5192,7 +5192,7 @@
     "name": "TagTinker",
     "cat": "📺 Infrarrojo",
     "desc": "Herramienta educativa de estudio de inglés (ESL) para hardware propio",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5201,7 +5201,7 @@
     "name": "wM-Buster",
     "cat": "📡 Sub-GHz",
     "desc": "Escucha wM-Bus de la UE: T1/C1/T+C/S1, AES-128 modo 5, OMS DIF/VIF, drivers por fabricante. Solo recepción.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5210,7 +5210,7 @@
     "name": "ShapShup",
     "cat": "📡 Sub-GHz",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5219,7 +5219,7 @@
     "name": "RFID Metal Detector",
     "cat": "💳 RFID",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5228,7 +5228,7 @@
     "name": "SD Info",
     "cat": "🛠️ Herramientas",
     "desc": "La app muestra información de la tarjeta SD",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Sladkisnovraper/SD-Info-For-Flipper-Zero",
     "tipo": "utilidad",
     "en_base": true
@@ -5238,7 +5238,7 @@
     "name": "NFC Comparator",
     "cat": "💳 NFC",
     "desc": "Herramienta para comprobar si una tarjeta NFC física es la misma que una guardada",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/acegoal07/FlipperZero_NFC_Comparator",
     "tipo": "seguridad",
     "en_base": true
@@ -5248,7 +5248,7 @@
     "name": "[BME280] Vario",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Variómetro para parapente y senderismo con el sensor de presión BME280",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/xumbax/flipper-vario",
     "tipo": "seguridad",
     "en_base": true
@@ -5277,7 +5277,7 @@
     "name": "Genie Door Recorder",
     "cat": "📡 Sub-GHz",
     "desc": "Extrae los códigos de un control de garaje Genie a un archivo .GNE y también reproduce un .GNE hacia un abridor Genie.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5286,7 +5286,7 @@
     "name": "GPS Track",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Rastreador GPS NMEA con navegación por migas",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5295,7 +5295,7 @@
     "name": "Neoclima",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Neoclima",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5304,7 +5304,7 @@
     "name": "ISO 15693-3 NFC Writer",
     "cat": "💳 NFC",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5313,7 +5313,7 @@
     "name": "Wiegand Reader",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App para probar lectores y teclados Wiegand",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5322,7 +5322,7 @@
     "name": "Daikin",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Daikin",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5331,7 +5331,7 @@
     "name": "Goodweather",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Goodweather",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5340,7 +5340,7 @@
     "name": "Letter Beacon",
     "cat": "🛠️ Herramientas",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -5349,7 +5349,7 @@
     "name": "Crypto Dictionary",
     "cat": "🎵 Multimedia",
     "desc": "Diccionario de criptografía (edición Flipper Zero)",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/armixz/Flipper-Zero-Crypto-Dictionary",
     "tipo": "utilidad",
     "en_base": true
@@ -5359,7 +5359,7 @@
     "name": "Servo Tester 2",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Usa el pin A7 para salida PWM de servo.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5368,7 +5368,7 @@
     "name": "[Mx2125] Accelerometer",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5377,7 +5377,7 @@
     "name": "Fujitsu",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Fujitsu",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5386,7 +5386,7 @@
     "name": "Frequency Analyzer",
     "cat": "📡 Sub-GHz",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5395,7 +5395,7 @@
     "name": "Wolfenduino",
     "cat": "🎮 Juegos",
     "desc": "Juega el port de Wolfenduino en tu Flipper.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperWolfenstein",
     "tipo": "juego",
     "en_base": true
@@ -5405,7 +5405,7 @@
     "name": "[RCWL-0516] Motion Sensor",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5423,7 +5423,7 @@
     "name": "Mouse Jacker MS",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5432,7 +5432,7 @@
     "name": "Sniffer MS",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5441,7 +5441,7 @@
     "name": "ULCFKey (Next)",
     "cat": "💳 NFC",
     "desc": "Rompe tarjetas ULC falsificadas",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5450,7 +5450,7 @@
     "name": "Haier",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Haier",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5459,7 +5459,7 @@
     "name": "ULCFKey",
     "cat": "💳 NFC",
     "desc": "Rompe tarjetas ULC falsificadas",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5478,7 +5478,7 @@
     "name": "Allstar Firefly",
     "cat": "📡 Sub-GHz",
     "desc": "Control de portón Allstar Firefly 318ALD31K: decodificador/emulador OOK trinario de 9 bits",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5487,7 +5487,7 @@
     "name": "FM TX",
     "cat": "📡 Sub-GHz",
     "desc": "Audio MP3 experimental por FM con CC1101.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5496,7 +5496,7 @@
     "name": "AC Detector",
     "cat": "📺 Infrarrojo",
     "desc": "Identifica el protocolo IR que habla el control de un aire acondicionado",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5505,7 +5505,7 @@
     "name": "The C Prog. Language",
     "cat": "🎵 Multimedia",
     "desc": "El lenguaje de programación C, edición Flipper Zero (por Brian W. Kernighan y Dennis M. Ritchie)",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/armixz/Flipper-Zero-The-C-Programming-Language",
     "tipo": "utilidad",
     "en_base": true
@@ -5515,7 +5515,7 @@
     "name": "Coffee EEPROM",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5524,7 +5524,7 @@
     "name": "Tower Defense",
     "cat": "🎮 Juegos",
     "desc": "Juego de defensa de torres adaptado de Arduboy.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperTowerDefense",
     "tipo": "juego",
     "en_base": true
@@ -5534,7 +5534,7 @@
     "name": "Prince Of Arabia",
     "cat": "🎮 Juegos",
     "desc": "¡Escapa de las mazmorras y libera a la princesa!",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperPrinceOfArabia",
     "tipo": "juego",
     "en_base": true
@@ -5544,7 +5544,7 @@
     "name": "Sonicare Head ID",
     "cat": "💳 NFC",
     "desc": "Lector NFC de cabezales de cepillo Philips Sonicare + reinicio de uso",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5553,7 +5553,7 @@
     "name": "NFC Canary",
     "cat": "💳 NFC",
     "desc": "Detector pasivo de skimming NFC: avisa cuando un lector interroga el equipo.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/antitree/nfc_canary",
     "tipo": "seguridad",
     "en_base": true
@@ -5563,7 +5563,7 @@
     "name": "Ballu",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Ballu",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5572,7 +5572,7 @@
     "name": "Oregon Trail",
     "cat": "🎮 Juegos",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -5590,7 +5590,7 @@
     "name": "UL-C Relay",
     "cat": "💳 NFC",
     "desc": "Retransmite (relay) la autenticación de Ultralight C",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5599,7 +5599,7 @@
     "name": "Paper Plane",
     "cat": "🎮 Juegos",
     "desc": "Guía un avión de papel entre obstáculos y logra la mayor puntuación.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Larry-the-Pig/flipper-plane",
     "tipo": "juego",
     "en_base": true
@@ -5609,7 +5609,7 @@
     "name": "Delonghi",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Delonghi",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5627,7 +5627,7 @@
     "name": "Radiation Sensor",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Funciona con el módulo externo RadSens",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sionyx/flipper_radsens",
     "tipo": "seguridad",
     "en_base": true
@@ -5637,7 +5637,7 @@
     "name": "CAN Commander",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5646,7 +5646,7 @@
     "name": "Chess Clock",
     "cat": "🎮 Juegos",
     "desc": "Reloj de ajedrez simple",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -5655,7 +5655,7 @@
     "name": "TCL",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo TCL",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5664,7 +5664,7 @@
     "name": "Carrier",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Carrier",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5673,7 +5673,7 @@
     "name": "LoRATerminal",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5682,7 +5682,7 @@
     "name": "Gree",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Gree",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5691,7 +5691,7 @@
     "name": "Kelon",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Kelon",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5700,7 +5700,7 @@
     "name": "WIFI Mapping",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5709,7 +5709,7 @@
     "name": "MitsuHeavy",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo MitsuHeavy",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5718,7 +5718,7 @@
     "name": "[DO NOT BUILD] ESP32 Port",
     "cat": "🛠️ Herramientas",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -5727,7 +5727,7 @@
     "name": "Chronometer",
     "cat": "🛠️ Herramientas",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -5736,7 +5736,7 @@
     "name": "KyberWrite",
     "cat": "💳 RFID",
     "desc": "Programa tubos EM4x05 como cristales kyber de Galaxy's Edge",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5745,7 +5745,7 @@
     "name": "NRF24 Tool",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App de utilidad para el NRF24L01",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/OuinOuin74/nrf24tool",
     "tipo": "seguridad",
     "en_base": true
@@ -5755,7 +5755,7 @@
     "name": "Pwnpal",
     "cat": "🔌 GPIO / Hardware",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/mrq1911/pwnpal",
     "tipo": "seguridad",
     "en_base": true
@@ -5765,7 +5765,7 @@
     "name": "Kelvinator",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Kelvinator",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5774,7 +5774,7 @@
     "name": "Music Beeper",
     "cat": "🎵 Multimedia",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -5783,7 +5783,7 @@
     "name": "Agentic Remote",
     "cat": "🔵 Bluetooth",
     "desc": "Control Bluetooth de una mano para agentes de IA (Claude Code). Pad de 5 botones, macros, manual y quiz sin conexión.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5792,7 +5792,7 @@
     "name": "R.O.B. Control",
     "cat": "📺 Infrarrojo",
     "desc": "Controla el R.O.B. de Nintendo",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/riney/flip_rob",
     "tipo": "seguridad",
     "en_base": true
@@ -5802,7 +5802,7 @@
     "name": "SUPER-CHIP",
     "cat": "🎮 Juegos",
     "desc": "Emulador SUPER-CHIP (Chip8) para el Flipper",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Milk-Cool/fz-schip",
     "tipo": "juego",
     "en_base": true
@@ -5812,7 +5812,7 @@
     "name": "NickName Generator",
     "cat": "🛠️ Herramientas",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "utilidad",
     "en_base": true
   },
@@ -5839,7 +5839,7 @@
     "name": "I2C BMS Reader",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Lector de batería SBS y herramienta de servicio para controladores TI BQ30/BQ40",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/gazirov/battery_reader",
     "tipo": "seguridad",
     "en_base": true
@@ -5849,7 +5849,7 @@
     "name": "Panasonic",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo Panasonic",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5858,7 +5858,7 @@
     "name": "LG",
     "cat": "📺 Infrarrojo",
     "desc": "Control IR para aires con protocolo LG",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5877,7 +5877,7 @@
     "name": "HID File Transfer",
     "cat": "⌨️ USB / BadUSB",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5886,7 +5886,7 @@
     "name": "Telecrane Control",
     "cat": "📡 Sub-GHz",
     "desc": "Envía tramas falsificadas a controles de grúa tipo Telecrane 2FSK (848.93/850.92 MHz)",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/nmatt0/telecrane-contol",
     "tipo": "seguridad",
     "en_base": true
@@ -5896,7 +5896,7 @@
     "name": "Droid Beacon",
     "cat": "🔵 Bluetooth",
     "desc": "Emula los beacons BLE de ubicación de Galaxy's Edge para droides de Droid Depot",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5905,7 +5905,7 @@
     "name": "Monty Hall",
     "cat": "🎮 Juegos",
     "desc": "Monty Hall te pide adivinar tras qué puerta cerrada está el premio.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "juego",
     "en_base": true
   },
@@ -5914,7 +5914,7 @@
     "name": "Mandelbrot Set",
     "cat": "🎮 Juegos",
     "desc": "El conjunto de Mandelbrot: todos los números (complejos) que cumplen el sencillo criterio aritmético de Mandelbrot.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/xMasterX/all-the-plugins",
     "tipo": "juego",
     "en_base": true
@@ -5924,7 +5924,7 @@
     "name": "Reaction test",
     "cat": "🎮 Juegos",
     "desc": "Juego sencillo de prueba de reacción",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Milk-Cool/fz-reaction-game",
     "tipo": "juego",
     "en_base": true
@@ -5934,7 +5934,7 @@
     "name": "USB HID Autofire",
     "cat": "⌨️ USB / BadUSB",
     "desc": "App sencilla que envía clics izquierdos como dispositivo HID USB.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/pbek/usb_hid_autofire",
     "tipo": "seguridad",
     "en_base": true
@@ -5944,7 +5944,7 @@
     "name": "[WS2812B] LED Tester",
     "cat": "🔌 GPIO / Hardware",
     "desc": "App para probar LEDs WS2812B y verificar que funcionan bien.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5953,7 +5953,7 @@
     "name": "Segment Clock",
     "cat": "🛠️ Herramientas",
     "desc": "Muestra un reloj de segmentos simple en la pantalla del Flipper",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/Sladkisnovraper/Segment-Clock-For-Flipper-Zero",
     "tipo": "utilidad",
     "en_base": true
@@ -5973,7 +5973,7 @@
     "name": "7-Segment Output",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Controla una pantalla de 7 segmentos con los pines GPIO",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -5982,7 +5982,7 @@
     "name": "Logic Analyzer",
     "cat": "🔌 GPIO / Hardware",
     "desc": "Usa el Flipper como analizador lógico Openbench Logic Sniffer (OLS) en PulseView",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/g3gg0/flipper-logic_analyzer",
     "tipo": "seguridad",
     "en_base": true
@@ -6002,7 +6002,7 @@
     "name": "Brainfuck",
     "cat": "🛠️ Herramientas",
     "desc": "Intérprete del lenguaje Brainfuck",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/nymda/FlipperZeroBrainfuck",
     "tipo": "utilidad",
     "en_base": true
@@ -6012,7 +6012,7 @@
     "name": "Race",
     "cat": "🎮 Juegos",
     "desc": "Juego de carreras inspirado en el de BrickGame 9999 in 1.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/zyuhel/flipperzero-racegame",
     "tipo": "juego",
     "en_base": true
@@ -6022,7 +6022,7 @@
     "name": "Analog Clock",
     "cat": "🛠️ Herramientas",
     "desc": "Muestra un reloj analógico en la pantalla del Flipper",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/scrolltex/flipper_analog_clock",
     "tipo": "utilidad",
     "en_base": true
@@ -6042,7 +6042,7 @@
     "name": "Ocarina",
     "cat": "🎵 Multimedia",
     "desc": "Ocarina básica (of Time); los controles son como en la versión de N64",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/invalidna-me/flipperzero-ocarina",
     "tipo": "utilidad",
     "en_base": true
@@ -6052,7 +6052,7 @@
     "name": "Pomodoro Timer",
     "cat": "🛠️ Herramientas",
     "desc": "Usa tu Flipper como temporizador Pomodoro.",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "github": "https://github.com/sbrin/flipperzero_pomodoro",
     "tipo": "utilidad",
     "en_base": true
@@ -6062,7 +6062,7 @@
     "name": "ProtoPirate",
     "cat": "📡 Sub-GHz",
     "desc": "Decodifica señales de llaves de carro desde Sub-GHz",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -6071,7 +6071,7 @@
     "name": "USB I2S Audio",
     "cat": "⌨️ USB / BadUSB",
     "desc": "Tarjeta de sonido USB Audio Class 1: estéreo 16-bit hasta 96 kHz / 24-bit hasta 48 kHz, I2S (SAI1) en el GPIO, MCLK opcional",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -6080,7 +6080,7 @@
     "name": "Flipper Share IR",
     "cat": "📺 Infrarrojo",
     "desc": "Transferencia directa de archivos entre Flippers por IR",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -6089,7 +6089,7 @@
     "name": "Sub-GHz WarDriving",
     "cat": "📡 Sub-GHz",
     "desc": "",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },
@@ -6098,7 +6098,7 @@
     "name": "Flipper Share NFC",
     "cat": "💳 NFC",
     "desc": "Transferencia directa de archivos entre Flippers por NFC",
-    "fuente": "Comunidad",
+    "fuente": "RogueMaster",
     "tipo": "seguridad",
     "en_base": true
   },

@@ -81,7 +81,7 @@ h1{font-family:var(--f-display);font-size:25px;margin:0;letter-spacing:-.01em}
     <div class="stats">
       <div class="stat"><b id="n-estable">—</b><span>estables</span></div>
       <div class="stat"><b id="n-pruebas">—</b><span>en pruebas</span></div>
-      <div class="stat"><b id="n-mom">—</b><span>de Momentum</span></div>
+      <div class="stat"><b id="n-mom">—</b><span>de RogueMaster</span></div>
       <div class="stat"><b id="n-vis">—</b><span>se muestran</span></div>
     </div>
   </header>
@@ -118,7 +118,7 @@ h1{font-family:var(--f-display);font-size:25px;margin:0;letter-spacing:-.01em}
   <div class="grid" id="grid"><div class="vacio">Cargando catálogo…</div></div>
 
   <div class="pie">
-    Fuentes: <b>Momentum</b> (base de DelfínOS) y el <b>catálogo oficial de Flipper</b>, sin apps repetidas.
+    Base: <b>RogueMaster</b> (todas sus apps) más el <b>catálogo oficial de Flipper</b> y apps de la comunidad, sin repetir.
     Se irán agregando las mejores de la comunidad después de probarlas.
     Los nombres y descripciones se traducen al español junto con el firmware.
     Uso educativo y de laboratorio; revisa las leyes de tu país.
@@ -152,7 +152,7 @@ const $ = (id) => document.getElementById(id);
 const norm = (s) => (s || "").toLowerCase();
 const limpiarId = (s) => (s || "").trim().replace(/[^A-Za-z0-9_\-]/g, "_").slice(0, 60);
 
-// Estable = base (549) + agregadas marcadas "estable". Pruebas = agregadas "pruebas".
+// Estable = base (apps del firmware RogueMaster) + agregadas marcadas "estable". Pruebas = agregadas "pruebas".
 function listas() {
   const porId = {};
   for (const a of base) porId[a.appid] = { ...a, estado: "estable" };
@@ -170,7 +170,7 @@ function refrescar() {
   const { estable, pruebas } = listas();
   $("n-estable").textContent = estable.length;
   $("n-pruebas").textContent = pruebas.length;
-  $("n-mom").textContent = estable.filter(a => a.fuente === "Momentum").length;
+  $("n-mom").textContent = estable.filter(a => a.en_base === true).length;
   $("v-estable").textContent = "✅ Estable (" + estable.length + ")";
   $("v-pruebas").textContent = "🧪 En pruebas (" + pruebas.length + ")";
   lista = vista === "estable" ? estable : pruebas;
@@ -205,7 +205,7 @@ function pintar() {
     const m = document.createElement("div"); m.className = "meta";
     const nueva = !!agregadas[a.appid];
     const ts = document.createElement("span");
-    ts.className = "tag " + (nueva ? "nueva" : a.fuente === "Momentum" ? "src m" : "src");
+    ts.className = "tag " + (nueva ? "nueva" : a.en_base === true ? "src m" : "src");
     ts.textContent = nueva ? (a.estado === "estable" ? "✓ Estable" : "🧪 Pruebas") : a.fuente; m.append(ts);
     if (!nueva && a.en_base !== undefined) {
       const eb = document.createElement("span"); eb.className = "tag src";

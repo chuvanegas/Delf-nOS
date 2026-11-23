@@ -177,79 +177,12 @@
     "en_base": true
   },
   {
-    "appid": "twentyq",
-    "name": "20 Questions",
-    "cat": "🎮 Juegos",
-    "desc": "Piensa en algo real: un animal, una comida, un objeto, un lugar. El Flipper hace hasta 20 preguntas de sí/no y trata de adivinarlo. Sin red, sin celular, sin nube.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Cheesedog223/20Q_Flipper0",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "game_2048",
-    "name": "2048",
-    "cat": "🎮 Juegos",
-    "desc": "Juega el port del 2048 en el Flipper.",
-    "fuente": "RogueMaster",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "4inrow",
     "name": "4 in a Row",
     "cat": "🎮 Juegos",
     "desc": "Juego 4 en raya",
     "fuente": "RogueMaster",
     "github": "https://github.com/leo-need-more-coffee/flipperzero-4inrow",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "air_arkanoid",
-    "name": "Air Arkanoid",
-    "cat": "🎮 Juegos",
-    "desc": "Arkanoid con soporte del sensor de movimiento del Video Game Module",
-    "fuente": "RogueMaster",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "air_labyrinth",
-    "name": "Air Labyrinth",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de laberinto v0.1 con soporte del sensor de movimiento del Video Game Module. Por @CodeAllNight (",
-    "fuente": "RogueMaster",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "apple_grabber",
-    "name": "Apple Grabber",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de atrapar manzanas; el modo por defecto es vertical",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/d7d8/apple-grabber",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "arddrivin",
-    "name": "Ardudrivin",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de carreras adaptado al Flipper.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/apfxtech/FlipperDrivin",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "ardugolf",
-    "name": "ArduGolf",
-    "cat": "🎮 Juegos",
-    "desc": "Minigolf 3D adaptado al Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/apfxtech/FlipperGolf",
     "tipo": "juego",
     "en_base": true
   },
@@ -283,26 +216,6 @@
     "en_base": true
   },
   {
-    "appid": "flipper_avocado_zero",
-    "name": "Avocado Zero",
-    "cat": "🎮 Juegos",
-    "desc": "Simulador de cuidar una semilla de aguacate: agua limpia, echa raíces, evita la suciedad.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Endika/flipper-avocado-zero",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "beepback",
-    "name": "BEEPBACK",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de memoria. Cinco botones, cinco tonos. El Flipper toca",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/h4sw5q2wr9-byte/BEEPBACK",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "blackjack",
     "name": "BlackJack",
     "cat": "🎮 Juegos",
@@ -321,52 +234,12 @@
     "en_base": true
   },
   {
-    "appid": "bounce",
-    "name": "Bounce",
-    "cat": "🎮 Juegos",
-    "desc": "Homenaje al clásico Nokia Bounce. Rueda una pelota por ocho niveles de ladrillos,",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/tomxposed/flipper-bounce",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "brainy",
-    "name": "Brainy",
-    "cat": "🎮 Juegos",
-    "desc": "Clásico Simón dice con una mascota cerebro en pixel-art. ¡Sigue la secuencia de botones que parpadean tanto como puedas!",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/deya-eldeen/flipperzero-brainy",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "bzzbzz",
-    "name": "BzzBzz",
-    "cat": "🎮 Juegos",
-    "desc": "Juego háptico de seguir el ritmo",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/ikiruneo/bzzbzz",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "catacombs",
     "name": "Catacombs Of The Damned!",
     "cat": "🎮 Juegos",
     "desc": "Diez pisos de una mazmorra generada, que limpias con bolas de fuego",
     "fuente": "RogueMaster",
     "github": "https://github.com/apfxtech/FlipperCatacombs",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "cell_lab",
-    "name": "Cell Lab",
-    "cat": "🎮 Juegos",
-    "desc": "Pequeño simulador de vida en un mundo de píxeles.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/PilotOfAsuka/cell_lab_fliperzero",
     "tipo": "juego",
     "en_base": true
   },
@@ -391,86 +264,6 @@
     "en_base": true
   },
   {
-    "appid": "cidr_challenge",
-    "name": "CIDR Challenge",
-    "cat": "🎮 Juegos",
-    "desc": "Entrenador de subneteo IPv4 para el Flipper",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/AlastorApps/cidrchallengef0",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "citybloxx",
-    "name": "City Bloxx",
-    "cat": "🎮 Juegos",
-    "desc": "Juego basado en City Bloxx",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Milk-Cool/fz-citybloxx",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "color_guess",
-    "name": "Color Guess",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de adivinar el color",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/leedave/Leeds-Flipper-Zero-Applications",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "game_connect_wires",
-    "name": "Connect Wires",
-    "cat": "🎮 Juegos",
-    "desc": "Un famoso juego de rompecabezas",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/AlexTaran/flipperzero",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "countdown",
-    "name": "CountDown",
-    "cat": "🎮 Juegos",
-    "desc": "Resuelve el número objetivo con 6 cifras, como en el programa CountDown",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/sistemasorp/flipper-countdown",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "cribbage_calc",
-    "name": "Cribbage Calc",
-    "cat": "🎮 Juegos",
-    "desc": "Cuenta rápido una mano de cribbage",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/dchristiansen/cribCalc",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "deadzone",
-    "name": "DeadZone",
-    "cat": "🎮 Juegos",
-    "desc": "¡Supera retos difíciles, esquiva el fuego enemigo y evita los obstáculos que caen para sobrevivir!",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/retrooper/deadzone",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dice_app",
-    "name": "Dice D&D",
-    "cat": "🎮 Juegos",
-    "desc": "Tirar dados: moneda, d4, d6, d8, d10, d12, d20, d100",
-    "fuente": "Catálogo oficial",
-    "github": "https://github.com/Ka3u6y6a/flipper-zero-dice",
-    "tipo": "juego",
-    "en_base": false
-  },
-  {
     "appid": "doom",
     "name": "DOOM",
     "cat": "🎮 Juegos",
@@ -486,36 +279,6 @@
     "desc": "Drifter es un juego de barcos para el Flipper",
     "fuente": "RogueMaster",
     "github": "https://github.com/jean-edouard/flipperzero-drifter",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "elementis_zeta",
-    "name": "Elementis Zeta",
-    "cat": "🎮 Juegos",
-    "desc": "Elementis Zeta es un RPG de capturar criaturas para el Flipper. Explora pueblos, rutas, cuevas y gimnasios, captura y entrena criaturas originales, gana ocho medallas y",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/jahziel1/Elementis-Zeta",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "fighterjet",
-    "name": "Fighter Jet",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de pilotar un caza y cazar enemigos.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Erbonator3000/flipper-fighter-jet",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "flipperzero_fnaf",
-    "name": "Five Nights at Flipper's",
-    "cat": "🎮 Juegos",
-    "desc": "Five Nights at Flipper's",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/sillygir1/flipperzero-fnaf",
     "tipo": "juego",
     "en_base": true
   },
@@ -539,32 +302,12 @@
     "en_base": true
   },
   {
-    "appid": "flipcraft",
-    "name": "Flipcraft",
-    "cat": "🎮 Juegos",
-    "desc": "Flipcraft es un sandbox de supervivencia con voxels para el Flipper",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/apfxtech/Flipcraft",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "flipper_hero",
     "name": "Flipper Hero",
     "cat": "🎮 Juegos",
     "desc": "Juego Flipper Hero",
     "fuente": "RogueMaster",
     "github": "https://github.com/mentoster/flipper-hero",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "flippy_road",
-    "name": "Flippy Road",
-    "cat": "🎮 Juegos",
-    "desc": "Cruza calles y ríos en un plataformas inspirado en Frogger",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/rkilpadi/flippy-road",
     "tipo": "juego",
     "en_base": true
   },
@@ -598,61 +341,12 @@
     "en_base": true
   },
   {
-    "appid": "gameoflife",
-    "name": "Game of Life",
-    "cat": "🎮 Juegos",
-    "desc": "Life, el autómata celular ideado por el matemático británico John Horton Conway en 1970.",
-    "fuente": "RogueMaster",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "geometry_flip",
-    "name": "Geometry Flip",
-    "cat": "🎮 Juegos",
-    "desc": "Una app sencilla",
-    "fuente": "Momentum",
-    "github": "https://github.com/user/template",
-    "tipo": "juego",
-    "en_base": false
-  },
-  {
-    "appid": "flipper_gurpil",
-    "name": "Gurpil",
-    "cat": "🎮 Juegos",
-    "desc": "Scroller lateral sin fin: elige la forma de tu rueda y el terreno decide tu velocidad.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Endika/flipper-gurpil",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "hangman",
     "name": "Hangman",
     "cat": "🎮 Juegos",
     "desc": "El ahorcado: el Flipper piensa una palabra y tú tratas de adivinarla sugiriendo letras en un número de intentos.",
     "fuente": "RogueMaster",
     "github": "https://github.com/bolknote/Flipper-Zero-Hangman-Game",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "game_hanoi_towers",
-    "name": "Hanoi Towers",
-    "cat": "🎮 Juegos",
-    "desc": "Rompecabezas: mueve la torre de discos a otra varilla",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/AlexTaran/flipperzero",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "hazke",
-    "name": "Hazke",
-    "cat": "🎮 Juegos",
-    "desc": "Juego 3D de comercio y combate espacial en wireframe. Vuela entre dieciséis sistemas, comercia 17 bienes, toma trabajos de planetas y pelea con piratas. Hazke empezó en la M",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/therezor/hazke-flipper",
     "tipo": "juego",
     "en_base": true
   },
@@ -676,36 +370,6 @@
     "en_base": true
   },
   {
-    "appid": "flipper_impostor_game",
-    "name": "Impostor Game",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de fiesta estilo impostor: los impostores reciben una pista y el resto la palabra secreta.",
-    "fuente": "Catálogo oficial",
-    "github": "https://github.com/Endika/flipper-impostor-game",
-    "tipo": "juego",
-    "en_base": false
-  },
-  {
-    "appid": "ironwyrm",
-    "name": "IRONWYRM",
-    "cat": "🎮 Juegos",
-    "desc": "¡Mechas gigantes dominan el páramo; engancha placas modulares a tu WYRM y sobrevive lo más posible! Me encantaría tu opinión o reseña",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Atompunk78/IRONWYRM",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "jetpack_game",
-    "name": "Jetpack Game",
-    "cat": "🎮 Juegos",
-    "desc": "Juego Jetpack",
-    "fuente": "Catálogo oficial",
-    "github": "https://github.com/timstrasser/flipper-jetpack-game",
-    "tipo": "juego",
-    "en_base": false
-  },
-  {
     "appid": "jetpack_joyride",
     "name": "Jetpack Joyride",
     "cat": "🎮 Juegos",
@@ -713,46 +377,6 @@
     "fuente": "Momentum",
     "tipo": "juego",
     "en_base": false
-  },
-  {
-    "appid": "kcline",
-    "name": "KC Line",
-    "cat": "🎮 Juegos",
-    "desc": "Juego sencillo de una línea de comer bits.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/HappyAmos/Flipper_FAPS",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "laser_tag",
-    "name": "Laser Tag",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de Láser Tag para el Flipper",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RocketGod-Git/Flipper-Zero-Laser-Tag",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "lettercade",
-    "name": "Lettercade",
-    "cat": "🎮 Juegos",
-    "desc": "Tres juegos arcade con letras: Letters Rain, Snake Letters y Tennis Letters.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/andreimagic/flipper-lettercade",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "lifecounter",
-    "name": "Lifecounter",
-    "cat": "🎮 Juegos",
-    "desc": "Marcador de vidas para juegos de cartas como Flesh and Blood, Magic, Sorcery, Lorcana, etc.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/antsy/Lifecounter",
-    "tipo": "juego",
-    "en_base": true
   },
   {
     "appid": "microcity",
@@ -785,45 +409,6 @@
     "en_base": true
   },
   {
-    "appid": "multi_dice",
-    "name": "Multi-Dice",
-    "cat": "🎮 Juegos",
-    "desc": "",
-    "fuente": "Momentum",
-    "tipo": "juego",
-    "en_base": false
-  },
-  {
-    "appid": "myblab",
-    "name": "Mystic Balloon",
-    "cat": "🎮 Juegos",
-    "desc": "Plataformas sencillo donde el personaje flota por los niveles con globos, adaptado al Flipper.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/apfxtech/FlipperMysticBalloon",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "nupogodi",
-    "name": "Nu pogodi",
-    "cat": "🎮 Juegos",
-    "desc": "Elektronika IM-02 - ¡Nu, Pogodi!",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/sionyx/flipper_nupogodi",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "nw_crawl",
-    "name": "NW Crawl",
-    "cat": "🎮 Juegos",
-    "desc": "Roguelike pequeño en las calles con nombres del abecedario del NW de Portland. Empiezas en Burnside y subes una calle por piso (Couch, Davis, Everett... Thurman) hasta que",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/rseufert/nw_crawl",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "pinball0",
     "name": "Pinball0",
     "cat": "🎮 Juegos",
@@ -834,71 +419,11 @@
     "en_base": true
   },
   {
-    "appid": "pod",
-    "name": "Pod",
-    "cat": "🎮 Juegos",
-    "desc": "Pod convierte tu Flipper en una tarjeta de presentación. Déjalo corriendo al caminar: emite quién eres por Sub-GHz y escucha a otros",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/thecoolguy2001/flipper-pod",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "flipper_pong",
-    "name": "Pong",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de Pong simple",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/nmrr/flipperzero-pong",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "portal_putt",
-    "name": "Portal Putt",
-    "cat": "🎮 Juegos",
-    "desc": "Minigolf en dos mundos: nueve hoyos que alternan fantasía y ciencia ficción, con portales, pozos de gravedad, ríos de lava, cintas, topes de cristal y una patrul",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/rseufert/portal_putt",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "quadrastic",
     "name": "Quadrastic",
     "cat": "🎮 Juegos",
     "desc": "Quadrastic es un juego simple y adictivo inspirado en el juego de Arduboy del mismo nombre",
     "fuente": "RogueMaster",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "questions",
-    "name": "Questions",
-    "cat": "🎮 Juegos",
-    "desc": "Juego con preguntas para conocer mejor a un amigo, tu pareja o alguien nuevo en una fiesta.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/nikilark/flipper_questions",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "race_game",
-    "name": "Race Game",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de carreras de 3 carriles con potenciadores, combos y modo nocturno",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/mrc19056/flipper-race-game",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "reaction_time",
-    "name": "Reaction Time",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de tiempo de reacción: espera la señal y pulsa OK lo más rápido que puedas.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/luvrltop/ReactionTime",
     "tipo": "juego",
     "en_base": true
   },
@@ -913,62 +438,12 @@
     "en_base": true
   },
   {
-    "appid": "pixel_rps",
-    "name": "Rock Paper Scissors",
-    "cat": "🎮 Juegos",
-    "desc": "Juega piedra, papel o tijera",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/xantopren/rock-paper-scissors",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "roots_of_life",
-    "name": "Roots of Life",
-    "cat": "🎮 Juegos",
-    "desc": "Rompecabezas zen, hecho en la GlobalGameJam23 (tema: Raíces)",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Xorboo/root-of-life",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "roulette",
-    "name": "Roulette",
-    "cat": "🎮 Juegos",
-    "desc": "Roulette es un juego de revólver de seis recámaras para el Flipper. Una bala, seis recámaras y un cilindro que avanza con cada disparo. Sobrev",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/thecoolguy2001/flipper-roulette",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "rubiks_cube_scrambler",
-    "name": "Rubik's Cube Scrambler",
-    "cat": "🎮 Juegos",
-    "desc": "Genera movimientos aleatorios para mezclar un cubo de Rubik.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RaZeSloth/flipperzero-rubiks-cube-scrambler",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "scorched_tanks",
     "name": "Scorched Tanks",
     "cat": "🎮 Juegos",
     "desc": "Juego inspirado en Scorched Earth",
     "fuente": "RogueMaster",
     "github": "https://github.com/jasniec/flipper-scorched-tanks-game",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "secret_toggle",
-    "name": "SecretToggle",
-    "cat": "🎮 Juegos",
-    "desc": "Un juego para el Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/nostrumuva/secret_toggle",
     "tipo": "juego",
     "en_base": true
   },
@@ -993,36 +468,6 @@
     "en_base": true
   },
   {
-    "appid": "xyz_vh8t_slots",
-    "name": "Slots",
-    "cat": "🎮 Juegos",
-    "desc": "Tragamonedas de alta fidelidad para tu Flipper. Cuando estés aburrido y con suerte, entra al simulador y busca el premio mayor.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/vh8t/flipperzero-slots",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "snake20",
-    "name": "Snake 2.0",
-    "cat": "🎮 Juegos",
-    "desc": "Snake avanzado (nueva versión del Snake original)",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Willzvul/Snake_2.0",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "racso_sokoban",
-    "name": "Sokoban",
-    "cat": "🎮 Juegos",
-    "desc": "Sokoban, un rompecabezas clásico. Empuja todas las cajas hasta los objetivos.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Racso/fzero-apps",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "solitaire",
     "name": "Solitaire",
     "cat": "🎮 Juegos",
@@ -1033,42 +478,12 @@
     "en_base": true
   },
   {
-    "appid": "spaceimpactii985e",
-    "name": "Space Impact II",
-    "cat": "🎮 Juegos",
-    "desc": "Clon de Space Impact II",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Erbonator3000/Flipper-Zero-Space-Impact-II",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "stack_game",
-    "name": "Stack",
-    "cat": "🎮 Juegos",
-    "desc": "Juego clásico de habilidad y tiempo: apila bloques que caen para levantar la torre más alta.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/bergr22/Stack",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "stack_attack",
     "name": "Stack Attack",
     "cat": "🎮 Juegos",
     "desc": "Empuja cajas, llena filas, no te aplasten. Nueva versión del legendario juego de móviles Siemens",
     "fuente": "RogueMaster",
     "github": "https://github.com/Negenii/flipper-stack-attack",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "stratahero",
-    "name": "Stratagem Hero",
-    "cat": "🎮 Juegos",
-    "desc": "Juego Stratagem Hero, basado en el minijuego del mismo nombre de Helldivers 2.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/maximkulkin/flipper-zero-stratagem-hero",
     "tipo": "juego",
     "en_base": true
   },
@@ -1103,15 +518,6 @@
     "en_base": true
   },
   {
-    "appid": "tanks",
-    "name": "Tanks",
-    "cat": "🎮 Juegos",
-    "desc": "",
-    "fuente": "RogueMaster",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "tetris",
     "name": "Tetris",
     "cat": "🎮 Juegos",
@@ -1130,110 +536,11 @@
     "en_base": true
   },
   {
-    "appid": "flipper_trivia_zero",
-    "name": "Trivia Zero",
-    "cat": "🎮 Juegos",
-    "desc": "Trivia con tarjetas bilingües: preguntas al azar que se revelan con OK, en dos idiomas.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Endika/flipper-trivia-zero",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "flipper_tutu",
-    "name": "Tutu",
-    "cat": "🎮 Juegos",
-    "desc": "Rompecabezas de carros deslizantes (Rush Hour) con 100 niveles de dificultad creciente.",
-    "fuente": "Catálogo oficial",
-    "github": "https://github.com/Endika/flipper-tutu",
-    "tipo": "juego",
-    "en_base": false
-  },
-  {
-    "appid": "racso_ultimate_tic_tac_toe",
-    "name": "Ultimate Tic-Tac-Toe",
-    "cat": "🎮 Juegos",
-    "desc": "Tres en raya definitivo (Ultimate Tic-Tac-Toe)",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Racso/fzero-apps",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "umpire_indicator",
-    "name": "Umpire Indicator",
-    "cat": "🎮 Juegos",
-    "desc": "Indicadores de árbitro que llevan la cuenta de bolas, strikes y outs para béisbol y softbol",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RocketGod-Git/Flipper-Zero-Umpire-Indicator",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "game_vexed",
-    "name": "Vexed",
-    "cat": "🎮 Juegos",
-    "desc": "Vexed es un rompecabezas donde debes limpiar el nivel de ladrillos en la menor cantidad de movimientos. Fácil de aprender, difícil de dominar",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/dlvoy/flipper-zero-vexed",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "videopoker",
     "name": "Video Poker",
     "cat": "🎮 Juegos",
     "desc": "Video poker, un juego de casino basado en el póker de cinco cartas",
     "fuente": "RogueMaster",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "volorsavanna",
-    "name": "Volor Savanna",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de aventura de texto",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Invizabel/VolorSavanna",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "wave",
-    "name": "Wave",
-    "cat": "🎮 Juegos",
-    "desc": "Juego generado por IA que imita la jugabilidad de una wave de Geometry Dash",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Sladkisnovraper/Wave-game-for-Flipper-Zero",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "yapinvaders",
-    "name": "Yappy Invaders",
-    "cat": "🎮 Juegos",
-    "desc": "Versión ladradora de Space Invaders.",
-    "fuente": "RogueMaster",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "yatzee",
-    "name": "Yatzee",
-    "cat": "🎮 Juegos",
-    "desc": "Juego Yahtzee",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/emfleak/flipperzero-yatzee",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "racso_zero",
-    "name": "ZERO!",
-    "cat": "🎮 Juegos",
-    "desc": "¡ZERO! es un juego de cartas donde ganas al quedarte sin cartas antes que tus rivales! Implementa las reglas del clásico UNO, con adapt",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Racso/fzero-apps",
     "tipo": "juego",
     "en_base": true
   },
@@ -5464,16 +4771,6 @@
     "en_base": true
   },
   {
-    "appid": "doom2",
-    "name": "Maze of doom",
-    "cat": "🎮 Juegos",
-    "desc": "Juega el port de arduboy3d en tu Flipper.",
-    "fuente": "Comunidad",
-    "github": "https://github.com/apfxtech/FlipperCatacombs",
-    "tipo": "juego",
-    "en_base": false
-  },
-  {
     "appid": "allstar_firefly",
     "name": "Allstar Firefly",
     "cat": "📡 Sub-GHz",
@@ -5517,26 +4814,6 @@
     "desc": "",
     "fuente": "RogueMaster",
     "tipo": "seguridad",
-    "en_base": true
-  },
-  {
-    "appid": "microtd",
-    "name": "Tower Defense",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de defensa de torres adaptado de Arduboy.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/apfxtech/FlipperTowerDefense",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "princeofarabia",
-    "name": "Prince Of Arabia",
-    "cat": "🎮 Juegos",
-    "desc": "¡Escapa de las mazmorras y libera a la princesa!",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/apfxtech/FlipperPrinceOfArabia",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -5639,15 +4916,6 @@
     "desc": "",
     "fuente": "RogueMaster",
     "tipo": "seguridad",
-    "en_base": true
-  },
-  {
-    "appid": "chess_clock",
-    "name": "Chess Clock",
-    "cat": "🎮 Juegos",
-    "desc": "Reloj de ajedrez simple",
-    "fuente": "RogueMaster",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -5798,16 +5066,6 @@
     "en_base": true
   },
   {
-    "appid": "schip",
-    "name": "SUPER-CHIP",
-    "cat": "🎮 Juegos",
-    "desc": "Emulador SUPER-CHIP (Chip8) para el Flipper",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Milk-Cool/fz-schip",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "nickname_generator",
     "name": "NickName Generator",
     "cat": "🛠️ Herramientas",
@@ -5901,35 +5159,6 @@
     "en_base": true
   },
   {
-    "appid": "montyhall",
-    "name": "Monty Hall",
-    "cat": "🎮 Juegos",
-    "desc": "Monty Hall te pide adivinar tras qué puerta cerrada está el premio.",
-    "fuente": "RogueMaster",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "mandelbrotset",
-    "name": "Mandelbrot Set",
-    "cat": "🎮 Juegos",
-    "desc": "El conjunto de Mandelbrot: todos los números (complejos) que cumplen el sencillo criterio aritmético de Mandelbrot.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/xMasterX/all-the-plugins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "reaction",
-    "name": "Reaction test",
-    "cat": "🎮 Juegos",
-    "desc": "Juego sencillo de prueba de reacción",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Milk-Cool/fz-reaction-game",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "usb_hid_autofire",
     "name": "USB HID Autofire",
     "cat": "⌨️ USB / BadUSB",
@@ -6005,16 +5234,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/nymda/FlipperZeroBrainfuck",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "racegame",
-    "name": "Race",
-    "cat": "🎮 Juegos",
-    "desc": "Juego de carreras inspirado en el de BrickGame 9999 in 1.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/zyuhel/flipperzero-racegame",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -6123,36 +5342,6 @@
     "en_base": false
   },
   {
-    "appid": "random_decision_maker",
-    "name": "Ruleta de Decisiones",
-    "cat": "🎮 Juegos",
-    "desc": "Gira una ruleta para elegir una opción al azar. Para cuando no sabes qué decidir.",
-    "fuente": "Catálogo oficial",
-    "github": "https://github.com/Gerijacki/random_decision_maker",
-    "tipo": "juego",
-    "en_base": false
-  },
-  {
-    "appid": "1d_pacman",
-    "name": "1D Pacman",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/easiwork/1dpacman",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "2048",
-    "name": "2048 (Original)",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/OlegSchwann/flipperzero-firmware/tree/hackaton/game_2048/applications/game-2048",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "2048_improved",
     "name": "2048 (Improved)",
     "cat": "🎮 Juegos",
@@ -6170,16 +5359,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/pingequalab/5ghost-wifi-lab",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "99",
-    "name": "99 Bottles",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/bolknote/99-Flipper",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -6290,16 +5469,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "arduventure_ex",
-    "name": "Arduventure experemental",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/apfxtech/FlipperArduventure.git",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -6433,16 +5602,6 @@
     "en_base": true
   },
   {
-    "appid": "banana",
-    "name": "Banana",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/DrEverr/FlipperApps",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "batch",
     "name": "Batch",
     "cat": "🛠️ Herramientas",
@@ -6480,16 +5639,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/grugnoymeme/flipperzero-blackjack_counter-fap",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "blackjack_rg",
-    "name": "Blackjack By RocketGod",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RocketGod-Git/Flipper-Zero-Blackjack",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -6560,16 +5709,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/ginkage/FlippAirMouse",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "bomberfox",
-    "name": "Bomber Fox",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/ashleyhuxley/bomber",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -6753,16 +5892,6 @@
     "en_base": true
   },
   {
-    "appid": "carjacker",
-    "name": "CarJacker",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RocketGod-git/Flipper-Zero-CarJacker",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "catdriver",
     "name": "CatDriver [ESP32]",
     "cat": "🛠️ Herramientas",
@@ -6820,16 +5949,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/htotoo/NRF24ChannelScanner",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "cigarette",
-    "name": "Cigarette",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/fuckmaz/flipper-cigarette",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -6900,16 +6019,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/kamylwnb/codex-monitor",
     "tipo": "seguridad",
-    "en_base": true
-  },
-  {
-    "appid": "cognizantflipper",
-    "name": "Cognizant Flipper",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/TunnelDog/Cognizant-Flipper",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -6993,16 +6102,6 @@
     "en_base": true
   },
   {
-    "appid": "decision_maker",
-    "name": "Decision Maker",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Gerijacki/random_decision_maker",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "delfyrtl",
     "name": "DelfiRTL",
     "cat": "🔌 GPIO / Hardware",
@@ -7033,36 +6132,6 @@
     "en_base": true
   },
   {
-    "appid": "dice_rm",
-    "name": "Dice [RM]",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/flipperzero-dabtimer",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "digipet",
-    "name": "DigiPet",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/AzzureSkyy/flipper-games",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "digital_kaleidoscope",
-    "name": "Digital Kaleidoscope",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/JamesR555/digital_kaleidoscope",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "disney_toolbox",
     "name": "Disney Toolbox",
     "cat": "🛠️ Herramientas",
@@ -7073,126 +6142,6 @@
     "en_base": true
   },
   {
-    "appid": "dnd_dice_app",
-    "name": "DnD Dice",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Ka3u6y6a/flipper-zero-dice",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndadventure",
-    "name": "DNDAdventure",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndbackup",
-    "name": "DNDBackup & Restore",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndbestiary",
-    "name": "DNDBestiary",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndcharactersheet",
-    "name": "DNDCharacter Sheet",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndcombat",
-    "name": "DNDCombat",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndgrants",
-    "name": "DNDGrants",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndinitiative",
-    "name": "DNDInitiative",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndinventory",
-    "name": "DNDInventory",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndjournal",
-    "name": "DNDJournal",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndolphins",
-    "name": "DNDolphins",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dndspellbook",
-    "name": "DNDSpellbook",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/Dungeons_and_Dolphins",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "docviewlite",
     "name": "Doc Viewer Lite",
     "cat": "🛠️ Herramientas",
@@ -7200,16 +6149,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/C0d3-5t3w/docviewlite",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "dolphin_dash",
-    "name": "Dolphin Dash",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/rasulkireev/dolphin-dash",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -7229,16 +6168,6 @@
     "desc": "Juego para Flipper Zero.",
     "fuente": "RogueMaster",
     "github": "https://www.ck42x.com/dopeflipper",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "dragotchi",
-    "name": "Dragotchi",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/MrModd/Matagotchi",
     "tipo": "juego",
     "en_base": true
   },
@@ -7270,16 +6199,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/martinelsner/flipper-zero-ducobox",
     "tipo": "seguridad",
-    "en_base": true
-  },
-  {
-    "appid": "dvd_bouncer",
-    "name": "DVD Bouncer",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -7370,16 +6289,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/chris-bc/Flipper-Gravity",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "etchasketch",
-    "name": "Etch A Sketch",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/SimplyMinimal/FlipperZero-Etch-A-Sketch",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -7593,16 +6502,6 @@
     "en_base": true
   },
   {
-    "appid": "flipperpose",
-    "name": "Flipper Poser",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/MrNull1/flipperpose",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "flipperpwn",
     "name": "FlipperPwn",
     "cat": "🛠️ Herramientas",
@@ -7653,16 +6552,6 @@
     "en_base": true
   },
   {
-    "appid": "fmatrix",
-    "name": "FMatrix",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/misterwaztaken/fmatrix",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "fmf2usb_midi",
     "name": "FMF2USBMIDI",
     "cat": "🎵 Multimedia",
@@ -7680,26 +6569,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/pchmielewski1/tea5767-pt2257-fm-radio-with-volume-control",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "fortune_cookie",
-    "name": "Fortune Cookie",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/evillero/fortune_cookie",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "fortune_spinner",
-    "name": "Fortune Spinner",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/xantopren/fortune-spinner",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -7780,16 +6649,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/skotopes/flipperzero_gauge_tool",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "gauntlet",
-    "name": "Gauntlet",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/at0m-b0mb/Gauntlet-FlipperZero",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -7953,26 +6812,6 @@
     "en_base": true
   },
   {
-    "appid": "grimoire",
-    "name": "Grimoire",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/rseufert/grimoire",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "grokadven",
-    "name": "Groks Adventure",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/DigiMancer3D/Groks_Adventure",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "gs1_rfid_parser",
     "name": "GS1 Parser [UHF]",
     "cat": "🔌 GPIO / Hardware",
@@ -7990,16 +6829,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/external/gta_vi_cheats",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "guess_the_number",
-    "name": "Guess The Number",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/kWAYTV/guess-the-number-fz",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -8103,26 +6932,6 @@
     "en_base": true
   },
   {
-    "appid": "hirn",
-    "name": "Hirn - Crack Color Codes",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/fgreil/mitzi-hirn",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "hunter_flipper",
-    "name": "Hunter Killer",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/josephburnett/hunter-flipper",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "i2c_explorer",
     "name": "I2C Explorer",
     "cat": "🔌 GPIO / Hardware",
@@ -8193,26 +7002,6 @@
     "en_base": true
   },
   {
-    "appid": "impostor",
-    "name": "Impostor",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Endika/flipper-impostor-game",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "infinite_tic_tac_toe",
-    "name": "Infinite Tic Tac Toe",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/kdiller713/public-FlipperApps/tree/main/infinite_tic_tac_toe",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "infrared",
     "name": "Infrared",
     "cat": "📺 Infrarrojo",
@@ -8240,16 +7029,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "insults",
-    "name": "Insults",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/ERSUCC/Flipper-Insults",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -8343,16 +7122,6 @@
     "en_base": true
   },
   {
-    "appid": "jetpack",
-    "name": "Jetpack",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/DarkFlippers/unleashed-firmware/tree/dev/applications/external/jetpack_joyride",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "js_app",
     "name": "JS Runner",
     "cat": "🛠️ Herramientas",
@@ -8363,16 +7132,6 @@
     "en_base": true
   },
   {
-    "appid": "jumping_pawns",
-    "name": "Jumping Pawns",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Tyl3rA/Jumping-Pawns",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "karl_edio",
     "name": "Karl Eido",
     "cat": "🎵 Multimedia",
@@ -8380,16 +7139,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/fgreil/mitzi-karl-eido",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "keilerei",
-    "name": "Keilerei",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/boeheimjonas-rgb/keilerei-flipper",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -8523,16 +7272,6 @@
     "en_base": true
   },
   {
-    "appid": "loteria_zero",
-    "name": "Loteria Zero",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/databrainsco/Loteria_Zero",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "mancala",
     "name": "Mancala",
     "cat": "🎮 Juegos",
@@ -8553,16 +7292,6 @@
     "en_base": true
   },
   {
-    "appid": "matagotchi",
-    "name": "Matagotchi",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/MrModd/Matagotchi",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "math_wiz",
     "name": "Math Wiz",
     "cat": "🛠️ Herramientas",
@@ -8570,16 +7299,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/ImPapaGhost/math_wiz",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "maze3d",
-    "name": "Maze 3D",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/k20120509/flipper-release",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -8663,16 +7382,6 @@
     "en_base": true
   },
   {
-    "appid": "mind_probe",
-    "name": "Mind Probe",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Miksang/flipper_guessing_game",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "mitsubishi_ac_remote_full",
     "name": "Mitsubishi AC (Full)",
     "cat": "📺 Infrarrojo",
@@ -8710,16 +7419,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/ElectronicCats/flipper-rs485modbus",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "mode7_demo",
-    "name": "Mode 7 Demo",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/CookiePLMonster/flipper-bakery/mode7_demo",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -8780,16 +7479,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/DrZlo13/flipper-zero-music-tracker",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "nah2nah3",
-    "name": "Nah 2 da Nah Nah Nah",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/DigiMancer3D/nah2nah3",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -8983,16 +7672,6 @@
     "en_base": true
   },
   {
-    "appid": "optimal_blackjack",
-    "name": "Optimal Blackjack",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/blackjackprostudio/optimal-blackjack-flipper",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "orgasmotron",
     "name": "Orgasmotron",
     "cat": "🛠️ Herramientas",
@@ -9023,56 +7702,6 @@
     "en_base": true
   },
   {
-    "appid": "p1x_adventure",
-    "name": "P1X Adventure",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/w84death/flipper_zero_apps/p1x_adventure",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "p1x_network_defender",
-    "name": "Network Defender",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/w84death/network-defender",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "p1x_your_own_adventure",
-    "name": "P1X Your Own Adventure",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/w84death/flipper-zero-apps",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "pacman",
-    "name": "PacMan WIP",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/DanieleMaffi/flipper-pacman",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "panis",
-    "name": "Panis - A Grumpy Bread",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/fgreil/mitzi-panis",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "paranoia",
     "name": "Paranoia",
     "cat": "🛠️ Herramientas",
@@ -9080,16 +7709,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/C0d3-5t3w/flipper-paranoia",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "partition_panic",
-    "name": "Partition Panic",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/slavik0329/partition-panic-flipper",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -9173,16 +7792,6 @@
     "en_base": true
   },
   {
-    "appid": "platformer_game",
-    "name": "Devillier's Platformer",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/adevil5/flipper-platformer-game",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "plugin_demo",
     "name": "Plugin Demo",
     "cat": "🛠️ Herramientas",
@@ -9190,16 +7799,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/csBlueChip/FlipperZero_plugin_howto",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "pocket_battle",
-    "name": "Pocket Battle+",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/HermeticCode/showdown-current",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -9263,16 +7862,6 @@
     "en_base": true
   },
   {
-    "appid": "puck",
-    "name": "Puck Girl",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/fgreil/mitzi-puck",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "radio",
     "name": "FM Radio RDS [TEA5767/Si4703]",
     "cat": "🔌 GPIO / Hardware",
@@ -9300,16 +7889,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "reaction_time_luvrltop",
-    "name": "Reaction Time Stats",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/luvrltop/ReactionTime",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -9370,26 +7949,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/skylovervibecoder/Flipper-Zero-RFidentifier",
     "tipo": "seguridad",
-    "en_base": true
-  },
-  {
-    "appid": "rock_paper_scissors_2",
-    "name": "Rock Paper Scissors 2",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/benwoo1110/rps-FlipperZero",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
-    "appid": "rock_paper_scissors_3",
-    "name": "Rock Paper Scissors 3",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/xantopren/rock-paper-scissors",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -9683,16 +8242,6 @@
     "en_base": true
   },
   {
-    "appid": "space_impact",
-    "name": "Space Impact",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/Ka3u6y6a/flipper-zero-space-impact",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "space_invaders",
     "name": "Space Invaders",
     "cat": "🎮 Juegos",
@@ -9710,16 +8259,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/ejfox/flipper-space-calculators",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "spectre",
-    "name": "Spectre",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/rseufert/spectre",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -9760,16 +8299,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "stratagem",
-    "name": "Stratagem Zero",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/nymda/StratagemZero",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -9913,16 +8442,6 @@
     "en_base": true
   },
   {
-    "appid": "tarot",
-    "name": "Tarot",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/pionaiki/fz-tarot",
-    "tipo": "juego",
-    "en_base": true
-  },
-  {
     "appid": "tea_timer",
     "name": "Tea Timer",
     "cat": "🛠️ Herramientas",
@@ -9970,16 +8489,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/niki-timofe/flipperzero-app-onewire",
     "tipo": "utilidad",
-    "en_base": true
-  },
-  {
-    "appid": "tic_tac_toe_multi",
-    "name": "Tic-Tac-Toe Multi",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/RouNNdeL/flipper-tictactoe-multi",
-    "tipo": "juego",
     "en_base": true
   },
   {
@@ -10330,16 +8839,6 @@
     "fuente": "RogueMaster",
     "github": "https://github.com/maresmar/wmbus-decoder",
     "tipo": "seguridad",
-    "en_base": true
-  },
-  {
-    "appid": "yulia_cats",
-    "name": "Yulia's Cats",
-    "cat": "🎮 Juegos",
-    "desc": "Juego para Flipper Zero.",
-    "fuente": "RogueMaster",
-    "github": "https://github.com/rseufert/yulia_cats",
-    "tipo": "juego",
     "en_base": true
   },
   {

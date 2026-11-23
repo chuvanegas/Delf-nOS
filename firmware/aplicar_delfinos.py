@@ -100,6 +100,30 @@ def relajar_werror_apps(fw):
     print("   ✓ apps externas: truncación degradada a aviso (el core mantiene -Werror)")
 
 
+def quitar_juegos(fw):
+    """Elimina del firmware los juegos que no están en la lista de 'los mejores'.
+    Lee firmware/juegos_fuera.txt (una carpeta de app por línea, relativa a la raíz
+    del firmware) y borra cada una antes de compilar, así su .fap no entra en el
+    paquete. Solo afecta a juegos; las demás apps de RogueMaster quedan intactas.
+    Idempotente: si una carpeta ya no está, la salta."""
+    lista = AQUI / "juegos_fuera.txt"
+    if not lista.exists():
+        return
+    dirs = [l.strip() for l in lista.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    paso("1b", f"Quitando {len(dirs)} juegos del firmware (se conservan los mejores)")
+    quitados = 0
+    for rel in dirs:
+        d = fw / rel
+        # seguridad: nunca salir de la carpeta del firmware
+        if not d.resolve().is_relative_to(fw.resolve()):
+            print(f"   ! ruta fuera del firmware, se omite: {rel}")
+            continue
+        if d.is_dir():
+            shutil.rmtree(d)
+            quitados += 1
+    print(f"   ✓ {quitados} carpetas de juego eliminadas ({len(dirs)-quitados} ya no estaban)")
+
+
 def aplicar_parches(fw):
     paso(2, "Aplicando parches de código (opcionales)")
     for p in sorted((AQUI / "parches").glob("*.patch")):
@@ -241,6 +265,7 @@ def main():
                  f"  cd {fw} && git checkout -- . && git clean -fd assets applications")
     if a.version:
         cambiar_version(fw, a.version)
+    quitar_juegos(fw)
     fuentes = preparar_fuentes(fw)
     if a.idioma == "es":
         aplicar_parches(fw)

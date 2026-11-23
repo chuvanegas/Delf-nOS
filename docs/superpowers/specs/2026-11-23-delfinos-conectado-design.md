@@ -18,9 +18,16 @@ RogueMaster), que da GET/POST genéricos sobre HTTPS desde las apps `.fap`.
 
 ## Objetivos
 
+- **Catálogo web siempre actualizado (continuo, prioridad #0):** un robot
+  automático busca apps nuevas en el ecosistema (catálogo oficial de Flipper +
+  RogueMaster/Momentum/Unleashed + búsqueda en GitHub por `application.fam`),
+  las compara con el catálogo y agrega lo nuevo. Requiere que la web se sirva
+  desde un sitio que el robot pueda escribir (ver "Hosting del catálogo").
 - **Tienda/Actualizador DelfínOS (prioridad #1):** app `.fap` que lista las apps
   de DelfínOS, marca las que tienen actualización ("⬆️ N por actualizar"),
-  instala/actualiza por WiFi, y avisa si hay firmware nuevo.
+  instala/actualiza por WiFi, y avisa si hay firmware nuevo. **Al conectar a
+  internet, chequea solo** y muestra alerta de sistema y/o apps; permite
+  actualizar **una por una** o **"Actualizar todo"**.
 - **Consultas (prioridad #2):** app `.fap` que busca "cosas sencillas" con APIs
   públicas gratis (Wikipedia, DuckDuckGo, Open-Meteo, Wiktionary) a **costo $0**,
   con un **Modo IA** opcional (Claude) apagado por defecto.
@@ -91,6 +98,22 @@ RogueMaster), que da GET/POST genéricos sobre HTTPS desde las apps `.fap`.
 - **Entrada de texto:** lista de consultas rápidas + teclado para texto libre.
 - **Detección de "pendiente por actualizar":** el catálogo publica la última
   versión de cada app; la tienda compara con la versión instalada en la SD.
+
+## Hosting del catálogo (define si la web se actualiza sola)
+
+Hoy el catálogo que ve la web es un **Artifact de claude.ai**, que **solo el
+asistente puede republicar**: un robot no puede actualizarlo. Para el objetivo
+#0 (web siempre al día) hay que servirlo donde un GitHub Actions pueda escribir:
+
+- **A) GitHub Pages** (gratis): la carpeta `catalogo/` se publica como sitio y
+  lee su propio `apps.json`; un cron de Actions actualiza `apps.json` y Pages
+  redepliega. Requiere repo público (o GitHub de pago si privado).
+- **B) Servidor del dueño:** el cron deja `apps.json` actualizado y el servidor
+  lo sirve. Funciona con repo privado.
+
+Decisión pendiente del dueño: A o B. El robot de descubrimiento mete lo nuevo en
+la lista **"En pruebas"** (no directo a "Estable"), para revisión y traducción
+antes de publicarlo como estable.
 
 ## Lo que queda para la fase de plan / al constructor
 

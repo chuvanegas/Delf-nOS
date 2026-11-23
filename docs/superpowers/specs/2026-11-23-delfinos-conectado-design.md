@@ -111,9 +111,24 @@ asistente puede republicar**: un robot no puede actualizarlo. Para el objetivo
 - **B) Servidor del dueño:** el cron deja `apps.json` actualizado y el servidor
   lo sirve. Funciona con repo privado.
 
-Decisión pendiente del dueño: A o B. El robot de descubrimiento mete lo nuevo en
-la lista **"En pruebas"** (no directo a "Estable"), para revisión y traducción
-antes de publicarlo como estable.
+**Decidido: opción B (servidor del dueño).** El repo sigue privado; un GitHub
+Actions deja `apps.json` actualizado y el servidor del dueño lo sirve. El robot
+de descubrimiento mete lo nuevo en la lista **"En pruebas"** (no directo a
+"Estable"), para revisión y traducción antes de publicarlo como estable.
+
+**Hardware confirmado:** el dueño ya tiene la placa ESP32, así que el camino
+Flipper→ESP32→internet se puede probar de verdad durante el desarrollo.
+
+## Orden de construcción (acordado)
+
+0. **Backend del catálogo** (no necesita Flipper ni ESP32): índice de versiones
+   por app + robot de descubrimiento (GitHub Actions) + servir `apps.json` desde
+   el servidor del dueño. Es prerrequisito de la Tienda (la app necesita saber
+   la última versión de cada cosa para marcar "pendiente").
+1. **Tienda/Actualizador `.fap`** (usa la ESP32): chequeo al conectar, alertas,
+   actualizar una a una o todo; aviso de firmware (modo A).
+2. **Consultas `.fap`**: gratis con APIs públicas + Modo IA opcional (Haiku).
+3. **Firmware OTA completo** (modo B): futuro.
 
 ## Lo que queda para la fase de plan / al constructor
 

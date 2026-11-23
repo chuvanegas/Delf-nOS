@@ -119,12 +119,28 @@ de descubrimiento mete lo nuevo en la lista **"En pruebas"** (no directo a
 **Hardware confirmado:** el dueño ya tiene la placa ESP32, así que el camino
 Flipper→ESP32→internet se puede probar de verdad durante el desarrollo.
 
+## Repositorio y publicación
+
+- El repo se mueve a una **organización propia de GitHub** (no al perfil personal
+  del dueño), para que el proyecto público quede separado de sus otras apps. Se
+  hace **público** y se protege `main` (sin force-push ni borrado).
+- La web (catálogo + documentación + instalador) se sirve con **GitHub Pages**
+  (gratis al ser público) bajo la organización. Un GitHub Actions actualiza el
+  `apps.json` para que el catálogo esté siempre al día.
+
+## Instalador web (parte del sitio en Pages)
+
+Un **botón "⚡ Instalar"** que flashea el Flipper **desde el navegador** por
+WebUSB/WebSerial, **sin redirigir a Flipper Lab**. Reutiliza el código de
+flasheo ya probado del fork `v2.momentum-fw.dev` (instalador de Momentum/Flipper).
+Lee los `.tgz` de DelfínOS desde Releases. Es el "instalar desde GitHub" real.
+
 ## Orden de construcción (acordado)
 
-0. **Backend del catálogo** (no necesita Flipper ni ESP32): índice de versiones
-   por app + robot de descubrimiento (GitHub Actions) + servir `apps.json` desde
-   el servidor del dueño. Es prerrequisito de la Tienda (la app necesita saber
-   la última versión de cada cosa para marcar "pendiente").
+0. **Web + backend del catálogo** (no necesita Flipper ni ESP32): sitio en Pages
+   con documentación + **instalador web** + catálogo; índice de versiones por app
+   + robot de descubrimiento (GitHub Actions). Es prerrequisito de la Tienda (la
+   app necesita saber la última versión de cada cosa para marcar "pendiente").
 1. **Tienda/Actualizador `.fap`** (usa la ESP32): chequeo al conectar, alertas,
    actualizar una a una o todo; aviso de firmware (modo A).
 2. **Consultas `.fap`**: gratis con APIs públicas + Modo IA opcional (Haiku).

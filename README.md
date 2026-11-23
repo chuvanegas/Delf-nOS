@@ -1,63 +1,113 @@
 # DelfínOS 🐬
 
-**El sistema operativo del Flipper Zero, en español, para todo el mundo.** Basado en RogueMaster (rama `420`, la que más trae), con las mejores apps curadas, traducidas y probadas. Uso educativo y de laboratorio.
+**El sistema operativo del Flipper Zero, en español, para todo el mundo hispanohablante.**
+Basado en **RogueMaster** (rama `420`, la que más apps trae), con sus apps curadas,
+traducidas y los menús en español. 100% pro, pensado para ser estable. Uso educativo
+y de laboratorio.
 
-Este repo tiene **todo**: la app web, el sistema (firmware), el compilador y el traductor.
+> Creado por **Chu**.
 
 ---
 
-## 1. 🌐 La app web
+## ⚡ Instalar DelfínOS
+
+Descarga la última versión desde **[Releases](https://github.com/chuvanegas/Delf-nOS/releases/latest)**.
+Hay dos archivos: `delfinos-X.Y-es.tgz` (español) y `delfinos-X.Y-en.tgz` (inglés).
+
+Elige la forma que más te sirva:
+
+### Opción A — con qFlipper (computadora, la más sencilla)
+1. Instala **qFlipper** (gratis, oficial de Flipper) en tu PC/Mac.
+2. Conecta tu Flipper Zero por USB.
+3. En qFlipper: **⋮ → Install from file** y elige el `.tgz` que descargaste.
+4. Espera a que termine y se reinicie. ¡Listo, ya tienes DelfínOS!
+
+### Opción B — desde el navegador (sin instalar nada)
+Instalador web de DelfínOS (WebUSB, **sin pasar por Flipper Lab**). Conectas el
+Flipper por USB y se instala desde la página. *(Enlace en la página de DelfínOS.)*
+
+### Opción C — con la app de Flipper en el celular
+Copia el `.tgz` a la tarjeta SD (carpeta `/update/`) y aplícalo desde
+**Settings → Firmware Update** en el propio Flipper.
+
+> Si algo sale mal, el Flipper **no se daña**: siempre puedes recuperar con qFlipper.
+
+---
+
+## ✨ Qué trae
+
+- **Base RogueMaster completa**, con todas sus apps (seguridad, Sub-GHz, NFC, RFID,
+  infrarrojo, GPIO, USB/BadUSB…), **sin quitar ninguna** — solo traducidas.
+- **Juegos curados:** se dejan los mejores (clásicos y ports pulidos) y se quitan los
+  menores/duplicados, para un sistema más limpio.
+- **Sistema y menús en español**, con tildes y ñ, fuentes adaptadas y animaciones del delfín.
+- **Catálogo de apps** curado (RogueMaster + catálogo oficial de Flipper + comunidad),
+  **sin jammers**.
+- Versión en **inglés** también disponible.
+
+---
+
+## 🚀 El invento: DelfínOS Conectado (en construcción)
+
+La meta es que el Flipper sea autónomo y "como un teléfono", usando una placa **ESP32**
+(WiFi) unida por los pines GPIO. Tres piezas, en este orden:
+
+1. **🛒 Tienda / Actualizador.** Al conectarse a internet, el Flipper avisa solo:
+   "🆕 nueva versión del sistema" o "⬆️ N apps por actualizar", y actualizas **una por
+   una** o **todo de una vez** — sin depender de revisar la web.
+2. **🔎 Consultas.** Buscar cosas sencillas (qué es X, clima, diccionario…) con APIs
+   públicas **gratis ($0)**. Un **Modo IA** opcional (Claude) queda apagado por defecto.
+3. **🔄 Actualización de firmware por WiFi** (fase futura).
+
+El catálogo web se mantiene **siempre al día** con un robot que descubre apps nuevas del
+ecosistema y las deja "en pruebas" para revisión. El diseño completo está en
+[`documentos/superpoderes/especificaciones/`](documentos/superpoderes/especificaciones/).
+
+> **Seguridad:** la clave de la API de Claude (solo para el Modo IA) vive en el servidor
+> del dueño, **nunca** en el Flipper ni en la placa.
+
+---
+
+## 📂 Qué hay en este repo
 
 | Carpeta | Qué es |
 |---|---|
-| `index.html` | Sitio de DelfínOS: instalador (Flipper Lab), idioma ES/EN, donación y panel de administrador |
-| `catalogo/` | Catálogo de **629 apps** curadas (Momentum + oficial + comunidad, sin jammers). Listas **Estable** y **En pruebas**, agregar desde GitHub, aviso de duplicados, pasar a estable y botón **Compilar** |
-| `traductor/` | Traductor web de apps: cargas una app y te la devuelve en español, validando formato y que quepa en pantalla |
-
-El catálogo y el panel de admin son privados (solo el dueño). Para que el botón Compilar funcione hay que servir la web desde tu servidor (ver §3).
-
-## 2. 📟 El sistema (firmware)
-
-Convierte una copia del firmware base (RogueMaster) en DelfínOS. Lo más fácil es dejar que lo compile GitHub Actions en la nube (ver abajo). A mano, dentro de `firmware/`:
-
-```bash
-git clone --branch 420 --recurse-submodules https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git ~/Documents/DelfinOS
-python3 aplicar_delfinos.py ~/Documents/DelfinOS --con-apps   # español
-python3 aplicar_delfinos.py ~/Documents/DelfinOS --idioma en  # inglés
-./compilar_delfinos.sh ~/Documents/DelfinOS 0.1-es
-```
-
-**En la nube (recomendado, sin Mac):** pestaña **Actions → Compilar DelfínOS → Run workflow**. Clona RogueMaster, aplica DelfínOS y publica los `.tgz` (español e inglés) en Releases.
-
-Hace: traducción del sistema, fuentes con tildes y ñ, animaciones del delfín, nombres de menú en español y payloads BadUSB educativos. Detalle en `firmware/README.md`. Usa `glosario_es.json`, `glosario/`, `fuentes/`, `animaciones/` y `payloads/`.
-
-## 3. 🔨 El compilador (servidor)
-
-`servidor/` es el backend que hace que **compilar sea 100% web**: recibe el enlace de GitHub de una app, la clona, la compila con `ufbt` y devuelve el `.fap` y los errores.
-
-```bash
-cd servidor && docker build -t delfinos-build . && docker run -d -p 8000:8000 delfinos-build
-```
-
-Pon su URL en la constante `SERVIDOR` de `catalogo/index.html` y sirve la web desde tu servidor; así el botón **Compilar** valida y crea apps desde el navegador. Detalle en `servidor/README.md`.
-
-> Compilar un `.fap` necesita el toolchain ARM (`ufbt`): no cabe dentro de un navegador. Por eso el compilador es un servidor que la web llama.
-
-## 4. 🈺 El traductor
-
-- **Web:** `traductor/`.
-- **En la Mac / por lotes:** `herramientas/clonar_app.py` (clona de GitHub, traduce, avisa si ya existe), `herramientas/traducir_con_claude.py` (traduce con Claude por lotes), `herramientas/delfin_traductor.py` (el motor, sin tocar claves ni nombres internos).
+| `firmware/` | Convierte RogueMaster en DelfínOS: traducción, fuentes, animaciones, curado de juegos |
+| `catalogo/` | Catálogo web de apps (listas **Estable** y **En pruebas**, panel de admin) |
+| `traductor/` | Traductor web de apps al español |
+| `herramientas/` | El motor de traducción y scripts por lotes |
+| `servidor/` | Backend opcional para compilar apps desde la web |
+| `glosario/`, `fuentes/`, `animaciones/`, `payloads/` | Recursos del sistema |
+| `documentos/` | Diseño y documentación del invento |
 
 ---
 
-## El pipeline completo
-**Encuentras una app en GitHub → la agregas a «En pruebas» (pegando el link) → el sistema avisa si ya existe → la compilas y validas desde la web → si funciona, la pasas a «Estable» → la gente instala DelfínOS desde la web.**
+## 🛠️ Compilar DelfínOS tú mismo
 
-## Reglas fijas
-- **Sin jammers** ni ataque indiscriminado: inhiben a terceros y son ilegales casi en todo el mundo. El catálogo y el servidor los rechazan.
-- Uso **educativo y de laboratorio**; equipos propios o con autorización. Revisa las leyes de tu país.
+**En la nube (recomendado, sin Mac):** pestaña **Actions → Compilar DelfínOS → Run
+workflow**. Clona RogueMaster, aplica DelfínOS y publica los `.tgz` (ES y EN) en Releases.
 
-## Pruebas
+**A mano**, dentro de `firmware/`:
+
+```bash
+git clone --branch 420 --recurse-submodules https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git ~/Documents/DelfinOS
+python3 aplicar_delfinos.py ~/Documents/DelfinOS --con-apps   # español, con apps traducidas
+./compilar_delfinos.sh ~/Documents/DelfinOS 0.3-es
+```
+
+Detalle en [`firmware/README.md`](firmware/README.md).
+
+---
+
+## ⚖️ Reglas fijas
+
+- **Sin jammers** ni ataques indiscriminados: inhiben a terceros y son ilegales casi en
+  todo el mundo. El catálogo y el servidor los rechazan.
+- Uso **educativo y de laboratorio**; equipos propios o con autorización. Revisa las
+  leyes de tu país.
+
+## ✅ Pruebas
+
 ```bash
 python3 -m pytest -q tests/
 ```

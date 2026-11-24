@@ -6,6 +6,6 @@ App(
     stack_size=2 * 1024,
     fap_category="Tools",
     fap_author="Chu",
-    fap_version="0.1",
+    fap_version="0.2",
     fap_description="Asistente DelfinIA: elige lo que quieres y abre la mejor app del Flipper.",
 )

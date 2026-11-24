@@ -47,8 +47,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create delfinia-v0.1 \
-            --title "DelfinIA 0.1" \
+          gh release create delfinia-v0.2 \
+            --title "DelfinIA 0.2" \
             --notes "Asistente DelfinIA (.fap) para Flipper Zero. Funciona en cualquier firmware (oficial, Momentum, Unleashed, RogueMaster, DelfinOS). Copia el .fap a la carpeta apps del Flipper y abrelo." \
             || true
-          gh release upload delfinia-v0.1 "${{ steps.fap.outputs.path }}" --clobber
+          gh release upload delfinia-v0.2 "${{ steps.fap.outputs.path }}" --clobber

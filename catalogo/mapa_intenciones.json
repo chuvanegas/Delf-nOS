@@ -1,0 +1,3912 @@
+{
+  "version": 1,
+  "nota": "Mapa de DelfínIA: categorías de todas las apps + acciones curadas. El 'cerebro' por palabras clave usa 'palabras'; el Modo IA (Claude) es opcional.",
+  "acciones": [
+    {
+      "categoria": "🎛️ Control",
+      "accion": "Prender / apagar la TV",
+      "palabras": [
+        "tv",
+        "televisor",
+        "tele",
+        "prender tv",
+        "apagar tv"
+      ],
+      "app": "Infrarrojo → Mandos universales → TV",
+      "modo": "auto",
+      "guardar": true,
+      "nota": "Prueba códigos de muchas marcas; al dar con la tuya, ofrece guardarla."
+    },
+    {
+      "categoria": "🎛️ Control",
+      "accion": "Aire acondicionado",
+      "palabras": [
+        "aire",
+        "ac",
+        "clima",
+        "aire acondicionado",
+        "enfriar"
+      ],
+      "app": "Infrarrojo → Mandos universales → A/C (o app de tu marca: Samsung, Midea, Daikin, Mitsubishi, Hitachi, LG…)",
+      "modo": "abrir",
+      "guardar": true,
+      "nota": "Hay apps por marca si el universal no alcanza."
+    },
+    {
+      "categoria": "🎛️ Control",
+      "accion": "Ventilador",
+      "palabras": [
+        "ventilador",
+        "abanico",
+        "fan"
+      ],
+      "app": "Infrarrojo → Mandos universales → Ventiladores",
+      "modo": "auto",
+      "guardar": true,
+      "nota": ""
+    },
+    {
+      "categoria": "🎛️ Control",
+      "accion": "Proyector / Audio / Cámaras",
+      "palabras": [
+        "proyector",
+        "bocina",
+        "audio",
+        "parlante",
+        "camara"
+      ],
+      "app": "Infrarrojo → Mandos universales",
+      "modo": "abrir",
+      "guardar": true,
+      "nota": ""
+    },
+    {
+      "categoria": "🎛️ Control",
+      "accion": "Abrir portón / garaje",
+      "palabras": [
+        "porton",
+        "garaje",
+        "garage",
+        "reja",
+        "cochera"
+      ],
+      "app": "Sub-GHz → Leer / Mando guardado",
+      "modo": "abrir",
+      "guardar": true,
+      "nota": "Guarda la señal de TU control y la reenvía. Solo controles propios."
+    },
+    {
+      "categoria": "🎛️ Control",
+      "accion": "Puerta de carro",
+      "palabras": [
+        "carro",
+        "auto",
+        "coche",
+        "vehiculo",
+        "llave del carro"
+      ],
+      "app": "Sub-GHz → Leer / Mando guardado",
+      "modo": "abrir",
+      "guardar": true,
+      "nota": "⚠️ Los autos modernos usan código rodante (cambia cada vez) y NO se puede clonar; solo funciona con mandos de código fijo o señales propias ya guardadas. Uso legal, equipos propios."
+    },
+    {
+      "categoria": "🎛️ Control",
+      "accion": "Otra señal guardada",
+      "palabras": [
+        "guardado",
+        "mi control",
+        "mi señal",
+        "otro"
+      ],
+      "app": "IR Remote / Sub-GHz Remote (tus mandos guardados)",
+      "modo": "abrir",
+      "guardar": false,
+      "nota": ""
+    },
+    {
+      "categoria": "💳 Tarjetas",
+      "accion": "Leer una tarjeta NFC",
+      "palabras": [
+        "nfc",
+        "tarjeta",
+        "leer tarjeta",
+        "chip",
+        "acercar tarjeta"
+      ],
+      "app": "NFC → Leer",
+      "modo": "abrir",
+      "guardar": true,
+      "nota": "Acerca la tarjeta cuando abra."
+    },
+    {
+      "categoria": "💳 Tarjetas",
+      "accion": "Emular / usar una tarjeta guardada",
+      "palabras": [
+        "emular",
+        "usar tarjeta",
+        "tarjeta guardada"
+      ],
+      "app": "NFC → Guardadas",
+      "modo": "abrir",
+      "guardar": false,
+      "nota": ""
+    },
+    {
+      "categoria": "💳 Tarjetas",
+      "accion": "Tarjeta / llavero RFID 125 kHz",
+      "palabras": [
+        "rfid",
+        "125",
+        "proximidad",
+        "llavero",
+        "fob"
+      ],
+      "app": "RFID 125 kHz → Leer",
+      "modo": "abrir",
+      "guardar": true,
+      "nota": ""
+    },
+    {
+      "categoria": "💳 Tarjetas",
+      "accion": "Llave iButton (Dallas)",
+      "palabras": [
+        "ibutton",
+        "dallas",
+        "llave metalica",
+        "pastilla"
+      ],
+      "app": "iButton → Leer",
+      "modo": "abrir",
+      "guardar": true,
+      "nota": ""
+    },
+    {
+      "categoria": "📡 Señales",
+      "accion": "Capturar / guardar una señal de radio",
+      "palabras": [
+        "señal",
+        "radio",
+        "capturar",
+        "subghz",
+        "sub ghz",
+        "frecuencia"
+      ],
+      "app": "Sub-GHz → Leer",
+      "modo": "abrir",
+      "guardar": true,
+      "nota": ""
+    },
+    {
+      "categoria": "📡 Señales",
+      "accion": "Enviar una señal guardada",
+      "palabras": [
+        "enviar señal",
+        "reenviar",
+        "mandar señal"
+      ],
+      "app": "Sub-GHz → Guardadas",
+      "modo": "abrir",
+      "guardar": false,
+      "nota": ""
+    },
+    {
+      "categoria": "📶 WiFi / Redes",
+      "accion": "Escanear redes WiFi",
+      "palabras": [
+        "wifi",
+        "redes",
+        "escanear",
+        "wi-fi"
+      ],
+      "app": "Apps de WiFi (ESP32)",
+      "modo": "abrir",
+      "guardar": false,
+      "nota": "Necesita la placa ESP32. Sin ataques de bloqueo ni deauth masivo."
+    },
+    {
+      "categoria": "🔵 Bluetooth",
+      "accion": "Herramientas Bluetooth",
+      "palabras": [
+        "bluetooth",
+        "bt"
+      ],
+      "app": "Apps de Bluetooth",
+      "modo": "abrir",
+      "guardar": false,
+      "nota": ""
+    }
+  ],
+  "categorias": [
+    {
+      "grupo": "⌨️ USB / BadUSB",
+      "cuantas": 41,
+      "apps": [
+        {
+          "appid": "claude_remote_usb",
+          "name": "Agentic Remote USB"
+        },
+        {
+          "appid": "bad_duck3",
+          "name": "Bad Duck3"
+        },
+        {
+          "appid": "badusb_msc",
+          "name": "BadUSB MSC"
+        },
+        {
+          "appid": "badusb_pro",
+          "name": "BadUSB Pro"
+        },
+        {
+          "appid": "badusb_ph",
+          "name": "BadUSB wPlaceholders"
+        },
+        {
+          "appid": "bc_scanner",
+          "name": "BarCode ScannerE"
+        },
+        {
+          "appid": "bettermouse",
+          "name": "Better Mouse"
+        },
+        {
+          "appid": "ccid_test",
+          "name": "CCID"
+        },
+        {
+          "appid": "ccid_emulator",
+          "name": "CCID Emulator"
+        },
+        {
+          "appid": "chameleon_ultra",
+          "name": "Chameleon Ultra"
+        },
+        {
+          "appid": "mouse_click_recorder",
+          "name": "Click Recorder"
+        },
+        {
+          "appid": "clippy",
+          "name": "Clippy"
+        },
+        {
+          "appid": "controller_ducky",
+          "name": "Controller Ducky"
+        },
+        {
+          "appid": "flipbase",
+          "name": "FlipBase"
+        },
+        {
+          "appid": "flipdeck",
+          "name": "FlipDeck"
+        },
+        {
+          "appid": "gatekeeper",
+          "name": "Gatekeeper"
+        },
+        {
+          "appid": "ham",
+          "name": "HAM"
+        },
+        {
+          "appid": "hid_exfil",
+          "name": "HID Exfil"
+        },
+        {
+          "appid": "hidtransfer",
+          "name": "HID File Transfer"
+        },
+        {
+          "appid": "jayx",
+          "name": "JAYX PC Monitor"
+        },
+        {
+          "appid": "jiggler",
+          "name": "Jiggler"
+        },
+        {
+          "appid": "keylogger",
+          "name": "Keylogger"
+        },
+        {
+          "appid": "ldtoypad",
+          "name": "LEGO Dimensions Toy Pad"
+        },
+        {
+          "appid": "mass_storage",
+          "name": "Mass Storage"
+        },
+        {
+          "appid": "mouse_jiggler",
+          "name": "Mouse Jiggler"
+        },
+        {
+          "appid": ".f0_mtp",
+          "name": "MTP"
+        },
+        {
+          "appid": "pc_monitor_usb",
+          "name": "PC Monitor USB"
+        },
+        {
+          "appid": "portal_of_flipper",
+          "name": "Portal Of Flipper"
+        },
+        {
+          "appid": "sd_mounter",
+          "name": "SD Card Mounter"
+        },
+        {
+          "appid": "switch_controller",
+          "name": "Switch Controller"
+        },
+        {
+          "appid": "u2f",
+          "name": "U2F"
+        },
+        {
+          "appid": "usb_cdrom",
+          "name": "USB CD-ROM"
+        },
+        {
+          "appid": "usb_ccb",
+          "name": "USB Consumer Control"
+        },
+        {
+          "appid": "usb_floppy",
+          "name": "USB Floppy"
+        },
+        {
+          "appid": "xinput_controller",
+          "name": "USB Game Controller"
+        },
+        {
+          "appid": "usb_hid_autofire",
+          "name": "USB HID Autofire"
+        },
+        {
+          "appid": "usb_i2s",
+          "name": "USB I2S Audio"
+        },
+        {
+          "appid": "usb_midi_capturing",
+          "name": "USB Midi Capturing"
+        },
+        {
+          "appid": "usb_purplecheck",
+          "name": "USB PurpleCheck"
+        },
+        {
+          "appid": "hid_usb",
+          "name": "USB Remote"
+        },
+        {
+          "appid": "zero_buster",
+          "name": "Zero Buster"
+        }
+      ]
+    },
+    {
+      "grupo": "🎛️ Control (mandos a distancia)",
+      "cuantas": 76,
+      "apps": [
+        {
+          "appid": "gbhobbytech_ac_multi_remote",
+          "name": "A/C Master"
+        },
+        {
+          "appid": "ac_detector",
+          "name": "AC Detector"
+        },
+        {
+          "appid": "ac_fujitsu_general_indoor_ir_remote",
+          "name": "AC Fujitsu General Remote"
+        },
+        {
+          "appid": "ballu_ac_remote",
+          "name": "Ballu"
+        },
+        {
+          "appid": "carrier_ac_remote",
+          "name": "Carrier"
+        },
+        {
+          "appid": "coolix_ac_remote",
+          "name": "Coolix"
+        },
+        {
+          "appid": "xremote",
+          "name": "Cross Remote"
+        },
+        {
+          "appid": "daikin_ac_remote",
+          "name": "Daikin"
+        },
+        {
+          "appid": "daikin64_ac_remote",
+          "name": "Daikin64 AC Remote"
+        },
+        {
+          "appid": "delonghi_ac_remote",
+          "name": "Delonghi"
+        },
+        {
+          "appid": "flame_rng",
+          "name": "Flame RNG"
+        },
+        {
+          "appid": "flipirfreq",
+          "name": "FlipIRFreq"
+        },
+        {
+          "appid": "flipper_share_ir",
+          "name": "Flipper Share IR"
+        },
+        {
+          "appid": "flippertag",
+          "name": "Flipper Tag"
+        },
+        {
+          "appid": "fujitsu_ac_remote",
+          "name": "Fujitsu"
+        },
+        {
+          "appid": "goodweather_ac_remote",
+          "name": "Goodweather"
+        },
+        {
+          "appid": "gree_ac_remote",
+          "name": "Gree"
+        },
+        {
+          "appid": "haier_ac_remote",
+          "name": "Haier"
+        },
+        {
+          "appid": "haier_ac",
+          "name": "Haier AC YR-HE2"
+        },
+        {
+          "appid": "hhb_ir_app",
+          "name": "Hard Hat Brigade IR"
+        },
+        {
+          "appid": "hitachi_ac_remote",
+          "name": "Hitachi AC Remote"
+        },
+        {
+          "appid": "htw_ac_remote",
+          "name": "HTW AC Remote"
+        },
+        {
+          "appid": "infrafi",
+          "name": "InfraFi"
+        },
+        {
+          "appid": "infrared",
+          "name": "Infrared"
+        },
+        {
+          "appid": "infrared_playback",
+          "name": "Infrared Playback"
+        },
+        {
+          "appid": "irblaster",
+          "name": "IR Blaster"
+        },
+        {
+          "appid": "ir_builder",
+          "name": "IR Builder"
+        },
+        {
+          "appid": "ir_decoder",
+          "name": "IR Decoder"
+        },
+        {
+          "appid": "ir_identifier",
+          "name": "IR Identifier"
+        },
+        {
+          "appid": "ir_intervalometer",
+          "name": "IR Intervalometer"
+        },
+        {
+          "appid": "ir_jammer",
+          "name": "IR Jammer"
+        },
+        {
+          "appid": "irpad",
+          "name": "IR Pad"
+        },
+        {
+          "appid": "ir_raw_edit",
+          "name": "IR RAW Edit"
+        },
+        {
+          "appid": "ir_remote",
+          "name": "IR Remote"
+        },
+        {
+          "appid": "ir_remote_maker",
+          "name": "IR Remote Maker"
+        },
+        {
+          "appid": "ir_scope",
+          "name": "IR Scope"
+        },
+        {
+          "appid": "ir_signal_generator",
+          "name": "IR Signal Generator"
+        },
+        {
+          "appid": "ir_transfer",
+          "name": "IR Transfer"
+        },
+        {
+          "appid": "kelon_ac_remote",
+          "name": "Kelon"
+        },
+        {
+          "appid": "kelvinator_ac_remote",
+          "name": "Kelvinator"
+        },
+        {
+          "appid": "lasko_automator",
+          "name": "Lasko 2519 Timer"
+        },
+        {
+          "appid": "led_remote",
+          "name": "LED Remote"
+        },
+        {
+          "appid": "lg_ac_remote",
+          "name": "LG"
+        },
+        {
+          "appid": "lidar_emulator",
+          "name": "LIDAR Emulator"
+        },
+        {
+          "appid": "midea_ac",
+          "name": "Midea AC"
+        },
+        {
+          "appid": "midea_ac_remote_full",
+          "name": "Midea AC (Full)"
+        },
+        {
+          "appid": "midea_ac_remote",
+          "name": "Midea AC Remote"
+        },
+        {
+          "appid": "miele_scout",
+          "name": "Miele Scout RX2"
+        },
+        {
+          "appid": "mitsubishi_ac_remote_old",
+          "name": "Mitsubishi (Old)"
+        },
+        {
+          "appid": "mitsubishi_ac_remote_full",
+          "name": "Mitsubishi AC (Full)"
+        },
+        {
+          "appid": "mitsubishi_ac_remote",
+          "name": "Mitsubishi AC Remote"
+        },
+        {
+          "appid": "mitsubishi_ac_remote_new_protocol",
+          "name": "Mitsubishi AC Remote(New)"
+        },
+        {
+          "appid": "mitsubishi_heavy_ac_remote",
+          "name": "MitsuHeavy"
+        },
+        {
+          "appid": "neoclima_ac_remote",
+          "name": "Neoclima"
+        },
+        {
+          "appid": "netflixtvremote",
+          "name": "Netflix TV Remote"
+        },
+        {
+          "appid": "nyx",
+          "name": "Nyx"
+        },
+        {
+          "appid": "onkyo_remote",
+          "name": "Onkyo Remote"
+        },
+        {
+          "appid": "panasonic_ac_remote",
+          "name": "Panasonic"
+        },
+        {
+          "appid": "pause_timer",
+          "name": "Pause Timer"
+        },
+        {
+          "appid": "polk_magnifimini_remote",
+          "name": "Polk MagnifiMini Remote"
+        },
+        {
+          "appid": "flip_rob",
+          "name": "R.O.B. Control"
+        },
+        {
+          "appid": "roku_app",
+          "name": "Roku App"
+        },
+        {
+          "appid": "samsung_ac_remote_old",
+          "name": "Samsung (Old)"
+        },
+        {
+          "appid": "samsung_ac_remote_full",
+          "name": "Samsung AC (Full)"
+        },
+        {
+          "appid": "samsung_ac_remote",
+          "name": "Samsung AC Remote"
+        },
+        {
+          "appid": "tagtinker",
+          "name": "TagTinker"
+        },
+        {
+          "appid": "tama_connect",
+          "name": "TamaConnect"
+        },
+        {
+          "appid": "tamagometer_companion",
+          "name": "Tamagometer"
+        },
+        {
+          "appid": "tcl_ac_remote",
+          "name": "TCL"
+        },
+        {
+          "appid": "timed_remote",
+          "name": "Timed Remote"
+        },
+        {
+          "appid": "toshiba_ac_remote",
+          "name": "Toshiba"
+        },
+        {
+          "appid": "tv_off",
+          "name": "TV Off"
+        },
+        {
+          "appid": "flipper_tv_remote",
+          "name": "TV Remote"
+        },
+        {
+          "appid": "wanbo_rc",
+          "name": "Wanbo RC"
+        },
+        {
+          "appid": "xbox_controller",
+          "name": "Xbox Controller"
+        },
+        {
+          "appid": "flipper_xremote",
+          "name": "XRemote"
+        }
+      ]
+    },
+    {
+      "grupo": "🎮 Juegos",
+      "cuantas": 56,
+      "apps": [
+        {
+          "appid": "2048_improved",
+          "name": "2048 (Improved)"
+        },
+        {
+          "appid": "4inrow",
+          "name": "4 in a Row"
+        },
+        {
+          "appid": "arduventure",
+          "name": "Arduventure"
+        },
+        {
+          "appid": "arkanoid",
+          "name": "Arkanoid"
+        },
+        {
+          "appid": "asteroids",
+          "name": "Asteroids"
+        },
+        {
+          "appid": "blackjack",
+          "name": "BlackJack"
+        },
+        {
+          "appid": "bomberduck",
+          "name": "Bomberduck"
+        },
+        {
+          "appid": "catacombs",
+          "name": "Catacombs Of The Damned!"
+        },
+        {
+          "appid": "checkers",
+          "name": "Checkers"
+        },
+        {
+          "appid": "chess",
+          "name": "Chess"
+        },
+        {
+          "appid": "crossy_road",
+          "name": "Crossy Road"
+        },
+        {
+          "appid": "doom",
+          "name": "DOOM"
+        },
+        {
+          "appid": "dopewars",
+          "name": "DopeWars"
+        },
+        {
+          "appid": "drifter",
+          "name": "Drifter"
+        },
+        {
+          "appid": "flappy_bird",
+          "name": "Flappy Bird"
+        },
+        {
+          "appid": "flight_assault",
+          "name": "Flight Assault"
+        },
+        {
+          "appid": "flipper_hero",
+          "name": "Flipper Hero"
+        },
+        {
+          "appid": "fliprogue",
+          "name": "FlipRogue"
+        },
+        {
+          "appid": "furious_birds",
+          "name": "Furious Birds"
+        },
+        {
+          "appid": "game15",
+          "name": "Game 15"
+        },
+        {
+          "appid": "gameboy",
+          "name": "GameBoy Emu"
+        },
+        {
+          "appid": "geometry_dash",
+          "name": "Geometry Dash"
+        },
+        {
+          "appid": "hangman",
+          "name": "Hangman"
+        },
+        {
+          "appid": "heap_defence",
+          "name": "Heap Defence"
+        },
+        {
+          "appid": "holdem",
+          "name": "Hold 'em"
+        },
+        {
+          "appid": "jetpack_joyride",
+          "name": "Jetpack Joyride"
+        },
+        {
+          "appid": "lofz",
+          "name": "Lights Out Flipper Zero"
+        },
+        {
+          "appid": "eightball",
+          "name": "Magic 8-ball"
+        },
+        {
+          "appid": "mancala",
+          "name": "Mancala"
+        },
+        {
+          "appid": "microcity",
+          "name": "MicroCity"
+        },
+        {
+          "appid": "minesweeper_redux",
+          "name": "Mine Sweeper"
+        },
+        {
+          "appid": "monster_slayer",
+          "name": "Monster Slayer"
+        },
+        {
+          "appid": "morse_trainer",
+          "name": "Morse Trainer"
+        },
+        {
+          "appid": "oregon_trail",
+          "name": "Oregon Trail"
+        },
+        {
+          "appid": "paper_plane",
+          "name": "Paper Plane"
+        },
+        {
+          "appid": "pinball0",
+          "name": "Pinball0"
+        },
+        {
+          "appid": "quadrastic",
+          "name": "Quadrastic"
+        },
+        {
+          "appid": "reversi",
+          "name": "Reversi"
+        },
+        {
+          "appid": "rush_hour",
+          "name": "Rush Hour"
+        },
+        {
+          "appid": "scorched_tanks",
+          "name": "Scorched Tanks"
+        },
+        {
+          "appid": "simon_says",
+          "name": "Simon Says"
+        },
+        {
+          "appid": "slotmachine",
+          "name": "Slot Machine"
+        },
+        {
+          "appid": "snake",
+          "name": "Snake Game"
+        },
+        {
+          "appid": "solitaire",
+          "name": "Solitaire"
+        },
+        {
+          "appid": "space_invaders",
+          "name": "Space Invaders"
+        },
+        {
+          "appid": "stack_attack",
+          "name": "Stack Attack"
+        },
+        {
+          "appid": "sudoku",
+          "name": "Sudoku"
+        },
+        {
+          "appid": "swimmy_fish",
+          "name": "Swimmy Fish"
+        },
+        {
+          "appid": "t_rex_runner",
+          "name": "T-Rex Runner"
+        },
+        {
+          "appid": "tama_p1",
+          "name": "TAMA P1"
+        },
+        {
+          "appid": "tetris",
+          "name": "Tetris"
+        },
+        {
+          "appid": "tetris_modern",
+          "name": "Tetris Modern"
+        },
+        {
+          "appid": "tictactoe",
+          "name": "Tic Tac Toe"
+        },
+        {
+          "appid": "videopoker",
+          "name": "Video Poker"
+        },
+        {
+          "appid": "wolfenduino",
+          "name": "Wolfenduino"
+        },
+        {
+          "appid": "zombiez",
+          "name": "Zombiez"
+        }
+      ]
+    },
+    {
+      "grupo": "🎵 Multimedia",
+      "cuantas": 47,
+      "apps": [
+        {
+          "appid": "ai_composer",
+          "name": "AI Composer"
+        },
+        {
+          "appid": "atm",
+          "name": "ATM player"
+        },
+        {
+          "appid": "bible_bsb",
+          "name": "Bible [BSB]"
+        },
+        {
+          "appid": "bpm_tapper",
+          "name": "BPM Tapper"
+        },
+        {
+          "appid": "crypto_dict",
+          "name": "Crypto Dictionary"
+        },
+        {
+          "appid": "dvd_screensaver",
+          "name": "DVD Screensaver"
+        },
+        {
+          "appid": "ear_trainer",
+          "name": "Ear Trainer"
+        },
+        {
+          "appid": "fart",
+          "name": "Fart Sound Generator"
+        },
+        {
+          "appid": "executor_keychain",
+          "name": "Flipper Keyller"
+        },
+        {
+          "appid": "flipperfire",
+          "name": "FlipperFire"
+        },
+        {
+          "appid": "flippiano",
+          "name": "FlipPiano"
+        },
+        {
+          "appid": "flizzer_tracker",
+          "name": "Flizzer Tracker"
+        },
+        {
+          "appid": "fmf2usb_midi",
+          "name": "FMF2USBMIDI"
+        },
+        {
+          "appid": "guido",
+          "name": "Guido Music Score Reader"
+        },
+        {
+          "appid": "handpan_chords",
+          "name": "Handpan Chords"
+        },
+        {
+          "appid": "image_scroller",
+          "name": "Image Scroller"
+        },
+        {
+          "appid": "image_viewer",
+          "name": "Image Viewer"
+        },
+        {
+          "appid": "karl_edio",
+          "name": "Karl Eido"
+        },
+        {
+          "appid": "metronome",
+          "name": "Metronome"
+        },
+        {
+          "appid": "midiocarina",
+          "name": "MIDI Ocarina"
+        },
+        {
+          "appid": "midi_player",
+          "name": "MIDI Player"
+        },
+        {
+          "appid": "midi_rx",
+          "name": "MIDI RX"
+        },
+        {
+          "appid": "morse_code",
+          "name": "Morse Code"
+        },
+        {
+          "appid": "morse_master",
+          "name": "Morse Master"
+        },
+        {
+          "appid": "mp3_player",
+          "name": "MP3 Player"
+        },
+        {
+          "appid": "music_beeper",
+          "name": "Music Beeper"
+        },
+        {
+          "appid": "music_player",
+          "name": "Music Player"
+        },
+        {
+          "appid": "music_tracker",
+          "name": "Music Tracker"
+        },
+        {
+          "appid": "ocarina",
+          "name": "Ocarina"
+        },
+        {
+          "appid": "paint",
+          "name": "Paint"
+        },
+        {
+          "appid": "piano",
+          "name": "Piano"
+        },
+        {
+          "appid": "sam",
+          "name": "SAM AYBABTU"
+        },
+        {
+          "appid": "sam_no",
+          "name": "SAM NO"
+        },
+        {
+          "appid": "sam_wtf",
+          "name": "SAM WTF"
+        },
+        {
+          "appid": "sam_yes",
+          "name": "SAM YES"
+        },
+        {
+          "appid": "snowflake",
+          "name": "Snowflake"
+        },
+        {
+          "appid": "fzspground",
+          "name": "Space Playground"
+        },
+        {
+          "appid": "step_seq",
+          "name": "Step Seq"
+        },
+        {
+          "appid": "taiko_player",
+          "name": "Taiko Player"
+        },
+        {
+          "appid": "text2sam",
+          "name": "Text to SAM"
+        },
+        {
+          "appid": "c_book",
+          "name": "The C Prog. Language"
+        },
+        {
+          "appid": "theme_player",
+          "name": "Theme Player"
+        },
+        {
+          "appid": "tuning_fork",
+          "name": "Tuning Fork"
+        },
+        {
+          "appid": "usb_midi",
+          "name": "USB-MIDI"
+        },
+        {
+          "appid": "video_player",
+          "name": "Video Player"
+        },
+        {
+          "appid": "wav_player",
+          "name": "WAV Player"
+        },
+        {
+          "appid": "zero_tracker",
+          "name": "Zero Tracker"
+        }
+      ]
+    },
+    {
+      "grupo": "💳 Tarjetas (NFC)",
+      "cuantas": 84,
+      "apps": [
+        {
+          "appid": "amiibo_browser",
+          "name": "Amiibo Browser"
+        },
+        {
+          "appid": "amiibo_emulator",
+          "name": "Amiibo Emulator"
+        },
+        {
+          "appid": "ami_tool",
+          "name": "Amiibo Toolkit"
+        },
+        {
+          "appid": "aic",
+          "name": "Amusement IC"
+        },
+        {
+          "appid": "badge_audit",
+          "name": "Badge Audit"
+        },
+        {
+          "appid": "badge_wallet",
+          "name": "Badge Wallet"
+        },
+        {
+          "appid": "bambu_rfid",
+          "name": "Bambu RFID"
+        },
+        {
+          "appid": "biovault",
+          "name": "BioVault"
+        },
+        {
+          "appid": "k2_rfid",
+          "name": "CFS RFID"
+        },
+        {
+          "appid": "cfs_tag_writer",
+          "name": "CFS Tag Writer"
+        },
+        {
+          "appid": "cfs_tag_writer_plus",
+          "name": "CFS Tag Writer+"
+        },
+        {
+          "appid": "chaos_id",
+          "name": "ChaosID"
+        },
+        {
+          "appid": "cogs_mikai",
+          "name": "COGS MyKey"
+        },
+        {
+          "appid": "cyborg_detector",
+          "name": "Cyborg Detector"
+        },
+        {
+          "appid": "dfc",
+          "name": "DFC"
+        },
+        {
+          "appid": "dnie_reader",
+          "name": "DNIe / Identidad"
+        },
+        {
+          "appid": "emrtd",
+          "name": "eMRTD Reader"
+        },
+        {
+          "appid": "emv_reader",
+          "name": "EMV Reader"
+        },
+        {
+          "appid": "flibuddy",
+          "name": "FliBuddy"
+        },
+        {
+          "appid": "flipncgm",
+          "name": "flipnCGM"
+        },
+        {
+          "appid": "flipper_share_nfc",
+          "name": "Flipper Share NFC"
+        },
+        {
+          "appid": "freestyle_libre_cgm",
+          "name": "FreeStyle Libre CGM"
+        },
+        {
+          "appid": "ghostbook",
+          "name": "GhostBook"
+        },
+        {
+          "appid": "picopass",
+          "name": "HID iClass (PicoPass)"
+        },
+        {
+          "appid": "identity",
+          "name": "IDentity"
+        },
+        {
+          "appid": "iso15693_nfc_writer",
+          "name": "ISO 15693-3 NFC Writer"
+        },
+        {
+          "appid": "keytool",
+          "name": "KeyRecoveryTool"
+        },
+        {
+          "appid": "metroflip",
+          "name": "Metroflip"
+        },
+        {
+          "appid": "mfdesfire_auth",
+          "name": "MFDesfire Auth"
+        },
+        {
+          "appid": "mfkey",
+          "name": "MFKey"
+        },
+        {
+          "appid": "mfp_reader",
+          "name": "MFP Reader"
+        },
+        {
+          "appid": "miband_nfc",
+          "name": "Mi Band NFC"
+        },
+        {
+          "appid": "mfc_editor",
+          "name": "MIFARE Classic Editor"
+        },
+        {
+          "appid": "mifare_fuzzer",
+          "name": "Mifare Fuzzer"
+        },
+        {
+          "appid": "mizip_balance_editor",
+          "name": "MiZip Balance Editor"
+        },
+        {
+          "appid": "mtools",
+          "name": "MTools"
+        },
+        {
+          "appid": "networking_nfc_qr_app",
+          "name": "Networking NFC + QR"
+        },
+        {
+          "appid": "nfc",
+          "name": "NFC"
+        },
+        {
+          "appid": "nfc_apdu_runner",
+          "name": "NFC APDU Runner"
+        },
+        {
+          "appid": "nfc_canary",
+          "name": "NFC Canary"
+        },
+        {
+          "appid": "nfc_comparator",
+          "name": "NFC Comparator"
+        },
+        {
+          "appid": "nfc_compare",
+          "name": "NFC Compare"
+        },
+        {
+          "appid": "nfc_dict_manager",
+          "name": "NFC Dict Manager"
+        },
+        {
+          "appid": "nfc_fuzzer",
+          "name": "NFC Fuzzer"
+        },
+        {
+          "appid": "nfc_keyboard",
+          "name": "NFC Keyboard"
+        },
+        {
+          "appid": "nfc_magic",
+          "name": "NFC Magic"
+        },
+        {
+          "appid": "nfc_maker",
+          "name": "NFC Maker"
+        },
+        {
+          "appid": "nfc_login",
+          "name": "NFC PC Login"
+        },
+        {
+          "appid": "nfc_playlist",
+          "name": "NFC Playlist"
+        },
+        {
+          "appid": "nfc_relay",
+          "name": "NFC Relay"
+        },
+        {
+          "appid": "nfc_sniffer",
+          "name": "NFC Sniffer"
+        },
+        {
+          "appid": "nfc_stock_manager",
+          "name": "NFC Stock Manager"
+        },
+        {
+          "appid": "nfc_tools",
+          "name": "NFC Tools"
+        },
+        {
+          "appid": "nfcurl",
+          "name": "NFC URL"
+        },
+        {
+          "appid": "nfc_usb_bridge",
+          "name": "NFC USB Bridge"
+        },
+        {
+          "appid": "nfc_eink",
+          "name": "NFC-Eink"
+        },
+        {
+          "appid": "openprinttag",
+          "name": "OpenPrintTag"
+        },
+        {
+          "appid": "passy",
+          "name": "Passport Reader"
+        },
+        {
+          "appid": "payto",
+          "name": "PayTo Wallets"
+        },
+        {
+          "appid": "saflip",
+          "name": "SaFlip"
+        },
+        {
+          "appid": "seader",
+          "name": "Seader"
+        },
+        {
+          "appid": "seos",
+          "name": "Seos Compatible"
+        },
+        {
+          "appid": "sli_writer",
+          "name": "SLI Writer"
+        },
+        {
+          "appid": "sniffer_card",
+          "name": "Sniffer Card"
+        },
+        {
+          "appid": "uk_mbirth_sonicare",
+          "name": "Sonicare Head ID"
+        },
+        {
+          "appid": "specter",
+          "name": "Specter"
+        },
+        {
+          "appid": "t_union_master",
+          "name": "T-Union Master (China)"
+        },
+        {
+          "appid": "tag_duplicate",
+          "name": "TagDuplicate"
+        },
+        {
+          "appid": "tonuino_writer",
+          "name": "TonUINO Writer"
+        },
+        {
+          "appid": "tullave",
+          "name": "TuLlave"
+        },
+        {
+          "appid": "u2f_over_nfc",
+          "name": "U2F over NFC"
+        },
+        {
+          "appid": "udecard",
+          "name": "UDECard"
+        },
+        {
+          "appid": "uid_brute_smarter",
+          "name": "UID Brute Smarter"
+        },
+        {
+          "appid": "ulc_brute",
+          "name": "UL-C Bruteforce"
+        },
+        {
+          "appid": "ulcbrute_opt",
+          "name": "UL-C Bruteforce Optimized"
+        },
+        {
+          "appid": "ulc_relay",
+          "name": "UL-C Relay"
+        },
+        {
+          "appid": "ulcfkey",
+          "name": "ULCFKey"
+        },
+        {
+          "appid": "ulcfkey_next",
+          "name": "ULCFKey (Next)"
+        },
+        {
+          "appid": "ulcfkey_recovery",
+          "name": "ULCFKey Recovery"
+        },
+        {
+          "appid": "vb_migrate",
+          "name": "VB Migration Assistant"
+        },
+        {
+          "appid": "vk_thermo",
+          "name": "VK Thermo"
+        },
+        {
+          "appid": "warden",
+          "name": "Warden"
+        },
+        {
+          "appid": "weebo",
+          "name": "Weebo"
+        },
+        {
+          "appid": "xiaomi_filter_reset",
+          "name": "Xiaomi Filter Reset"
+        }
+      ]
+    },
+    {
+      "grupo": "💳 Tarjetas (RFID 125 kHz)",
+      "cuantas": 16,
+      "apps": [
+        {
+          "appid": "lfrfid",
+          "name": "125 kHz RFID"
+        },
+        {
+          "appid": "em4100_generator",
+          "name": "EM4100 Key Generator"
+        },
+        {
+          "appid": "fdxb_maker",
+          "name": "FDX-B Maker"
+        },
+        {
+          "appid": "flipper_share_rfid",
+          "name": "Flipper Share RFID"
+        },
+        {
+          "appid": "h10301_writer",
+          "name": "H10301 Writer"
+        },
+        {
+          "appid": "kyberwrite",
+          "name": "KyberWrite"
+        },
+        {
+          "appid": "fuzzer_rfid",
+          "name": "RFID Fuzzer"
+        },
+        {
+          "appid": "rfid_maker",
+          "name": "RFID Maker"
+        },
+        {
+          "appid": "rfid_metal_detector",
+          "name": "RFID Metal Detector"
+        },
+        {
+          "appid": "rfid_duplicates",
+          "name": "RFIDduplicates"
+        },
+        {
+          "appid": "simultaneous_rfid_reader",
+          "name": "Simultaneous UHF RFID Reader"
+        },
+        {
+          "appid": "t5577",
+          "name": "T5577"
+        },
+        {
+          "appid": "t5577_multiwriter",
+          "name": "T5577 Multiwriter"
+        },
+        {
+          "appid": "t5577_writer",
+          "name": "T5577 Raw Writer"
+        },
+        {
+          "appid": "varta",
+          "name": "Varta"
+        },
+        {
+          "appid": "uhf_rfid",
+          "name": "YRM100 UHF RFID"
+        }
+      ]
+    },
+    {
+      "grupo": "💳 Tarjetas (iButton)",
+      "cuantas": 5,
+      "apps": [
+        {
+          "appid": "dallas_tester",
+          "name": "Dallas Tester"
+        },
+        {
+          "appid": "flipper_share_ibutton",
+          "name": "Flipper Share iButton"
+        },
+        {
+          "appid": "ibutton",
+          "name": "iButton"
+        },
+        {
+          "appid": "ibutton_converter",
+          "name": "iButton Converter"
+        },
+        {
+          "appid": "fuzzer_ibtn",
+          "name": "iButton Fuzzer"
+        }
+      ]
+    },
+    {
+      "grupo": "📡 Señales de radio (Sub-GHz)",
+      "cuantas": 68,
+      "apps": [
+        {
+          "appid": "allstar_firefly",
+          "name": "Allstar Firefly"
+        },
+        {
+          "appid": "bleepsentry",
+          "name": "Bleepsentry"
+        },
+        {
+          "appid": "cerberus",
+          "name": "Cerberus"
+        },
+        {
+          "appid": "chief_cooker",
+          "name": "Chief Cooker"
+        },
+        {
+          "appid": "clayloop",
+          "name": "ClayLoop"
+        },
+        {
+          "appid": "dooya_remote",
+          "name": "Dooya Remote"
+        },
+        {
+          "appid": "ducobox",
+          "name": "Ducobox Ventilation"
+        },
+        {
+          "appid": "subghz_editor",
+          "name": "Editor Sub-GHz"
+        },
+        {
+          "appid": "esubghz_chat",
+          "name": "Enhanced Sub-Ghz Chat"
+        },
+        {
+          "appid": "aprstx",
+          "name": "Flipper ham APRS TX"
+        },
+        {
+          "appid": "flipper_share",
+          "name": "Flipper Share"
+        },
+        {
+          "appid": "fmtx",
+          "name": "FM TX"
+        },
+        {
+          "appid": "freq_analyzer_ext",
+          "name": "Frequency Analyzer"
+        },
+        {
+          "appid": "frsscan",
+          "name": "FRSScan"
+        },
+        {
+          "appid": "genie_record",
+          "name": "Genie Door Recorder"
+        },
+        {
+          "appid": "ham_scanner",
+          "name": "HAM Scanner"
+        },
+        {
+          "appid": "hc11_modem",
+          "name": "HC-11 Modem"
+        },
+        {
+          "appid": "marmalade_app",
+          "name": "Marmalade"
+        },
+        {
+          "appid": "mdc1200",
+          "name": "MDC1200"
+        },
+        {
+          "appid": "morse_beacon",
+          "name": "Morse Beacon"
+        },
+        {
+          "appid": "morse_radio_tx",
+          "name": "MorseTX"
+        },
+        {
+          "appid": "fmf_to_sub",
+          "name": "Music to Sub-GHz Radio"
+        },
+        {
+          "appid": "nice_o_code",
+          "name": "Nice O-Code"
+        },
+        {
+          "appid": "nissan_dashboard",
+          "name": "Nissan TPMS Dashboard"
+        },
+        {
+          "appid": "openshock_app",
+          "name": "OpenShock"
+        },
+        {
+          "appid": "pocsag_pager",
+          "name": "POCSAG Pager"
+        },
+        {
+          "appid": "proto_pirate",
+          "name": "ProtoPirate"
+        },
+        {
+          "appid": "protoview",
+          "name": "ProtoView"
+        },
+        {
+          "appid": "radio_scanner",
+          "name": "Radio Scanner"
+        },
+        {
+          "appid": "remote_analyzer",
+          "name": "Remote Analyzer"
+        },
+        {
+          "appid": "remote_caixianlin",
+          "name": "Remote for CaiXianlin"
+        },
+        {
+          "appid": "meal_pager",
+          "name": "Restaurant Pager"
+        },
+        {
+          "appid": "rfsurvey",
+          "name": "RF Survey"
+        },
+        {
+          "appid": "rfidentifier",
+          "name": "RFidentifier"
+        },
+        {
+          "appid": "rollcall",
+          "name": "RollCall"
+        },
+        {
+          "appid": "rolling_flaws",
+          "name": "Rolling Flaws"
+        },
+        {
+          "appid": "rs41_tracker",
+          "name": "RS41 Tracker"
+        },
+        {
+          "appid": "secplus_pin",
+          "name": "Security+ PIN"
+        },
+        {
+          "appid": "seed_capturer",
+          "name": "Seed Capturer"
+        },
+        {
+          "appid": "shapshup",
+          "name": "ShapShup"
+        },
+        {
+          "appid": "spectrum_analyzer",
+          "name": "Spectrum Analyzer"
+        },
+        {
+          "appid": "sub_analyzer",
+          "name": "Sub Analyzer"
+        },
+        {
+          "appid": "sub_dup_finder",
+          "name": "Sub Duplicate Finder"
+        },
+        {
+          "appid": "subghz",
+          "name": "Sub-GHz"
+        },
+        {
+          "appid": "subghz_add_manually",
+          "name": "Sub-GHz Add Manually"
+        },
+        {
+          "appid": "subghz_bruteforcer",
+          "name": "Sub-GHz Bruteforcer"
+        },
+        {
+          "appid": "subghz_jammer_detect",
+          "name": "Sub-GHz Jammer Detect"
+        },
+        {
+          "appid": "subghz_keystore_decryptor",
+          "name": "Sub-GHz Keystore Decryptor"
+        },
+        {
+          "appid": "subghz_playlist",
+          "name": "Sub-GHz Playlist"
+        },
+        {
+          "appid": "subghz_playlist_creator",
+          "name": "Sub-GHz Playlist Creator"
+        },
+        {
+          "appid": "subghz_raw_edit",
+          "name": "Sub-GHz RAW Edit"
+        },
+        {
+          "appid": "subghz_remote_ofw",
+          "name": "Sub-GHz Remote"
+        },
+        {
+          "appid": "subghz_remote",
+          "name": "Sub-GHz Remote"
+        },
+        {
+          "appid": "subghz_scheduler",
+          "name": "Sub-GHz Scheduler"
+        },
+        {
+          "appid": "subghz_spectrum",
+          "name": "Sub-GHz Spectrum"
+        },
+        {
+          "appid": "subghz_toolkit",
+          "name": "Sub-GHz Toolkit"
+        },
+        {
+          "appid": "subghz_wardriving",
+          "name": "Sub-GHz WarDriving"
+        },
+        {
+          "appid": "subghz_signal_gen",
+          "name": "SubGHz Signal Generator"
+        },
+        {
+          "appid": "subhound",
+          "name": "Subhound"
+        },
+        {
+          "appid": "crane_remote",
+          "name": "Telecrane Control"
+        },
+        {
+          "appid": "tone_tx",
+          "name": "Tone TX"
+        },
+        {
+          "appid": "tpms_bridge",
+          "name": "TPMS Bridge"
+        },
+        {
+          "appid": "tpms",
+          "name": "TPMS Reader"
+        },
+        {
+          "appid": "universal_tpms_dashboard",
+          "name": "Universal TPMS Dashboard"
+        },
+        {
+          "appid": "walkie_talkie",
+          "name": "Walkie Talkie"
+        },
+        {
+          "appid": "weather_station",
+          "name": "Weather Station"
+        },
+        {
+          "appid": "wmbus_decoder",
+          "name": "WM-Bus Decoder"
+        },
+        {
+          "appid": "wmbuster",
+          "name": "wM-Buster"
+        }
+      ]
+    },
+    {
+      "grupo": "🔌 Hardware / GPIO (incluye WiFi con ESP32)",
+      "cuantas": 227,
+      "apps": [
+        {
+          "appid": "24cxxprog",
+          "name": "24cxxprog"
+        },
+        {
+          "appid": "401_digilab",
+          "name": "401/DigiLab"
+        },
+        {
+          "appid": "5ghost_wifi_lab",
+          "name": "5Ghost WiFi Lab"
+        },
+        {
+          "appid": "gpio_7segment_output",
+          "name": "7-Segment Output"
+        },
+        {
+          "appid": "blackhat",
+          "name": "[A33] Flipper Blackhat"
+        },
+        {
+          "appid": "uv_meter_as7331",
+          "name": "[AS7331] UV Meter"
+        },
+        {
+          "appid": "avr_isp",
+          "name": "[AVR] AVR Flasher"
+        },
+        {
+          "appid": "lightmeter",
+          "name": "[BH1750] Lightmeter"
+        },
+        {
+          "appid": "vario",
+          "name": "[BME280] Vario"
+        },
+        {
+          "appid": "air_mouse",
+          "name": "[BMI/LSM] Air Mouse"
+        },
+        {
+          "appid": "bmi160_air_mouse",
+          "name": "[BMI160] Air Mouse"
+        },
+        {
+          "appid": "gpio_badge",
+          "name": "[DIAG] GPIO Badge"
+        },
+        {
+          "appid": "evil_portal",
+          "name": "[ESP32] Evil Portal"
+        },
+        {
+          "appid": "gemini_ia",
+          "name": "[ESP32] Gemini IA"
+        },
+        {
+          "appid": "ghost_esp",
+          "name": "[ESP32] Ghost ESP"
+        },
+        {
+          "appid": "hotspot_arcade",
+          "name": "[ESP32] Hotspot Arcade"
+        },
+        {
+          "appid": "flipper_wifi_census",
+          "name": "[ESP32] WiFi Census"
+        },
+        {
+          "appid": "esp32_wifi_marauder",
+          "name": "[ESP32] WiFi Marauder"
+        },
+        {
+          "appid": "camera_suite",
+          "name": "[ESP32CAM] Camera Suite"
+        },
+        {
+          "appid": "wardriver",
+          "name": "[ESP32GPS] Wardriver"
+        },
+        {
+          "appid": "esp8266_deauther",
+          "name": "[ESP8266] Deauther"
+        },
+        {
+          "appid": "esp8266_wifi_deauther_v2",
+          "name": "[ESP8266] Deauther v2"
+        },
+        {
+          "appid": "esp8266_ifttt_virtual_button",
+          "name": "[ESP8266] IFTTT Btn"
+        },
+        {
+          "appid": "esp_flasher",
+          "name": "[ESP] ESP Flasher"
+        },
+        {
+          "appid": "wifi_scanner",
+          "name": "[ESP] WiFi Scanner"
+        },
+        {
+          "appid": "flip_tdi",
+          "name": "[FTDI232H] FlipTDI"
+        },
+        {
+          "appid": "malveke_gb_cartridge",
+          "name": "[GB/GBC] Cartridge"
+        },
+        {
+          "appid": "malveke_gb_emulator",
+          "name": "[GB] Emulator"
+        },
+        {
+          "appid": "malveke_gb_link_camera",
+          "name": "[GB] Link-Camera"
+        },
+        {
+          "appid": "malveke_gb_live_camera",
+          "name": "[GB] Live Camera"
+        },
+        {
+          "appid": "malveke_gb_photo",
+          "name": "[GB] Photo"
+        },
+        {
+          "appid": "malveke_pin_test",
+          "name": "[GB] PIN Test"
+        },
+        {
+          "appid": "pokemon",
+          "name": "[GB] Pokemon Trading"
+        },
+        {
+          "appid": "malveke_gba_cartridge",
+          "name": "[GBA] Cartridge"
+        },
+        {
+          "appid": "gpio_controller",
+          "name": "[GPIO] Controller"
+        },
+        {
+          "appid": "gpio_explorer_app",
+          "name": "[GPIO] Explorer"
+        },
+        {
+          "appid": "gpio_intervalometer",
+          "name": "[GPIO] Intervalometer"
+        },
+        {
+          "appid": "longwave_clock",
+          "name": "[GPIO] Longwave Clock"
+        },
+        {
+          "appid": "flipperscope",
+          "name": "[GPIO] Oscilloscope"
+        },
+        {
+          "appid": "gpio_pins_reader",
+          "name": "[GPIO] Pins Reader"
+        },
+        {
+          "appid": "gpio_reader",
+          "name": "[GPIO] Reader"
+        },
+        {
+          "appid": "gpio_reader_a",
+          "name": "[GPIO] Reader (aureli1c)"
+        },
+        {
+          "appid": "gpio_reader_b",
+          "name": "[GPIO] Reader (biotinker)"
+        },
+        {
+          "appid": "gpio_rgb_led",
+          "name": "[GPIO] RGB LED"
+        },
+        {
+          "appid": "gpio_sentry_safe",
+          "name": "[GPIO] Sentry Safe"
+        },
+        {
+          "appid": "signal_generator",
+          "name": "[GPIO] Signal Generator"
+        },
+        {
+          "appid": "timelapse",
+          "name": "[GPIO] Timelapse"
+        },
+        {
+          "appid": "unitemp",
+          "name": "[GPIO] Unitemp"
+        },
+        {
+          "appid": "wire_tester",
+          "name": "[GPIO] Wire Tester"
+        },
+        {
+          "appid": "hc_sr04",
+          "name": "[HC-SR] Dist. Sensor"
+        },
+        {
+          "appid": "i2ctools",
+          "name": "[I2C] i2c Tools"
+        },
+        {
+          "appid": "ina_meter",
+          "name": "[INA2xx] INA Meter"
+        },
+        {
+          "appid": "flipper_atomicdiceroller",
+          "name": "[J305] Atomic Dice Roller"
+        },
+        {
+          "appid": "flipper_geiger",
+          "name": "[J305] Geiger Counter"
+        },
+        {
+          "appid": "fmtx_app",
+          "name": "[KT0803] FM Transmitter"
+        },
+        {
+          "appid": "flashlight",
+          "name": "[LED] Flashlight"
+        },
+        {
+          "appid": "magspoof",
+          "name": "[MAG] MagSpoof"
+        },
+        {
+          "appid": "mayhem_camera",
+          "name": "[MAYHEM] Camera"
+        },
+        {
+          "appid": "mayhem_marauder",
+          "name": "[MAYHEM] Marauder"
+        },
+        {
+          "appid": "mayhem_morseflash",
+          "name": "[MAYHEM] Morse Flash"
+        },
+        {
+          "appid": "mayhem_motion",
+          "name": "[MAYHEM] Motion Detection"
+        },
+        {
+          "appid": "mayhem_nannycam",
+          "name": "[MAYHEM] Nanny Cam"
+        },
+        {
+          "appid": "mayhem_qrcode",
+          "name": "[MAYHEM] QR Code"
+        },
+        {
+          "appid": "co2_logger",
+          "name": "[MH-Z19] CO2 Logger"
+        },
+        {
+          "appid": "mh_z19",
+          "name": "[MH-Z19] CO2 sensor"
+        },
+        {
+          "appid": "memsic_2125",
+          "name": "[Mx2125] Accelerometer"
+        },
+        {
+          "appid": "stepcounter",
+          "name": "[Mx2125] Step Counter"
+        },
+        {
+          "appid": "gps_nmea",
+          "name": "[NMEA] GPS"
+        },
+        {
+          "appid": "nearby_files",
+          "name": "[NMEA] Nearby Files"
+        },
+        {
+          "appid": "nrf24batch",
+          "name": "[NRF24] Batch"
+        },
+        {
+          "appid": "nrf24channelscanner",
+          "name": "[NRF24] Channel Scan"
+        },
+        {
+          "appid": "nrf24mousejacker",
+          "name": "[NRF24] Mouse Jacker"
+        },
+        {
+          "appid": "nrf24scan",
+          "name": "[NRF24] Scanner"
+        },
+        {
+          "appid": "nrf24sniff",
+          "name": "[NRF24] Sniffer"
+        },
+        {
+          "appid": "airmon",
+          "name": "[PMSx003] Airmon"
+        },
+        {
+          "appid": "coleco",
+          "name": "[RC2014] ColecoVision"
+        },
+        {
+          "appid": "rcwl_0516",
+          "name": "[RCWL-0516] Motion Sensor"
+        },
+        {
+          "appid": "radar_scanner",
+          "name": "[RCWL0516] Radar Scan"
+        },
+        {
+          "appid": "spi_mem_manager",
+          "name": "[SPI] SPI Mem Manager"
+        },
+        {
+          "appid": "flipper_spi_terminal",
+          "name": "[SPI] Terminal"
+        },
+        {
+          "appid": "dap_link",
+          "name": "[SWD-JTAG] DAP Link"
+        },
+        {
+          "appid": "swd_probe",
+          "name": "[SWD] SWD Probe"
+        },
+        {
+          "appid": "fm_radio",
+          "name": "[TEA5767] FM Radio"
+        },
+        {
+          "appid": "uart_terminal",
+          "name": "[UART] UART Terminal"
+        },
+        {
+          "appid": "vgm_air_mouse",
+          "name": "[VGM] Air Mouse"
+        },
+        {
+          "appid": "vgm_game_remote",
+          "name": "[VGM] Game Remote"
+        },
+        {
+          "appid": "video_game_module_tool",
+          "name": "[VGM] Video Game Module Tool"
+        },
+        {
+          "appid": "eth_troubleshooter",
+          "name": "[W5500] Ethernet"
+        },
+        {
+          "appid": "wii_ec_anal",
+          "name": "[WII] EC Analyser"
+        },
+        {
+          "appid": "ws2812b_tester_app",
+          "name": "[WS2812B] LED Tester"
+        },
+        {
+          "appid": "air_stats",
+          "name": "Air Stats"
+        },
+        {
+          "appid": "analog_output",
+          "name": "Analog Output"
+        },
+        {
+          "appid": "sio2flip",
+          "name": "Atari SIO Emulator"
+        },
+        {
+          "appid": "avr_updi",
+          "name": "AVR UPDI"
+        },
+        {
+          "appid": "battery_checker",
+          "name": "Battery Checker"
+        },
+        {
+          "appid": "bme680_flipper_zero",
+          "name": "BME680"
+        },
+        {
+          "appid": "bunnyconnect",
+          "name": "BunnyConnect"
+        },
+        {
+          "appid": "c5_lab",
+          "name": "C5 Lab"
+        },
+        {
+          "appid": "can_commander",
+          "name": "CAN Commander"
+        },
+        {
+          "appid": "can_transceiver",
+          "name": "CAN Transceiver [MCP2515]"
+        },
+        {
+          "appid": "canfdhs",
+          "name": "CAN-FD-HS"
+        },
+        {
+          "appid": "canbus",
+          "name": "CANBUS"
+        },
+        {
+          "appid": "canbus_attack_app",
+          "name": "CANBUS ATTACK"
+        },
+        {
+          "appid": "canonivm",
+          "name": "Canon Intervalometer"
+        },
+        {
+          "appid": "co2_detector_mh_z19",
+          "name": "CO2 detector MH-Z19"
+        },
+        {
+          "appid": "coffee_eeprom",
+          "name": "Coffee EEPROM"
+        },
+        {
+          "appid": "continuity",
+          "name": "Continuity Tester"
+        },
+        {
+          "appid": "delfyrtl",
+          "name": "DelfiRTL"
+        },
+        {
+          "appid": "fcom",
+          "name": "Digimon F-Com"
+        },
+        {
+          "appid": "drmosfet_can",
+          "name": "DrMosfetCan"
+        },
+        {
+          "appid": "e220_lora_config",
+          "name": "E220 LoRa Configurator"
+        },
+        {
+          "appid": "enc_reader",
+          "name": "Encoder Reader"
+        },
+        {
+          "appid": "ethernet_enc28j60",
+          "name": "Ethernet ENC28J60"
+        },
+        {
+          "appid": "evil_bw16",
+          "name": "Evil BW16 Controller"
+        },
+        {
+          "appid": "fake_chip_detector",
+          "name": "Fake Chip Detector"
+        },
+        {
+          "appid": "fencing_testbox",
+          "name": "Fencing Test Box"
+        },
+        {
+          "appid": "flipagotchi",
+          "name": "Flipagotchi"
+        },
+        {
+          "appid": "flipboard_blinky",
+          "name": "FlipBoard Blinky"
+        },
+        {
+          "appid": "flipboard_keyboard",
+          "name": "FlipBoard Keyboard"
+        },
+        {
+          "appid": "flipboard_signal",
+          "name": "FlipBoard Signal"
+        },
+        {
+          "appid": "flipboard_simon",
+          "name": "FlipBoard Simon"
+        },
+        {
+          "appid": "flip_downloader",
+          "name": "FlipDownloader"
+        },
+        {
+          "appid": "flip_gemini",
+          "name": "FlipGemini"
+        },
+        {
+          "appid": "flip_library",
+          "name": "FlipLibrary"
+        },
+        {
+          "appid": "flip_map",
+          "name": "FlipMap"
+        },
+        {
+          "appid": "flipper_blinker",
+          "name": "Flipper Blinker"
+        },
+        {
+          "appid": "flipper_gb_printer",
+          "name": "Flipper GB Printer"
+        },
+        {
+          "appid": "flipper_http",
+          "name": "FlipperHTTP"
+        },
+        {
+          "appid": "flippy_temp",
+          "name": "Flippy Temp"
+        },
+        {
+          "appid": "flip_rpi",
+          "name": "FlipRPI"
+        },
+        {
+          "appid": "flip_social",
+          "name": "FlipSocial"
+        },
+        {
+          "appid": "flip_telegram",
+          "name": "FlipTelegram"
+        },
+        {
+          "appid": "flip_trader",
+          "name": "FlipTrader"
+        },
+        {
+          "appid": "flip_weather",
+          "name": "FlipWeather"
+        },
+        {
+          "appid": "flip_wifi",
+          "name": "FlipWiFi"
+        },
+        {
+          "appid": "flip_world",
+          "name": "FlipWorld"
+        },
+        {
+          "appid": "radio",
+          "name": "FM Radio RDS [TEA5767/Si4703]"
+        },
+        {
+          "appid": "fmradio_controller_pt2257",
+          "name": "FM Radio w Vol [TEA+PT]"
+        },
+        {
+          "appid": "fn_test",
+          "name": "FN Tester"
+        },
+        {
+          "appid": "fred_fm",
+          "name": "FReD FM"
+        },
+        {
+          "appid": "free_roam",
+          "name": "Free Roam"
+        },
+        {
+          "appid": "ghost_tracker",
+          "name": "Ghost Tracker"
+        },
+        {
+          "appid": "ghouls",
+          "name": "Ghouls"
+        },
+        {
+          "appid": "glitch_trigger",
+          "name": "Glitch Trigger"
+        },
+        {
+          "appid": "gpio",
+          "name": "GPIO"
+        },
+        {
+          "appid": "gpio_freq_counter",
+          "name": "GPIO Frequency Counter"
+        },
+        {
+          "appid": "gpio_wi2c",
+          "name": "GPIO with I2C"
+        },
+        {
+          "appid": "gps_track",
+          "name": "GPS Track"
+        },
+        {
+          "appid": "gs1_rfid_parser",
+          "name": "GS1 Parser [UHF]"
+        },
+        {
+          "appid": "hermes",
+          "name": "Hermes"
+        },
+        {
+          "appid": "battery_reader",
+          "name": "I2C BMS Reader"
+        },
+        {
+          "appid": "i2c_explorer",
+          "name": "I2C Explorer"
+        },
+        {
+          "appid": "i2c_tools_cli",
+          "name": "I2C Tools CLI"
+        },
+        {
+          "appid": "gpioreader2",
+          "name": "Input Reader 2"
+        },
+        {
+          "appid": "401_light_msg",
+          "name": "Lab401/Light Messenger"
+        },
+        {
+          "appid": "lan_tester",
+          "name": "LAN Tester"
+        },
+        {
+          "appid": "lasercat",
+          "name": "LaserCat"
+        },
+        {
+          "appid": "ld2410_human_detector",
+          "name": "LD2410 Human Detector"
+        },
+        {
+          "appid": "led_ring_matrix_studio",
+          "name": "LED Ring & Matrix Studio"
+        },
+        {
+          "appid": "lgt_isp",
+          "name": "LGT ISP (SWD)"
+        },
+        {
+          "appid": "logic_analyzer",
+          "name": "Logic Analyzer"
+        },
+        {
+          "appid": "lora_app",
+          "name": "LoRa Sample"
+        },
+        {
+          "appid": "loradar_app",
+          "name": "LoRadar"
+        },
+        {
+          "appid": "lora_terminal",
+          "name": "LoRATerminal"
+        },
+        {
+          "appid": "marauder_gui",
+          "name": "Marauder GUI"
+        },
+        {
+          "appid": "max31855",
+          "name": "MAX31855"
+        },
+        {
+          "appid": "meshcore_cfg",
+          "name": "MeshCore Config"
+        },
+        {
+          "appid": "mhz19_uart",
+          "name": "MH-Z19 UART"
+        },
+        {
+          "appid": "modbus",
+          "name": "MODBUS"
+        },
+        {
+          "appid": "moisture_sensor",
+          "name": "Moisture Sensor"
+        },
+        {
+          "appid": "nrf24_mouse_jacker_ms",
+          "name": "Mouse Jacker MS"
+        },
+        {
+          "appid": "alcohol_sensor",
+          "name": "MQ-3 Alcometer"
+        },
+        {
+          "appid": "mr60fda_radar",
+          "name": "MR60FDA Radar"
+        },
+        {
+          "appid": "nest_bridge",
+          "name": "NestBridge"
+        },
+        {
+          "appid": "noptel_lrf_sampler",
+          "name": "Noptel LRF sampler"
+        },
+        {
+          "appid": "nrf24_batch",
+          "name": "NRF24 Batch"
+        },
+        {
+          "appid": "nrf24_scanner",
+          "name": "NRF24 Scanner"
+        },
+        {
+          "appid": "nrf24tool",
+          "name": "NRF24 Tool"
+        },
+        {
+          "appid": "oscilloscope",
+          "name": "Oscilloscope"
+        },
+        {
+          "appid": "osm_logger",
+          "name": "OSM Logger GPS"
+        },
+        {
+          "appid": "pingequa_rf_toolkit",
+          "name": "PINGEQUA RF Lab"
+        },
+        {
+          "appid": "pir_hc_sr501_alarm",
+          "name": "PIR HC-SR501 Alarm"
+        },
+        {
+          "appid": "pkmn_battle",
+          "name": "Pokemon Battle [GBC]"
+        },
+        {
+          "appid": "pokemon_trading",
+          "name": "Pokemon Trading"
+        },
+        {
+          "appid": "pwnpal",
+          "name": "Pwnpal"
+        },
+        {
+          "appid": "rad_sens",
+          "name": "Radiation Sensor"
+        },
+        {
+          "appid": "radsens",
+          "name": "RadSens"
+        },
+        {
+          "appid": "sd_spi_app",
+          "name": "SD SPI"
+        },
+        {
+          "appid": "serial_chat",
+          "name": "Serial Chat"
+        },
+        {
+          "appid": "servo_motor",
+          "name": "Servo Motor"
+        },
+        {
+          "appid": "servotesterapp",
+          "name": "Servo Tester"
+        },
+        {
+          "appid": "servotester2",
+          "name": "Servo Tester 2"
+        },
+        {
+          "appid": "gbhobbytech_servo_tester",
+          "name": "Servo Tester+"
+        },
+        {
+          "appid": "servotester",
+          "name": "ServoTester"
+        },
+        {
+          "appid": "gbhobbytech_sh1106_test",
+          "name": "SH1106 Test"
+        },
+        {
+          "appid": "si4713tuner",
+          "name": "SI4713 Tuner"
+        },
+        {
+          "appid": "sigroam",
+          "name": "SigRoam Wardriving"
+        },
+        {
+          "appid": "sim800",
+          "name": "SIM800"
+        },
+        {
+          "appid": "smart_home",
+          "name": "Smart Home"
+        },
+        {
+          "appid": "nrf24_sniffer_ms",
+          "name": "Sniffer MS"
+        },
+        {
+          "appid": "spi_flash_dump",
+          "name": "SPI Flash Dump"
+        },
+        {
+          "appid": "ssd1306_test",
+          "name": "SSD1306 Test"
+        },
+        {
+          "appid": "ssh_runner",
+          "name": "SSH Runner"
+        },
+        {
+          "appid": "strobometer",
+          "name": "StroboMeter"
+        },
+        {
+          "appid": "telink_sws",
+          "name": "Telink SWS"
+        },
+        {
+          "appid": "tesla_mod",
+          "name": "Tesla Mod"
+        },
+        {
+          "appid": "thermometer",
+          "name": "Thermometer"
+        },
+        {
+          "appid": "ublox",
+          "name": "u-blox GPS"
+        },
+        {
+          "appid": "uart_echo",
+          "name": "UART Echo"
+        },
+        {
+          "appid": "uart_logger",
+          "name": "UART Logger"
+        },
+        {
+          "appid": "uart_sniff",
+          "name": "UART Sniff"
+        },
+        {
+          "appid": "uhf_expansion",
+          "name": "UHF Expansion"
+        },
+        {
+          "appid": "veml7700luxmeter",
+          "name": "VEML7700 Lux Meter"
+        },
+        {
+          "appid": "video_game_module_console",
+          "name": "Video Game Module Console"
+        },
+        {
+          "appid": "walkman",
+          "name": "Walkman"
+        },
+        {
+          "appid": "water_sensor_reader",
+          "name": "Water Sensor reader"
+        },
+        {
+          "appid": "wav_recorder",
+          "name": "WAV Recorder"
+        },
+        {
+          "appid": "web_crawler",
+          "name": "Web Crawler"
+        },
+        {
+          "appid": "wiegand_reader",
+          "name": "Wiegand Reader"
+        },
+        {
+          "appid": "wifi_internet_watch",
+          "name": "WiFi Internet Watch"
+        },
+        {
+          "appid": "wifi_map",
+          "name": "WIFI Mapping"
+        },
+        {
+          "appid": "wii_ec_analyzer",
+          "name": "Wii EC Analyzer"
+        },
+        {
+          "appid": "wol_flipper",
+          "name": "WoL Flipper"
+        },
+        {
+          "appid": "xbox_postcode_reader",
+          "name": "Xbox POST Code Reader"
+        },
+        {
+          "appid": "yrm100x_pro",
+          "name": "YRM100XPRO"
+        },
+        {
+          "appid": "yuricable_pro_max",
+          "name": "YuriCable Pro Max"
+        },
+        {
+          "appid": "zeromesh",
+          "name": "ZeroMesh"
+        }
+      ]
+    },
+    {
+      "grupo": "🔵 Bluetooth",
+      "cuantas": 29,
+      "apps": [
+        {
+          "appid": "claude_remote_ble",
+          "name": "Agentic Remote"
+        },
+        {
+          "appid": "android_keyboard_bridge",
+          "name": "Android KB Bridge"
+        },
+        {
+          "appid": "anki_remote",
+          "name": "Anki Remote"
+        },
+        {
+          "appid": "ble_beacon",
+          "name": "BLE Beacon"
+        },
+        {
+          "appid": "ble_clicker",
+          "name": "BLE Clicker"
+        },
+        {
+          "appid": "ble_clipboard",
+          "name": "BLE Clipboard"
+        },
+        {
+          "appid": "ble_spam",
+          "name": "BLE Spam"
+        },
+        {
+          "appid": "bluetooth_bridge",
+          "name": "Bluetooth Bridge"
+        },
+        {
+          "appid": "hid_ble",
+          "name": "Bluetooth Remote"
+        },
+        {
+          "appid": "btremote_kodi",
+          "name": "BT Remote for Kodi"
+        },
+        {
+          "appid": "bt_trigger",
+          "name": "BT Trigger"
+        },
+        {
+          "appid": "bthome",
+          "name": "BTHome"
+        },
+        {
+          "appid": "claude_buddy",
+          "name": "Claude Buddy"
+        },
+        {
+          "appid": "f0_claude_remote",
+          "name": "Claude Remote"
+        },
+        {
+          "appid": "codex_meter",
+          "name": "Codex Monitor"
+        },
+        {
+          "appid": "cookie_clicker",
+          "name": "Cookie Clicker"
+        },
+        {
+          "appid": "droidbeacon",
+          "name": "Droid Beacon"
+        },
+        {
+          "appid": "findmy",
+          "name": "FindMy Flipper"
+        },
+        {
+          "appid": "flight_monitor",
+          "name": "Flight Monitor"
+        },
+        {
+          "appid": "fliptok_live_chat",
+          "name": "FlipTok Live"
+        },
+        {
+          "appid": "govee_control",
+          "name": "Govee Control"
+        },
+        {
+          "appid": "kindle_click",
+          "name": "Kindle Click"
+        },
+        {
+          "appid": "kota",
+          "name": "Kota"
+        },
+        {
+          "appid": "magicband_plus_lights",
+          "name": "MagicBand Plus Lights (Unofficial)"
+        },
+        {
+          "appid": "now_playing",
+          "name": "Now Playing"
+        },
+        {
+          "appid": "password_keyboard",
+          "name": "Password Keyboard"
+        },
+        {
+          "appid": "pc_health_remote",
+          "name": "PC Health Remote"
+        },
+        {
+          "appid": "pc_monitor",
+          "name": "PC Monitor"
+        },
+        {
+          "appid": "remote_kodi",
+          "name": "Remote for Kodi"
+        }
+      ]
+    },
+    {
+      "grupo": "🧰 Herramientas y otros",
+      "cuantas": 257,
+      "apps": [
+        {
+          "appid": "cam_camera",
+          "name": "[CAM] Camera"
+        },
+        {
+          "appid": "cam_marauder",
+          "name": "[CAM] Marauder"
+        },
+        {
+          "appid": "cam_morse_flasher",
+          "name": "[CAM] Morse Flash v0.1"
+        },
+        {
+          "appid": "cam_motion",
+          "name": "[CAM] Motion Detection"
+        },
+        {
+          "appid": "cam_nannycam",
+          "name": "[CAM] Nanny Cam v0.1"
+        },
+        {
+          "appid": "cam_qrcode",
+          "name": "[CAM] QR Code v0.1"
+        },
+        {
+          "appid": "tesla_mod_esp32_port",
+          "name": "[DO NOT BUILD] ESP32 Port"
+        },
+        {
+          "appid": "hc_sr04_dist_sensor",
+          "name": "[HC-SR04] Dist. Sensor"
+        },
+        {
+          "appid": "rcwl_0516_motion_sensor",
+          "name": "[RCWL-516] Motion Sensor"
+        },
+        {
+          "appid": "sleep_counter",
+          "name": "[RCWL0516] Sleep Counter"
+        },
+        {
+          "appid": "usping_dist_sensor",
+          "name": "[USPING] Dist. Sensor"
+        },
+        {
+          "appid": "skeleton_app",
+          "name": "[WIP] Skeleton Sample App"
+        },
+        {
+          "appid": "about",
+          "name": "About"
+        },
+        {
+          "appid": "access_audit",
+          "name": "Access Audit"
+        },
+        {
+          "appid": "ai_dashboard",
+          "name": "AI Radar"
+        },
+        {
+          "appid": "air_level",
+          "name": "Air Level"
+        },
+        {
+          "appid": "alcohol_calc",
+          "name": "Alcohol Calc"
+        },
+        {
+          "appid": "analog_clock",
+          "name": "Analog Clock"
+        },
+        {
+          "appid": "anim_previewer",
+          "name": "Anim Previewer"
+        },
+        {
+          "appid": "animation_switcher",
+          "name": "Animation Switcher"
+        },
+        {
+          "appid": "answer_book",
+          "name": "Answer Book"
+        },
+        {
+          "appid": "api_caller",
+          "name": "Api Caller"
+        },
+        {
+          "appid": "appsearch",
+          "name": "App Search"
+        },
+        {
+          "appid": "archive_browser",
+          "name": "Archive"
+        },
+        {
+          "appid": "argus",
+          "name": "Argus"
+        },
+        {
+          "appid": "flipper_ascii",
+          "name": "ASCII Table"
+        },
+        {
+          "appid": "atomicdiceroller",
+          "name": "Atomic Dice Roller"
+        },
+        {
+          "appid": "totp",
+          "name": "Authenticator"
+        },
+        {
+          "appid": "avr_flasher",
+          "name": "AVR Flasher"
+        },
+        {
+          "appid": "azerty_mouse_jacker",
+          "name": "AZERTY Mouse Jacker"
+        },
+        {
+          "appid": "bad_kb",
+          "name": "Bad KB"
+        },
+        {
+          "appid": "barcode_app",
+          "name": "Barcode"
+        },
+        {
+          "appid": "batch",
+          "name": "Batch"
+        },
+        {
+          "appid": "big_clock",
+          "name": "Big Clock"
+        },
+        {
+          "appid": "blackjack_counter_21",
+          "name": "BlackJack Counter"
+        },
+        {
+          "appid": "ble_killer",
+          "name": "BLE Killer"
+        },
+        {
+          "appid": "ble_scanner",
+          "name": "BLE Scanner"
+        },
+        {
+          "appid": "bt_settings",
+          "name": "Bluetooth"
+        },
+        {
+          "appid": "brainfuck",
+          "name": "Brainfuck"
+        },
+        {
+          "appid": "breach_map",
+          "name": "BreachMap"
+        },
+        {
+          "appid": "bt_audio",
+          "name": "BT Audio"
+        },
+        {
+          "appid": "busterman_decoder",
+          "name": "BusterMan Decoder"
+        },
+        {
+          "appid": "caesar_cipher",
+          "name": "Caesar Cipher"
+        },
+        {
+          "appid": "calculator",
+          "name": "Calculator"
+        },
+        {
+          "appid": "techart_calendar",
+          "name": "Calendar"
+        },
+        {
+          "appid": "cal_weeks",
+          "name": "Calendar of weeks"
+        },
+        {
+          "appid": "camera",
+          "name": "Camera"
+        },
+        {
+          "appid": "can_tools",
+          "name": "CAN Tools"
+        },
+        {
+          "appid": "catdriver",
+          "name": "CatDriver [ESP32]"
+        },
+        {
+          "appid": "cfw_app",
+          "name": "CFW Settings"
+        },
+        {
+          "appid": "channel_scan",
+          "name": "Channel Scan"
+        },
+        {
+          "appid": "flipper_chronometer",
+          "name": "Chronometer"
+        },
+        {
+          "appid": "ck42x_passvault",
+          "name": "CK42X PassVault"
+        },
+        {
+          "appid": "ck42x_wakeup",
+          "name": "CK42X WakeUp"
+        },
+        {
+          "appid": ".cli_gui",
+          "name": "CLI-GUI Bridge"
+        },
+        {
+          "appid": "clock",
+          "name": "Clock"
+        },
+        {
+          "appid": "clock_settings",
+          "name": "Clock & Alarm"
+        },
+        {
+          "appid": "clock_led",
+          "name": "Clock LED"
+        },
+        {
+          "appid": "clock_o_dial",
+          "name": "Clock'o'Dial"
+        },
+        {
+          "appid": "coach_watch",
+          "name": "Coach Watch"
+        },
+        {
+          "appid": "cocktail_book",
+          "name": "Cocktail Book"
+        },
+        {
+          "appid": "combo_cracker",
+          "name": "Combo Cracker"
+        },
+        {
+          "appid": "cntdown_tim",
+          "name": "Count Down Timer"
+        },
+        {
+          "appid": "counter",
+          "name": "Counter"
+        },
+        {
+          "appid": "cube_timer",
+          "name": "Cube Timer"
+        },
+        {
+          "appid": "dcf77_clock_spoof",
+          "name": "DCF77 Clock Spoof"
+        },
+        {
+          "appid": "dcf77_clock_sync",
+          "name": "DCF77 Clock Sync"
+        },
+        {
+          "appid": "dcf77",
+          "name": "DCF77 Transmitter"
+        },
+        {
+          "appid": "deauther",
+          "name": "Deauther"
+        },
+        {
+          "appid": "wifi_deauther_v2",
+          "name": "Deauther v2"
+        },
+        {
+          "appid": "debug_mode",
+          "name": "Debug Mode"
+        },
+        {
+          "appid": "desktop_settings",
+          "name": "Desktop"
+        },
+        {
+          "appid": "device_info",
+          "name": "Device Info"
+        },
+        {
+          "appid": "disney_toolbox",
+          "name": "Disney Toolbox"
+        },
+        {
+          "appid": "docviewlite",
+          "name": "Doc Viewer Lite"
+        },
+        {
+          "appid": "drop_detect_live",
+          "name": "DropDetect Live"
+        },
+        {
+          "appid": "dtmf_dolphin",
+          "name": "DTMF Dolphin"
+        },
+        {
+          "appid": "e6b_flight_computer",
+          "name": "E6B Flight Computer"
+        },
+        {
+          "appid": "embraco_starter",
+          "name": "Embraco Starter"
+        },
+        {
+          "appid": "enigma",
+          "name": "Enigma"
+        },
+        {
+          "appid": "ereader",
+          "name": "eReader"
+        },
+        {
+          "appid": "evil_ble",
+          "name": "Evil BLE"
+        },
+        {
+          "appid": "expansion_settings",
+          "name": "Expansion Modules"
+        },
+        {
+          "appid": "eye_saver",
+          "name": "Eye Saver"
+        },
+        {
+          "appid": "fap_boilerplate",
+          "name": "FAP Boilerplate"
+        },
+        {
+          "appid": "faraday",
+          "name": "Faraday"
+        },
+        {
+          "appid": "fast_js_app",
+          "name": "FastJS"
+        },
+        {
+          "appid": "flauncher",
+          "name": "Fav Launcher"
+        },
+        {
+          "appid": "fcc_id_lookup",
+          "name": "FCC ID Lookup"
+        },
+        {
+          "appid": "financial_calc",
+          "name": "Financial Calculator"
+        },
+        {
+          "appid": "fire_string",
+          "name": "Fire String"
+        },
+        {
+          "appid": "flipbip",
+          "name": "FlipBIP Crypto Wallet"
+        },
+        {
+          "appid": "flip_crypt",
+          "name": "FlipCrypt"
+        },
+        {
+          "appid": "flipdeflock",
+          "name": "FlipDeFlock"
+        },
+        {
+          "appid": "flipfetch",
+          "name": "Flipfetch"
+        },
+        {
+          "appid": "flipflash",
+          "name": "FlipFlash"
+        },
+        {
+          "appid": "flipnote",
+          "name": "FlipNote"
+        },
+        {
+          "appid": "fliport",
+          "name": "FliPort"
+        },
+        {
+          "appid": "flipp_pomodoro",
+          "name": "Flipp Pomodoro"
+        },
+        {
+          "appid": "flippar",
+          "name": "FlipPar"
+        },
+        {
+          "appid": "flippass",
+          "name": "FlipPass"
+        },
+        {
+          "appid": "flipper_aid",
+          "name": "Flipper Aid"
+        },
+        {
+          "appid": "flipper_elements",
+          "name": "Flipper Elements"
+        },
+        {
+          "appid": "flipper_lotto",
+          "name": "Flipper Lotto"
+        },
+        {
+          "appid": "flipper_printer",
+          "name": "Flipper Printer"
+        },
+        {
+          "appid": "trackerflipx",
+          "name": "Flipper Time Tracker"
+        },
+        {
+          "appid": "flipper_wedge",
+          "name": "Flipper Wedge"
+        },
+        {
+          "appid": "flipper_wifi_radio",
+          "name": "Flipper WiFi Radio"
+        },
+        {
+          "appid": "flipper95",
+          "name": "Flipper95"
+        },
+        {
+          "appid": "flipperpwn",
+          "name": "FlipperPwn"
+        },
+        {
+          "appid": "flipper_track",
+          "name": "FlipperTrack"
+        },
+        {
+          "appid": "flipperzero_clock",
+          "name": "FlipperZero Clock"
+        },
+        {
+          "appid": "flipwind",
+          "name": "FlipWind"
+        },
+        {
+          "appid": "flo_tracker",
+          "name": "Flo Period Tracker"
+        },
+        {
+          "appid": "fordradiocode",
+          "name": "Ford Radio Codes"
+        },
+        {
+          "appid": "fusezero",
+          "name": "FuseZero"
+        },
+        {
+          "appid": "fz_nrf24_jammer",
+          "name": "FZ nRF24 Jammer"
+        },
+        {
+          "appid": "gas_sensor",
+          "name": "Gas Sensor"
+        },
+        {
+          "appid": "gauge_tool",
+          "name": "Gauge Tool"
+        },
+        {
+          "appid": "gb_printer",
+          "name": "GB Printer"
+        },
+        {
+          "appid": "ghosttag",
+          "name": "GhostTag"
+        },
+        {
+          "appid": "gitphin",
+          "name": "Gitphin"
+        },
+        {
+          "appid": "gnomishtool",
+          "name": "GnomishTool"
+        },
+        {
+          "appid": "gps_nmea_marauder",
+          "name": "GPS Marauder [NMEA]"
+        },
+        {
+          "appid": "esp32_gravity",
+          "name": "Gravity"
+        },
+        {
+          "appid": "gta_vi_cheats",
+          "name": "GTA VI Cheats"
+        },
+        {
+          "appid": "guitar_chords",
+          "name": "Guitar Chords"
+        },
+        {
+          "appid": "flipper_habit_flow",
+          "name": "HabitFlow"
+        },
+        {
+          "appid": "hamcram",
+          "name": "Ham Cram"
+        },
+        {
+          "appid": "hanzi_cards",
+          "name": "Hanzi Cards"
+        },
+        {
+          "appid": "hex_editor",
+          "name": "HEX Editor"
+        },
+        {
+          "appid": "hex_viewer",
+          "name": "HEX Viewer"
+        },
+        {
+          "appid": "flipper_hyper_focus_calc",
+          "name": "HyperFocus Calc"
+        },
+        {
+          "appid": "i2c_tools",
+          "name": "i2c Tools"
+        },
+        {
+          "appid": "iconedit",
+          "name": "IconEdit"
+        },
+        {
+          "appid": "id_card",
+          "name": "ID Card"
+        },
+        {
+          "appid": "ifttt_button",
+          "name": "IFTTT Btn"
+        },
+        {
+          "appid": "input_settings",
+          "name": "Input"
+        },
+        {
+          "appid": "usb_internet_bridge",
+          "name": "Internet Bridge"
+        },
+        {
+          "appid": "internet_time_screen",
+          "name": "Internet Time"
+        },
+        {
+          "appid": "js_app",
+          "name": "JS Runner"
+        },
+        {
+          "appid": "key_copier",
+          "name": "Key Copier"
+        },
+        {
+          "appid": "key_copier_italia",
+          "name": "Key Copier Italia"
+        },
+        {
+          "appid": "key_wizard",
+          "name": "Key Wizard"
+        },
+        {
+          "appid": "kneeflip_rehab",
+          "name": "KneeFlip Rehab"
+        },
+        {
+          "appid": "knit_counter",
+          "name": "Knit Counter"
+        },
+        {
+          "appid": "notification_settings",
+          "name": "LCD and Notifications"
+        },
+        {
+          "appid": "blinker",
+          "name": "LED Blinker"
+        },
+        {
+          "appid": "led_pulsator",
+          "name": "LED Pulsator"
+        },
+        {
+          "appid": "flipper_letterbeacon",
+          "name": "Letter Beacon"
+        },
+        {
+          "appid": "lightning_distance",
+          "name": "Lightning Distance"
+        },
+        {
+          "appid": "lishi",
+          "name": "Lishi"
+        },
+        {
+          "appid": "listem",
+          "name": "ListEM"
+        },
+        {
+          "appid": "math_wiz",
+          "name": "Math Wiz"
+        },
+        {
+          "appid": "mayan_decoder",
+          "name": "Mayan Decoder"
+        },
+        {
+          "appid": "mitzi_tyaid",
+          "name": "Mitzi Type Aid Demo"
+        },
+        {
+          "appid": "moon_phases",
+          "name": "Moon Phases"
+        },
+        {
+          "appid": "morse_flipper",
+          "name": "Morse Flipper"
+        },
+        {
+          "appid": "motion_lab",
+          "name": "Motion Lab"
+        },
+        {
+          "appid": "mouse_jacker",
+          "name": "Mouse Jacker"
+        },
+        {
+          "appid": "multi_converter",
+          "name": "Multi Converter"
+        },
+        {
+          "appid": "multi_counter",
+          "name": "Multi Counter"
+        },
+        {
+          "appid": "multi_tally",
+          "name": "Multi Tally"
+        },
+        {
+          "appid": "multitimerext",
+          "name": "MultiTimer"
+        },
+        {
+          "appid": "namechanger",
+          "name": "Name Changer"
+        },
+        {
+          "appid": "net_calculator",
+          "name": "Net Calculator"
+        },
+        {
+          "appid": "network_subnet",
+          "name": "Network Subnet Helper"
+        },
+        {
+          "appid": "nfc_qr_presenter",
+          "name": "NFC QR Presenter"
+        },
+        {
+          "appid": "nfc_rfid_detector",
+          "name": "NFC/RFID Detector"
+        },
+        {
+          "appid": "nickname_generator",
+          "name": "NickName Generator"
+        },
+        {
+          "appid": "nightstand",
+          "name": "Nightstand Clock"
+        },
+        {
+          "appid": "notes",
+          "name": "Notes for FZ (WIP)"
+        },
+        {
+          "appid": "nrf24_jammer",
+          "name": "NRF24 Jammer"
+        },
+        {
+          "appid": "nrf24_monitor",
+          "name": "NRF24 Monitor"
+        },
+        {
+          "appid": "orgasmotron",
+          "name": "Orgasmotron"
+        },
+        {
+          "appid": "package_tracker",
+          "name": "Pack Track"
+        },
+        {
+          "appid": "paranoia",
+          "name": "Paranoia"
+        },
+        {
+          "appid": "passport",
+          "name": "Passport"
+        },
+        {
+          "appid": "passgen",
+          "name": "Password Generator"
+        },
+        {
+          "appid": "password_manager",
+          "name": "Password Manager"
+        },
+        {
+          "appid": "period_tracker",
+          "name": "Period Tracker"
+        },
+        {
+          "appid": "persian_calendar",
+          "name": "Persian Calendar"
+        },
+        {
+          "appid": "ntag5_thermometer",
+          "name": "Pet Thermometer"
+        },
+        {
+          "appid": "pet_your_dolphin",
+          "name": "Pet Your Dolphin"
+        },
+        {
+          "appid": "plantower_pmsx003_sensor_reader",
+          "name": "Plantower PMSx003 sensor reader"
+        },
+        {
+          "appid": "plugin_demo",
+          "name": "Plugin Demo"
+        },
+        {
+          "appid": "pocket_chords",
+          "name": "Pocket Chords"
+        },
+        {
+          "appid": "pocket_cvss",
+          "name": "Pocket CVSS"
+        },
+        {
+          "appid": "pocketlab",
+          "name": "PocketLab"
+        },
+        {
+          "appid": "pomodoro2",
+          "name": "Pomodoro 2"
+        },
+        {
+          "appid": "pomodoro_timer",
+          "name": "Pomodoro Timer"
+        },
+        {
+          "appid": "postman",
+          "name": "Postman"
+        },
+        {
+          "appid": "power_settings",
+          "name": "Power"
+        },
+        {
+          "appid": "flipper_prime_factors",
+          "name": "Prime Factorization"
+        },
+        {
+          "appid": "princeofarabia_ex",
+          "name": "Prince Of Arabia Experemental"
+        },
+        {
+          "appid": "programmercalc",
+          "name": "Programmer Calculator"
+        },
+        {
+          "appid": "pulse_bpm",
+          "name": "Pulse BPM"
+        },
+        {
+          "appid": "qrcode",
+          "name": "QR Code"
+        },
+        {
+          "appid": "qrcode_generator",
+          "name": "QRCode Generator"
+        },
+        {
+          "appid": "quac",
+          "name": "Quac!"
+        },
+        {
+          "appid": "quadratic_solver",
+          "name": "Quadratic Solver"
+        },
+        {
+          "appid": "rayhunter_client",
+          "name": "Ray Hunter Client"
+        },
+        {
+          "appid": "reality_clock",
+          "name": "Reality Clock"
+        },
+        {
+          "appid": "resistors",
+          "name": "Resistance Calculator"
+        },
+        {
+          "appid": "rogue_ap_detector",
+          "name": "Rogue AP Detector"
+        },
+        {
+          "appid": "roman_decoder",
+          "name": "Roman decoder"
+        },
+        {
+          "appid": "rosetta",
+          "name": "Rosetta"
+        },
+        {
+          "appid": "rot13_app",
+          "name": "ROT13"
+        },
+        {
+          "appid": "rubiks_timer",
+          "name": "Rubiks Cube Timer"
+        },
+        {
+          "appid": "san_morse",
+          "name": "San Morse"
+        },
+        {
+          "appid": "scanner",
+          "name": "Scanner"
+        },
+        {
+          "appid": "sd_info",
+          "name": "SD Info"
+        },
+        {
+          "appid": "segment_clock",
+          "name": "Segment Clock"
+        },
+        {
+          "appid": "sigdiary",
+          "name": "Sig Diary"
+        },
+        {
+          "appid": "skid_city",
+          "name": "SKIDcity"
+        },
+        {
+          "appid": "smack_my_dolphin_up",
+          "name": "Smack My Dolphin Up!"
+        },
+        {
+          "appid": "smartra",
+          "name": "Smartra VIN2PIN"
+        },
+        {
+          "appid": "smoke_free",
+          "name": "Smoke Free"
+        },
+        {
+          "appid": "sniffer",
+          "name": "Sniffer"
+        },
+        {
+          "appid": "solar_compass",
+          "name": "Solar Compass"
+        },
+        {
+          "appid": "space_travel_calculator",
+          "name": "Space Travel Calculator"
+        },
+        {
+          "appid": "spindle_calc",
+          "name": "Spindle Calculator"
+        },
+        {
+          "appid": "timeclock",
+          "name": "Staff Time Clock"
+        },
+        {
+          "appid": "stopwatch_flipper",
+          "name": "Stopwatch"
+        },
+        {
+          "appid": "storage_settings",
+          "name": "Storage"
+        },
+        {
+          "appid": "sub_counter",
+          "name": "Subscriber Counter"
+        },
+        {
+          "appid": "survival_manual",
+          "name": "Survival Manual"
+        },
+        {
+          "appid": "system_settings",
+          "name": "System"
+        },
+        {
+          "appid": "talk_timer",
+          "name": "Talk Timer"
+        },
+        {
+          "appid": "tasks",
+          "name": "Tasks"
+        },
+        {
+          "appid": "tea_timer",
+          "name": "Tea Timer"
+        },
+        {
+          "appid": "telemetro",
+          "name": "Telemeter"
+        },
+        {
+          "appid": "temp_sensors_reader",
+          "name": "Temp Sensors Reader"
+        },
+        {
+          "appid": "text_viewer",
+          "name": "Text Viewer"
+        },
+        {
+          "appid": "theme_manager",
+          "name": "Theme Manager"
+        },
+        {
+          "appid": "time_dilation_calc",
+          "name": "Time Dilation Calculator"
+        },
+        {
+          "appid": "time_tracker",
+          "name": "Time Tracker"
+        },
+        {
+          "appid": "timer_app",
+          "name": "Timer"
+        },
+        {
+          "appid": "tone_gen",
+          "name": "Tone Generator"
+        },
+        {
+          "appid": "tree_ident",
+          "name": "Tree Identification"
+        },
+        {
+          "appid": "tricorder",
+          "name": "Tricorder"
+        },
+        {
+          "appid": "trident",
+          "name": "Trident"
+        },
+        {
+          "appid": "uart_pong",
+          "name": "UART Pong"
+        },
+        {
+          "appid": "unbank_ln_qr",
+          "name": "Unbank LN QR"
+        },
+        {
+          "appid": "upython",
+          "name": "uPython"
+        },
+        {
+          "appid": "vaultflipper",
+          "name": "VaultFlipper"
+        },
+        {
+          "appid": "vin_decoder",
+          "name": "VIN decoder"
+        },
+        {
+          "appid": "vl6180x",
+          "name": "VL6180X Distance Sensor [I2C]"
+        },
+        {
+          "appid": "vl6180x_pong",
+          "name": "VL6180X Pong"
+        },
+        {
+          "appid": "voltcalc_app",
+          "name": "Voltage Calculator"
+        },
+        {
+          "appid": "voyah_pass",
+          "name": "Voyah Password"
+        },
+        {
+          "appid": "wendigo",
+          "name": "Wendigo BT+BLE+WiFi Monitor"
+        },
+        {
+          "appid": "wch_swio_flasher",
+          "name": "WHC SWIO Flasher"
+        },
+        {
+          "appid": "wifi_marauder",
+          "name": "WiFi Marauder"
+        },
+        {
+          "appid": "wikiflip",
+          "name": "WikiFlip"
+        },
+        {
+          "appid": "zerofido",
+          "name": "ZeroFIDO"
+        },
+        {
+          "appid": "zoom_remote",
+          "name": "Zoom Remote"
+        }
+      ]
+    }
+  ]
+}

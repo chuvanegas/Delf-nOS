@@ -59,8 +59,9 @@
           "pin_automatico": true
         },
         "es": {
-          "estado": "por_generar",
-          "nota": "Se genera traduciendo Momentum con la tubería de DelfínOS."
+          "estado": "listo",
+          "url": "https://github.com/chuvanegas/Delf-nOS/releases/download/momentum-es/momentum-es.tgz",
+          "sha256": "96b77f6555b39d79462c84dfc2a33b64320ea43048a858e654f0d8eebe16f228"
         }
       }
     },

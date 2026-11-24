@@ -1,0 +1,85 @@
+name: Traducir firmware a espanol
+
+# Traduce y compila CUALQUIER firmware de Flipper al espanol usando la tuberia
+# base-agnostica de DelfinOS (aplicar_delfinos.py). Publica el .tgz en una release
+# <nombre>-es. Lanzalo desde Actions -> "Traducir firmware a espanol" -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      nombre:
+        description: "Nombre corto del firmware (ej. momentum, unleashed, oficial)"
+        required: true
+        default: "momentum"
+      repo:
+        description: "URL del repo a clonar"
+        required: true
+        default: "https://github.com/Next-Flip/Momentum-Firmware.git"
+      branch:
+        description: "Rama o tag a clonar"
+        required: true
+        default: "dev"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Traer los scripts de DelfinOS
+        uses: actions/checkout@v4
+        with:
+          path: delfinos
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Liberar disco del runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost || true
+          df -h / | tail -1
+
+      - name: Clonar el firmware
+        run: |
+          git clone --depth 1 --branch "${{ github.event.inputs.branch }}" \
+            --recurse-submodules --shallow-submodules \
+            "${{ github.event.inputs.repo }}" base
+          git -C base log --oneline -1
+          test -f base/fbt && test -d base/applications || { echo "No parece un firmware de Flipper"; exit 1; }
+
+      - name: Traducir a espanol (tuberia DelfinOS)
+        run: |
+          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" --con-apps
+
+      - name: Compilar
+        run: |
+          cd base
+          export DIST_SUFFIX="${{ github.event.inputs.nombre }}-es"
+          ./fbt COMPACT=1 DEBUG=0 updater_package
+          echo "--- paquetes generados ---"
+          find dist -name '*.tgz'
+
+      - name: Localizar el .tgz
+        id: pkg
+        run: |
+          f=$(find base/dist -name '*update*.tgz' | head -1)
+          [ -z "$f" ] && f=$(find base/dist -name '*.tgz' | head -1)
+          [ -z "$f" ] && { echo "No se genero ningun .tgz"; exit 1; }
+          cp "$f" "${{ github.event.inputs.nombre }}-es.tgz"
+          echo "path=${{ github.event.inputs.nombre }}-es.tgz" >> "$GITHUB_OUTPUT"
+          ls -la "${{ github.event.inputs.nombre }}-es.tgz"
+
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          N="${{ github.event.inputs.nombre }}"
+          gh release view "$N-es" >/dev/null 2>&1 \
+            && gh release upload "$N-es" "${{ steps.pkg.outputs.path }}" --clobber \
+            || gh release create "$N-es" "${{ steps.pkg.outputs.path }}" \
+                 --title "$N en espanol" \
+                 --notes "Firmware $N traducido al espanol con la tuberia de DelfinOS. Instala por WebUSB o qFlipper."

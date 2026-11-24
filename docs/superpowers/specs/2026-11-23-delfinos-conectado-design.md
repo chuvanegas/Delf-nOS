@@ -40,6 +40,13 @@ RogueMaster), que da GET/POST genéricos sobre HTTPS desde las apps `.fap`.
   - **Dos cerebros:** 🆓 palabras clave (offline, $0, frases que definimos) y, si
     no entiende, 🧠 Modo IA (Claude) opcional para cualquier forma de decirlo.
     El Modo IA queda apagado por defecto.
+  - **Multi-firmware:** DelfínIA se compila para máxima compatibilidad (SDK
+    oficial con `ufbt`) para que corra en el **oficial, Momentum, Unleashed,
+    RogueMaster y DelfínOS**. 13 de 15 acciones son **universales** (usan apps de
+    fábrica: Infrarrojo, Sub-GHz, NFC, RFID, iButton) y funcionan igual en
+    cualquier firmware; las que dependen de apps extra (WiFi, Bluetooth) se usan
+    solo si están instaladas, y si no, DelfínIA lo avisa. Se distribuye como
+    `.fap` (por la Tienda y como descarga directa).
 - **Firmware OTA completo (prioridad #3, futuro):** bajar el `.tgz` de ~30 MB por
   WiFi a la SD y aplicarlo desde el Flipper.
 

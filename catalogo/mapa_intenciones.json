@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "nota": "Mapa de DelfínIA: categorías de todas las apps + acciones curadas. El 'cerebro' por palabras clave usa 'palabras'; el Modo IA (Claude) es opcional.",
+  "multi_firmware": true,
+  "nota": "Mapa de DelfínIA: categorías de todas las apps + acciones curadas. El 'cerebro' por palabras clave usa 'palabras'; el Modo IA (Claude) es opcional. DelfínIA es multi-firmware: las acciones 'universal' usan apps de fábrica y funcionan en oficial, Momentum, Unleashed, RogueMaster y DelfínOS; las demás dependen de apps extra y DelfínIA las usa solo si están instaladas.",
   "acciones": [
     {
       "categoria": "🎛️ Control",
@@ -15,7 +16,8 @@
       "app": "Infrarrojo → Mandos universales → TV",
       "modo": "auto",
       "guardar": true,
-      "nota": "Prueba códigos de muchas marcas; al dar con la tuya, ofrece guardarla."
+      "nota": "Prueba códigos de muchas marcas; al dar con la tuya, ofrece guardarla.",
+      "universal": true
     },
     {
       "categoria": "🎛️ Control",
@@ -30,7 +32,8 @@
       "app": "Infrarrojo → Mandos universales → A/C (o app de tu marca: Samsung, Midea, Daikin, Mitsubishi, Hitachi, LG…)",
       "modo": "abrir",
       "guardar": true,
-      "nota": "Hay apps por marca si el universal no alcanza."
+      "nota": "Hay apps por marca si el universal no alcanza.",
+      "universal": true
     },
     {
       "categoria": "🎛️ Control",
@@ -43,7 +46,8 @@
       "app": "Infrarrojo → Mandos universales → Ventiladores",
       "modo": "auto",
       "guardar": true,
-      "nota": ""
+      "nota": "",
+      "universal": true
     },
     {
       "categoria": "🎛️ Control",
@@ -58,7 +62,8 @@
       "app": "Infrarrojo → Mandos universales",
       "modo": "abrir",
       "guardar": true,
-      "nota": ""
+      "nota": "",
+      "universal": true
     },
     {
       "categoria": "🎛️ Control",
@@ -73,7 +78,8 @@
       "app": "Sub-GHz → Leer / Mando guardado",
       "modo": "abrir",
       "guardar": true,
-      "nota": "Guarda la señal de TU control y la reenvía. Solo controles propios."
+      "nota": "Guarda la señal de TU control y la reenvía. Solo controles propios.",
+      "universal": true
     },
     {
       "categoria": "🎛️ Control",
@@ -88,7 +94,8 @@
       "app": "Sub-GHz → Leer / Mando guardado",
       "modo": "abrir",
       "guardar": true,
-      "nota": "⚠️ Los autos modernos usan código rodante (cambia cada vez) y NO se puede clonar; solo funciona con mandos de código fijo o señales propias ya guardadas. Uso legal, equipos propios."
+      "nota": "⚠️ Los autos modernos usan código rodante (cambia cada vez) y NO se puede clonar; solo funciona con mandos de código fijo o señales propias ya guardadas. Uso legal, equipos propios.",
+      "universal": true
     },
     {
       "categoria": "🎛️ Control",
@@ -102,7 +109,8 @@
       "app": "IR Remote / Sub-GHz Remote (tus mandos guardados)",
       "modo": "abrir",
       "guardar": false,
-      "nota": ""
+      "nota": "",
+      "universal": true
     },
     {
       "categoria": "💳 Tarjetas",
@@ -117,7 +125,8 @@
       "app": "NFC → Leer",
       "modo": "abrir",
       "guardar": true,
-      "nota": "Acerca la tarjeta cuando abra."
+      "nota": "Acerca la tarjeta cuando abra.",
+      "universal": true
     },
     {
       "categoria": "💳 Tarjetas",
@@ -130,7 +139,8 @@
       "app": "NFC → Guardadas",
       "modo": "abrir",
       "guardar": false,
-      "nota": ""
+      "nota": "",
+      "universal": true
     },
     {
       "categoria": "💳 Tarjetas",
@@ -145,7 +155,8 @@
       "app": "RFID 125 kHz → Leer",
       "modo": "abrir",
       "guardar": true,
-      "nota": ""
+      "nota": "",
+      "universal": true
     },
     {
       "categoria": "💳 Tarjetas",
@@ -159,7 +170,8 @@
       "app": "iButton → Leer",
       "modo": "abrir",
       "guardar": true,
-      "nota": ""
+      "nota": "",
+      "universal": true
     },
     {
       "categoria": "📡 Señales",
@@ -175,7 +187,8 @@
       "app": "Sub-GHz → Leer",
       "modo": "abrir",
       "guardar": true,
-      "nota": ""
+      "nota": "",
+      "universal": true
     },
     {
       "categoria": "📡 Señales",
@@ -188,7 +201,8 @@
       "app": "Sub-GHz → Guardadas",
       "modo": "abrir",
       "guardar": false,
-      "nota": ""
+      "nota": "",
+      "universal": true
     },
     {
       "categoria": "📶 WiFi / Redes",
@@ -202,7 +216,8 @@
       "app": "Apps de WiFi (ESP32)",
       "modo": "abrir",
       "guardar": false,
-      "nota": "Necesita la placa ESP32. Sin ataques de bloqueo ni deauth masivo."
+      "nota": "Necesita la placa ESP32. Sin ataques de bloqueo ni deauth masivo.",
+      "universal": false
     },
     {
       "categoria": "🔵 Bluetooth",
@@ -214,7 +229,8 @@
       "app": "Apps de Bluetooth",
       "modo": "abrir",
       "guardar": false,
-      "nota": ""
+      "nota": "",
+      "universal": false
     }
   ],
   "categorias": [

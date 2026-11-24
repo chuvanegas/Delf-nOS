@@ -144,6 +144,12 @@ WebUSB/WebSerial, **sin redirigir a Flipper Lab**. Reutiliza el código de
 flasheo ya probado del fork `v2.momentum-fw.dev` (instalador de Momentum/Flipper).
 Lee los `.tgz` de DelfínOS desde Releases. Es el "instalar desde GitHub" real.
 
+**Multi-firmware:** el instalador no se limita a DelfínOS. Mapea y permite
+instalar también el **oficial**, **Momentum**, **Unleashed** y **RogueMaster**,
+para volver a cero o probar otros. La lista está en `instalador/firmwares.json`
+(DelfínOS con enlaces fijos + sha256; para los demás, un robot fija el `.tgz` de
+su última versión y calcula el sha256). Resumen legible en `docs/firmwares_mapa.md`.
+
 ## Orden de construcción (acordado)
 
 0. **Web + backend del catálogo** (no necesita Flipper ni ESP32): sitio en Pages

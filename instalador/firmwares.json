@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "nota": "Mapa de firmwares que el instalador web de DelfínOS puede descargar e instalar por WebUSB. DelfínOS trae enlaces fijos (con sha256); para los demás, el robot fija el .tgz exacto de su última versión (sha256 se calcula al pinchar). Target f7 = Flipper Zero.",
+  "firmwares": [
+    {
+      "id": "delfinos-es",
+      "nombre": "DelfínOS (Español)",
+      "descripcion": "Nuestro sistema: RogueMaster en español, apps traducidas, juegos curados.",
+      "recomendado": true,
+      "repo": "https://github.com/chuvanegas/Delf-nOS",
+      "target": "f7",
+      "tipo": "update_tgz",
+      "url": "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.3/delfinos-0.3-es.tgz",
+      "sha256": "06ac1499259e2d8c60fb8a1176f9280272fe4963088f8762e43f00b90b4fd6e6"
+    },
+    {
+      "id": "delfinos-en",
+      "nombre": "DelfinOS (English)",
+      "descripcion": "RogueMaster base in English, curated games.",
+      "repo": "https://github.com/chuvanegas/Delf-nOS",
+      "target": "f7",
+      "tipo": "update_tgz",
+      "url": "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.3/delfinos-0.3-en.tgz",
+      "sha256": "b2c8f147771405f4bdb394c0b02575b8ac28801edfcb0d85bbca9b2642016b7e"
+    },
+    {
+      "id": "oficial",
+      "nombre": "Oficial (Flipper Devices)",
+      "descripcion": "El firmware original de fábrica. Estable, sin apps extra. Ideal para volver a cero.",
+      "repo": "https://github.com/flipperdevices/flipperzero-firmware",
+      "releases": "https://github.com/flipperdevices/flipperzero-firmware/releases/latest",
+      "target": "f7",
+      "tipo": "update_tgz",
+      "patron_tgz": "flipper-z-f7-update-*.tgz",
+      "url": null,
+      "sha256": null,
+      "pin_automatico": true
+    },
+    {
+      "id": "momentum",
+      "nombre": "Momentum",
+      "descripcion": "Firmware con muchas apps y personalización. Base de la que partió DelfínOS.",
+      "repo": "https://github.com/Next-Flip/Momentum-Firmware",
+      "releases": "https://github.com/Next-Flip/Momentum-Firmware/releases/latest",
+      "target": "f7",
+      "tipo": "update_tgz",
+      "patron_tgz": "momentum-f7-update-*.tgz",
+      "url": null,
+      "sha256": null,
+      "pin_automatico": true
+    },
+    {
+      "id": "unleashed",
+      "nombre": "Unleashed",
+      "descripcion": "Firmware con restricciones de región quitadas. Base de RogueMaster.",
+      "repo": "https://github.com/DarkFlippers/unleashed-firmware",
+      "releases": "https://github.com/DarkFlippers/unleashed-firmware/releases/latest",
+      "target": "f7",
+      "tipo": "update_tgz",
+      "patron_tgz": "flipper-z-f7-update-*.tgz",
+      "url": null,
+      "sha256": null,
+      "pin_automatico": true
+    },
+    {
+      "id": "roguemaster",
+      "nombre": "RogueMaster",
+      "descripcion": "Firmware con la mayor cantidad de apps y extras. Base de DelfínOS (en inglés).",
+      "repo": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+      "releases": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins/releases/latest",
+      "target": "f7",
+      "tipo": "update_tgz",
+      "patron_tgz": "flipper-z-f7-update-*.tgz",
+      "url": null,
+      "sha256": null,
+      "pin_automatico": true
+    }
+  ]
+}

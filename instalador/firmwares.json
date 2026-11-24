@@ -39,8 +39,9 @@
           "pin_automatico": true
         },
         "es": {
-          "estado": "por_generar",
-          "nota": "Se genera traduciendo el firmware oficial con la tubería de DelfínOS."
+          "estado": "listo",
+          "url": "https://github.com/chuvanegas/Delf-nOS/releases/download/oficial-es/oficial-es.tgz",
+          "sha256": "de9c61e2a0b2fb0a852dfa6e6e4ea394bdebe0ded861562d2ae9b05dfa4acdee"
         }
       }
     },
@@ -80,8 +81,9 @@
           "pin_automatico": true
         },
         "es": {
-          "estado": "por_generar",
-          "nota": "Se genera traduciendo Unleashed con la tubería de DelfínOS."
+          "estado": "listo",
+          "url": "https://github.com/chuvanegas/Delf-nOS/releases/download/unleashed-es/unleashed-es.tgz",
+          "sha256": "aa0b9c60f862aade68eefabb76f60a949967aa11e9cd39163978abf9e4d5f90d"
         }
       }
     },

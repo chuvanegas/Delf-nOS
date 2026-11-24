@@ -15,10 +15,14 @@ hace posible que nuestra tubería de traducción es base-agnóstica: puede tradu
 | Firmware | 🇬🇧 Inglés | 🇪🇸 Español |
 |---|---|---|
 | 🐬 **DelfínOS** ⭐ | ✅ listo (v0.3) | ✅ listo (v0.3) |
-| 📦 **Oficial** | ✅ release oficial | 🛠️ por generar (traducir) |
-| 🧡 **Momentum** | ✅ release oficial | 🛠️ por generar (traducir) |
-| 🔓 **Unleashed** | ✅ release oficial | 🛠️ por generar (traducir) |
+| 📦 **Oficial** | ✅ release oficial | ✅ listo (traducido) |
+| 🧡 **Momentum** | ✅ release oficial | ✅ listo (traducido) |
+| 🔓 **Unleashed** | ✅ release oficial | ✅ listo (traducido) |
 | 😈 **RogueMaster** | ✅ release oficial | ✅ = DelfínOS |
+
+> Nota: el español de **oficial** y **Unleashed** trae las apps de fábrica traducidas
+> (no los paquetes grandes de apps externas, que sus releases arman aparte). Momentum
+> y RogueMaster/DelfínOS sí traen su set completo.
 
 - **✅ listo / oficial:** se instala ya.
 - **🛠️ por generar:** compilamos la versión en español con la tubería de DelfínOS

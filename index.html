@@ -245,19 +245,19 @@
     <div class="installer">
       <svg style="width:54px;height:54px;margin-bottom:14px"><use href="#delfin"/></svg>
       <h2>Instala DelfínOS desde el navegador</h2>
-      <p class="lead">Sin programas, sin comandos. Conecta tu Flipper Zero por USB y la instalación corre en Flipper Lab, el instalador web oficial de Flipper.</p>
+      <p class="lead">Sin programas, sin comandos. Conecta tu Flipper Zero por USB e instala desde <b>nuestro propio instalador DelfínOS</b>, sin depender de Flipper Lab.</p>
       <div class="isteps">
         <div class="istep"><div class="k">1</div><h4>Conecta el Flipper</h4><p>Por cable USB a tu computador, con qFlipper cerrado</p></div>
-        <div class="istep"><div class="k">2</div><h4>Pulsa instalar</h4><p>Se abre Flipper Lab con DelfínOS listo</p></div>
+        <div class="istep"><div class="k">2</div><h4>Pulsa instalar</h4><p>Se abre el instalador DelfínOS con tu versión lista</p></div>
         <div class="istep"><div class="k">3</div><h4>Espera y listo</h4><p>Unos 3 minutos. Tus archivos de la SD se conservan</p></div>
       </div>
       <div class="idioma" role="group" aria-label="Idioma de DelfínOS">
         <button class="lang" id="lang-es" aria-pressed="true">🇪🇸 Español</button>
         <button class="lang" id="lang-en" aria-pressed="false">🇬🇧 English</button>
       </div>
-      <a class="btn primary" id="connectBtn" href="#instalar" aria-disabled="true">🔌 Instalar DelfínOS · primer build en camino</a>
-      <div class="istatus" id="istatus">El botón se activa en cuanto publiquemos el primer paquete en nuestro servidor.</div>
-      <p class="reqs">Requiere <b>Chrome</b> o <b>Edge</b> en computador (usan WebSerial). · Sin internet: en qFlipper, <b>Install from file</b> y elige el <code>.tgz</code> de DelfínOS. · Base: Momentum <code>mntm-012</code> (estable).</p>
+      <a class="btn primary" id="connectBtn" href="instalador/install.html" target="_blank" rel="noopener">🔌 Instalar DelfínOS</a>
+      <div class="istatus ok" id="istatus">Se abre nuestro instalador: eliges firmware e idioma e instalas por USB. Sin Flipper Lab.</div>
+      <p class="reqs">Requiere <b>Chrome</b> o <b>Edge</b> en computador (usan WebSerial/WebUSB). · Sin internet: en qFlipper, <b>Install from file</b> y elige el <code>.tgz</code> de DelfínOS. · Base: <b>RogueMaster</b> (rama 420).</p>
     </div>
   </section>
 
@@ -391,7 +391,7 @@
   <section id="fuentes">
     <div class="shead"><span class="em">📦</span><h2>Fuentes abiertas</h2><p>de dónde sale lo mejor</p></div>
     <div class="repos">
-      <div class="repo"><h4>Next-Flip/Momentum-Firmware</h4><p>La base de DelfínOS.</p></div>
+      <div class="repo"><h4>RogueMaster/flipperzero-firmware-wPlugins</h4><p>La base de DelfínOS (rama 420).</p></div>
       <div class="repo"><h4>flipperdevices/flipper-application-catalog</h4><p>Catálogo oficial, auto-actualiza.</p></div>
       <div class="repo"><h4>flipperdevices/flipperzero-good-faps</h4><p>Apps oficiales extra.</p></div>
       <div class="repo"><h4>xMasterX/all-the-plugins</h4><p>Mega-colección comunitaria.</p></div>
@@ -449,17 +449,14 @@
 </footer>
 
 <script>
-  // Cuando el paquete esté en el servidor, pon aquí su URL (el servidor debe permitir CORS
-  // desde https://lab.flipper.net). Ejemplo: "https://tu-servidor/delfinos/flipper-z-f7-update-delfinos-0.1.tgz"
-  // Cuando los paquetes estén en el servidor, pon aquí sus URLs (una por idioma).
-  // El servidor debe permitir CORS desde https://lab.flipper.net.
-  // Paquetes que publica el build en GitHub Releases (Actions "Compilar DelfínOS").
-  // Quedan listos en cuanto el Release v0.1 exista.
+  // Paquetes publicados por el build en GitHub Releases (Actions "Compilar DelfínOS").
   const PAQUETES = {
-    es: "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.1/delfinos-0.1-es.tgz",
-    en: "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.1/delfinos-0.1-en.tgz",
+    es: "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.3/delfinos-0.3-es.tgz",
+    en: "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.3/delfinos-0.3-en.tgz",
   };
-  const VERSION = "0.1";
+  const VERSION = "0.3";
+  // Página de nuestro instalador (elige firmware + idioma, sin Flipper Lab).
+  const INSTALADOR = "instalador/install.html";
   // Pon aquí tu enlace de donación (Ko-fi, PayPal, Buy Me a Coffee...). Vacío = botón en espera.
   const DONAR_URL = "";
   (function () {
@@ -474,21 +471,13 @@
   const st = document.getElementById('istatus');
   function pintarInstalador() {
     for (const l of ["es", "en"]) document.getElementById("lang-" + l).setAttribute("aria-pressed", l === idioma);
-    const url = PAQUETES[idioma];
-    if (url) {
-      btn.href = "https://lab.flipper.net/?url=" + encodeURIComponent(url) + "&channel=delfinos-" + idioma + "&version=" + encodeURIComponent(VERSION);
-      btn.target = "_blank"; btn.rel = "noopener"; btn.removeAttribute('aria-disabled');
-      btn.textContent = (idioma === "es" ? "🔌 Instalar DelfínOS " : "🔌 Install DelfinOS ") + VERSION;
-      st.textContent = idioma === "es"
-        ? "Se abre Flipper Lab (el instalador oficial del Flipper) en otra pestaña, ya con DelfínOS cargado. Verás «delfinos» como firmware: pulsa Install y espera a que el Flipper reinicie. El sistema que queda instalado es DelfínOS."
-        : "Flipper Lab (the official Flipper installer) opens in a new tab with DelfinOS loaded. You'll see 'delfinos' as the firmware: press Install and wait for the Flipper to reboot. What gets installed is DelfinOS.";
-      st.className = "istatus ok";
-    } else {
-      btn.href = "#instalar"; btn.removeAttribute('target'); btn.setAttribute('aria-disabled', 'true');
-      btn.textContent = "🔌 Instalar DelfínOS · primer build en camino";
-      st.textContent = "El botón se activa en cuanto publiquemos el primer paquete (" + (idioma === "es" ? "español" : "inglés") + ") en nuestro servidor.";
-      st.className = "istatus";
-    }
+    btn.href = INSTALADOR;
+    btn.target = "_blank"; btn.rel = "noopener"; btn.removeAttribute('aria-disabled');
+    btn.textContent = (idioma === "es" ? "🔌 Instalar DelfínOS " : "🔌 Install DelfinOS ") + VERSION;
+    st.textContent = idioma === "es"
+      ? "Se abre nuestro instalador DelfínOS: eliges firmware e idioma e instalas desde el navegador por USB. Sin Flipper Lab. Tus archivos de la SD se conservan."
+      : "Opens our DelfínOS installer: pick firmware and language and install from the browser over USB. No Flipper Lab. Your SD files are kept.";
+    st.className = "istatus ok";
   }
   document.getElementById("lang-es").onclick = () => { idioma = "es"; pintarInstalador(); };
   document.getElementById("lang-en").onclick = () => { idioma = "en"; pintarInstalador(); };

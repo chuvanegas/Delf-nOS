@@ -67,7 +67,7 @@ Deja los paquetes en `firmware/dist/`. Sube los dos `.tgz` al servidor y pon sus
 
 - **Por USB (tu Flipper):** cierra qFlipper y corre `./fbt COMPACT=1 DEBUG=0 flash_usb_full` dentro de `~/Documents/DelfinOS`.
 - **Por qFlipper:** *Install from file* → el `.tgz`.
-- **Desde la web (para todos):** sube el `.tgz` a tu servidor y pon su URL en `PAQUETE` dentro de `delfinos/index.html`. El botón abre Flipper Lab (`lab.flipper.net/?url=…`), que instala por USB desde Chrome o Edge. El servidor debe responder con `Access-Control-Allow-Origin: https://lab.flipper.net`.
+- **Desde la web (para todos):** nuestro instalador DelfínOS (`instalador/install.html`) instala por USB desde Chrome o Edge con WebUSB/WebSerial, **sin pasar por Flipper Lab**. Lee los `.tgz` publicados en Releases.
 
 ## Qué NO se traduce, a propósito
 

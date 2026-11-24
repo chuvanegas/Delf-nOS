@@ -1,0 +1,11 @@
+App(
+    appid="delfinia",
+    name="DelfinIA",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="delfinia_app",
+    stack_size=2 * 1024,
+    fap_category="Tools",
+    fap_author="Chu",
+    fap_version="0.1",
+    fap_description="Asistente DelfinIA: elige lo que quieres y abre la mejor app del Flipper.",
+)

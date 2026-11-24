@@ -1,0 +1,54 @@
+name: Compilar DelfinIA
+
+on:
+  workflow_dispatch:
+    inputs:
+      sdk:
+        description: "Canal del SDK de Flipper (release = maxima compatibilidad)"
+        default: "release"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Traer el repo
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ufbt
+        run: pip install --upgrade ufbt
+
+      - name: Bajar el SDK de Flipper
+        working-directory: delfinia
+        run: ufbt update --channel="${{ github.event.inputs.sdk }}"
+
+      - name: Compilar DelfinIA
+        working-directory: delfinia
+        run: ufbt
+
+      - name: Localizar el .fap compilado
+        id: fap
+        run: |
+          f=$(find delfinia -name '*.fap' | head -1)
+          if [ -z "$f" ]; then echo "No se genero ningun .fap"; exit 1; fi
+          echo "Encontrado: $f"
+          ls -la "$f"
+          cp "$f" "delfinia-${{ github.event.inputs.sdk }}.fap"
+          echo "path=delfinia-${{ github.event.inputs.sdk }}.fap" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create delfinia-v0.1 \
+            --title "DelfinIA 0.1" \
+            --notes "Asistente DelfinIA (.fap) para Flipper Zero. Funciona en cualquier firmware (oficial, Momentum, Unleashed, RogueMaster, DelfinOS). Copia el .fap a la carpeta apps del Flipper y abrelo." \
+            || true
+          gh release upload delfinia-v0.1 "${{ steps.fap.outputs.path }}" --clobber

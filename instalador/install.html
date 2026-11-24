@@ -1,0 +1,200 @@
+<title>Instalar DelfínOS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: cabecera + selector de idioma, rejilla de firmwares, y panel de instalación que cambia según lo elegido. */
+  :root {
+    --bg: #f4f5fb; --panel: #ffffff; --panel2: #eef0f8; --line: #e0e2ee;
+    --fg: #1a1c28; --mut: #5d6179; --accent: #e8631f; --accent2: #7c5cff;
+    --cyan: #0e9f93; --green: #1e9e5a; --warn: #b7791f;
+    --f-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --f-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c0d16; --panel: #151827; --panel2: #1b1f33; --line: #2a2f49;
+      --fg: #e9eaf3; --mut: #9aa0bf; --accent: #ff7a3c; --accent2: #8b6cff;
+      --cyan: #2fd8c6; --green: #3ad17a; --warn: #ffb84d; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c0d16; --panel: #151827; --panel2: #1b1f33; --line: #2a2f49;
+    --fg: #e9eaf3; --mut: #9aa0bf; --accent: #ff7a3c; --accent2: #8b6cff;
+    --cyan: #2fd8c6; --green: #3ad17a; --warn: #ffb84d; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 30px 56px; }
+  header { display: flex; align-items: center; gap: 13px; }
+  .logo { width: 46px; height: 46px; flex-shrink: 0; }
+  h1 { font-family: var(--f-display); font-size: clamp(22px, 5vw, 28px); margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--mut); margin: 3px 0 0; font-size: 14px; }
+
+  .seg-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 24px 0 6px; }
+  .seg-label { font: 600 13px var(--f-body); color: var(--mut); }
+  .seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--line); border-radius: 11px; padding: 3px; gap: 3px; }
+  .seg button { font: 600 14px var(--f-body); color: var(--mut); background: none; border: 0; padding: 8px 18px; border-radius: 8px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  h2 { font-family: var(--f-display); font-size: 15px; letter-spacing: .02em; text-transform: uppercase; color: var(--mut); margin: 26px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .fw { text-align: left; background: var(--panel); border: 1.5px solid var(--line); border-radius: 15px; padding: 15px; cursor: pointer; display: flex; flex-direction: column; gap: 7px; min-width: 0; transition: border-color .15s, transform .12s; color: inherit; }
+  .fw:hover { transform: translateY(-2px); border-color: var(--accent2); }
+  .fw[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .fw-top { display: flex; align-items: center; gap: 10px; }
+  .fw-ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; background: var(--panel2); flex-shrink: 0; }
+  .fw-name { font-family: var(--f-display); font-weight: 600; font-size: 16px; }
+  .fw-desc { color: var(--mut); font-size: 13px; line-height: 1.4; }
+  .star { color: var(--accent); font-size: 12px; font-weight: 600; }
+
+  .panel { margin-top: 22px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 17px; padding: 20px; }
+  .panel-h { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .panel-h .fw-ico { width: 44px; height: 44px; font-size: 23px; }
+  .panel-title { font-family: var(--f-display); font-size: 19px; font-weight: 700; }
+  .pill { font: 600 12px var(--f-body); padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
+  .pill.ok { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green); }
+  .pill.soon { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn); }
+  .lang-tag { margin-left: auto; font: 600 13px var(--f-body); color: var(--mut); }
+  .panel p { color: var(--mut); margin: 14px 0 0; }
+  .cta { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; background: var(--accent); color: #fff; font: 600 15px var(--f-body); text-decoration: none; padding: 12px 22px; border-radius: 11px; }
+  .cta.off { background: var(--panel2); color: var(--mut); pointer-events: none; }
+  .steps { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: s; }
+  .steps li { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; }
+  .steps li::before { counter-increment: s; content: counter(s); flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--accent2); color: #fff; font: 600 12px var(--f-body); display: grid; place-items: center; }
+  .note { margin-top: 20px; font-size: 13px; color: var(--mut); border-top: 1px solid var(--line); padding-top: 14px; }
+  .note b { color: var(--fg); }
+  code { font-family: ui-monospace, Menlo, monospace; background: var(--panel2); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3c"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M18 40c15-5 28-3 37 6 5-10 14-14 26-14-3 6-3 11-1 15 6 3 10 9 10 16-11-4-18-2-23 3-7 6-16 8-27 4-12-4-19-12-21-24 0-3 0-5-1-6z" fill="#fff"/><circle cx="33" cy="42" r="3.2" fill="#ff7a3c"/></svg>
+    <div>
+      <h1>Instalar DelfínOS</h1>
+      <p class="sub">Elige un firmware y un idioma. Instalación para Flipper Zero.</p>
+    </div>
+  </header>
+
+  <div class="seg-wrap">
+    <span class="seg-label">Idioma del firmware</span>
+    <div class="seg" id="lang" role="group" aria-label="Idioma">
+      <button data-l="es" aria-pressed="true">🇪🇸 Español</button>
+      <button data-l="en" aria-pressed="false">🇬🇧 English</button>
+    </div>
+  </div>
+
+  <h2>1 · Elige el firmware</h2>
+  <div class="grid" id="grid"></div>
+
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div>
+
+<script>
+  const FW = [
+    { id: "delfinos", ico: "🐬", nombre: "DelfínOS", star: true,
+      desc: "RogueMaster traducido, apps en español, juegos curados.",
+      es: { estado: "listo", url: "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.3/delfinos-0.3-es.tgz" },
+      en: { estado: "listo", url: "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.3/delfinos-0.3-en.tgz" } },
+    { id: "oficial", ico: "📦", nombre: "Oficial",
+      desc: "Firmware de fábrica. Estable, sin apps extra. Para volver a cero.",
+      es: { estado: "soon" },
+      en: { estado: "listo", url: "https://github.com/flipperdevices/flipperzero-firmware/releases/latest" } },
+    { id: "momentum", ico: "🧡", nombre: "Momentum",
+      desc: "Muchas apps y personalización. Base de la que partió DelfínOS.",
+      es: { estado: "soon" },
+      en: { estado: "listo", url: "https://github.com/Next-Flip/Momentum-Firmware/releases/latest" } },
+    { id: "unleashed", ico: "🔓", nombre: "Unleashed",
+      desc: "Sin restricciones de región. Base de RogueMaster.",
+      es: { estado: "soon" },
+      en: { estado: "listo", url: "https://github.com/DarkFlippers/unleashed-firmware/releases/latest" } },
+    { id: "roguemaster", ico: "😈", nombre: "RogueMaster",
+      desc: "La mayor cantidad de apps y extras. En español = DelfínOS.",
+      es: { estado: "listo", url: "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.3/delfinos-0.3-es.tgz" },
+      en: { estado: "listo", url: "https://github.com/RogueMaster/flipperzero-firmware-wPlugins/releases/latest" } },
+  ];
+
+  let lang = "es";
+  let sel = "delfinos";
+
+  const grid = document.getElementById("grid");
+  const panel = document.getElementById("panel");
+
+  function renderGrid() {
+    grid.replaceChildren();
+    for (const f of FW) {
+      const b = document.createElement("button");
+      b.className = "fw";
+      b.setAttribute("aria-pressed", String(f.id === sel));
+      b.onclick = () => { sel = f.id; renderGrid(); renderPanel(); };
+      const top = document.createElement("div"); top.className = "fw-top";
+      const ic = document.createElement("div"); ic.className = "fw-ico"; ic.textContent = f.ico;
+      const nm = document.createElement("div"); nm.className = "fw-name"; nm.textContent = f.nombre;
+      top.append(ic, nm);
+      if (f.star) { const s = document.createElement("span"); s.className = "star"; s.textContent = "★"; top.append(s); }
+      const d = document.createElement("div"); d.className = "fw-desc"; d.textContent = f.desc;
+      b.append(top, d);
+      grid.append(b);
+    }
+  }
+
+  function renderPanel() {
+    const f = FW.find(x => x.id === sel);
+    const v = f[lang];
+    const listo = v.estado === "listo";
+    panel.replaceChildren();
+
+    const h = document.createElement("div"); h.className = "panel-h";
+    const ic = document.createElement("div"); ic.className = "fw-ico"; ic.textContent = f.ico;
+    const t = document.createElement("div"); t.className = "panel-title"; t.textContent = f.nombre;
+    const pill = document.createElement("span");
+    pill.className = "pill " + (listo ? "ok" : "soon");
+    pill.textContent = listo ? "✓ Listo para instalar" : "🛠️ En preparación";
+    const lt = document.createElement("span"); lt.className = "lang-tag";
+    lt.textContent = lang === "es" ? "🇪🇸 Español" : "🇬🇧 English";
+    h.append(ic, t, pill, lt);
+    panel.append(h);
+
+    const p = document.createElement("p");
+    if (listo) {
+      p.textContent = f.id === "roguemaster" && lang === "es"
+        ? "La versión en español de RogueMaster es DelfínOS. Descárgala y ábrela en qFlipper."
+        : "Descarga el paquete y ábrelo en qFlipper para instalarlo en tu Flipper.";
+    } else {
+      p.textContent = "La versión en español de este firmware se está generando con el traductor de DelfínOS. Mientras tanto, puedes instalar su versión en inglés (cambia el idioma arriba).";
+    }
+    panel.append(p);
+
+    const cta = document.createElement("a");
+    cta.className = "cta" + (listo ? "" : " off");
+    if (listo) { cta.href = v.url; cta.target = "_blank"; cta.rel = "noopener"; }
+    cta.textContent = listo ? "⬇ Descargar e instalar" : "⏳ Disponible pronto";
+    panel.append(cta);
+
+    if (listo) {
+      const ol = document.createElement("ol"); ol.className = "steps";
+      const pasos = [
+        "Instala qFlipper (gratis, oficial) y conecta tu Flipper por USB.",
+        "En qFlipper: menú ⋮ → Install from file → elige el .tgz descargado.",
+        "Espera a que termine y se reinicie. ¡Listo!",
+      ];
+      for (const s of pasos) { const li = document.createElement("li"); li.textContent = s; ol.append(li); }
+      panel.append(ol);
+    }
+
+    const note = document.createElement("div"); note.className = "note";
+    note.innerHTML = "<b>Sin riesgo:</b> si algo falla, el Flipper se recupera con qFlipper. El idioma se cambia instalando la versión de ese idioma (los textos van compilados dentro del firmware).";
+    panel.append(note);
+  }
+
+  document.getElementById("lang").addEventListener("click", (e) => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    lang = btn.dataset.l;
+    for (const b of document.querySelectorAll("#lang button")) b.setAttribute("aria-pressed", String(b === btn));
+    renderPanel();
+  });
+
+  renderGrid();
+  renderPanel();
+</script>

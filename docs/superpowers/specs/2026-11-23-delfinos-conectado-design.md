@@ -28,9 +28,18 @@ RogueMaster), que da GET/POST genéricos sobre HTTPS desde las apps `.fap`.
   instala/actualiza por WiFi, y avisa si hay firmware nuevo. **Al conectar a
   internet, chequea solo** y muestra alerta de sistema y/o apps; permite
   actualizar **una por una** o **"Actualizar todo"**.
-- **Consultas (prioridad #2):** app `.fap` que busca "cosas sencillas" con APIs
-  públicas gratis (Wikipedia, DuckDuckGo, Open-Meteo, Wiktionary) a **costo $0**,
-  con un **Modo IA** opcional (Claude) apagado por defecto.
+- **DelfínIA — asistente (prioridad #2):** app `.fap` que entiende lo que el
+  usuario quiere y **responde** o **actúa**:
+  - **Consultas:** "cosas sencillas" con APIs públicas gratis (Wikipedia,
+    DuckDuckGo, Open-Meteo, Wiktionary) a **costo $0**.
+  - **Acciones (lanzador inteligente):** "prender la TV", "leer NFC", "clonar
+    RFID" → elige la mejor app con un **mapa de intenciones → app** curado y la
+    **lanza** (vía el servicio `loader` del Flipper), pasándole el archivo/acción
+    cuando aplica. Acciones universales (prender/apagar TV) se ejecutan solas;
+    otras (leer una tarjeta) abren la app lista y el usuario confirma.
+  - **Dos cerebros:** 🆓 palabras clave (offline, $0, frases que definimos) y, si
+    no entiende, 🧠 Modo IA (Claude) opcional para cualquier forma de decirlo.
+    El Modo IA queda apagado por defecto.
 - **Firmware OTA completo (prioridad #3, futuro):** bajar el `.tgz` de ~30 MB por
   WiFi a la SD y aplicarlo desde el Flipper.
 

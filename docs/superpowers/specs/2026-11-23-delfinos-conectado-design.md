@@ -151,11 +151,16 @@ WebUSB/WebSerial, **sin redirigir a Flipper Lab**. Reutiliza el código de
 flasheo ya probado del fork `v2.momentum-fw.dev` (instalador de Momentum/Flipper).
 Lee los `.tgz` de DelfínOS desde Releases. Es el "instalar desde GitHub" real.
 
-**Multi-firmware:** el instalador no se limita a DelfínOS. Mapea y permite
-instalar también el **oficial**, **Momentum**, **Unleashed** y **RogueMaster**,
-para volver a cero o probar otros. La lista está en `instalador/firmwares.json`
-(DelfínOS con enlaces fijos + sha256; para los demás, un robot fija el `.tgz` de
-su última versión y calcula el sha256). Resumen legible en `docs/firmwares_mapa.md`.
+**Multi-firmware + multi-idioma:** el instalador no se limita a DelfínOS. Deja
+elegir **qué firmware** (oficial, Momentum, Unleashed, RogueMaster, DelfínOS) y
+en **qué idioma** (🇪🇸 Español / 🇬🇧 English) instalarlo — algo que no existe en
+ningún instalador. Lo habilita que la tubería de traducción (`aplicar_delfinos.py`)
+es base-agnóstica: puede traducir cualquier firmware de Flipper al español. El
+inglés de cada firmware es su release oficial; el español se **genera**
+recompilando con la traducción (igual que RogueMaster → DelfínOS). La lista está
+en `instalador/firmwares.json` (con variantes `es`/`en` por firmware y su estado);
+resumen legible en `docs/firmwares_mapa.md`. El idioma no se cambia en caliente
+(los textos están compilados): elegir idioma = instalar la build de ese idioma.
 
 ## Orden de construcción (acordado)
 

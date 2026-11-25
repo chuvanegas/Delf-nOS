@@ -77,6 +77,11 @@
   .donar{border:1px solid #3ad17a44;border-radius:18px;padding:26px;background:linear-gradient(180deg,#3ad17a12,transparent),var(--card);backdrop-filter:blur(12px);text-align:center}
   .donar h2{font-size:23px;margin:0 0 8px}
   .donar p{color:var(--mut);max-width:520px;margin:0 auto 18px}
+  .btc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-width:540px;margin:0 auto}
+  .btc-lbl{font-weight:700;color:var(--accent);white-space:nowrap}
+  .btc code{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all;color:var(--txt);flex:1;min-width:180px;text-align:center}
+  .btc-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 15px;font:600 13px inherit;cursor:pointer;white-space:nowrap}
+  .btc-copy.ok{background:var(--green);color:#06240f}
   .creador{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 18px;background:#ffffff06;margin-bottom:18px}
   .creador .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
   .creador b{font-size:15px}.creador span{display:block;font-size:12.5px;color:var(--mut)}
@@ -426,8 +431,12 @@
       </div>
       <h2>💚 Apoya el proyecto</h2>
       <p>DelfínOS es gratis y de código abierto, hecho para que cualquier hispanohablante aproveche su Flipper Zero. Si te sirve y quieres que siga creciendo, una donación ayuda a pagar el servidor y el tiempo de desarrollo.</p>
-      <a class="btn primary" id="donarBtn" href="#donar" aria-disabled="true">☕ Donar · enlace en camino</a>
-      <p class="reqs" style="margin-top:14px">Toda donación es voluntaria. DelfínOS seguirá siendo gratis igual.</p>
+      <div class="btc">
+        <span class="btc-lbl">₿ Bitcoin (BTC)</span>
+        <code id="btc-addr">bc1qctwh3kzh74uedva9awm8zpq9jfpqd7p6vkdlfe</code>
+        <button class="btc-copy" id="btcCopy" type="button">Copiar</button>
+      </div>
+      <p class="reqs" style="margin-top:14px">Envía cualquier cantidad a esa dirección Bitcoin. Toda donación es voluntaria. DelfínOS seguirá siendo gratis igual.</p>
     </div>
   </section>
 
@@ -465,6 +474,24 @@
       d.href = DONAR_URL; d.target = "_blank"; d.rel = "noopener";
       d.removeAttribute('aria-disabled'); d.textContent = "☕ Donar";
     }
+  })();
+  // Copiar la dirección Bitcoin
+  (function () {
+    const cb = document.getElementById('btcCopy');
+    const addr = document.getElementById('btc-addr');
+    if (!cb || !addr) return;
+    cb.addEventListener('click', async () => {
+      const texto = addr.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(texto);
+      } catch (e) {
+        const r = document.createRange(); r.selectNodeContents(addr);
+        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+      const antes = cb.textContent;
+      cb.textContent = "✓ Copiada"; cb.classList.add('ok');
+      setTimeout(() => { cb.textContent = antes; cb.classList.remove('ok'); }, 1800);
+    });
   })();
   let idioma = "es";
   const btn = document.getElementById('connectBtn');

@@ -47,8 +47,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create delfinia-v0.5 \
-            --title "DelfinIA 0.5 - Mando universal (limpio)" \
-            --notes "DelfinIA (.fap) para Flipper Zero. Interfaz limpia: eliges QUE controlar (Televisor, Aire, Ventilador, Audio, Proyector, Decodificador, Porton) y prueba el encendido de todas las marcas leyendo la base IR de la SD. Requiere la base instalada (release mandos-v1) copiada en /ext/infrared/." \
+          gh release create delfinia-v0.6 \
+            --title "DelfinIA 0.6 - Mando universal con botones" \
+            --notes "DelfinIA (.fap) para Flipper Zero. Eliges el equipo (Televisor, TV Android, Ventilador, Aire, Audio, Proyector, Decodificador) y usas BOTONES reales (Power, Vol +/-, Canal +/-, Silencio, Home...). Cada boton se envia a TODAS las marcas de la base IR de la SD automaticamente. Requiere la base instalada (release mandos-v1) en /ext/infrared/." \
             || true
-          gh release upload delfinia-v0.5 "${{ steps.fap.outputs.path }}" --clobber
+          gh release upload delfinia-v0.6 "${{ steps.fap.outputs.path }}" --clobber

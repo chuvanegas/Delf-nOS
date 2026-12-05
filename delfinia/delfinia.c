@@ -1,10 +1,11 @@
 /*
  * DelfinIA - Mando universal de DelfinOS para Flipper Zero.
  *
- * UNA sola cosa, limpia: un mando. Eliges QUE queres controlar (Televisor,
- * Aire, Ventilador, Audio, Proyector, Decodificador) y la app prueba el
- * ENCENDIDO de TODAS las marcas de esa categoria, leyendo la base IR de la SD
- * (/ext/infrared/). Para el porton abre el modulo de radio (Sub-GHz).
+ * Eliges el equipo (Televisor, TV Android, Ventilador, Aire, Audio, Proyector,
+ * Decodificador) y tienes BOTONES reales: Encender/Apagar, Volumen +/-, Canal
+ * +/-, Silencio, Home, etc. Cada boton se envia a TODAS las marcas de la base
+ * IR de la SD (/ext/infrared/) automaticamente, sin entrar a ninguna carpeta.
+ * El porton abre el modulo de radio (Sub-GHz).
  *
  * Textos sin tildes a proposito, para que se vean bien en todos los firmwares.
  */
@@ -25,30 +26,93 @@
 #define VIEW_POPUP 1
 #define IR_DIR "/ext/infrared"
 #define EVT_TX_DONE 1u
-#define TX_GAP_MS 120
+#define TX_GAP_MS 110
 #define RAW_MAX 2048
 
-#define ST_MENU 0
-#define ST_TX 1
-#define ST_RESULT 2
+#define ST_DEVICES 0
+#define ST_BUTTONS 1
+#define ST_TX 2
+#define ST_RESULT 3
 
-// Un "mando" = una cosa que queres controlar.
+// ---- Botones (cada uno con sus sinonimos de nombre en los .ir) ----
 typedef struct {
-    const char* label; // lo que ve el usuario
-    const char* folders[3]; // carpetas de la base (terminar con NULL) -> IR
-    const char* launch; // si no es NULL: abre esta app (ej. porton = Sub-GHz)
-} Mando;
+    const char* label;
+    const char* syn[6]; // terminar con NULL
+} Boton;
 
-static const Mando MANDOS[] = {
-    {"Televisor", {"Televisores", NULL, NULL}, NULL},
-    {"Aire acondicionado", {"Aires_Acondicionados", NULL, NULL}, NULL},
-    {"Ventilador", {"Ventiladores", NULL, NULL}, NULL},
-    {"Audio / barra de sonido", {"Barras_de_Sonido", "Receptores_AV", NULL}, NULL},
-    {"Proyector", {"Proyectores", NULL, NULL}, NULL},
-    {"Decodificador (cable)", {"Decodificadores_Cable", NULL, NULL}, NULL},
-    {"Porton / garaje", {NULL, NULL, NULL}, "Sub-GHz"},
+enum {
+    P_POWER = 0,
+    P_VOLUP,
+    P_VOLDN,
+    P_CHUP,
+    P_CHDN,
+    P_MUTE,
+    P_HOME,
+    P_OK,
+    P_MENU,
+    P_SRC,
+    P_SPEED,
+    P_OSC,
+    P_TIMER,
+    P_N
 };
-#define N_MANDOS (sizeof(MANDOS) / sizeof(MANDOS[0]))
+
+static const Boton BOTONES[P_N] = {
+    [P_POWER] = {"Encender / Apagar", {"power", "pwr", "encend", "standby", NULL}},
+    [P_VOLUP] = {"Volumen +", {"vol_up", "volume_up", "volup", "vol+", NULL}},
+    [P_VOLDN] = {"Volumen -", {"vol_dn", "vol_down", "volume_down", "voldn", "vol-"}},
+    [P_CHUP] = {"Canal +", {"ch_next", "ch_up", "channel_up", "chup", "prog_up"}},
+    [P_CHDN] = {"Canal -", {"ch_prev", "ch_down", "channel_down", "chdn", "prog_down"}},
+    [P_MUTE] = {"Silencio", {"mute", "silen", "mut", NULL, NULL}},
+    [P_HOME] = {"Home (Android TV)", {"home", "inicio", "smart", "hub", NULL}},
+    [P_OK] = {"OK / Enter", {"ok", "enter", "select", "centro", NULL}},
+    [P_MENU] = {"Menu", {"menu", NULL, NULL, NULL, NULL}},
+    [P_SRC] = {"Fuente / Entrada", {"source", "input", "fuente", "av", NULL}},
+    [P_SPEED] = {"Velocidad", {"speed", "veloc", "fan_speed", NULL, NULL}},
+    [P_OSC] = {"Oscilar", {"swing", "oscil", "rotate", "sweep", NULL}},
+    [P_TIMER] = {"Temporizador", {"timer", "temporiz", "sleep", NULL, NULL}},
+};
+
+// ---- Dispositivos (equipo + carpetas de la base + botones que ofrece) ----
+typedef struct {
+    const char* label;
+    const char* folders[3]; // terminar con NULL
+    int8_t botones[8]; // terminar con -1
+    const char* launch; // si no es NULL: abre esta app (porton = Sub-GHz)
+} Dispositivo;
+
+static const Dispositivo DISPOSITIVOS[] = {
+    {"Televisor",
+     {"Televisores", NULL, NULL},
+     {P_POWER, P_VOLUP, P_VOLDN, P_CHUP, P_CHDN, P_MUTE, P_HOME, -1},
+     NULL},
+    {"TV Android / Google",
+     {"Televisores", "Dispositivos_Streaming", NULL},
+     {P_POWER, P_HOME, P_OK, P_MENU, P_VOLUP, P_VOLDN, -1, -1},
+     NULL},
+    {"Ventilador",
+     {"Ventiladores", NULL, NULL},
+     {P_POWER, P_SPEED, P_OSC, P_TIMER, -1, -1, -1, -1},
+     NULL},
+    {"Aire acondicionado",
+     {"Aires_Acondicionados", NULL, NULL},
+     {P_POWER, -1, -1, -1, -1, -1, -1, -1},
+     NULL},
+    {"Audio / barra de sonido",
+     {"Barras_de_Sonido", "Receptores_AV", NULL},
+     {P_POWER, P_VOLUP, P_VOLDN, P_MUTE, P_SRC, -1, -1, -1},
+     NULL},
+    {"Proyector",
+     {"Proyectores", NULL, NULL},
+     {P_POWER, P_SRC, P_MENU, -1, -1, -1, -1, -1},
+     NULL},
+    {"Decodificador (cable)",
+     {"Decodificadores_Cable", NULL, NULL},
+     {P_POWER, P_CHUP, P_CHDN, P_VOLUP, P_VOLDN, P_MENU, -1, -1},
+     NULL},
+    {"Porton / garaje (radio)", {NULL, NULL, NULL}, {-1}, "Sub-GHz"},
+};
+#define N_DISPOSITIVOS (sizeof(DISPOSITIVOS) / sizeof(DISPOSITIVOS[0]))
 
 typedef struct {
     Gui* gui;
@@ -60,22 +124,26 @@ typedef struct {
     FuriThread* worker;
     volatile bool stop;
     uint8_t state;
-    uint8_t sel;
+    uint8_t dev;
+    uint8_t btn;
     uint32_t sent;
 } DelfinIA;
 
-static bool es_power(const char* n) {
+static bool coincide(const char* nombre, uint8_t btn) {
     char b[48];
     size_t i = 0;
-    for(; n[i] && i < sizeof(b) - 1; i++) b[i] = (char)tolower((unsigned char)n[i]);
+    for(; nombre[i] && i < sizeof(b) - 1; i++) b[i] = (char)tolower((unsigned char)nombre[i]);
     b[i] = 0;
-    return strstr(b, "power") || strstr(b, "pwr") || strstr(b, "encend") ||
-           strstr(b, "standby") || strstr(b, "on/off") || strstr(b, "on_off") ||
-           strstr(b, "onoff");
+    for(int s = 0; s < 6; s++) {
+        const char* syn = BOTONES[btn].syn[s];
+        if(!syn) break;
+        if(strstr(b, syn)) return true;
+    }
+    return false;
 }
 
-// Parsea un .ir a mano y transmite SOLO las senales de encendido.
-static void power_desde_archivo(DelfinIA* app, const char* path) {
+// Parsea un .ir y transmite las senales cuyo nombre coincide con el boton.
+static void enviar_desde_archivo(DelfinIA* app, const char* path) {
     FlipperFormat* ff = flipper_format_buffered_file_alloc(app->storage);
     if(!flipper_format_buffered_file_open_existing(ff, path)) {
         flipper_format_free(ff);
@@ -87,7 +155,7 @@ static void power_desde_archivo(DelfinIA* app, const char* path) {
 
     while(!app->stop && flipper_format_read_string(ff, "name", name)) {
         if(!flipper_format_read_string(ff, "type", type)) break;
-        if(!es_power(furi_string_get_cstr(name))) continue;
+        if(!coincide(furi_string_get_cstr(name), app->btn)) continue;
 
         if(strcmp(furi_string_get_cstr(type), "parsed") == 0) {
             if(!flipper_format_read_string(ff, "protocol", proto)) continue;
@@ -135,7 +203,7 @@ static void power_desde_archivo(DelfinIA* app, const char* path) {
     flipper_format_free(ff);
 }
 
-static void power_en_carpeta(DelfinIA* app, const char* path) {
+static void enviar_en_carpeta(DelfinIA* app, const char* path) {
     if(app->stop) return;
     File* dir = storage_file_alloc(app->storage);
     if(storage_dir_open(dir, path)) {
@@ -145,11 +213,11 @@ static void power_en_carpeta(DelfinIA* app, const char* path) {
             if(name[0] == '.') continue;
             FuriString* child = furi_string_alloc_printf("%s/%s", path, name);
             if(info.flags & FSF_DIRECTORY) {
-                power_en_carpeta(app, furi_string_get_cstr(child));
+                enviar_en_carpeta(app, furi_string_get_cstr(child));
             } else {
                 size_t l = strlen(name);
                 if(l > 3 && strcmp(name + l - 3, ".ir") == 0) {
-                    power_desde_archivo(app, furi_string_get_cstr(child));
+                    enviar_desde_archivo(app, furi_string_get_cstr(child));
                 }
             }
             furi_string_free(child);
@@ -162,10 +230,10 @@ static void power_en_carpeta(DelfinIA* app, const char* path) {
 static int32_t tx_worker(void* ctx) {
     DelfinIA* app = ctx;
     app->sent = 0;
-    const Mando* m = &MANDOS[app->sel];
-    for(int i = 0; i < 3 && m->folders[i] && !app->stop; i++) {
-        FuriString* base = furi_string_alloc_printf("%s/%s", IR_DIR, m->folders[i]);
-        power_en_carpeta(app, furi_string_get_cstr(base));
+    const Dispositivo* d = &DISPOSITIVOS[app->dev];
+    for(int i = 0; i < 3 && d->folders[i] && !app->stop; i++) {
+        FuriString* base = furi_string_alloc_printf("%s/%s", IR_DIR, d->folders[i]);
+        enviar_en_carpeta(app, furi_string_get_cstr(base));
         furi_string_free(base);
     }
     view_dispatcher_send_custom_event(app->view_dispatcher, EVT_TX_DONE);
@@ -174,42 +242,65 @@ static int32_t tx_worker(void* ctx) {
 
 static void menu_cb(void* context, uint32_t index);
 
-static void construir_menu(DelfinIA* app) {
+static void menu_dispositivos(DelfinIA* app) {
     submenu_reset(app->submenu);
     submenu_set_header(app->submenu, "Que queres controlar?");
-    for(uint32_t i = 0; i < N_MANDOS; i++) {
-        submenu_add_item(app->submenu, MANDOS[i].label, i, menu_cb, app);
+    for(uint32_t i = 0; i < N_DISPOSITIVOS; i++) {
+        submenu_add_item(app->submenu, DISPOSITIVOS[i].label, i, menu_cb, app);
     }
+    app->state = ST_DEVICES;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
-static void menu_cb(void* context, uint32_t index) {
-    DelfinIA* app = context;
-    if(index >= N_MANDOS) return;
-    const Mando* m = &MANDOS[index];
-
-    if(m->launch) {
-        Loader* loader = furi_record_open(RECORD_LOADER);
-        loader_start(loader, m->launch, NULL, NULL);
-        furi_record_close(RECORD_LOADER);
-        view_dispatcher_stop(app->view_dispatcher);
-        return;
+static void menu_botones(DelfinIA* app) {
+    const Dispositivo* d = &DISPOSITIVOS[app->dev];
+    submenu_reset(app->submenu);
+    submenu_set_header(app->submenu, d->label);
+    for(int i = 0; i < 8; i++) {
+        int8_t b = d->botones[i];
+        if(b < 0) break;
+        submenu_add_item(app->submenu, BOTONES[b].label, (uint32_t)b, menu_cb, app);
     }
+    app->state = ST_BUTTONS;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
 
-    app->sel = (uint8_t)index;
+static void iniciar_envio(DelfinIA* app) {
     app->stop = false;
     app->state = ST_TX;
     popup_reset(app->popup);
-    popup_set_header(app->popup, m->label, 64, 8, AlignCenter, AlignTop);
+    popup_set_header(app->popup, BOTONES[app->btn].label, 64, 8, AlignCenter, AlignTop);
     popup_set_text(
         app->popup,
-        "Apunta al equipo.\nProbando todas las\nmarcas... BACK = parar",
+        "Apunta al equipo.\nEnviando a todas las\nmarcas... BACK = parar",
         64,
-        28,
+        26,
         AlignCenter,
         AlignTop);
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_POPUP);
     app->worker = furi_thread_alloc_ex("delfiniaTX", 8192, tx_worker, app);
     furi_thread_start(app->worker);
+}
+
+static void menu_cb(void* context, uint32_t index) {
+    DelfinIA* app = context;
+    if(app->state == ST_DEVICES) {
+        if(index >= N_DISPOSITIVOS) return;
+        const Dispositivo* d = &DISPOSITIVOS[index];
+        if(d->launch) {
+            Loader* loader = furi_record_open(RECORD_LOADER);
+            loader_start(loader, d->launch, NULL, NULL);
+            furi_record_close(RECORD_LOADER);
+            view_dispatcher_stop(app->view_dispatcher);
+            return;
+        }
+        app->dev = (uint8_t)index;
+        menu_botones(app);
+    } else if(app->state == ST_BUTTONS) {
+        if(index >= P_N) return;
+        app->btn = (uint8_t)index;
+        iniciar_envio(app);
+    }
 }
 
 static bool custom_event_cb(void* context, uint32_t event) {
@@ -222,19 +313,23 @@ static bool custom_event_cb(void* context, uint32_t event) {
         }
         popup_reset(app->popup);
         if(app->sent == 0) {
-            popup_set_header(app->popup, "Sin mandos", 64, 10, AlignCenter, AlignTop);
+            popup_set_header(app->popup, "Sin base", 64, 10, AlignCenter, AlignTop);
             popup_set_text(
                 app->popup,
-                "Instala la base IR:\ncopia /infrared a la\nSD. BACK = volver",
+                "Falta la base IR.\nCopia /infrared a la\nSD. BACK = volver",
                 64,
                 28,
                 AlignCenter,
                 AlignTop);
         } else {
-            popup_set_header(app->popup, "Listo", 64, 14, AlignCenter, AlignTop);
-            char t[64];
-            snprintf(t, sizeof(t), "Probe %lu senales.\nBACK = volver", (unsigned long)app->sent);
-            popup_set_text(app->popup, t, 64, 34, AlignCenter, AlignTop);
+            popup_set_header(app->popup, "Listo", 64, 12, AlignCenter, AlignTop);
+            char t[72];
+            snprintf(
+                t,
+                sizeof(t),
+                "Envie %lu codigos.\nBACK = otro boton",
+                (unsigned long)app->sent);
+            popup_set_text(app->popup, t, 64, 32, AlignCenter, AlignTop);
         }
         app->state = ST_RESULT;
         return true;
@@ -244,24 +339,26 @@ static bool custom_event_cb(void* context, uint32_t event) {
 
 static bool back_cb(void* context) {
     DelfinIA* app = context;
-    if(app->state == ST_TX) {
+    switch(app->state) {
+    case ST_TX:
         app->stop = true; // el worker termina y manda EVT_TX_DONE
         return true;
-    }
-    if(app->state == ST_RESULT) {
-        app->state = ST_MENU;
-        view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+    case ST_RESULT:
+        menu_botones(app);
+        return true;
+    case ST_BUTTONS:
+        menu_dispositivos(app);
+        return true;
+    default:
+        view_dispatcher_stop(app->view_dispatcher);
         return true;
     }
-    view_dispatcher_stop(app->view_dispatcher);
-    return true;
 }
 
 int32_t delfinia_app(void* p) {
     UNUSED(p);
     DelfinIA* app = malloc(sizeof(DelfinIA));
     memset(app, 0, sizeof(DelfinIA));
-    app->state = ST_MENU;
 
     app->gui = furi_record_open(RECORD_GUI);
     app->storage = furi_record_open(RECORD_STORAGE);
@@ -269,15 +366,14 @@ int32_t delfinia_app(void* p) {
     app->submenu = submenu_alloc();
     app->popup = popup_alloc();
 
-    construir_menu(app);
-
     view_dispatcher_attach_to_gui(app->view_dispatcher, app->gui, ViewDispatcherTypeFullscreen);
     view_dispatcher_set_event_callback_context(app->view_dispatcher, app);
     view_dispatcher_set_navigation_event_callback(app->view_dispatcher, back_cb);
     view_dispatcher_set_custom_event_callback(app->view_dispatcher, custom_event_cb);
     view_dispatcher_add_view(app->view_dispatcher, VIEW_MENU, submenu_get_view(app->submenu));
     view_dispatcher_add_view(app->view_dispatcher, VIEW_POPUP, popup_get_view(app->popup));
-    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+
+    menu_dispositivos(app);
 
     view_dispatcher_run(app->view_dispatcher);
 

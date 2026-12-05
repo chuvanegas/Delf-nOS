@@ -60,6 +60,18 @@ def marca_delfinos(fw):
     else:
         print("   ! no pude poner el logo de instalacion, se omite")
 
+    # 1b) Icono grande de la pantalla de instalacion (I_Updating_32x40):
+    #     el cuadro de la izquierda que mostraba el personaje de RogueMaster.
+    icono = RAIZ_DELFINOS / "animaciones/logo_instalacion/Updating_32x40.png"
+    dest_icono = fw / "assets/icons/Update/Updating_32x40.png"
+    if icono.exists() and dest_icono.parent.exists():
+        shutil.copy(icono, dest_icono)
+        for pack in (fw / "assets/packs").glob("*/Icons/Update/Updating_32x40.png"):
+            shutil.copy(icono, pack)
+        print("   ✓ icono de instalacion (32x40) = delfin DelfinOS")
+    else:
+        print("   ! no pude poner el icono 32x40, se omite")
+
     # 2) Slideshow de bienvenida al primer arranque (firstboot)
     fb_src = RAIZ_DELFINOS / "animaciones/firstboot"
     fb_dst = fw / "assets/slideshow/firstboot"

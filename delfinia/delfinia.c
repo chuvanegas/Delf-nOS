@@ -160,7 +160,7 @@ static void enviar_desde_archivo(DelfinIA* app, const char* path) {
         if(strcmp(furi_string_get_cstr(type), "parsed") == 0) {
             if(!flipper_format_read_string(ff, "protocol", proto)) continue;
             InfraredProtocol p = infrared_get_protocol_by_name(furi_string_get_cstr(proto));
-            if(p == InfraredProtocolUnknown) continue;
+            if(p == InfraredProtocolUnknown || !infrared_is_protocol_valid(p)) continue;
             uint8_t alen = infrared_get_protocol_address_length(p);
             uint8_t clen = infrared_get_protocol_command_length(p);
             if(alen == 0 || alen > 4) alen = 4;
@@ -184,6 +184,9 @@ static void enviar_desde_archivo(DelfinIA* app, const char* path) {
             float duty = 0.33f;
             flipper_format_read_uint32(ff, "frequency", &freq, 1);
             flipper_format_read_float(ff, "duty_cycle", &duty, 1);
+            // IMPORTANTE: fuera de rango el firmware hace furi_crash() (reinicio).
+            if(freq < INFRARED_MIN_FREQUENCY || freq > INFRARED_MAX_FREQUENCY) freq = 38000;
+            if(duty <= 0.0f || duty > 1.0f) duty = 0.33f;
             uint32_t cnt = 0;
             if(flipper_format_get_value_count(ff, "data", &cnt) && cnt > 0 && cnt <= RAW_MAX) {
                 uint32_t* timings = malloc(cnt * sizeof(uint32_t));

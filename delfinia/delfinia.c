@@ -191,7 +191,9 @@ static void enviar_desde_archivo(DelfinIA* app, const char* path) {
             if(flipper_format_get_value_count(ff, "data", &cnt) && cnt > 0 && cnt <= RAW_MAX) {
                 uint32_t* timings = malloc(cnt * sizeof(uint32_t));
                 if(timings && flipper_format_read_uint32(ff, "data", timings, (uint16_t)cnt)) {
-                    infrared_send_raw_ext(timings, cnt, true, duty, freq);
+                    // Firma real: (timings, cnt, start_from_mark, FRECUENCIA, DUTY).
+                    // Invertir frecuencia/duty hace furi_crash() y reinicia el Flipper.
+                    infrared_send_raw_ext(timings, cnt, true, freq, duty);
                     app->sent++;
                     furi_delay_ms(TX_GAP_MS);
                 }

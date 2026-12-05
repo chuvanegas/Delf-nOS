@@ -6,6 +6,6 @@ App(
     stack_size=4 * 1024,
     fap_category="Tools",
     fap_author="Chu",
-    fap_version="0.7",
+    fap_version="0.8",
     fap_description="DelfinIA: mando universal. Elegis que controlar (TV, aire, ventilador...) y prueba todas las marcas.",
 )

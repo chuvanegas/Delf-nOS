@@ -47,8 +47,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create delfinia-v0.7 \
-            --title "DelfinIA 0.7 - Mando universal (crash de IR corregido)" \
-            --notes "DelfinIA (.fap) para Flipper Zero. Eliges el equipo (Televisor, TV Android, Ventilador, Aire, Audio, Proyector, Decodificador) y usas BOTONES reales (Power, Vol +/-, Canal +/-, Silencio, Home...). Cada boton se envia a TODAS las marcas de la base IR de la SD automaticamente. Requiere la base instalada (release mandos-v1) en /ext/infrared/." \
+          gh release create delfinia-v0.8 \
+            --title "DelfinIA 0.8 - Mando universal (reinicio al transmitir CORREGIDO)" \
+            --notes "Arreglo clave: los parametros frecuencia/duty de las senales raw estaban invertidos y hacian que el Flipper se reiniciara al enviar (la mayoria de aires y muchas TVs son raw). Ya transmite sin crashear. Eliges el equipo (Televisor, TV Android, Ventilador, Aire, Audio, Proyector, Decodificador) y usas BOTONES reales (Power, Vol +/-, Canal +/-, Silencio, Home...). Cada boton se envia a TODAS las marcas de la base IR de la SD automaticamente. Requiere la base instalada (release mandos-v1) en /ext/infrared/." \
             || true
-          gh release upload delfinia-v0.7 "${{ steps.fap.outputs.path }}" --clobber
+          gh release upload delfinia-v0.8 "${{ steps.fap.outputs.path }}" --clobber

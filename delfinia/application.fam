@@ -3,9 +3,9 @@ App(
     name="DelfinIA",
     apptype=FlipperAppType.EXTERNAL,
     entry_point="delfinia_app",
-    stack_size=2 * 1024,
+    stack_size=4 * 1024,
     fap_category="Tools",
     fap_author="Chu",
-    fap_version="0.3",
-    fap_description="Asistente DelfinIA: elige lo que quieres y abre la mejor app del Flipper.",
+    fap_version="0.4",
+    fap_description="DelfinIA: mando universal que lee la base IR de la SD y gestiona cada categoria (TV, aire, ventilador...).",
 )

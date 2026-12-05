@@ -1,62 +1,52 @@
 /*
- * DelfinIA - asistente / lanzador para Flipper Zero.
- * - Inicios rapidos: abre la mejor app de fabrica (funciona en cualquier firmware).
- * - IR auto-enviar: "Prender TV" manda codigos de power de marcas comunes (NEC,
- *   Samsung, Sony, RC5, RC6) sin abrir otra app.
- * - Multi-idioma: Espanol / English.
+ * DelfinIA - asistente / mando universal para Flipper Zero.
+ *
+ *  - Inicios rapidos: abre la mejor app de fabrica (funciona en cualquier firmware).
+ *  - Mandos (base SD): lee las categorias reales de /ext/infrared/ (la base de
+ *    DelfinOS en espanol) y, al elegir una (Televisores, Aires_Acondicionados,
+ *    Ventiladores, ...), prueba el ENCENDIDO de todas las marcas de esa categoria
+ *    hasta que el equipo reacciona. Es el "apaga/enciende todas las TV".
+ *  - Multi-idioma: Espanol / English.
+ *
  * Textos sin tildes a proposito, para que se vean bien en todos los firmwares.
  */
 #include <furi.h>
+#include <string.h>
+#include <ctype.h>
 #include <gui/gui.h>
 #include <gui/view_dispatcher.h>
 #include <gui/modules/submenu.h>
 #include <gui/modules/popup.h>
 #include <loader/loader.h>
+#include <storage/storage.h>
+#include <flipper_format/flipper_format.h>
 #include <infrared.h>
 #include <infrared_transmit.h>
+#include <infrared_signal.h>
 
 #define TAG "DelfinIA"
 #define VIEW_MENU 0
 #define VIEW_POPUP 1
 #define ID_LANG 999u
+#define CAT_BASE 1000u
+#define MAX_CAT 48
+#define IR_DIR "/ext/infrared"
+#define EVT_TX_DONE 1u
+#define TX_GAP_MS 120
 
+// ---- Inicios rapidos (abren apps de fabrica) ----
 typedef struct {
-    InfraredProtocol protocol;
-    uint32_t address;
-    uint32_t command;
-} IrCode;
-
-// Codigos de "power" de TVs comunes (universal reducido). Se envian en rafaga.
-static const IrCode TV_POWER[] = {
-    {InfraredProtocolNEC, 0x04, 0x08},
-    {InfraredProtocolNEC, 0x00, 0x02},
-    {InfraredProtocolNEC, 0x40, 0x12},
-    {InfraredProtocolSamsung32, 0x07, 0x02},
-    {InfraredProtocolSIRC, 0x01, 0x15},
-    {InfraredProtocolRC5, 0x00, 0x0C},
-    {InfraredProtocolRC6, 0x00, 0x0C},
-};
-#define TV_POWER_N (sizeof(TV_POWER) / sizeof(TV_POWER[0]))
-
-typedef struct {
-    const char* app; // si no es NULL: abre esta app de fabrica
-    const IrCode* ir; // si no es NULL: envia estos codigos IR
-    size_t ir_n;
+    const char* app;
     const char* es;
     const char* en;
 } Accion;
 
 static const Accion ACCIONES[] = {
-    {NULL, TV_POWER, TV_POWER_N, "Prender/apagar TV", "Turn TV on/off"},
-    {"Infrared", NULL, 0, "Aire acondicionado", "Air conditioner"},
-    {"Infrared", NULL, 0, "Ventilador", "Fan"},
-    {"Infrared", NULL, 0, "Proyector / Audio", "Projector / Audio"},
-    {"Sub-GHz", NULL, 0, "Abrir porton / garaje", "Open gate / garage"},
-    {"Sub-GHz", NULL, 0, "Puerta de carro", "Car door"},
-    {"Sub-GHz", NULL, 0, "Capturar senal radio", "Capture radio signal"},
-    {"NFC", NULL, 0, "Leer tarjeta NFC", "Read NFC card"},
-    {"125 kHz RFID", NULL, 0, "Tarjeta RFID 125 kHz", "RFID 125 kHz card"},
-    {"iButton", NULL, 0, "Llave iButton", "iButton key"},
+    {"Infrared", "Infrarrojo (Guardado)", "Infrared (Saved)"},
+    {"Sub-GHz", "Abrir porton / garaje", "Open gate / garage"},
+    {"NFC", "Leer tarjeta NFC", "Read NFC card"},
+    {"125 kHz RFID", "Tarjeta RFID 125 kHz", "RFID 125 kHz card"},
+    {"iButton", "Llave iButton", "iButton key"},
 };
 #define N_ACCIONES (sizeof(ACCIONES) / sizeof(ACCIONES[0]))
 
@@ -65,31 +55,147 @@ typedef struct {
     ViewDispatcher* view_dispatcher;
     Submenu* submenu;
     Popup* popup;
+    Storage* storage;
     uint8_t lang; // 0 = Espanol, 1 = English
+
+    char cats[MAX_CAT][40];
+    uint8_t n_cat;
+
+    FuriThread* worker;
+    volatile bool stop;
+    volatile bool running;
+    uint8_t sel_cat;
+    uint32_t sent;
 } DelfinIA;
+
+// ¿el nombre de la senal parece "encendido"?
+static bool es_power(const char* n) {
+    char b[48];
+    size_t i = 0;
+    for(; n[i] && i < sizeof(b) - 1; i++) b[i] = (char)tolower((unsigned char)n[i]);
+    b[i] = 0;
+    return strstr(b, "power") || strstr(b, "pwr") || strstr(b, "encend") ||
+           strstr(b, "standby") || strstr(b, "on/off") || strstr(b, "on_off") ||
+           strstr(b, "onoff");
+}
+
+// Lee las categorias (carpetas) de /ext/infrared/ para el menu.
+static void cargar_categorias(DelfinIA* app) {
+    app->n_cat = 0;
+    File* dir = storage_file_alloc(app->storage);
+    if(storage_dir_open(dir, IR_DIR)) {
+        FileInfo info;
+        char name[64];
+        while(app->n_cat < MAX_CAT && storage_dir_read(dir, &info, name, sizeof(name))) {
+            if((info.flags & FSF_DIRECTORY) && name[0] != '.') {
+                strncpy(app->cats[app->n_cat], name, sizeof(app->cats[0]) - 1);
+                app->cats[app->n_cat][sizeof(app->cats[0]) - 1] = 0;
+                app->n_cat++;
+            }
+        }
+    }
+    storage_dir_close(dir);
+    storage_file_free(dir);
+}
+
+// Envia el "power" de un archivo .ir.
+static void power_desde_archivo(DelfinIA* app, const char* path) {
+    FlipperFormat* ff = flipper_format_buffered_file_alloc(app->storage);
+    if(flipper_format_buffered_file_open_existing(ff, path)) {
+        InfraredSignal* sig = infrared_signal_alloc();
+        FuriString* nm = furi_string_alloc();
+        while(!app->stop && infrared_signal_read(sig, ff, nm) == InfraredErrorCodeNone) {
+            if(infrared_signal_is_valid(sig) && es_power(furi_string_get_cstr(nm))) {
+                infrared_signal_transmit(sig);
+                app->sent++;
+                furi_delay_ms(TX_GAP_MS);
+            }
+        }
+        furi_string_free(nm);
+        infrared_signal_free(sig);
+    }
+    flipper_format_buffered_file_close(ff);
+    flipper_format_free(ff);
+}
+
+// Recorre una categoria (y subcarpetas) enviando power de cada .ir.
+static void power_en_carpeta(DelfinIA* app, const char* path) {
+    if(app->stop) return;
+    File* dir = storage_file_alloc(app->storage);
+    if(storage_dir_open(dir, path)) {
+        FileInfo info;
+        char name[80];
+        while(!app->stop && storage_dir_read(dir, &info, name, sizeof(name))) {
+            if(name[0] == '.') continue;
+            FuriString* child = furi_string_alloc_printf("%s/%s", path, name);
+            if(info.flags & FSF_DIRECTORY) {
+                power_en_carpeta(app, furi_string_get_cstr(child));
+            } else {
+                size_t l = strlen(name);
+                if(l > 3 && strcmp(name + l - 3, ".ir") == 0) {
+                    power_desde_archivo(app, furi_string_get_cstr(child));
+                }
+            }
+            furi_string_free(child);
+        }
+    }
+    storage_dir_close(dir);
+    storage_file_free(dir);
+}
+
+static int32_t tx_worker(void* ctx) {
+    DelfinIA* app = ctx;
+    app->sent = 0;
+    FuriString* base = furi_string_alloc_printf("%s/%s", IR_DIR, app->cats[app->sel_cat]);
+    power_en_carpeta(app, furi_string_get_cstr(base));
+    furi_string_free(base);
+    app->running = false;
+    view_dispatcher_send_custom_event(app->view_dispatcher, EVT_TX_DONE);
+    return 0;
+}
 
 static void delfinia_rebuild_menu(DelfinIA* app, void (*cb)(void*, uint32_t)) {
     submenu_reset(app->submenu);
-    submenu_set_header(app->submenu, app->lang ? "DelfinIA - choose" : "DelfinIA - elige");
+    submenu_set_header(app->submenu, app->lang ? "DelfinIA" : "DelfinIA");
     submenu_add_item(
         app->submenu, app->lang ? "Language: English" : "Idioma: Espanol", ID_LANG, cb, app);
     for(size_t i = 0; i < N_ACCIONES; i++) {
         submenu_add_item(
             app->submenu, app->lang ? ACCIONES[i].en : ACCIONES[i].es, (uint32_t)i, cb, app);
     }
+    if(app->n_cat == 0) {
+        submenu_add_item(
+            app->submenu,
+            app->lang ? "(install IR base on SD)" : "(instala la base en la SD)",
+            CAT_BASE + MAX_CAT,
+            cb,
+            app);
+    } else {
+        for(uint8_t i = 0; i < app->n_cat; i++) {
+            char line[56];
+            snprintf(line, sizeof(line), app->lang ? "Remotes: %s" : "Mandos: %s", app->cats[i]);
+            submenu_add_item(app->submenu, line, CAT_BASE + i, cb, app);
+        }
+    }
 }
 
-static void delfinia_send_ir(const IrCode* codes, size_t n) {
-    for(size_t i = 0; i < n; i++) {
-        InfraredMessage msg = {
-            .protocol = codes[i].protocol,
-            .address = codes[i].address,
-            .command = codes[i].command,
-            .repeat = false,
-        };
-        infrared_send(&msg, 1);
-        furi_delay_ms(120);
-    }
+static void iniciar_categoria(DelfinIA* app, uint8_t cat) {
+    app->sel_cat = cat;
+    app->stop = false;
+    app->running = true;
+    popup_reset(app->popup);
+    popup_set_header(app->popup, app->cats[cat], 64, 10, AlignCenter, AlignTop);
+    popup_set_text(
+        app->popup,
+        app->lang ? "Testing all brands...\nPoint at device\nBACK = stop" :
+                    "Probando marcas...\nApunta al equipo\nBACK = parar",
+        64,
+        30,
+        AlignCenter,
+        AlignTop);
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_POPUP);
+    app->worker = furi_thread_alloc_ex("delfiniaTX", 8192, tx_worker, app);
+    furi_thread_start(app->worker);
 }
 
 static void delfinia_submenu_callback(void* context, uint32_t index) {
@@ -101,36 +207,41 @@ static void delfinia_submenu_callback(void* context, uint32_t index) {
         submenu_set_selected_item(app->submenu, ID_LANG);
         return;
     }
-    if(index >= N_ACCIONES) return;
-    const Accion* a = &ACCIONES[index];
 
-    if(a->ir) {
-        // Mostrar aviso y enviar los codigos IR.
-        popup_reset(app->popup);
-        popup_set_header(
-            app->popup, app->lang ? "Sending..." : "Enviando...", 64, 20, AlignCenter, AlignTop);
-        popup_set_text(
-            app->popup,
-            app->lang ? "Point at the TV" : "Apunta a la TV",
-            64,
-            38,
-            AlignCenter,
-            AlignTop);
-        view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_POPUP);
-        delfinia_send_ir(a->ir, a->ir_n);
-        view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+    if(index >= CAT_BASE) {
+        uint8_t cat = (uint8_t)(index - CAT_BASE);
+        if(cat < app->n_cat) iniciar_categoria(app, cat);
+        // si es el aviso "instala la base", no hace nada
         return;
     }
 
-    // Accion normal: abrir la app de fabrica.
+    if(index >= N_ACCIONES) return;
     Loader* loader = furi_record_open(RECORD_LOADER);
-    loader_start(loader, a->app, NULL, NULL);
+    loader_start(loader, ACCIONES[index].app, NULL, NULL);
     furi_record_close(RECORD_LOADER);
     view_dispatcher_stop(app->view_dispatcher);
 }
 
+static bool delfinia_custom_event(void* context, uint32_t event) {
+    DelfinIA* app = context;
+    if(event == EVT_TX_DONE) {
+        if(app->worker) {
+            furi_thread_join(app->worker);
+            furi_thread_free(app->worker);
+            app->worker = NULL;
+        }
+        view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+        return true;
+    }
+    return false;
+}
+
 static bool delfinia_back_callback(void* context) {
     DelfinIA* app = context;
+    if(app->running) {
+        app->stop = true; // el worker termina y manda EVT_TX_DONE
+        return true;
+    }
     view_dispatcher_stop(app->view_dispatcher);
     return true;
 }
@@ -138,29 +249,42 @@ static bool delfinia_back_callback(void* context) {
 int32_t delfinia_app(void* p) {
     UNUSED(p);
     DelfinIA* app = malloc(sizeof(DelfinIA));
+    memset(app, 0, sizeof(DelfinIA));
     app->lang = 0;
 
     app->gui = furi_record_open(RECORD_GUI);
+    app->storage = furi_record_open(RECORD_STORAGE);
     app->view_dispatcher = view_dispatcher_alloc();
     app->submenu = submenu_alloc();
     app->popup = popup_alloc();
 
+    cargar_categorias(app);
     delfinia_rebuild_menu(app, delfinia_submenu_callback);
 
     view_dispatcher_attach_to_gui(app->view_dispatcher, app->gui, ViewDispatcherTypeFullscreen);
     view_dispatcher_set_event_callback_context(app->view_dispatcher, app);
     view_dispatcher_set_navigation_event_callback(app->view_dispatcher, delfinia_back_callback);
+    view_dispatcher_set_custom_event_callback(app->view_dispatcher, delfinia_custom_event);
     view_dispatcher_add_view(app->view_dispatcher, VIEW_MENU, submenu_get_view(app->submenu));
     view_dispatcher_add_view(app->view_dispatcher, VIEW_POPUP, popup_get_view(app->popup));
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 
     view_dispatcher_run(app->view_dispatcher);
 
+    // por si quedo algo corriendo
+    app->stop = true;
+    if(app->worker) {
+        furi_thread_join(app->worker);
+        furi_thread_free(app->worker);
+        app->worker = NULL;
+    }
+
     view_dispatcher_remove_view(app->view_dispatcher, VIEW_MENU);
     view_dispatcher_remove_view(app->view_dispatcher, VIEW_POPUP);
     submenu_free(app->submenu);
     popup_free(app->popup);
     view_dispatcher_free(app->view_dispatcher);
+    furi_record_close(RECORD_STORAGE);
     furi_record_close(RECORD_GUI);
     free(app);
     return 0;

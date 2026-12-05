@@ -44,6 +44,25 @@ def git(fw, *args, check=True):
     return subprocess.run(["git", "-C", str(fw), *args], check=check, capture_output=True, text=True)
 
 
+def logo_instalacion(fw):
+    """Reemplaza el logo de la pantalla de instalacion/actualizacion (el que mostraba
+    'RogueMaster Firmware') por el de DelfinOS. Se ve mientras se instala el firmware."""
+    paso("5b", "Logo de DelfinOS en la pantalla de instalacion")
+    origen = RAIZ_DELFINOS / "animaciones/logo_instalacion/Updating_Logo_62x15.png"
+    destino = fw / "assets/icons/Update/Updating_Logo_62x15.png"
+    if not origen.exists():
+        print("   ! no encuentro el logo de DelfinOS, se omite")
+        return
+    if not destino.parent.exists():
+        print("   ! esta base no tiene assets/icons/Update, se omite")
+        return
+    shutil.copy(origen, destino)
+    # algunos packs traen su propia copia; si existen, tambien
+    for pack in (fw / "assets/packs").glob("*/Icons/Update/Updating_Logo_62x15.png"):
+        shutil.copy(origen, pack)
+    print("   ✓ logo de instalacion = DelfinOS")
+
+
 def payloads_badusb(fw):
     """Copia los payloads de demostración (educativos, inofensivos) a la carpeta BadUSB."""
     origen = RAIZ_DELFINOS / "payloads"
@@ -277,6 +296,7 @@ def main():
         relajar_werror_apps(fw)
     instalar_fuentes(fuentes)
     animaciones(fw, a.idioma)
+    logo_instalacion(fw)
     paso(6, "Payloads BadUSB de demostración")
     payloads_badusb(fw)
     marca = "es" if a.idioma == "es" else "en"

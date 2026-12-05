@@ -47,8 +47,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create delfinia-v0.8 \
-            --title "DelfinIA 0.8 - Mando universal (reinicio al transmitir CORREGIDO)" \
-            --notes "Arreglo clave: los parametros frecuencia/duty de las senales raw estaban invertidos y hacian que el Flipper se reiniciara al enviar (la mayoria de aires y muchas TVs son raw). Ya transmite sin crashear. Eliges el equipo (Televisor, TV Android, Ventilador, Aire, Audio, Proyector, Decodificador) y usas BOTONES reales (Power, Vol +/-, Canal +/-, Silencio, Home...). Cada boton se envia a TODAS las marcas de la base IR de la SD automaticamente. Requiere la base instalada (release mandos-v1) en /ext/infrared/." \
+          gh release create delfinia-v0.9 \
+            --title "DelfinIA 0.9 - Mando universal PRO (progreso + pausa + guardar)" \
+            --notes "Novedades: ves EN VIVO marca + modelo + cuantos codigos probo; apretas OK y PAUSA al instante; te muestra los ultimos 6 mandos probados para GUARDAR el que funciono (copia el .ir completo a Guardado/DelfinOS_Guardados, con todos sus botones). Funciones modernas: navegacion (arriba/abajo/izq/der), OK, Atras, Home, Netflix, YouTube, Play/Pausa, Ajustes, Guia, Info, ademas de Power, Volumen, Canal, Silencio, Fuente. Deteccion precisa de nombres (Arriba ya no dispara Volumen+). Requiere la base IR instalada (release mandos-v1) en /ext/infrared/." \
             || true
-          gh release upload delfinia-v0.8 "${{ steps.fap.outputs.path }}" --clobber
+          gh release upload delfinia-v0.9 "${{ steps.fap.outputs.path }}" --clobber

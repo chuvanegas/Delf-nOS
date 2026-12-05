@@ -1,12 +1,12 @@
 /*
- * DelfinIA - Mando universal de DelfinOS para Flipper Zero.
+ * DelfinIA v1.0 - Constructor de mandos universal de DelfinOS (Flipper Zero).
  *
- * Eliges el equipo (Televisor, TV Android, Ventilador, Aire, Audio, Proyector,
- * Decodificador) y un BOTON (Encender, Volumen, Canal, Silencio, Home...).
- * La app recorre TODA la base IR de la SD (/ext/infrared/) probando marca por
- * marca. En pantalla ves marca + modelo + cuantas envio. Cuando el equipo
- * REACCIONA apretas OK: se PAUSA al instante y te deja GUARDAR el mando que
- * funciono (el .ir completo, con todos sus botones). El porton abre Sub-GHz.
+ * Idea: armar TU control, boton por boton. Elegis el equipo, le pones un
+ * nombre al mando, y por cada boton (Power, Vol+, Home, Netflix...) la app
+ * prueba TODAS las marcas de la base IR de la SD. Cuando el equipo reacciona
+ * apretas OK: se pausa y podes PROBAR de nuevo el codigo exacto para confirmar
+ * cual fue, y GUARDARLO en tu mando. Asi vas sumando solo los botones que
+ * funcionan. Despues en "Mis mandos" podes renombrar o borrar.
  *
  * Textos sin tildes a proposito, para que se vean bien en todos los firmwares.
  */
@@ -19,6 +19,7 @@
 #include <gui/view_dispatcher.h>
 #include <gui/modules/submenu.h>
 #include <gui/modules/popup.h>
+#include <gui/modules/text_input.h>
 #include <input/input.h>
 #include <loader/loader.h>
 #include <storage/storage.h>
@@ -29,6 +30,7 @@
 #define VIEW_MENU 0
 #define VIEW_POPUP 1
 #define VIEW_TX 2
+#define VIEW_TEXT 3
 
 #define IR_DIR "/ext/infrared"
 #define SAVE_DIR "/ext/infrared/DelfinOS_Guardados"
@@ -39,22 +41,47 @@
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
+#define MAXREM 40
 
-#define IDX_RESUME 100u
-#define IDX_BACK 101u
+// estados
+enum {
+    ST_HOME = 0,
+    ST_DEVICES,
+    ST_TARGET,
+    ST_TEXT,
+    ST_BUTTONS,
+    ST_TX,
+    ST_PAUSED,
+    ST_CAND,
+    ST_PROBED,
+    ST_SAVED,
+    ST_MYREMOTES,
+    ST_REMOTE_ACT,
+    ST_CONFIRM_DEL,
+    ST_RESULT,
+};
 
-#define ST_DEVICES 0
-#define ST_BUTTONS 1
-#define ST_TX 2
-#define ST_PAUSED 3
-#define ST_SAVED 4
-#define ST_RESULT 5
+// indices de menu (altos para no chocar con indices de listas)
+#define IDX_RESUME 1000u
+#define IDX_BACK 1001u
+#define IDX_NEWNAME 1002u
+#define IDX_VOLVER 1003u
+#define IDX_PROBAR 1004u
+#define IDX_SAVEBTN 1005u
+#define IDX_SAVEFULL 1006u
+#define IDX_RENAME 1007u
+#define IDX_DELETE 1008u
+#define IDX_YES 1009u
 
-// ---- Botones (cada uno con sus sinonimos de nombre en los .ir) ----
+#define TXM_NEW 0
+#define TXM_RENAME 1
+
+// ---- Botones ----
 typedef struct {
     const char* label;
+    const char* canon; // nombre estandar con el que se guarda (lo entiende el Flipper)
     bool exact; // true: el nombre del .ir debe ser IGUAL (asi "Up" no matchea "Vol_up")
-    const char* syn[6]; // terminar con NULL
+    const char* syn[6];
 } Boton;
 
 enum {
@@ -86,39 +113,39 @@ enum {
 };
 
 static const Boton BOTONES[P_N] = {
-    [P_POWER] = {"Encender / Apagar", false, {"power", "pwr", "encend", "standby", NULL}},
-    [P_VOLUP] = {"Volumen +", false, {"vol_up", "volume_up", "volup", "vol+", NULL}},
-    [P_VOLDN] = {"Volumen -", false, {"vol_dn", "vol_down", "volume_down", "voldn", "vol-"}},
-    [P_CHUP] = {"Canal +", false, {"ch_next", "ch_up", "channel_up", "chup", "prog_up"}},
-    [P_CHDN] = {"Canal -", false, {"ch_prev", "ch_down", "channel_down", "chdn", "prog_down"}},
-    [P_MUTE] = {"Silencio", false, {"mute", "silen", "mut", NULL, NULL}},
-    [P_HOME] = {"Home / Inicio", false, {"home", "inicio", "smart", "hub", NULL}},
-    [P_OK] = {"OK / Aceptar", true, {"ok", "enter", "select", "centro", NULL}},
-    [P_UP] = {"Arriba", true, {"up", "nav_up", "arriba", "key_up", NULL}},
-    [P_DOWN] = {"Abajo", true, {"down", "nav_down", "abajo", "key_down", NULL}},
-    [P_LEFT] = {"Izquierda", true, {"left", "nav_left", "izquierda", "key_left", NULL}},
-    [P_RIGHT] = {"Derecha", true, {"right", "nav_right", "derecha", "key_right", NULL}},
-    [P_BACK] = {"Atras / Volver", false, {"back", "return", "atras", "exit", NULL}},
-    [P_MENU] = {"Menu", false, {"menu", NULL, NULL, NULL, NULL}},
-    [P_SRC] = {"Fuente / Entrada", false, {"source", "input", "fuente", "av", NULL}},
-    [P_PLAY] = {"Play / Pausa", false, {"play_pause", "play", "pause", "pausa", NULL}},
-    [P_NETFLIX] = {"Netflix", false, {"netflix", NULL, NULL, NULL, NULL}},
-    [P_YOUTUBE] = {"YouTube", false, {"youtube", "you_tube", NULL, NULL, NULL}},
-    [P_SETTINGS] = {"Ajustes", false, {"setting", "setup", "config", "ajuste", NULL}},
-    [P_GUIDE] = {"Guia / EPG", false, {"guide", "guia", "epg", NULL, NULL}},
-    [P_INFO] = {"Info", false, {"info", "display", NULL, NULL, NULL}},
-    [P_SPEED] = {"Velocidad", false, {"speed", "veloc", "fan_speed", NULL, NULL}},
-    [P_OSC] = {"Oscilar", false, {"swing", "oscil", "rotate", "sweep", NULL}},
-    [P_TIMER] = {"Temporizador", false, {"timer", "temporiz", "sleep", NULL, NULL}},
+    [P_POWER] = {"Encender / Apagar", "Power", false, {"power", "pwr", "encend", "standby", NULL}},
+    [P_VOLUP] = {"Volumen +", "Vol_up", false, {"vol_up", "volume_up", "volup", "vol+", NULL}},
+    [P_VOLDN] = {"Volumen -", "Vol_dn", false, {"vol_dn", "vol_down", "volume_down", "voldn", "vol-"}},
+    [P_CHUP] = {"Canal +", "Ch_next", false, {"ch_next", "ch_up", "channel_up", "chup", "prog_up"}},
+    [P_CHDN] = {"Canal -", "Ch_prev", false, {"ch_prev", "ch_down", "channel_down", "chdn", "prog_down"}},
+    [P_MUTE] = {"Silencio", "Mute", false, {"mute", "silen", "mut", NULL, NULL}},
+    [P_HOME] = {"Home / Inicio", "Home", false, {"home", "inicio", "smart", "hub", NULL}},
+    [P_OK] = {"OK / Aceptar", "Ok", true, {"ok", "enter", "select", "centro", NULL}},
+    [P_UP] = {"Arriba", "Up", true, {"up", "nav_up", "arriba", "key_up", NULL}},
+    [P_DOWN] = {"Abajo", "Down", true, {"down", "nav_down", "abajo", "key_down", NULL}},
+    [P_LEFT] = {"Izquierda", "Left", true, {"left", "nav_left", "izquierda", "key_left", NULL}},
+    [P_RIGHT] = {"Derecha", "Right", true, {"right", "nav_right", "derecha", "key_right", NULL}},
+    [P_BACK] = {"Atras / Volver", "Back", false, {"back", "return", "atras", "exit", NULL}},
+    [P_MENU] = {"Menu", "Menu", false, {"menu", NULL, NULL, NULL, NULL}},
+    [P_SRC] = {"Fuente / Entrada", "Source", false, {"source", "input", "fuente", "av", NULL}},
+    [P_PLAY] = {"Play / Pausa", "Play_pause", false, {"play_pause", "play", "pause", "pausa", NULL}},
+    [P_NETFLIX] = {"Netflix", "Netflix", false, {"netflix", NULL, NULL, NULL, NULL}},
+    [P_YOUTUBE] = {"YouTube", "YouTube", false, {"youtube", "you_tube", NULL, NULL, NULL}},
+    [P_SETTINGS] = {"Ajustes", "Setup", false, {"setting", "setup", "config", "ajuste", NULL}},
+    [P_GUIDE] = {"Guia / EPG", "Guide", false, {"guide", "guia", "epg", NULL, NULL}},
+    [P_INFO] = {"Info", "Info", false, {"info", "display", NULL, NULL, NULL}},
+    [P_SPEED] = {"Velocidad", "Speed", false, {"speed", "veloc", "fan_speed", NULL, NULL}},
+    [P_OSC] = {"Oscilar", "Swing", false, {"swing", "oscil", "rotate", "sweep", NULL}},
+    [P_TIMER] = {"Temporizador", "Timer", false, {"timer", "temporiz", "sleep", NULL, NULL}},
 };
 
-// ---- Dispositivos (equipo + carpetas de la base + botones que ofrece) ----
+// ---- Dispositivos ----
 #define MAX_BOT 14
 typedef struct {
     const char* label;
-    const char* folders[3]; // terminar con NULL
-    int8_t botones[MAX_BOT]; // terminar con -1
-    const char* launch; // si no es NULL: abre esta app (porton = Sub-GHz)
+    const char* folders[3];
+    int8_t botones[MAX_BOT];
+    const char* launch;
 } Dispositivo;
 
 static const Dispositivo DISPOSITIVOS[] = {
@@ -147,14 +174,8 @@ static const Dispositivo DISPOSITIVOS[] = {
      {"Dispositivos_Streaming", NULL, NULL},
      {P_POWER, P_HOME, P_OK, P_UP, P_DOWN, P_LEFT, P_RIGHT, P_BACK, P_PLAY, P_NETFLIX, P_YOUTUBE, -1},
      NULL},
-    {"Ventilador",
-     {"Ventiladores", NULL, NULL},
-     {P_POWER, P_SPEED, P_OSC, P_TIMER, -1},
-     NULL},
-    {"Aire acondicionado",
-     {"Aires_Acondicionados", NULL, NULL},
-     {P_POWER, P_TIMER, -1},
-     NULL},
+    {"Ventilador", {"Ventiladores", NULL, NULL}, {P_POWER, P_SPEED, P_OSC, P_TIMER, -1}, NULL},
+    {"Aire acondicionado", {"Aires_Acondicionados", NULL, NULL}, {P_POWER, P_TIMER, -1}, NULL},
     {"Audio / barra de sonido",
      {"Barras_de_Sonido", "Receptores_AV", NULL},
      {P_POWER, P_VOLUP, P_VOLDN, P_MUTE, P_SRC, P_PLAY, -1},
@@ -171,7 +192,7 @@ static const Dispositivo DISPOSITIVOS[] = {
 };
 #define N_DISPOSITIVOS (sizeof(DISPOSITIVOS) / sizeof(DISPOSITIVOS[0]))
 
-// Lo que se muestra mientras transmite (modelo de la vista de progreso).
+// Lo que se muestra mientras transmite.
 typedef struct {
     char header[32];
     char marca[28];
@@ -179,12 +200,29 @@ typedef struct {
     uint32_t sent;
 } TxModel;
 
-// Historial de archivos probados (para poder guardar el que funciono).
+// Historial de archivos probados (para re-probar o guardar el que funciono).
 typedef struct {
     char path[160];
     char marca[28];
     char modelo[42];
+    char sig[36]; // nombre de la senal que coincidio en ese archivo
 } Hist;
+
+// Una senal IR cargada desde un archivo.
+typedef struct {
+    bool ok;
+    bool raw;
+    InfraredProtocol p;
+    char protocol[24];
+    uint8_t addr[4];
+    uint8_t alen;
+    uint8_t cmd[4];
+    uint8_t clen;
+    uint32_t freq;
+    float duty;
+    uint32_t* data;
+    uint32_t cnt;
+} Senal;
 
 typedef struct {
     Gui* gui;
@@ -192,6 +230,7 @@ typedef struct {
     Submenu* submenu;
     Popup* popup;
     View* tx_view;
+    TextInput* text_input;
     Storage* storage;
 
     FuriThread* worker;
@@ -202,15 +241,30 @@ typedef struct {
     uint8_t btn;
     uint32_t sent;
 
+    char target[64]; // nombre del mando que se esta armando
+    char text_buf[64];
+    uint8_t text_mode;
+
     Hist hist[HIST];
     uint8_t hist_n;
     uint8_t hist_head;
+    uint8_t cand; // candidato elegido
+
+    char remotes[MAXREM][64];
+    uint8_t remote_n;
+    uint8_t sel_remote;
 } DelfinIA;
 
 static void menu_cb(void* context, uint32_t index);
+static void menu_home(DelfinIA* app);
 static void menu_dispositivos(DelfinIA* app);
+static void menu_target(DelfinIA* app);
 static void menu_botones(DelfinIA* app);
 static void menu_paused(DelfinIA* app);
+static void menu_cand(DelfinIA* app);
+static void menu_myremotes(DelfinIA* app);
+static void menu_remote_act(DelfinIA* app);
+static void menu_confirm_del(DelfinIA* app);
 
 // ---------- utilidades ----------
 
@@ -232,6 +286,97 @@ static bool coincide(const char* nombre, uint8_t btn) {
     return false;
 }
 
+static void popup_msg(DelfinIA* app, const char* titulo, const char* texto, uint8_t estado) {
+    popup_reset(app->popup);
+    popup_set_header(app->popup, titulo, 64, 8, AlignCenter, AlignTop);
+    popup_set_text(app->popup, texto, 64, 26, AlignCenter, AlignTop);
+    app->state = estado;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_POPUP);
+}
+
+// Carga una senal concreta (por nombre) de un archivo .ir.
+static void cargar_senal(DelfinIA* app, const char* path, const char* signame, Senal* out) {
+    memset(out, 0, sizeof(*out));
+    FlipperFormat* ff = flipper_format_buffered_file_alloc(app->storage);
+    if(!flipper_format_buffered_file_open_existing(ff, path)) {
+        flipper_format_free(ff);
+        return;
+    }
+    FuriString* name = furi_string_alloc();
+    FuriString* type = furi_string_alloc();
+    FuriString* proto = furi_string_alloc();
+
+    while(flipper_format_read_string(ff, "name", name)) {
+        if(!flipper_format_read_string(ff, "type", type)) break;
+        if(strcmp(furi_string_get_cstr(name), signame) != 0) continue;
+
+        if(strcmp(furi_string_get_cstr(type), "parsed") == 0) {
+            if(!flipper_format_read_string(ff, "protocol", proto)) break;
+            InfraredProtocol p = infrared_get_protocol_by_name(furi_string_get_cstr(proto));
+            if(p == InfraredProtocolUnknown || !infrared_is_protocol_valid(p)) break;
+            uint8_t alen = infrared_get_protocol_address_length(p);
+            uint8_t clen = infrared_get_protocol_command_length(p);
+            if(alen == 0 || alen > 4) alen = 4;
+            if(clen == 0 || clen > 4) clen = 4;
+            if(!flipper_format_read_hex(ff, "address", out->addr, alen)) break;
+            if(!flipper_format_read_hex(ff, "command", out->cmd, clen)) break;
+            out->raw = false;
+            out->p = p;
+            snprintf(out->protocol, sizeof(out->protocol), "%s", furi_string_get_cstr(proto));
+            out->alen = alen;
+            out->clen = clen;
+            out->ok = true;
+            break;
+        } else {
+            uint32_t freq = 38000;
+            float duty = 0.33f;
+            flipper_format_read_uint32(ff, "frequency", &freq, 1);
+            flipper_format_read_float(ff, "duty_cycle", &duty, 1);
+            uint32_t cnt = 0;
+            if(flipper_format_get_value_count(ff, "data", &cnt) && cnt > 0 && cnt <= RAW_MAX) {
+                uint32_t* d = malloc(cnt * sizeof(uint32_t));
+                if(d && flipper_format_read_uint32(ff, "data", d, (uint16_t)cnt)) {
+                    if(freq < INFRARED_MIN_FREQUENCY || freq > INFRARED_MAX_FREQUENCY) freq = 38000;
+                    if(duty <= 0.0f || duty > 1.0f) duty = 0.33f;
+                    out->raw = true;
+                    out->freq = freq;
+                    out->duty = duty;
+                    out->data = d;
+                    out->cnt = cnt;
+                    out->ok = true;
+                } else if(d) {
+                    free(d);
+                }
+            }
+            break;
+        }
+    }
+    furi_string_free(name);
+    furi_string_free(type);
+    furi_string_free(proto);
+    flipper_format_buffered_file_close(ff);
+    flipper_format_free(ff);
+}
+
+static void enviar_senal(Senal* s) {
+    if(!s->ok) return;
+    if(s->raw) {
+        infrared_send_raw_ext(s->data, s->cnt, true, s->freq, s->duty);
+    } else {
+        InfraredMessage m = {
+            .protocol = s->p,
+            .address = (uint32_t)s->addr[0] | ((uint32_t)s->addr[1] << 8) |
+                       ((uint32_t)s->addr[2] << 16) | ((uint32_t)s->addr[3] << 24),
+            .command = (uint32_t)s->cmd[0] | ((uint32_t)s->cmd[1] << 8) |
+                       ((uint32_t)s->cmd[2] << 16) | ((uint32_t)s->cmd[3] << 24),
+            .repeat = false,
+        };
+        infrared_send(&m, 1);
+    }
+}
+
+// ---------- progreso en vivo ----------
+
 static void tx_progress(DelfinIA* app, const char* marca, const char* modelo) {
     with_view_model(
         app->tx_view,
@@ -245,7 +390,6 @@ static void tx_progress(DelfinIA* app, const char* marca, const char* modelo) {
         true);
 }
 
-// Espera mientras esta en pausa; devuelve false si hay que parar.
 static bool tx_gate(DelfinIA* app) {
     while(app->paused && !app->stop) furi_delay_ms(30);
     return !app->stop;
@@ -255,18 +399,23 @@ static void tx_gap(DelfinIA* app) {
     for(uint32_t t = 0; t < TX_GAP_MS && !app->stop; t += 20) furi_delay_ms(20);
 }
 
-static void registrar_hist(DelfinIA* app, const char* path, const char* marca, const char* modelo) {
+static void registrar_hist(
+    DelfinIA* app,
+    const char* path,
+    const char* marca,
+    const char* modelo,
+    const char* sig) {
     uint8_t i = (uint8_t)(app->hist_head % HIST);
     snprintf(app->hist[i].path, sizeof(app->hist[i].path), "%s", path);
     snprintf(app->hist[i].marca, sizeof(app->hist[i].marca), "%s", marca ? marca : "");
     snprintf(app->hist[i].modelo, sizeof(app->hist[i].modelo), "%s", modelo ? modelo : "");
+    snprintf(app->hist[i].sig, sizeof(app->hist[i].sig), "%s", sig ? sig : "");
     app->hist_head = (uint8_t)((app->hist_head + 1) % HIST);
     if(app->hist_n < HIST) app->hist_n++;
 }
 
-// ---------- transmision ----------
+// ---------- brute force (worker) ----------
 
-// Parsea un .ir y transmite las senales cuyo nombre coincide con el boton.
 static void enviar_desde_archivo(
     DelfinIA* app,
     const char* path,
@@ -280,18 +429,13 @@ static void enviar_desde_archivo(
     FuriString* name = furi_string_alloc();
     FuriString* type = furi_string_alloc();
     FuriString* proto = furi_string_alloc();
-    bool registrado = false;
 
     while(!app->stop && flipper_format_read_string(ff, "name", name)) {
         if(!flipper_format_read_string(ff, "type", type)) break;
         if(!coincide(furi_string_get_cstr(name), app->btn)) continue;
 
-        // Puerta de pausa/parada ANTES de enviar.
         if(!tx_gate(app)) break;
-        if(!registrado) {
-            registrar_hist(app, path, marca, modelo);
-            registrado = true;
-        }
+        registrar_hist(app, path, marca, modelo, furi_string_get_cstr(name));
         tx_progress(app, marca, modelo);
 
         if(strcmp(furi_string_get_cstr(type), "parsed") == 0) {
@@ -321,14 +465,12 @@ static void enviar_desde_archivo(
             float duty = 0.33f;
             flipper_format_read_uint32(ff, "frequency", &freq, 1);
             flipper_format_read_float(ff, "duty_cycle", &duty, 1);
-            // Fuera de rango el firmware hace furi_crash() (reinicio).
             if(freq < INFRARED_MIN_FREQUENCY || freq > INFRARED_MAX_FREQUENCY) freq = 38000;
             if(duty <= 0.0f || duty > 1.0f) duty = 0.33f;
             uint32_t cnt = 0;
             if(flipper_format_get_value_count(ff, "data", &cnt) && cnt > 0 && cnt <= RAW_MAX) {
                 uint32_t* timings = malloc(cnt * sizeof(uint32_t));
                 if(timings && flipper_format_read_uint32(ff, "data", timings, (uint16_t)cnt)) {
-                    // Firma real: (timings, cnt, start_from_mark, FRECUENCIA, DUTY).
                     infrared_send_raw_ext(timings, cnt, true, freq, duty);
                     app->sent++;
                     tx_gap(app);
@@ -344,7 +486,6 @@ static void enviar_desde_archivo(
     flipper_format_free(ff);
 }
 
-// Recorre una carpeta. 'marca' es la primera subcarpeta bajo la categoria.
 static void enviar_en_carpeta(DelfinIA* app, const char* path, const char* marca) {
     if(app->stop) return;
     File* dir = storage_file_alloc(app->storage);
@@ -387,6 +528,16 @@ static int32_t tx_worker(void* ctx) {
     return 0;
 }
 
+static void detener_worker(DelfinIA* app) {
+    app->paused = false;
+    app->stop = true;
+    if(app->worker) {
+        furi_thread_join(app->worker);
+        furi_thread_free(app->worker);
+        app->worker = NULL;
+    }
+}
+
 // ---------- vista de progreso ----------
 
 static void tx_draw(Canvas* canvas, void* model) {
@@ -395,15 +546,13 @@ static void tx_draw(Canvas* canvas, void* model) {
     canvas_set_font(canvas, FontPrimary);
     canvas_draw_str_aligned(canvas, 64, 1, AlignCenter, AlignTop, m->header);
     canvas_set_font(canvas, FontSecondary);
-
     char l[52];
     snprintf(l, sizeof(l), "Marca: %s", m->marca);
     canvas_draw_str_aligned(canvas, 64, 17, AlignCenter, AlignTop, l);
     canvas_draw_str_aligned(canvas, 64, 28, AlignCenter, AlignTop, m->modelo);
-    snprintf(l, sizeof(l), "Enviadas: %lu", (unsigned long)m->sent);
+    snprintf(l, sizeof(l), "Probados: %lu", (unsigned long)m->sent);
     canvas_draw_str_aligned(canvas, 64, 40, AlignCenter, AlignTop, l);
-
-    canvas_draw_str_aligned(canvas, 64, 55, AlignCenter, AlignTop, "OK = pauso y guardo");
+    canvas_draw_str_aligned(canvas, 64, 54, AlignCenter, AlignTop, "OK = reacciono / pausar");
 }
 
 static bool tx_input(InputEvent* event, void* context) {
@@ -413,80 +562,208 @@ static bool tx_input(InputEvent* event, void* context) {
         view_dispatcher_send_custom_event(app->view_dispatcher, EVT_PAUSE);
         return true;
     }
-    return false; // BACK -> callback de navegacion
+    return false;
 }
 
 // ---------- guardar ----------
 
-static void guardar_mando(DelfinIA* app, uint8_t idx) {
+static bool escribir_senal(DelfinIA* app, const char* nombre_boton, Senal* s) {
+    if(!s->ok) return false;
+    storage_common_mkdir(app->storage, SAVE_DIR);
+    char path[200];
+    snprintf(path, sizeof(path), "%s/%s.ir", SAVE_DIR, app->target);
+    bool existe = storage_common_exists(app->storage, path);
+
+    FlipperFormat* ff = flipper_format_file_alloc(app->storage);
+    bool ok;
+    if(existe) {
+        ok = flipper_format_file_open_append(ff, path);
+    } else {
+        ok = flipper_format_file_open_always(ff, path);
+        if(ok) flipper_format_write_header_cstr(ff, "IR signals file", 1);
+    }
+    if(ok) {
+        flipper_format_write_comment_cstr(ff, "DelfinIA");
+        flipper_format_write_string_cstr(ff, "name", nombre_boton);
+        if(s->raw) {
+            flipper_format_write_string_cstr(ff, "type", "raw");
+            flipper_format_write_uint32(ff, "frequency", &s->freq, 1);
+            flipper_format_write_float(ff, "duty_cycle", &s->duty, 1);
+            flipper_format_write_uint32(ff, "data", s->data, (uint16_t)s->cnt);
+        } else {
+            flipper_format_write_string_cstr(ff, "type", "parsed");
+            flipper_format_write_string_cstr(ff, "protocol", s->protocol);
+            flipper_format_write_hex(ff, "address", s->addr, s->alen);
+            flipper_format_write_hex(ff, "command", s->cmd, s->clen);
+        }
+    }
+    flipper_format_free(ff);
+    return ok;
+}
+
+static void guardar_boton(DelfinIA* app, uint8_t idx) {
+    Hist* h = &app->hist[idx];
+    Senal s;
+    cargar_senal(app, h->path, h->sig, &s);
+    bool ok = s.ok && escribir_senal(app, BOTONES[app->btn].canon, &s);
+    if(s.data) free(s.data);
+
+    detener_worker(app);
+    char t[96];
+    if(ok) {
+        snprintf(t, sizeof(t), "'%s' en el mando\n\"%s\".\nBACK = otro boton", BOTONES[app->btn].canon, app->target);
+        popup_msg(app, "Boton guardado!", t, ST_SAVED);
+    } else {
+        popup_msg(app, "No se pudo", "No pude leer/escribir.\nBACK = volver", ST_SAVED);
+    }
+}
+
+static void guardar_completo(DelfinIA* app, uint8_t idx) {
     Hist* h = &app->hist[idx];
     storage_common_mkdir(app->storage, SAVE_DIR);
-
-    char dst[200];
+    char dst[220];
     snprintf(dst, sizeof(dst), "%s/%s_%s.ir", SAVE_DIR, h->marca, h->modelo);
     FS_Error e = storage_common_copy(app->storage, h->path, dst);
     for(int n = 2; e == FSE_EXIST && n <= 9; n++) {
         snprintf(dst, sizeof(dst), "%s/%s_%s_%d.ir", SAVE_DIR, h->marca, h->modelo, n);
         e = storage_common_copy(app->storage, h->path, dst);
     }
-
-    popup_reset(app->popup);
+    detener_worker(app);
+    char t[96];
     if(e == FSE_OK) {
-        popup_set_header(app->popup, "Guardado!", 64, 6, AlignCenter, AlignTop);
-        char t[96];
-        snprintf(
-            t,
-            sizeof(t),
-            "Guardado/\nDelfinOS_Guardados/\n%s_%s\nBACK = volver",
-            h->marca,
-            h->modelo);
-        popup_set_text(app->popup, t, 64, 20, AlignCenter, AlignTop);
+        snprintf(t, sizeof(t), "Mando completo:\n%s_%s\nBACK = otro boton", h->marca, h->modelo);
+        popup_msg(app, "Guardado!", t, ST_SAVED);
     } else {
-        popup_set_header(app->popup, "No se pudo", 64, 14, AlignCenter, AlignTop);
-        popup_set_text(app->popup, "Revisa la SD.\nBACK = volver", 64, 32, AlignCenter, AlignTop);
+        popup_msg(app, "No se pudo", "Revisa la SD.\nBACK = volver", ST_SAVED);
     }
-    app->state = ST_SAVED;
-    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_POPUP);
+}
+
+static void probar_candidato(DelfinIA* app, uint8_t idx) {
+    Hist* h = &app->hist[idx];
+    Senal s;
+    cargar_senal(app, h->path, h->sig, &s);
+    if(s.ok) {
+        for(int k = 0; k < 2 && !app->stop; k++) {
+            enviar_senal(&s);
+            furi_delay_ms(160);
+        }
+    }
+    if(s.data) free(s.data);
+    char t[96];
+    snprintf(t, sizeof(t), "%s / %s\nReacciono? BACK y\n'Guardar este boton'", h->marca, h->modelo);
+    popup_msg(app, "Enviado", t, ST_PROBED);
+}
+
+// ---------- listar guardados ----------
+
+static void listar_remotes(DelfinIA* app) {
+    app->remote_n = 0;
+    File* dir = storage_file_alloc(app->storage);
+    if(storage_dir_open(dir, SAVE_DIR)) {
+        FileInfo info;
+        char name[96];
+        while(app->remote_n < MAXREM && storage_dir_read(dir, &info, name, sizeof(name))) {
+            if(name[0] == '.') continue;
+            if(info.flags & FSF_DIRECTORY) continue;
+            size_t l = strlen(name);
+            if(l > 3 && strcmp(name + l - 3, ".ir") == 0) {
+                size_t ml = l - 3;
+                if(ml >= 64) ml = 63;
+                memcpy(app->remotes[app->remote_n], name, ml);
+                app->remotes[app->remote_n][ml] = 0;
+                app->remote_n++;
+            }
+        }
+    }
+    storage_dir_close(dir);
+    storage_file_free(dir);
+}
+
+// ---------- texto ----------
+
+static void text_done_cb(void* ctx) {
+    DelfinIA* app = ctx;
+    if(app->text_mode == TXM_NEW) {
+        if(app->text_buf[0] == 0)
+            snprintf(app->target, sizeof(app->target), "MiMando");
+        else
+            snprintf(app->target, sizeof(app->target), "%s", app->text_buf);
+        menu_botones(app);
+    } else {
+        char oldp[200], newp[200];
+        snprintf(oldp, sizeof(oldp), "%s/%s.ir", SAVE_DIR, app->remotes[app->sel_remote]);
+        const char* nn = app->text_buf[0] ? app->text_buf : app->remotes[app->sel_remote];
+        snprintf(newp, sizeof(newp), "%s/%s.ir", SAVE_DIR, nn);
+        storage_common_rename(app->storage, oldp, newp);
+        menu_myremotes(app);
+    }
+}
+
+static void abrir_texto(DelfinIA* app, const char* header, const char* prefill) {
+    text_input_reset(app->text_input);
+    text_input_set_header_text(app->text_input, header);
+    if(prefill)
+        snprintf(app->text_buf, sizeof(app->text_buf), "%s", prefill);
+    else
+        app->text_buf[0] = 0;
+    text_input_set_result_callback(
+        app->text_input,
+        text_done_cb,
+        app,
+        app->text_buf,
+        sizeof(app->text_buf),
+        prefill ? false : true);
+    app->state = ST_TEXT;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_TEXT);
 }
 
 // ---------- menus ----------
 
+static void menu_home(DelfinIA* app) {
+    submenu_reset(app->submenu);
+    submenu_set_header(app->submenu, "DelfinIA - Mando universal");
+    submenu_add_item(app->submenu, "Armar / usar un mando", 0, menu_cb, app);
+    submenu_add_item(app->submenu, "Mis mandos (ver / borrar)", 1, menu_cb, app);
+    app->state = ST_HOME;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
 static void menu_dispositivos(DelfinIA* app) {
     submenu_reset(app->submenu);
     submenu_set_header(app->submenu, "Que queres controlar?");
-    for(uint32_t i = 0; i < N_DISPOSITIVOS; i++) {
+    for(uint32_t i = 0; i < N_DISPOSITIVOS; i++)
         submenu_add_item(app->submenu, DISPOSITIVOS[i].label, i, menu_cb, app);
-    }
     app->state = ST_DEVICES;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
+static void menu_target(DelfinIA* app) {
+    listar_remotes(app);
+    submenu_reset(app->submenu);
+    submenu_set_header(app->submenu, "Mando a armar");
+    submenu_add_item(app->submenu, "+ Nombre nuevo...", IDX_NEWNAME, menu_cb, app);
+    char lbl[72];
+    for(uint8_t i = 0; i < app->remote_n; i++) {
+        snprintf(lbl, sizeof(lbl), "Seguir: %s", app->remotes[i]);
+        submenu_add_item(app->submenu, lbl, i, menu_cb, app);
+    }
+    submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
+    app->state = ST_TARGET;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
 static void menu_botones(DelfinIA* app) {
     const Dispositivo* d = &DISPOSITIVOS[app->dev];
     submenu_reset(app->submenu);
-    submenu_set_header(app->submenu, d->label);
+    char hdr[48];
+    snprintf(hdr, sizeof(hdr), "Mando: %s", app->target);
+    submenu_set_header(app->submenu, hdr);
     for(int i = 0; i < MAX_BOT; i++) {
         int8_t b = d->botones[i];
         if(b < 0) break;
         submenu_add_item(app->submenu, BOTONES[b].label, (uint32_t)b, menu_cb, app);
     }
     app->state = ST_BUTTONS;
-    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
-}
-
-static void menu_paused(DelfinIA* app) {
-    submenu_reset(app->submenu);
-    submenu_set_header(app->submenu, "Reacciono? Guarda el mando");
-    submenu_add_item(app->submenu, "Seguir probando", IDX_RESUME, menu_cb, app);
-    char lbl[80];
-    for(uint8_t k = 0; k < app->hist_n; k++) {
-        uint8_t idx = (uint8_t)((app->hist_head + HIST - 1 - k) % HIST);
-        snprintf(
-            lbl, sizeof(lbl), "Guardar: %s / %s", app->hist[idx].marca, app->hist[idx].modelo);
-        submenu_add_item(app->submenu, lbl, idx, menu_cb, app);
-    }
-    submenu_add_item(app->submenu, "Volver (parar)", IDX_BACK, menu_cb, app);
-    app->state = ST_PAUSED;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
@@ -512,9 +789,81 @@ static void iniciar_envio(DelfinIA* app) {
     furi_thread_start(app->worker);
 }
 
+static void menu_paused(DelfinIA* app) {
+    submenu_reset(app->submenu);
+    submenu_set_header(app->submenu, "Reacciono? Elegi cual");
+    submenu_add_item(app->submenu, "Seguir probando", IDX_RESUME, menu_cb, app);
+    char lbl[72];
+    for(uint8_t k = 0; k < app->hist_n; k++) {
+        uint8_t idx = (uint8_t)((app->hist_head + HIST - 1 - k) % HIST);
+        snprintf(lbl, sizeof(lbl), "%s / %s", app->hist[idx].marca, app->hist[idx].modelo);
+        submenu_add_item(app->submenu, lbl, idx, menu_cb, app);
+    }
+    submenu_add_item(app->submenu, "Volver (parar)", IDX_BACK, menu_cb, app);
+    app->state = ST_PAUSED;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
+static void menu_cand(DelfinIA* app) {
+    Hist* h = &app->hist[app->cand];
+    submenu_reset(app->submenu);
+    char hdr[56];
+    snprintf(hdr, sizeof(hdr), "%s / %s", h->marca, h->modelo);
+    submenu_set_header(app->submenu, hdr);
+    submenu_add_item(app->submenu, "Probar SOLO este codigo", IDX_PROBAR, menu_cb, app);
+    char lbl[64];
+    snprintf(lbl, sizeof(lbl), "Guardar este boton (%s)", BOTONES[app->btn].canon);
+    submenu_add_item(app->submenu, lbl, IDX_SAVEBTN, menu_cb, app);
+    submenu_add_item(app->submenu, "Guardar mando COMPLETO", IDX_SAVEFULL, menu_cb, app);
+    submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
+    app->state = ST_CAND;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
+static void menu_myremotes(DelfinIA* app) {
+    listar_remotes(app);
+    submenu_reset(app->submenu);
+    submenu_set_header(app->submenu, "Mis mandos");
+    for(uint8_t i = 0; i < app->remote_n; i++)
+        submenu_add_item(app->submenu, app->remotes[i], i, menu_cb, app);
+    if(app->remote_n == 0)
+        submenu_add_item(app->submenu, "(vacio todavia)", IDX_VOLVER, menu_cb, app);
+    submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
+    app->state = ST_MYREMOTES;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
+static void menu_remote_act(DelfinIA* app) {
+    submenu_reset(app->submenu);
+    submenu_set_header(app->submenu, app->remotes[app->sel_remote]);
+    submenu_add_item(app->submenu, "Renombrar", IDX_RENAME, menu_cb, app);
+    submenu_add_item(app->submenu, "Borrar", IDX_DELETE, menu_cb, app);
+    submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
+    app->state = ST_REMOTE_ACT;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
+static void menu_confirm_del(DelfinIA* app) {
+    submenu_reset(app->submenu);
+    char hdr[56];
+    snprintf(hdr, sizeof(hdr), "Borrar %s?", app->remotes[app->sel_remote]);
+    submenu_set_header(app->submenu, hdr);
+    submenu_add_item(app->submenu, "SI, borrar", IDX_YES, menu_cb, app);
+    submenu_add_item(app->submenu, "No", IDX_VOLVER, menu_cb, app);
+    app->state = ST_CONFIRM_DEL;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
 static void menu_cb(void* context, uint32_t index) {
     DelfinIA* app = context;
-    if(app->state == ST_DEVICES) {
+    switch(app->state) {
+    case ST_HOME:
+        if(index == 0)
+            menu_dispositivos(app);
+        else
+            menu_myremotes(app);
+        break;
+    case ST_DEVICES: {
         if(index >= N_DISPOSITIVOS) return;
         const Dispositivo* d = &DISPOSITIVOS[index];
         if(d->launch) {
@@ -525,56 +874,107 @@ static void menu_cb(void* context, uint32_t index) {
             return;
         }
         app->dev = (uint8_t)index;
-        menu_botones(app);
-    } else if(app->state == ST_BUTTONS) {
+        menu_target(app);
+        break;
+    }
+    case ST_TARGET:
+        if(index == IDX_NEWNAME) {
+            app->text_mode = TXM_NEW;
+            abrir_texto(app, "Nombre del mando", NULL);
+        } else if(index == IDX_VOLVER) {
+            menu_dispositivos(app);
+        } else if(index < app->remote_n) {
+            snprintf(app->target, sizeof(app->target), "%s", app->remotes[index]);
+            menu_botones(app);
+        }
+        break;
+    case ST_BUTTONS:
         if(index >= P_N) return;
         app->btn = (uint8_t)index;
         iniciar_envio(app);
-    } else if(app->state == ST_PAUSED) {
+        break;
+    case ST_PAUSED:
         if(index == IDX_RESUME) {
             app->paused = false;
             app->state = ST_TX;
             view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_TX);
         } else if(index == IDX_BACK) {
-            app->paused = false;
-            app->stop = true; // el worker termina y manda EVT_TX_DONE
+            detener_worker(app);
+            menu_botones(app);
         } else if(index < HIST) {
-            guardar_mando(app, (uint8_t)index);
+            app->cand = (uint8_t)index;
+            menu_cand(app);
         }
+        break;
+    case ST_CAND:
+        if(index == IDX_PROBAR)
+            probar_candidato(app, app->cand);
+        else if(index == IDX_SAVEBTN)
+            guardar_boton(app, app->cand);
+        else if(index == IDX_SAVEFULL)
+            guardar_completo(app, app->cand);
+        else if(index == IDX_VOLVER)
+            menu_paused(app);
+        break;
+    case ST_MYREMOTES:
+        if(index == IDX_VOLVER)
+            menu_home(app);
+        else if(index < app->remote_n) {
+            app->sel_remote = (uint8_t)index;
+            menu_remote_act(app);
+        }
+        break;
+    case ST_REMOTE_ACT:
+        if(index == IDX_RENAME) {
+            app->text_mode = TXM_RENAME;
+            abrir_texto(app, "Nuevo nombre", app->remotes[app->sel_remote]);
+        } else if(index == IDX_DELETE) {
+            menu_confirm_del(app);
+        } else if(index == IDX_VOLVER) {
+            menu_myremotes(app);
+        }
+        break;
+    case ST_CONFIRM_DEL:
+        if(index == IDX_YES) {
+            char path[200];
+            snprintf(path, sizeof(path), "%s/%s.ir", SAVE_DIR, app->remotes[app->sel_remote]);
+            storage_common_remove(app->storage, path);
+            menu_myremotes(app);
+        } else {
+            menu_remote_act(app);
+        }
+        break;
+    default:
+        break;
     }
 }
 
 static bool custom_event_cb(void* context, uint32_t event) {
     DelfinIA* app = context;
     if(event == EVT_PAUSE) {
-        menu_paused(app);
+        if(app->state == ST_TX) menu_paused(app);
         return true;
     }
     if(event == EVT_TX_DONE) {
-        if(app->worker) {
-            furi_thread_join(app->worker);
-            furi_thread_free(app->worker);
-            app->worker = NULL;
-        }
-        popup_reset(app->popup);
+        if(!app->worker) return true;
+        furi_thread_join(app->worker);
+        furi_thread_free(app->worker);
+        app->worker = NULL;
         if(app->sent == 0) {
-            popup_set_header(app->popup, "Sin base", 64, 10, AlignCenter, AlignTop);
-            popup_set_text(
-                app->popup,
-                "Falta la base IR.\nCopia /infrared a la\nSD. BACK = volver",
-                64,
-                28,
-                AlignCenter,
-                AlignTop);
+            popup_msg(
+                app,
+                "Sin base",
+                "Falta la base IR en\n/ext/infrared. BACK",
+                ST_RESULT);
         } else {
-            popup_set_header(app->popup, "Listo", 64, 12, AlignCenter, AlignTop);
-            char t[72];
+            char t[80];
             snprintf(
-                t, sizeof(t), "Probe %lu codigos.\nBACK = otro boton", (unsigned long)app->sent);
-            popup_set_text(app->popup, t, 64, 32, AlignCenter, AlignTop);
+                t,
+                sizeof(t),
+                "Probe %lu codigos.\nNo reacciono? proba\notra categoria. BACK",
+                (unsigned long)app->sent);
+            popup_msg(app, "Termino", t, ST_RESULT);
         }
-        app->state = ST_RESULT;
-        view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_POPUP);
         return true;
     }
     return false;
@@ -583,22 +983,47 @@ static bool custom_event_cb(void* context, uint32_t event) {
 static bool back_cb(void* context) {
     DelfinIA* app = context;
     switch(app->state) {
-    case ST_TX:
-        app->paused = false;
-        app->stop = true; // el worker termina y manda EVT_TX_DONE
+    case ST_HOME:
+        view_dispatcher_stop(app->view_dispatcher);
         return true;
+    case ST_DEVICES:
+        menu_home(app);
+        return true;
+    case ST_TARGET:
+        menu_dispositivos(app);
+        return true;
+    case ST_TEXT:
+        if(app->text_mode == TXM_NEW)
+            menu_target(app);
+        else
+            menu_myremotes(app);
+        return true;
+    case ST_BUTTONS:
+        menu_target(app);
+        return true;
+    case ST_TX:
     case ST_PAUSED:
-        app->paused = false;
-        app->stop = true;
+        detener_worker(app);
+        menu_botones(app);
+        return true;
+    case ST_CAND:
+        menu_paused(app);
+        return true;
+    case ST_PROBED:
+        menu_cand(app);
         return true;
     case ST_SAVED:
-        menu_paused(app); // vuelve al menu de pausa (sigue en pausa)
-        return true;
     case ST_RESULT:
         menu_botones(app);
         return true;
-    case ST_BUTTONS:
-        menu_dispositivos(app);
+    case ST_MYREMOTES:
+        menu_home(app);
+        return true;
+    case ST_REMOTE_ACT:
+        menu_myremotes(app);
+        return true;
+    case ST_CONFIRM_DEL:
+        menu_remote_act(app);
         return true;
     default:
         view_dispatcher_stop(app->view_dispatcher);
@@ -610,12 +1035,14 @@ int32_t delfinia_app(void* p) {
     UNUSED(p);
     DelfinIA* app = malloc(sizeof(DelfinIA));
     memset(app, 0, sizeof(DelfinIA));
+    snprintf(app->target, sizeof(app->target), "MiMando");
 
     app->gui = furi_record_open(RECORD_GUI);
     app->storage = furi_record_open(RECORD_STORAGE);
     app->view_dispatcher = view_dispatcher_alloc();
     app->submenu = submenu_alloc();
     app->popup = popup_alloc();
+    app->text_input = text_input_alloc();
     app->tx_view = view_alloc();
     view_set_context(app->tx_view, app);
     view_allocate_model(app->tx_view, ViewModelTypeLocking, sizeof(TxModel));
@@ -629,24 +1056,20 @@ int32_t delfinia_app(void* p) {
     view_dispatcher_add_view(app->view_dispatcher, VIEW_MENU, submenu_get_view(app->submenu));
     view_dispatcher_add_view(app->view_dispatcher, VIEW_POPUP, popup_get_view(app->popup));
     view_dispatcher_add_view(app->view_dispatcher, VIEW_TX, app->tx_view);
+    view_dispatcher_add_view(app->view_dispatcher, VIEW_TEXT, text_input_get_view(app->text_input));
 
-    menu_dispositivos(app);
-
+    menu_home(app);
     view_dispatcher_run(app->view_dispatcher);
 
-    app->paused = false;
-    app->stop = true;
-    if(app->worker) {
-        furi_thread_join(app->worker);
-        furi_thread_free(app->worker);
-        app->worker = NULL;
-    }
+    detener_worker(app);
     view_dispatcher_remove_view(app->view_dispatcher, VIEW_MENU);
     view_dispatcher_remove_view(app->view_dispatcher, VIEW_POPUP);
     view_dispatcher_remove_view(app->view_dispatcher, VIEW_TX);
+    view_dispatcher_remove_view(app->view_dispatcher, VIEW_TEXT);
     submenu_free(app->submenu);
     popup_free(app->popup);
     view_free(app->tx_view);
+    text_input_free(app->text_input);
     view_dispatcher_free(app->view_dispatcher);
     furi_record_close(RECORD_STORAGE);
     furi_record_close(RECORD_GUI);

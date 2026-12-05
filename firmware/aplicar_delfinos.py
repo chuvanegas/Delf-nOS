@@ -83,6 +83,28 @@ def marca_delfinos(fw):
     else:
         print("   ! no pude poner la bienvenida, se omite")
 
+    # 3) Pantalla "ACTUALIZADO" que sale una vez al terminar de instalar
+    #    (reemplaza el logo gigante ROGUEMASTER FIRMWARE - UPDATED).
+    upd = RAIZ_DELFINOS / "animaciones/update_default/frame_00.png"
+    upd_dst = fw / "assets/slideshow/update_default/frame_00.png"
+    if upd.exists() and upd_dst.parent.exists():
+        shutil.copy(upd, upd_dst)
+        for pack in (fw / "assets/packs").glob("*/slideshow/update_default/frame_00.png"):
+            shutil.copy(upd, pack)
+        print("   ✓ pantalla post-instalacion = DelfinOS ACTUALIZADO")
+    else:
+        print("   ! no pude poner la pantalla de actualizacion, se omite")
+
+    # 4) Creditos (CFW Settings): "RogueMaster Firmware / By RogueMaster" -> DelfinOS
+    cred = fw / "applications/main/cfw_app/scenes/cfw_app_scene_misc_credits.c"
+    if cred.exists():
+        txt = cred.read_text(encoding="utf-8", errors="ignore")
+        txt2 = txt.replace("RogueMaster Firmware", "DelfinOS").replace(
+            "By RogueMaster", "Por Chu - basado en RogueMaster")
+        if txt2 != txt:
+            cred.write_text(txt2, encoding="utf-8")
+            print("   ✓ creditos = DelfinOS (credita a RogueMaster como base)")
+
 
 def payloads_badusb(fw):
     """Copia los payloads de demostración (educativos, inofensivos) a la carpeta BadUSB."""

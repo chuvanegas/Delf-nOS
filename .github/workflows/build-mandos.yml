@@ -1,0 +1,55 @@
+name: Base de mandos IR (español)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'mandos_extra/**'
+      - 'scripts/mandos_es.py'
+      - '.github/workflows/build-mandos.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar DelfínOS
+        uses: actions/checkout@v4
+
+      - name: Clonar Flipper-IRDB (fuente, CC0)
+        run: git clone --depth 1 https://github.com/UberGuidoZ/Flipper-IRDB.git /tmp/irdb
+
+      - name: Armar base en español (+ mandos_extra)
+        run: |
+          python3 scripts/mandos_es.py /tmp/irdb paquete/infrared mandos_extra
+
+      - name: Empaquetar ZIP
+        run: |
+          cd paquete
+          zip -r -q -9 ../delfinos-mandos-es.zip infrared
+          cd ..
+          echo "SHA256:"; sha256sum delfinos-mandos-es.zip
+          echo "Tamaño:"; du -h delfinos-mandos-es.zip
+
+      - name: Publicar descarga (release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mandos-v1
+          name: Base de mandos IR en español
+          body: |
+            Base de mandos infrarrojos en español para **DelfínOS** (y cualquier firmware Flipper Zero).
+
+            **Instalar (una vez):** descargá `delfinos-mandos-es.zip`, descomprimí, y con qFlipper
+            arrastrá la carpeta `infrared` dentro de `/ext/` de la tarjeta SD.
+            En el Flipper: *Infrarrojo → Guardado* → verás las categorías en español
+            (Televisores, Aires_Acondicionados, Ventiladores, Barras_de_Sonido, …).
+
+            **Agrandar la base:** sumá tus `.ir` en `mandos_extra/` del repo y esta descarga se
+            reconstruye sola.
+
+            Fuente: [Flipper-IRDB](https://github.com/UberGuidoZ/Flipper-IRDB) — licencia CC0 (dominio público).
+          files: delfinos-mandos-es.zip
+          make_latest: false

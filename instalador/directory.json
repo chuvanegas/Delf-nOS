@@ -6,6 +6,20 @@
       "description": "DelfínOS estable, en español. Base: RogueMaster (rama 420), con apps traducidas.",
       "versions": [
         {
+          "version": "0.3",
+          "date": "2026-11-24",
+          "timestamp": 1795219200,
+          "description": "Apps en español y juegos curados (56 mejores). Base RogueMaster.",
+          "files": [
+            {
+              "url": "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.3/delfinos-0.3-es.tgz",
+              "target": "f7",
+              "type": "update_tgz",
+              "sha256": "06ac1499259e2d8c60fb8a1176f9280272fe4963088f8762e43f00b90b4fd6e6"
+            }
+          ]
+        },
+        {
           "version": "0.2",
           "date": "2026-11-20",
           "timestamp": 1795132800,
@@ -40,6 +54,20 @@
       "title": "DelfinOS (English)",
       "description": "DelfinOS stable, in English. Base: RogueMaster (branch 420).",
       "versions": [
+        {
+          "version": "0.3",
+          "date": "2026-11-24",
+          "timestamp": 1795219200,
+          "description": "Curated games (best 56). RogueMaster base in English.",
+          "files": [
+            {
+              "url": "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.3/delfinos-0.3-en.tgz",
+              "target": "f7",
+              "type": "update_tgz",
+              "sha256": "b2c8f147771405f4bdb394c0b02575b8ac28801edfcb0d85bbca9b2642016b7e"
+            }
+          ]
+        },
         {
           "version": "0.2",
           "date": "2026-11-20",

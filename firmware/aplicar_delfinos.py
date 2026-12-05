@@ -44,23 +44,32 @@ def git(fw, *args, check=True):
     return subprocess.run(["git", "-C", str(fw), *args], check=check, capture_output=True, text=True)
 
 
-def logo_instalacion(fw):
-    """Reemplaza el logo de la pantalla de instalacion/actualizacion (el que mostraba
-    'RogueMaster Firmware') por el de DelfinOS. Se ve mientras se instala el firmware."""
-    paso("5b", "Logo de DelfinOS en la pantalla de instalacion")
-    origen = RAIZ_DELFINOS / "animaciones/logo_instalacion/Updating_Logo_62x15.png"
+def marca_delfinos(fw):
+    """Pone la marca de DelfinOS donde la base mostraba la de RogueMaster:
+    el logo de la pantalla de instalacion y el slideshow de bienvenida (firstboot)."""
+    paso("5b", "Marca DelfinOS (logo de instalacion + bienvenida)")
+
+    # 1) Logo de la pantalla de instalacion/actualizacion (I_Updating_Logo_62x15)
+    logo = RAIZ_DELFINOS / "animaciones/logo_instalacion/Updating_Logo_62x15.png"
     destino = fw / "assets/icons/Update/Updating_Logo_62x15.png"
-    if not origen.exists():
-        print("   ! no encuentro el logo de DelfinOS, se omite")
-        return
-    if not destino.parent.exists():
-        print("   ! esta base no tiene assets/icons/Update, se omite")
-        return
-    shutil.copy(origen, destino)
-    # algunos packs traen su propia copia; si existen, tambien
-    for pack in (fw / "assets/packs").glob("*/Icons/Update/Updating_Logo_62x15.png"):
-        shutil.copy(origen, pack)
-    print("   ✓ logo de instalacion = DelfinOS")
+    if logo.exists() and destino.parent.exists():
+        shutil.copy(logo, destino)
+        for pack in (fw / "assets/packs").glob("*/Icons/Update/Updating_Logo_62x15.png"):
+            shutil.copy(logo, pack)
+        print("   ✓ logo de instalacion = DelfinOS")
+    else:
+        print("   ! no pude poner el logo de instalacion, se omite")
+
+    # 2) Slideshow de bienvenida al primer arranque (firstboot)
+    fb_src = RAIZ_DELFINOS / "animaciones/firstboot"
+    fb_dst = fw / "assets/slideshow/firstboot"
+    if fb_src.is_dir() and fb_dst.parent.exists():
+        if fb_dst.exists():
+            shutil.rmtree(fb_dst)
+        shutil.copytree(fb_src, fb_dst)
+        print("   ✓ bienvenida (firstboot) = DelfinOS")
+    else:
+        print("   ! no pude poner la bienvenida, se omite")
 
 
 def payloads_badusb(fw):
@@ -296,7 +305,7 @@ def main():
         relajar_werror_apps(fw)
     instalar_fuentes(fuentes)
     animaciones(fw, a.idioma)
-    logo_instalacion(fw)
+    marca_delfinos(fw)
     paso(6, "Payloads BadUSB de demostración")
     payloads_badusb(fw)
     marca = "es" if a.idioma == "es" else "en"

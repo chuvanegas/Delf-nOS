@@ -22,7 +22,6 @@
 #include <flipper_format/flipper_format.h>
 #include <infrared.h>
 #include <infrared_transmit.h>
-#include <infrared_signal.h>
 
 #define TAG "DelfinIA"
 #define VIEW_MENU 0
@@ -98,22 +97,72 @@ static void cargar_categorias(DelfinIA* app) {
     storage_file_free(dir);
 }
 
-// Envia el "power" de un archivo .ir.
+#define RAW_MAX 2048
+
+// Parsea un .ir a mano y transmite SOLO las senales tipo "power".
+// (Los simbolos infrared_signal_* estan deshabilitados para apps externas,
+//  asi que leemos con flipper_format y mandamos con infrared_send/_raw_ext.)
 static void power_desde_archivo(DelfinIA* app, const char* path) {
     FlipperFormat* ff = flipper_format_buffered_file_alloc(app->storage);
-    if(flipper_format_buffered_file_open_existing(ff, path)) {
-        InfraredSignal* sig = infrared_signal_alloc();
-        FuriString* nm = furi_string_alloc();
-        while(!app->stop && infrared_signal_read(sig, ff, nm) == InfraredErrorCodeNone) {
-            if(infrared_signal_is_valid(sig) && es_power(furi_string_get_cstr(nm))) {
-                infrared_signal_transmit(sig);
-                app->sent++;
-                furi_delay_ms(TX_GAP_MS);
+    if(!flipper_format_buffered_file_open_existing(ff, path)) {
+        flipper_format_free(ff);
+        return;
+    }
+
+    FuriString* name = furi_string_alloc();
+    FuriString* type = furi_string_alloc();
+    FuriString* proto = furi_string_alloc();
+
+    while(!app->stop && flipper_format_read_string(ff, "name", name)) {
+        if(!flipper_format_read_string(ff, "type", type)) break;
+        // Solo nos interesan las senales de encendido; el resto se saltan
+        // (el proximo read_string("name") avanza por el archivo).
+        if(!es_power(furi_string_get_cstr(name))) continue;
+
+        if(strcmp(furi_string_get_cstr(type), "parsed") == 0) {
+            if(!flipper_format_read_string(ff, "protocol", proto)) continue;
+            InfraredProtocol p = infrared_get_protocol_by_name(furi_string_get_cstr(proto));
+            if(p == InfraredProtocolUnknown) continue;
+            uint8_t alen = infrared_get_protocol_address_length(p);
+            uint8_t clen = infrared_get_protocol_command_length(p);
+            if(alen == 0 || alen > 4) alen = 4;
+            if(clen == 0 || clen > 4) clen = 4;
+            uint8_t a[4] = {0}, c[4] = {0};
+            if(!flipper_format_read_hex(ff, "address", a, alen)) continue;
+            if(!flipper_format_read_hex(ff, "command", c, clen)) continue;
+            InfraredMessage m = {
+                .protocol = p,
+                .address = (uint32_t)a[0] | ((uint32_t)a[1] << 8) | ((uint32_t)a[2] << 16) |
+                           ((uint32_t)a[3] << 24),
+                .command = (uint32_t)c[0] | ((uint32_t)c[1] << 8) | ((uint32_t)c[2] << 16) |
+                           ((uint32_t)c[3] << 24),
+                .repeat = false,
+            };
+            infrared_send(&m, 1);
+            app->sent++;
+            furi_delay_ms(TX_GAP_MS);
+        } else {
+            // raw
+            uint32_t freq = 38000;
+            float duty = 0.33f;
+            flipper_format_read_uint32(ff, "frequency", &freq, 1);
+            flipper_format_read_float(ff, "duty_cycle", &duty, 1);
+            uint32_t cnt = 0;
+            if(flipper_format_get_value_count(ff, "data", &cnt) && cnt > 0 && cnt <= RAW_MAX) {
+                uint32_t* timings = malloc(cnt * sizeof(uint32_t));
+                if(timings && flipper_format_read_uint32(ff, "data", timings, (uint16_t)cnt)) {
+                    infrared_send_raw_ext(timings, cnt, true, duty, freq);
+                    app->sent++;
+                    furi_delay_ms(TX_GAP_MS);
+                }
+                if(timings) free(timings);
             }
         }
-        furi_string_free(nm);
-        infrared_signal_free(sig);
     }
+
+    furi_string_free(name);
+    furi_string_free(type);
+    furi_string_free(proto);
     flipper_format_buffered_file_close(ff);
     flipper_format_free(ff);
 }

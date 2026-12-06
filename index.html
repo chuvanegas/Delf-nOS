@@ -77,11 +77,6 @@
   .donar{border:1px solid #3ad17a44;border-radius:18px;padding:26px;background:linear-gradient(180deg,#3ad17a12,transparent),var(--card);backdrop-filter:blur(12px);text-align:center}
   .donar h2{font-size:23px;margin:0 0 8px}
   .donar p{color:var(--mut);max-width:520px;margin:0 auto 18px}
-  .btc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-width:540px;margin:0 auto}
-  .btc-lbl{font-weight:700;color:var(--accent);white-space:nowrap}
-  .btc code{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all;color:var(--txt);flex:1;min-width:180px;text-align:center}
-  .btc-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 15px;font:600 13px inherit;cursor:pointer;white-space:nowrap}
-  .btc-copy.ok{background:var(--green);color:#06240f}
   .creador{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 18px;background:#ffffff06;margin-bottom:18px}
   .creador .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
   .creador b{font-size:15px}.creador span{display:block;font-size:12.5px;color:var(--mut)}
@@ -237,8 +232,8 @@
       <a class="btn" href="#preview">👀 Probar demo</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>1 clic</b><span>instalación web</span></div>
-      <div class="stat"><b>9</b><span>categorías de herramientas</span></div>
+      <div class="stat"><b>v0.8</b><span>última versión estable</span></div>
+      <div class="stat"><b>883</b><span>apps · DelfinIA incluida</span></div>
       <div class="stat"><b>100%</b><span>español · probado · estable</span></div>
     </div>
   </div>
@@ -250,19 +245,19 @@
     <div class="installer">
       <svg style="width:54px;height:54px;margin-bottom:14px"><use href="#delfin"/></svg>
       <h2>Instala DelfínOS desde el navegador</h2>
-      <p class="lead">Sin programas, sin comandos. Conecta tu Flipper Zero por USB e instala desde <b>nuestro propio instalador DelfínOS</b>, sin depender de Flipper Lab.</p>
+      <p class="lead">Sin programas, sin comandos. Conecta tu Flipper Zero por USB y la instalación corre en Flipper Lab, el instalador web oficial de Flipper.</p>
       <div class="isteps">
         <div class="istep"><div class="k">1</div><h4>Conecta el Flipper</h4><p>Por cable USB a tu computador, con qFlipper cerrado</p></div>
-        <div class="istep"><div class="k">2</div><h4>Pulsa instalar</h4><p>Se abre el instalador DelfínOS con tu versión lista</p></div>
+        <div class="istep"><div class="k">2</div><h4>Pulsa instalar</h4><p>Se abre Flipper Lab con DelfínOS listo</p></div>
         <div class="istep"><div class="k">3</div><h4>Espera y listo</h4><p>Unos 3 minutos. Tus archivos de la SD se conservan</p></div>
       </div>
       <div class="idioma" role="group" aria-label="Idioma de DelfínOS">
         <button class="lang" id="lang-es" aria-pressed="true">🇪🇸 Español</button>
         <button class="lang" id="lang-en" aria-pressed="false">🇬🇧 English</button>
       </div>
-      <a class="btn primary" id="connectBtn" href="instalador/install.html" target="_blank" rel="noopener">🔌 Instalar DelfínOS</a>
-      <div class="istatus ok" id="istatus">Se abre nuestro instalador: eliges firmware e idioma e instalas por USB. Sin Flipper Lab.</div>
-      <p class="reqs">Requiere <b>Chrome</b> o <b>Edge</b> en computador (usan WebSerial/WebUSB). · Sin internet: en qFlipper, <b>Install from file</b> y elige el <code>.tgz</code> de DelfínOS. · Base: <b>RogueMaster</b> (rama 420).</p>
+      <a class="btn primary" id="connectBtn" href="#instalar" aria-disabled="true">🔌 Instalar DelfínOS · primer build en camino</a>
+      <div class="istatus" id="istatus">El botón se activa en cuanto publiquemos el primer paquete en nuestro servidor.</div>
+      <p class="reqs">Requiere <b>Chrome</b> o <b>Edge</b> en computador (usan WebSerial). · Sin internet: en qFlipper, <b>Install from file</b> y elige el <code>.tgz</code> de DelfínOS. · Base: RogueMaster (rama <code>420</code>), en español.</p>
     </div>
   </section>
 
@@ -330,7 +325,7 @@
               <div class="arow">DOOM</div><div class="arow">Tetris</div><div class="arow">Snake</div><div class="arow">2048</div>
               <label class="backbtn" for="v-menu">↩ Atrás</label></div>
             <div class="app-view" data-app="9">
-              <div class="arow">Herramientas</div><div class="arow">Autenticador</div><div class="arow">Editor Hex</div>
+              <div class="arow">DelfinIA</div><div class="arow">Autenticador</div><div class="arow">Editor Hex</div>
               <label class="backbtn" for="v-menu">↩ Atrás</label></div>
             <div class="app-view" data-app="10">
               <div class="arow">Región</div><div class="arow">Pantalla</div><div class="arow">Idioma: Español</div><div class="arow">Acerca de</div>
@@ -346,7 +341,8 @@
     <div class="shead"><span class="em">✨</span><h2>Por qué DelfínOS</h2><p>lo que nos hace diferentes</p></div>
     <div class="feat">
       <div class="fcard"><div class="ic">🇪🇸</div><h3>En español, de verdad</h3><p>Menús, mensajes y guías traducidos. El único firmware pensado para hispanohablantes.</p></div>
-      <div class="fcard"><div class="ic">🛡️</div><h3>Curado, sin basura</h3><p>Lo mejor del catálogo oficial, Momentum y la comunidad. Sin apps rotas ni jammers ilegales.</p></div>
+      <div class="fcard"><div class="ic">🛡️</div><h3>Curado, sin basura</h3><p>Lo mejor del catálogo oficial, RogueMaster y la comunidad. Sin apps rotas ni jammers ilegales.</p></div>
+      <div class="fcard"><div class="ic">📺</div><h3>DelfinIA incluida</h3><p>Nuestra app de mando a distancia: arma tu control botón por botón y guarda solo lo que funciona. Viene preinstalada.</p></div>
       <div class="fcard"><div class="ic">🧪</div><h3>Probado antes de publicar</h3><p>Cada app pasa por un pipeline de pruebas. Si no funciona, no entra. Estabilidad real.</p></div>
       <div class="fcard"><div class="ic">🎨</div><h3>Menú moderno e iconos</h3><p>Interfaz cuidada, pack de iconos propio y pantalla de arranque con el delfín.</p></div>
       <div class="fcard"><div class="ic">🕹️</div><h3>Con juegos incluidos</h3><p>DOOM, Tetris, Snake y más, listos desde el primer arranque.</p></div>
@@ -356,15 +352,15 @@
   </section>
 
   <section id="catalogo">
-    <div class="shead"><span class="em">🧰</span><h2>Catálogo de herramientas</h2><p>629 apps, las mejores de cada categoría, sin repetir</p></div>
-    <p style="margin:-10px 0 18px;color:var(--mut);font-size:14px">El catálogo completo de 629 apps —para agregar, probar y aprobar— es privado y se abre desde el <a href="#admin" style="color:var(--accent)">panel de administrador</a>.</p>
+    <div class="shead"><span class="em">🧰</span><h2>Catálogo de herramientas</h2><p>883 apps instaladas, las mejores de cada categoría</p></div>
+    <p style="margin:-10px 0 18px;color:var(--mut);font-size:14px">DelfínOS v0.8 trae <b>883 apps</b> listas en el equipo (incluida <b>DelfinIA</b>, nuestro mando a distancia). El catálogo curado —para agregar, probar y aprobar— se abre desde el <a href="#admin" style="color:var(--accent)">panel de administrador</a>.</p>
     <div class="grid">
       <div class="cat" style="--c:#ff7a3c"><div class="ic">📡</div><span class="tag">Sub-GHz · Radio</span><h3>Radiofrecuencia</h3>
         <ul><li>Lectura y reenvío <span>— garajes, barreras, timbres (300–928 MHz)</span></li><li>Sub-GHz Bruteforcer</li><li>Weather Station <span>— sensores de clima</span></li><li>Spectrum Analyzer</li></ul></div>
       <div class="cat" style="--c:#2fd8c6"><div class="ic">💳</div><span class="tag">NFC / RFID</span><h3>Tarjetas y acceso</h3>
         <ul><li>Lectura y clonación <span>— 125 kHz y 13,56 MHz</span></li><li>Picopass · NFC Magic</li><li>Seader <span>— credenciales SEOS</span></li><li>FlipperAmiibo</li></ul></div>
       <div class="cat" style="--c:#7c5cff"><div class="ic">📺</div><span class="tag">Infrarrojo</span><h3>Control universal</h3>
-        <ul><li>Universal Remote <span>— TVs, aires</span></li><li>TV-B-Gone</li><li>IR Intervalometer <span>— cámaras</span></li></ul></div>
+        <ul><li>DelfinIA <span>— arma tu mando botón por botón (incluida)</span></li><li>Universal Remote <span>— TVs, aires</span></li><li>TV-B-Gone</li><li>IR Intervalometer <span>— cámaras</span></li></ul></div>
       <div class="cat" style="--c:#3ad17a"><div class="ic">📶</div><span class="tag">WiFi · ESP32</span><h3>Redes inalámbricas</h3>
         <ul><li>WiFi Marauder</li><li>Evil Portal <span>— demos de phishing</span></li><li>ESP Flasher · WiFi Map</li></ul></div>
       <div class="cat" style="--c:#ffb84d"><div class="ic">⌨️</div><span class="tag">BadUSB · HID</span><h3>Inyección de teclado</h3>
@@ -383,7 +379,7 @@
   <section id="calidad">
     <div class="shead"><span class="em">🧪</span><h2>Cómo garantizamos la estabilidad</h2><p>nada roto llega a ti</p></div>
     <div class="flow">
-      <div class="fnode"><div class="n">📥</div><h4>1. Fuente</h4><p>Se vigilan los repos buenos (oficial, Momentum, comunidad)</p></div>
+      <div class="fnode"><div class="n">📥</div><h4>1. Fuente</h4><p>Se vigilan los repos buenos (oficial, RogueMaster, comunidad)</p></div>
       <div class="farrow">→</div>
       <div class="fnode"><div class="n">⚙️</div><h4>2. Compila</h4><p>Build automático contra DelfínOS. Si falla, se rechaza solo</p></div>
       <div class="farrow">→</div>
@@ -416,7 +412,7 @@
         <p style="font-size:12px;color:var(--mut);text-align:center">Demostración de la interfaz · la validación real va en tu servidor</p>
       </div>
       <div class="admin-panel">
-        <a class="btn primary" href="https://claude.ai/artifact/U3e7yxabF5F9ZMoeqsr3so" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:12px">🔎 Abrir el catálogo (629 apps) · agregar a pruebas, probar y aprobar</a>
+        <a class="btn primary" href="https://claude.ai/artifact/U3e7yxabF5F9ZMoeqsr3so" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:12px">🔎 Abrir el catálogo · agregar a pruebas, probar y aprobar</a>
         <a class="btn primary" href="https://claude.ai/artifact/Pihzt6uoV3HECqW97PSJTh" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:14px">🌐 Abrir el Traductor DelfínOS</a>
         <div class="admin-note">🔒 Estos dos abren en una <b>ventana nueva</b> y son <b>privados: solo tú</b> puedes abrirlos (con tu cuenta de administrador). Aunque alguien vea este botón, no podrá entrar sin tus credenciales.<br><br>Dentro del catálogo tienes <b>«Agregar app a En pruebas»</b> (pegando un enlace de GitHub), el aviso si la app ya existe, y los botones para <b>pasar a Estable</b>. El guardado de archivos <code>.fap</code> se conecta a tu servidor cuando montemos el backend.</div>
       </div>
@@ -431,12 +427,8 @@
       </div>
       <h2>💚 Apoya el proyecto</h2>
       <p>DelfínOS es gratis y de código abierto, hecho para que cualquier hispanohablante aproveche su Flipper Zero. Si te sirve y quieres que siga creciendo, una donación ayuda a pagar el servidor y el tiempo de desarrollo.</p>
-      <div class="btc">
-        <span class="btc-lbl">₿ Bitcoin (BTC)</span>
-        <code id="btc-addr">bc1qctwh3kzh74uedva9awm8zpq9jfpqd7p6vkdlfe</code>
-        <button class="btc-copy" id="btcCopy" type="button">Copiar</button>
-      </div>
-      <p class="reqs" style="margin-top:14px">Envía cualquier cantidad a esa dirección Bitcoin. Toda donación es voluntaria. DelfínOS seguirá siendo gratis igual.</p>
+      <a class="btn primary" id="donarBtn" href="#donar" aria-disabled="true">☕ Donar · enlace en camino</a>
+      <p class="reqs" style="margin-top:14px">Toda donación es voluntaria. DelfínOS seguirá siendo gratis igual.</p>
     </div>
   </section>
 
@@ -458,14 +450,13 @@
 </footer>
 
 <script>
-  // Paquetes publicados por el build en GitHub Releases (Actions "Compilar DelfínOS").
+  // Paquetes que publica el build en GitHub Releases (Actions "Compilar DelfínOS").
+  // El servidor de Flipper Lab debe permitir CORS; GitHub Releases ya lo permite.
   const PAQUETES = {
     es: "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.8/delfinos-0.8-es.tgz",
     en: "https://github.com/chuvanegas/Delf-nOS/releases/download/v0.8/delfinos-0.8-en.tgz",
   };
   const VERSION = "0.8";
-  // Página de nuestro instalador (elige firmware + idioma, sin Flipper Lab).
-  const INSTALADOR = "instalador/install.html";
   // Pon aquí tu enlace de donación (Ko-fi, PayPal, Buy Me a Coffee...). Vacío = botón en espera.
   const DONAR_URL = "";
   (function () {
@@ -475,36 +466,26 @@
       d.removeAttribute('aria-disabled'); d.textContent = "☕ Donar";
     }
   })();
-  // Copiar la dirección Bitcoin
-  (function () {
-    const cb = document.getElementById('btcCopy');
-    const addr = document.getElementById('btc-addr');
-    if (!cb || !addr) return;
-    cb.addEventListener('click', async () => {
-      const texto = addr.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(texto);
-      } catch (e) {
-        const r = document.createRange(); r.selectNodeContents(addr);
-        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      }
-      const antes = cb.textContent;
-      cb.textContent = "✓ Copiada"; cb.classList.add('ok');
-      setTimeout(() => { cb.textContent = antes; cb.classList.remove('ok'); }, 1800);
-    });
-  })();
   let idioma = "es";
   const btn = document.getElementById('connectBtn');
   const st = document.getElementById('istatus');
   function pintarInstalador() {
     for (const l of ["es", "en"]) document.getElementById("lang-" + l).setAttribute("aria-pressed", l === idioma);
-    btn.href = INSTALADOR;
-    btn.target = "_blank"; btn.rel = "noopener"; btn.removeAttribute('aria-disabled');
-    btn.textContent = (idioma === "es" ? "🔌 Instalar DelfínOS " : "🔌 Install DelfinOS ") + VERSION;
-    st.textContent = idioma === "es"
-      ? "Se abre nuestro instalador DelfínOS: eliges firmware e idioma e instalas desde el navegador por USB. Sin Flipper Lab. Tus archivos de la SD se conservan."
-      : "Opens our DelfínOS installer: pick firmware and language and install from the browser over USB. No Flipper Lab. Your SD files are kept.";
-    st.className = "istatus ok";
+    const url = PAQUETES[idioma];
+    if (url) {
+      btn.href = "https://lab.flipper.net/?url=" + encodeURIComponent(url) + "&channel=delfinos-" + idioma + "&version=" + encodeURIComponent(VERSION);
+      btn.target = "_blank"; btn.rel = "noopener"; btn.removeAttribute('aria-disabled');
+      btn.textContent = (idioma === "es" ? "🔌 Instalar DelfínOS " : "🔌 Install DelfinOS ") + VERSION;
+      st.textContent = idioma === "es"
+        ? "Se abre Flipper Lab (el instalador oficial del Flipper) en otra pestaña, ya con DelfínOS cargado. Verás «delfinos» como firmware: pulsa Install y espera a que el Flipper reinicie. El sistema que queda instalado es DelfínOS."
+        : "Flipper Lab (the official Flipper installer) opens in a new tab with DelfinOS loaded. You'll see 'delfinos' as the firmware: press Install and wait for the Flipper to reboot. What gets installed is DelfinOS.";
+      st.className = "istatus ok";
+    } else {
+      btn.href = "#instalar"; btn.removeAttribute('target'); btn.setAttribute('aria-disabled', 'true');
+      btn.textContent = "🔌 Instalar DelfínOS · primer build en camino";
+      st.textContent = "El botón se activa en cuanto publiquemos el primer paquete (" + (idioma === "es" ? "español" : "inglés") + ") en nuestro servidor.";
+      st.className = "istatus";
+    }
   }
   document.getElementById("lang-es").onclick = () => { idioma = "es"; pintarInstalador(); };
   document.getElementById("lang-en").onclick = () => { idioma = "en"; pintarInstalador(); };

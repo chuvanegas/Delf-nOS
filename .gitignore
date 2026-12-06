@@ -1,3 +1,6 @@
 firmware/dist/
 __pycache__/
 .pytest_cache/
+
+delfinia/dist/
+delfinia/.vscode/

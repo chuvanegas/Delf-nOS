@@ -310,14 +310,26 @@ def animaciones(fw, idioma="es"):
     meta_salto = destino / "L1_DelfinOS_Salto_128x64" / "meta.txt"
     meta_salto.write_text(meta_salto.read_text(encoding="utf-8").replace("DELFINOS_SALUDO", SALUDO[idioma]),
                           encoding="utf-8")
-    manifiesto = destino / "manifest.txt"
-    m = manifiesto.read_text(encoding="utf-8")
+    # Dejar en el escritorio SOLO las animaciones de DelfinOS: borrar las que
+    # trae el firmware base (Pikachu, memes, personajes con textos corridos).
+    for sub in destino.iterdir():
+        if sub.is_dir() and sub.name not in ANIMACIONES:
+            shutil.rmtree(sub, ignore_errors=True)
+    # Reescribir el manifest desde cero con unicamente las nuestras.
+    lineas = ["Filetype: Flipper Animation Manifest", "Version: 1", ""]
     for nombre, peso in ANIMACIONES.items():
-        if f"Name: {nombre}\n" not in m:
-            m = m.rstrip("\n") + (f"\n\nName: {nombre}\nMin butthurt: 0\nMax butthurt: 14\n"
-                                  f"Min level: 1\nMax level: 30\nWeight: {peso}\n")
-    manifiesto.write_text(m, encoding="utf-8")
-    print(f"   ✓ {len(ANIMACIONES)} animaciones de DelfínOS en el escritorio")
+        lineas += [
+            f"Name: {nombre}",
+            "Min butthurt: 0",
+            "Max butthurt: 18",
+            "Min level: 1",
+            "Max level: 30",
+            f"Weight: {peso}",
+            "",
+        ]
+    manifiesto = destino / "manifest.txt"
+    manifiesto.write_text("\n".join(lineas).rstrip("\n") + "\n", encoding="utf-8")
+    print(f"   ✓ escritorio SOLO con {len(ANIMACIONES)} animaciones de DelfinOS (borradas las ajenas)")
 
     if idioma != "es":
         return

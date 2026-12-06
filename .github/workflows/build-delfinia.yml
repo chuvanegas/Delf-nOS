@@ -47,8 +47,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create delfinia-v1.0 \
-            --title "DelfinIA 1.0 - Constructor de mandos (arma el tuyo boton por boton)" \
+          gh release create delfinia-v1.1 \
+            --title "DelfinIA 1.1 - Constructor de mandos + LED + porton arreglado" \
             --notes "Ahora armas TU mando: le pones un NOMBRE y vas sumando boton por boton. Por cada boton prueba todas las marcas; cuando el equipo reacciona apretas OK, podes PROBAR SOLO ese codigo para confirmar cual fue el que anduvo, y GUARDARLO en tu mando (se suma, no reemplaza). Asi queda un unico mando con todos los botones que funcionan, con nombres estandar (Power, Vol_up, Home, Netflix...). En 'Mis mandos' podes RENOMBRAR y BORRAR. Tambien sigue estando 'Guardar mando COMPLETO' (copia toda la marca de una). Funciones modernas: navegacion, OK, Atras, Home, Netflix, YouTube, Play/Pausa, Ajustes, Guia, Info + Power/Vol/Canal/Mute/Fuente. Requiere la base IR instalada (release mandos-v1) en /ext/infrared/." \
             || true
-          gh release upload delfinia-v1.0 "${{ steps.fap.outputs.path }}" --clobber
+          gh release upload delfinia-v1.1 "${{ steps.fap.outputs.path }}" --clobber

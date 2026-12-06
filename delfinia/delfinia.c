@@ -204,7 +204,7 @@ static const Dispositivo DISPOSITIVOS[] = {
      {"Iluminacion_LED", NULL, NULL},
      {P_POWER, P_ON, P_OFF, P_BRIGHTUP, P_BRIGHTDN, P_WHITE, P_MODE, P_SPEED, -1},
      NULL},
-    {"Porton / garaje (radio)", {NULL, NULL, NULL}, {-1}, "Sub-GHz"},
+    {"Porton / garaje (abre Sub-GHz)", {NULL, NULL, NULL}, {-1}, "subghz"},
 };
 #define N_DISPOSITIVOS (sizeof(DISPOSITIVOS) / sizeof(DISPOSITIVOS[0]))
 
@@ -881,15 +881,23 @@ static void menu_cb(void* context, uint32_t index) {
         break;
     case ST_DEVICES: {
         if(index >= N_DISPOSITIVOS) return;
+        app->dev = (uint8_t)index;
         const Dispositivo* d = &DISPOSITIVOS[index];
         if(d->launch) {
             Loader* loader = furi_record_open(RECORD_LOADER);
-            loader_start(loader, d->launch, NULL, NULL);
+            LoaderStatus st = loader_start_with_gui_error(loader, d->launch, NULL);
             furi_record_close(RECORD_LOADER);
-            view_dispatcher_stop(app->view_dispatcher);
+            if(st == LoaderStatusOk || st == LoaderStatusErrorAppStarted) {
+                view_dispatcher_stop(app->view_dispatcher);
+            } else {
+                popup_msg(
+                    app,
+                    "No pude abrir",
+                    "No encontre la app de\nradio (Sub-GHz).\nBACK = volver",
+                    ST_RESULT);
+            }
             return;
         }
-        app->dev = (uint8_t)index;
         menu_target(app);
         break;
     }
@@ -1029,8 +1037,13 @@ static bool back_cb(void* context) {
         menu_cand(app);
         return true;
     case ST_SAVED:
-    case ST_RESULT:
         menu_botones(app);
+        return true;
+    case ST_RESULT:
+        if(DISPOSITIVOS[app->dev].launch)
+            menu_dispositivos(app);
+        else
+            menu_botones(app);
         return true;
     case ST_MYREMOTES:
         menu_home(app);

@@ -105,6 +105,36 @@ def marca_delfinos(fw):
             cred.write_text(txt2, encoding="utf-8")
             print("   ✓ creditos = DelfinOS (credita a RogueMaster como base)")
 
+    # 5) Intro del primer arranque (first_start): el "Hey m8" del delfin.
+    #    Lo reemplazamos por la bienvenida de DelfinOS (mismos frames que firstboot).
+    fs_src = RAIZ_DELFINOS / "animaciones/firstboot"
+    fs_dst = fw / "assets/slideshow/first_start"
+    if fs_src.is_dir() and fs_dst.parent.exists():
+        if fs_dst.exists():
+            shutil.rmtree(fs_dst)
+        shutil.copytree(fs_src, fs_dst)
+        print("   ✓ intro de arranque (first_start) = DelfinOS")
+
+    # 6) Pantalla "Info del firmware" (Ajustes -> Acerca de): rogue-master.net -> DelfinOS
+    ab = fw / "applications/settings/about/about.c"
+    if ab.exists():
+        txt = ab.read_text(encoding="utf-8", errors="ignore")
+        txt2 = txt.replace('"rogue-master.net"', '"DelfinOS - por Chu"')
+        if txt2 != txt:
+            ab.write_text(txt2, encoding="utf-8")
+            print("   ✓ Acerca de = DelfinOS")
+
+    # 7) URL del banner de la CLI (device_info / help): repo de RogueMaster -> DelfinOS
+    cli = fw / "applications/services/cli/cli_main_commands.c"
+    if cli.exists():
+        txt = cli.read_text(encoding="utf-8", errors="ignore")
+        txt2 = txt.replace(
+            "https://github.com/RogueMaster/flipperzero-firmware-wPlugins",
+            "https://github.com/chuvanegas/Delf-nOS")
+        if txt2 != txt:
+            cli.write_text(txt2, encoding="utf-8")
+            print("   ✓ banner de CLI = DelfinOS")
+
 
 def payloads_badusb(fw):
     """Copia los payloads de demostración (educativos, inofensivos) a la carpeta BadUSB."""

@@ -109,6 +109,12 @@ enum {
     P_SPEED,
     P_OSC,
     P_TIMER,
+    P_ON,
+    P_OFF,
+    P_BRIGHTUP,
+    P_BRIGHTDN,
+    P_WHITE,
+    P_MODE,
     P_N
 };
 
@@ -137,6 +143,12 @@ static const Boton BOTONES[P_N] = {
     [P_SPEED] = {"Velocidad", "Speed", false, {"speed", "veloc", "fan_speed", NULL, NULL}},
     [P_OSC] = {"Oscilar", "Swing", false, {"swing", "oscil", "rotate", "sweep", NULL}},
     [P_TIMER] = {"Temporizador", "Timer", false, {"timer", "temporiz", "sleep", NULL, NULL}},
+    [P_ON] = {"Encender (ON)", "On", true, {"on", "encender", NULL, NULL, NULL}},
+    [P_OFF] = {"Apagar (OFF)", "Off", true, {"off", "apagar", NULL, NULL, NULL}},
+    [P_BRIGHTUP] = {"Brillo +", "Bright_up", false, {"bright_up", "brightness_up", "bright+", "bri_up", "brillo"}},
+    [P_BRIGHTDN] = {"Brillo -", "Bright_dn", false, {"bright_down", "brightness_down", "bright-", "dim", "bri_dn"}},
+    [P_WHITE] = {"Blanco", "White", false, {"white", "blanco", NULL, NULL, NULL}},
+    [P_MODE] = {"Modo / Efecto", "Mode", false, {"mode", "flash", "fade", "jump", "smooth"}},
 };
 
 // ---- Dispositivos ----
@@ -187,6 +199,10 @@ static const Dispositivo DISPOSITIVOS[] = {
     {"Decodificador (cable)",
      {"Decodificadores_Cable", NULL, NULL},
      {P_POWER, P_CHUP, P_CHDN, P_VOLUP, P_VOLDN, P_GUIDE, P_OK, P_MENU, -1},
+     NULL},
+    {"Luces / Tira / Aviso LED",
+     {"Iluminacion_LED", NULL, NULL},
+     {P_POWER, P_ON, P_OFF, P_BRIGHTUP, P_BRIGHTDN, P_WHITE, P_MODE, P_SPEED, -1},
      NULL},
     {"Porton / garaje (radio)", {NULL, NULL, NULL}, {-1}, "Sub-GHz"},
 };
@@ -609,7 +625,7 @@ static void guardar_boton(DelfinIA* app, uint8_t idx) {
     if(s.data) free(s.data);
 
     detener_worker(app);
-    char t[96];
+    char t[160];
     if(ok) {
         snprintf(t, sizeof(t), "'%s' en el mando\n\"%s\".\nBACK = otro boton", BOTONES[app->btn].canon, app->target);
         popup_msg(app, "Boton guardado!", t, ST_SAVED);
@@ -629,7 +645,7 @@ static void guardar_completo(DelfinIA* app, uint8_t idx) {
         e = storage_common_copy(app->storage, h->path, dst);
     }
     detener_worker(app);
-    char t[96];
+    char t[160];
     if(e == FSE_OK) {
         snprintf(t, sizeof(t), "Mando completo:\n%s_%s\nBACK = otro boton", h->marca, h->modelo);
         popup_msg(app, "Guardado!", t, ST_SAVED);
@@ -649,7 +665,7 @@ static void probar_candidato(DelfinIA* app, uint8_t idx) {
         }
     }
     if(s.data) free(s.data);
-    char t[96];
+    char t[160];
     snprintf(t, sizeof(t), "%s / %s\nReacciono? BACK y\n'Guardar este boton'", h->marca, h->modelo);
     popup_msg(app, "Enviado", t, ST_PROBED);
 }
@@ -742,7 +758,7 @@ static void menu_target(DelfinIA* app) {
     submenu_reset(app->submenu);
     submenu_set_header(app->submenu, "Mando a armar");
     submenu_add_item(app->submenu, "+ Nombre nuevo...", IDX_NEWNAME, menu_cb, app);
-    char lbl[72];
+    char lbl[96];
     for(uint8_t i = 0; i < app->remote_n; i++) {
         snprintf(lbl, sizeof(lbl), "Seguir: %s", app->remotes[i]);
         submenu_add_item(app->submenu, lbl, i, menu_cb, app);
@@ -755,7 +771,7 @@ static void menu_target(DelfinIA* app) {
 static void menu_botones(DelfinIA* app) {
     const Dispositivo* d = &DISPOSITIVOS[app->dev];
     submenu_reset(app->submenu);
-    char hdr[48];
+    char hdr[96];
     snprintf(hdr, sizeof(hdr), "Mando: %s", app->target);
     submenu_set_header(app->submenu, hdr);
     for(int i = 0; i < MAX_BOT; i++) {
@@ -793,7 +809,7 @@ static void menu_paused(DelfinIA* app) {
     submenu_reset(app->submenu);
     submenu_set_header(app->submenu, "Reacciono? Elegi cual");
     submenu_add_item(app->submenu, "Seguir probando", IDX_RESUME, menu_cb, app);
-    char lbl[72];
+    char lbl[96];
     for(uint8_t k = 0; k < app->hist_n; k++) {
         uint8_t idx = (uint8_t)((app->hist_head + HIST - 1 - k) % HIST);
         snprintf(lbl, sizeof(lbl), "%s / %s", app->hist[idx].marca, app->hist[idx].modelo);
@@ -807,7 +823,7 @@ static void menu_paused(DelfinIA* app) {
 static void menu_cand(DelfinIA* app) {
     Hist* h = &app->hist[app->cand];
     submenu_reset(app->submenu);
-    char hdr[56];
+    char hdr[96];
     snprintf(hdr, sizeof(hdr), "%s / %s", h->marca, h->modelo);
     submenu_set_header(app->submenu, hdr);
     submenu_add_item(app->submenu, "Probar SOLO este codigo", IDX_PROBAR, menu_cb, app);
@@ -845,7 +861,7 @@ static void menu_remote_act(DelfinIA* app) {
 
 static void menu_confirm_del(DelfinIA* app) {
     submenu_reset(app->submenu);
-    char hdr[56];
+    char hdr[96];
     snprintf(hdr, sizeof(hdr), "Borrar %s?", app->remotes[app->sel_remote]);
     submenu_set_header(app->submenu, hdr);
     submenu_add_item(app->submenu, "SI, borrar", IDX_YES, menu_cb, app);

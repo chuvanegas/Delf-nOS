@@ -26,6 +26,7 @@
 #include <flipper_format/flipper_format.h>
 #include <infrared.h>
 #include <infrared_transmit.h>
+#include <infrared_worker.h>
 
 #define VIEW_MENU 0
 #define VIEW_POPUP 1
@@ -37,6 +38,7 @@
 
 #define EVT_TX_DONE 1u
 #define EVT_PAUSE 2u
+#define EVT_RX_GOT 3u
 
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
@@ -49,12 +51,15 @@ enum {
     ST_DEVICES,
     ST_TARGET,
     ST_TEXT,
+    ST_MODE,
     ST_BUTTONS,
     ST_TX,
     ST_PAUSED,
     ST_CAND,
     ST_PROBED,
     ST_SAVED,
+    ST_LEARN,
+    ST_LEARN_GOT,
     ST_MYREMOTES,
     ST_REMOTE_ACT,
     ST_CONFIRM_DEL,
@@ -257,6 +262,13 @@ typedef struct {
     uint8_t btn;
     uint32_t sent;
 
+    // modo de armado: 0 = probar marcas (automatico), 1 = leer mi control (aprender)
+    uint8_t armar_mode;
+    // recepcion IR (modo aprender)
+    InfraredWorker* ir_rx;
+    Senal cap; // senal capturada del control real
+    volatile bool cap_busy;
+
     char target[64]; // nombre del mando que se esta armando
     char text_buf[64];
     uint8_t text_mode;
@@ -275,7 +287,11 @@ static void menu_cb(void* context, uint32_t index);
 static void menu_home(DelfinIA* app);
 static void menu_dispositivos(DelfinIA* app);
 static void menu_target(DelfinIA* app);
+static void menu_modo(DelfinIA* app);
 static void menu_botones(DelfinIA* app);
+static void menu_learn_got(DelfinIA* app);
+static void iniciar_captura(DelfinIA* app);
+static void detener_captura(DelfinIA* app);
 static void menu_paused(DelfinIA* app);
 static void menu_cand(DelfinIA* app);
 static void menu_myremotes(DelfinIA* app);
@@ -704,7 +720,7 @@ static void text_done_cb(void* ctx) {
             snprintf(app->target, sizeof(app->target), "MiMando");
         else
             snprintf(app->target, sizeof(app->target), "%s", app->text_buf);
-        menu_botones(app);
+        menu_modo(app);
     } else {
         char oldp[200], newp[200];
         snprintf(oldp, sizeof(oldp), "%s/%s.ir", SAVE_DIR, app->remotes[app->sel_remote]);
@@ -772,7 +788,12 @@ static void menu_botones(DelfinIA* app) {
     const Dispositivo* d = &DISPOSITIVOS[app->dev];
     submenu_reset(app->submenu);
     char hdr[96];
-    snprintf(hdr, sizeof(hdr), "Mando: %s", app->target);
+    snprintf(
+        hdr,
+        sizeof(hdr),
+        "%s %s",
+        app->armar_mode ? "Leer:" : "Auto:",
+        app->target);
     submenu_set_header(app->submenu, hdr);
     for(int i = 0; i < MAX_BOT; i++) {
         int8_t b = d->botones[i];
@@ -803,6 +824,117 @@ static void iniciar_envio(DelfinIA* app) {
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_TX);
     app->worker = furi_thread_alloc_ex("delfiniaTX", 8192, tx_worker, app);
     furi_thread_start(app->worker);
+}
+
+// ---------- leer / aprender (recepcion IR) ----------
+
+static void detener_captura(DelfinIA* app) {
+    if(app->ir_rx) {
+        infrared_worker_rx_stop(app->ir_rx);
+        infrared_worker_free(app->ir_rx);
+        app->ir_rx = NULL;
+    }
+}
+
+static void liberar_cap(DelfinIA* app) {
+    if(app->cap.data) {
+        free(app->cap.data);
+        app->cap.data = NULL;
+    }
+    app->cap.ok = false;
+    app->cap_busy = false;
+}
+
+// Corre en el hilo del worker IR: copia la senal recibida y avisa al hilo de GUI.
+static void ir_rx_cb(void* ctx, InfraredWorkerSignal* sig) {
+    DelfinIA* app = ctx;
+    if(app->cap_busy) return;
+    Senal* c = &app->cap;
+    memset(c, 0, sizeof(*c));
+    if(infrared_worker_signal_is_decoded(sig)) {
+        const InfraredMessage* m = infrared_worker_get_decoded_signal(sig);
+        if(!m || !infrared_is_protocol_valid(m->protocol)) return;
+        uint8_t alen = infrared_get_protocol_address_length(m->protocol);
+        uint8_t clen = infrared_get_protocol_command_length(m->protocol);
+        if(alen == 0 || alen > 4) alen = 4;
+        if(clen == 0 || clen > 4) clen = 4;
+        for(int i = 0; i < 4; i++) {
+            c->addr[i] = (uint8_t)((m->address >> (8 * i)) & 0xFF);
+            c->cmd[i] = (uint8_t)((m->command >> (8 * i)) & 0xFF);
+        }
+        c->raw = false;
+        c->p = m->protocol;
+        c->alen = alen;
+        c->clen = clen;
+        snprintf(c->protocol, sizeof(c->protocol), "%s", infrared_get_protocol_name(m->protocol));
+        c->ok = true;
+    } else {
+        const uint32_t* timings = NULL;
+        size_t cnt = 0;
+        infrared_worker_get_raw_signal(sig, &timings, &cnt);
+        if(!timings || cnt == 0 || cnt > RAW_MAX) return;
+        uint32_t* d = malloc(cnt * sizeof(uint32_t));
+        if(!d) return;
+        memcpy(d, timings, cnt * sizeof(uint32_t));
+        c->raw = true;
+        c->freq = 38000;
+        c->duty = 0.33f;
+        c->data = d;
+        c->cnt = (uint32_t)cnt;
+        c->ok = true;
+    }
+    app->cap_busy = true;
+    view_dispatcher_send_custom_event(app->view_dispatcher, EVT_RX_GOT);
+}
+
+static void iniciar_captura(DelfinIA* app) {
+    liberar_cap(app);
+    app->state = ST_LEARN;
+    char t[128];
+    snprintf(
+        t,
+        sizeof(t),
+        "Apunta tu control al\nborde de arriba y\naprieta: %s",
+        BOTONES[app->btn].canon);
+    popup_reset(app->popup);
+    popup_set_header(app->popup, "Leyendo control...", 64, 2, AlignCenter, AlignTop);
+    popup_set_text(app->popup, t, 64, 20, AlignCenter, AlignTop);
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_POPUP);
+
+    app->ir_rx = infrared_worker_alloc();
+    infrared_worker_rx_enable_signal_decoding(app->ir_rx, true);
+    infrared_worker_rx_enable_blink_on_receiving(app->ir_rx, true);
+    infrared_worker_rx_set_received_signal_callback(app->ir_rx, ir_rx_cb, app);
+    infrared_worker_rx_start(app->ir_rx);
+}
+
+static void menu_learn_got(DelfinIA* app) {
+    submenu_reset(app->submenu);
+    char hdr[64];
+    if(app->cap.raw)
+        snprintf(hdr, sizeof(hdr), "Senal leida (RAW)");
+    else
+        snprintf(hdr, sizeof(hdr), "Leido: %s", app->cap.protocol);
+    submenu_set_header(app->submenu, hdr);
+    char lbl[64];
+    snprintf(lbl, sizeof(lbl), "Guardar '%s'", BOTONES[app->btn].canon);
+    submenu_add_item(app->submenu, lbl, IDX_SAVEBTN, menu_cb, app);
+    submenu_add_item(app->submenu, "Leer de nuevo", IDX_RESUME, menu_cb, app);
+    submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
+    app->state = ST_LEARN_GOT;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
+static void menu_modo(DelfinIA* app) {
+    submenu_reset(app->submenu);
+    char hdr[96];
+    snprintf(hdr, sizeof(hdr), "Mando: %s", app->target);
+    submenu_set_header(app->submenu, hdr);
+    submenu_add_item(app->submenu, "Buscar marca (automatico)", 0, menu_cb, app);
+    submenu_add_item(app->submenu, "Leer mi control (aprender)", 1, menu_cb, app);
+    submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
+    app->state = ST_MODE;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
 static void menu_paused(DelfinIA* app) {
@@ -884,18 +1016,14 @@ static void menu_cb(void* context, uint32_t index) {
         app->dev = (uint8_t)index;
         const Dispositivo* d = &DISPOSITIVOS[index];
         if(d->launch) {
+            // DelfinIA es una app corriendo, asi que el loader esta "bloqueado":
+            // un arranque normal devolveria AppStarted sin abrir nada (se quedaba
+            // colgado). El arranque DETACHED deja la orden en cola y abre Sub-GHz
+            // justo cuando DelfinIA se cierra.
             Loader* loader = furi_record_open(RECORD_LOADER);
-            LoaderStatus st = loader_start_with_gui_error(loader, d->launch, NULL);
+            loader_start_detached_with_gui_error(loader, d->launch, NULL);
             furi_record_close(RECORD_LOADER);
-            if(st == LoaderStatusOk || st == LoaderStatusErrorAppStarted) {
-                view_dispatcher_stop(app->view_dispatcher);
-            } else {
-                popup_msg(
-                    app,
-                    "No pude abrir",
-                    "No encontre la app de\nradio (Sub-GHz).\nBACK = volver",
-                    ST_RESULT);
-            }
+            view_dispatcher_stop(app->view_dispatcher);
             return;
         }
         menu_target(app);
@@ -909,13 +1037,50 @@ static void menu_cb(void* context, uint32_t index) {
             menu_dispositivos(app);
         } else if(index < app->remote_n) {
             snprintf(app->target, sizeof(app->target), "%s", app->remotes[index]);
+            menu_modo(app);
+        }
+        break;
+    case ST_MODE:
+        if(index == 0) {
+            app->armar_mode = 0;
             menu_botones(app);
+        } else if(index == 1) {
+            app->armar_mode = 1;
+            menu_botones(app);
+        } else if(index == IDX_VOLVER) {
+            menu_target(app);
         }
         break;
     case ST_BUTTONS:
         if(index >= P_N) return;
         app->btn = (uint8_t)index;
-        iniciar_envio(app);
+        if(app->armar_mode == 1)
+            iniciar_captura(app);
+        else
+            iniciar_envio(app);
+        break;
+    case ST_LEARN_GOT:
+        if(index == IDX_SAVEBTN) {
+            bool ok = escribir_senal(app, BOTONES[app->btn].canon, &app->cap);
+            liberar_cap(app);
+            char t[160];
+            if(ok) {
+                snprintf(
+                    t,
+                    sizeof(t),
+                    "'%s' en el mando\n\"%s\".\nBACK = otro boton",
+                    BOTONES[app->btn].canon,
+                    app->target);
+                popup_msg(app, "Boton guardado!", t, ST_SAVED);
+            } else {
+                popup_msg(app, "No se pudo", "Revisa la SD.\nBACK = volver", ST_SAVED);
+            }
+        } else if(index == IDX_RESUME) {
+            iniciar_captura(app);
+        } else if(index == IDX_VOLVER) {
+            liberar_cap(app);
+            menu_botones(app);
+        }
         break;
     case ST_PAUSED:
         if(index == IDX_RESUME) {
@@ -979,6 +1144,17 @@ static bool custom_event_cb(void* context, uint32_t event) {
         if(app->state == ST_TX) menu_paused(app);
         return true;
     }
+    if(event == EVT_RX_GOT) {
+        if(app->state != ST_LEARN) return true; // BACK u otro estado: ignorar
+        detener_captura(app);
+        if(app->cap.ok)
+            menu_learn_got(app);
+        else {
+            liberar_cap(app);
+            iniciar_captura(app);
+        }
+        return true;
+    }
     if(event == EVT_TX_DONE) {
         if(!app->worker) return true;
         furi_thread_join(app->worker);
@@ -1022,8 +1198,20 @@ static bool back_cb(void* context) {
         else
             menu_myremotes(app);
         return true;
-    case ST_BUTTONS:
+    case ST_MODE:
         menu_target(app);
+        return true;
+    case ST_BUTTONS:
+        menu_modo(app);
+        return true;
+    case ST_LEARN:
+        detener_captura(app);
+        liberar_cap(app);
+        menu_botones(app);
+        return true;
+    case ST_LEARN_GOT:
+        liberar_cap(app);
+        menu_botones(app);
         return true;
     case ST_TX:
     case ST_PAUSED:
@@ -1091,6 +1279,8 @@ int32_t delfinia_app(void* p) {
     view_dispatcher_run(app->view_dispatcher);
 
     detener_worker(app);
+    detener_captura(app);
+    liberar_cap(app);
     view_dispatcher_remove_view(app->view_dispatcher, VIEW_MENU);
     view_dispatcher_remove_view(app->view_dispatcher, VIEW_POPUP);
     view_dispatcher_remove_view(app->view_dispatcher, VIEW_TX);

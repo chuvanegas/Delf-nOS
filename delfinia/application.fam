@@ -6,6 +6,6 @@ App(
     stack_size=4 * 1024,
     fap_category="Tools",
     fap_author="Chu",
-    fap_version="1.1",
-    fap_description="DelfinIA: arma tu mando boton por boton. Prueba todas las marcas, confirma cual anda y guarda solo lo que funciona.",
+    fap_version="1.2",
+    fap_description="DelfinIA: arma tu mando boton por boton. Prueba marcas (auto) O lee tu control real (aprender) y guarda solo lo que funciona.",
 )

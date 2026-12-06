@@ -47,8 +47,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create delfinia-v1.1 \
-            --title "DelfinIA 1.1 - Constructor de mandos + LED + porton arreglado" \
-            --notes "Ahora armas TU mando: le pones un NOMBRE y vas sumando boton por boton. Por cada boton prueba todas las marcas; cuando el equipo reacciona apretas OK, podes PROBAR SOLO ese codigo para confirmar cual fue el que anduvo, y GUARDARLO en tu mando (se suma, no reemplaza). Asi queda un unico mando con todos los botones que funcionan, con nombres estandar (Power, Vol_up, Home, Netflix...). En 'Mis mandos' podes RENOMBRAR y BORRAR. Tambien sigue estando 'Guardar mando COMPLETO' (copia toda la marca de una). Funciones modernas: navegacion, OK, Atras, Home, Netflix, YouTube, Play/Pausa, Ajustes, Guia, Info + Power/Vol/Canal/Mute/Fuente. Requiere la base IR instalada (release mandos-v1) en /ext/infrared/." \
+          gh release create delfinia-v1.2 \
+            --title "DelfinIA 1.2 - Leer tu control (aprender) + porton arreglado" \
+            --notes "NUEVO: modo 'Leer mi control (aprender)'. Al armar un mando elegis entre 'Buscar marca (automatico)' -prueba la base IR- o 'Leer mi control': apuntas tu control real al borde de arriba del Flipper, apretas el boton y DelfinIA lo CAPTURA y lo guarda con nombre estandar (Power, Vol_up, Home...). Vas boton por boton; en cada uno podes 'Leer de nuevo' si no quedo. ARREGLADO: 'Porton / garaje' ya abre Sub-GHz de verdad (antes se quedaba colgado: ahora usa arranque detached). Sigue el modo automatico, 'Probar SOLO este codigo', 'Guardar mando COMPLETO', y 'Mis mandos' para renombrar/borrar. Requiere la base IR en /ext/infrared/ solo para el modo automatico." \
             || true
-          gh release upload delfinia-v1.1 "${{ steps.fap.outputs.path }}" --clobber
+          gh release upload delfinia-v1.2 "${{ steps.fap.outputs.path }}" --clobber

@@ -371,6 +371,26 @@ def incluir_delfinia(fw):
     print(f"   ✓ DelfinIA copiada ({copiados} archivos) -> saldra en Apps > Tools")
 
 
+def iconos_subghz(fw):
+    """Reemplaza los iconos meme de RogueMaster en la pantalla de Sub-GHz 'Leer'
+    (el Pikachu con audífonos / troll) por el delfín de DelfínOS.
+    receiver.c usa I_Scanning_123x52 (radio interno) e I_Fishing_123x52 (externo).
+    Hay que mantener el tamaño 123x52 o el símbolo compilado no coincide."""
+    paso("8", "Iconos de Sub-GHz (quitar Pikachu de 'Leer')")
+    src = RAIZ_DELFINOS / "animaciones/iconos_subghz"
+    dst = fw / "assets/icons/SubGhz"
+    n = 0
+    for nombre in ("Scanning_123x52.png", "Fishing_123x52.png"):
+        s = src / nombre
+        if s.exists() and dst.is_dir():
+            shutil.copy(s, dst / nombre)
+            n += 1
+    if n:
+        print(f"   ✓ {n} iconos de Sub-GHz reemplazados por el delfín de DelfínOS")
+    else:
+        print("   ! no encontré los iconos de Sub-GHz, se omite")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Convierte Momentum en DelfínOS.")
     ap.add_argument("firmware", type=Path, help="carpeta del clon de Momentum (p. ej. ~/Documents/DelfinOS)")
@@ -401,6 +421,7 @@ def main():
         relajar_werror_apps(fw)
     instalar_fuentes(fuentes)
     animaciones(fw, a.idioma)
+    iconos_subghz(fw)
     marca_delfinos(fw)
     paso(6, "Payloads BadUSB de demostración")
     payloads_badusb(fw)

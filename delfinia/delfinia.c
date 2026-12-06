@@ -51,7 +51,7 @@ enum {
     ST_DEVICES,
     ST_TARGET,
     ST_TEXT,
-    ST_MODE,
+    ST_BTNACT,
     ST_BUTTONS,
     ST_TX,
     ST_PAUSED,
@@ -77,9 +77,11 @@ enum {
 #define IDX_RENAME 1007u
 #define IDX_DELETE 1008u
 #define IDX_YES 1009u
+#define IDX_NEWFUNC 1010u
 
 #define TXM_NEW 0
 #define TXM_RENAME 1
+#define TXM_CUSTOM 2
 
 // ---- Botones ----
 typedef struct {
@@ -262,9 +264,11 @@ typedef struct {
     uint8_t btn;
     uint32_t sent;
 
-    // modo de armado: 0 = probar marcas (automatico), 1 = leer mi control (aprender)
-    uint8_t armar_mode;
-    // recepcion IR (modo aprender)
+    // nombre con el que se guarda el boton leido (canon del boton, o libre si es
+    // una funcion nueva escaneada)
+    char save_name[64];
+    bool learn_custom; // true: funcion nueva (nombre libre), false: boton estandar
+    // recepcion IR (leer el control real)
     InfraredWorker* ir_rx;
     Senal cap; // senal capturada del control real
     volatile bool cap_busy;
@@ -287,7 +291,7 @@ static void menu_cb(void* context, uint32_t index);
 static void menu_home(DelfinIA* app);
 static void menu_dispositivos(DelfinIA* app);
 static void menu_target(DelfinIA* app);
-static void menu_modo(DelfinIA* app);
+static void menu_boton_accion(DelfinIA* app);
 static void menu_botones(DelfinIA* app);
 static void menu_learn_got(DelfinIA* app);
 static void iniciar_captura(DelfinIA* app);
@@ -720,7 +724,14 @@ static void text_done_cb(void* ctx) {
             snprintf(app->target, sizeof(app->target), "MiMando");
         else
             snprintf(app->target, sizeof(app->target), "%s", app->text_buf);
-        menu_modo(app);
+        menu_botones(app);
+    } else if(app->text_mode == TXM_CUSTOM) {
+        if(app->text_buf[0] == 0)
+            snprintf(app->save_name, sizeof(app->save_name), "Boton");
+        else
+            snprintf(app->save_name, sizeof(app->save_name), "%s", app->text_buf);
+        app->learn_custom = true;
+        iniciar_captura(app);
     } else {
         char oldp[200], newp[200];
         snprintf(oldp, sizeof(oldp), "%s/%s.ir", SAVE_DIR, app->remotes[app->sel_remote]);
@@ -788,18 +799,14 @@ static void menu_botones(DelfinIA* app) {
     const Dispositivo* d = &DISPOSITIVOS[app->dev];
     submenu_reset(app->submenu);
     char hdr[96];
-    snprintf(
-        hdr,
-        sizeof(hdr),
-        "%s %s",
-        app->armar_mode ? "Leer:" : "Auto:",
-        app->target);
+    snprintf(hdr, sizeof(hdr), "Mando: %s", app->target);
     submenu_set_header(app->submenu, hdr);
     for(int i = 0; i < MAX_BOT; i++) {
         int8_t b = d->botones[i];
         if(b < 0) break;
         submenu_add_item(app->submenu, BOTONES[b].label, (uint32_t)b, menu_cb, app);
     }
+    submenu_add_item(app->submenu, "+ Funcion nueva (escanear)", IDX_NEWFUNC, menu_cb, app);
     app->state = ST_BUTTONS;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
@@ -895,7 +902,7 @@ static void iniciar_captura(DelfinIA* app) {
         t,
         sizeof(t),
         "Apunta tu control al\nborde de arriba y\naprieta: %s",
-        BOTONES[app->btn].canon);
+        app->save_name);
     popup_reset(app->popup);
     popup_set_header(app->popup, "Leyendo control...", 64, 2, AlignCenter, AlignTop);
     popup_set_text(app->popup, t, 64, 20, AlignCenter, AlignTop);
@@ -916,8 +923,8 @@ static void menu_learn_got(DelfinIA* app) {
     else
         snprintf(hdr, sizeof(hdr), "Leido: %s", app->cap.protocol);
     submenu_set_header(app->submenu, hdr);
-    char lbl[64];
-    snprintf(lbl, sizeof(lbl), "Guardar '%s'", BOTONES[app->btn].canon);
+    char lbl[96];
+    snprintf(lbl, sizeof(lbl), "Guardar '%s'", app->save_name);
     submenu_add_item(app->submenu, lbl, IDX_SAVEBTN, menu_cb, app);
     submenu_add_item(app->submenu, "Leer de nuevo", IDX_RESUME, menu_cb, app);
     submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
@@ -925,15 +932,13 @@ static void menu_learn_got(DelfinIA* app) {
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
-static void menu_modo(DelfinIA* app) {
+static void menu_boton_accion(DelfinIA* app) {
     submenu_reset(app->submenu);
-    char hdr[96];
-    snprintf(hdr, sizeof(hdr), "Mando: %s", app->target);
-    submenu_set_header(app->submenu, hdr);
+    submenu_set_header(app->submenu, BOTONES[app->btn].label);
     submenu_add_item(app->submenu, "Buscar marca (automatico)", 0, menu_cb, app);
-    submenu_add_item(app->submenu, "Leer mi control (aprender)", 1, menu_cb, app);
+    submenu_add_item(app->submenu, "Leer de mi control", 1, menu_cb, app);
     submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
-    app->state = ST_MODE;
+    app->state = ST_BTNACT;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
@@ -1037,39 +1042,42 @@ static void menu_cb(void* context, uint32_t index) {
             menu_dispositivos(app);
         } else if(index < app->remote_n) {
             snprintf(app->target, sizeof(app->target), "%s", app->remotes[index]);
-            menu_modo(app);
-        }
-        break;
-    case ST_MODE:
-        if(index == 0) {
-            app->armar_mode = 0;
             menu_botones(app);
-        } else if(index == 1) {
-            app->armar_mode = 1;
-            menu_botones(app);
-        } else if(index == IDX_VOLVER) {
-            menu_target(app);
         }
         break;
     case ST_BUTTONS:
-        if(index >= P_N) return;
-        app->btn = (uint8_t)index;
-        if(app->armar_mode == 1)
-            iniciar_captura(app);
-        else
+        if(index == IDX_NEWFUNC) {
+            app->text_mode = TXM_CUSTOM;
+            abrir_texto(app, "Nombre de la funcion", NULL);
+        } else if(index < P_N) {
+            app->btn = (uint8_t)index;
+            menu_boton_accion(app);
+        }
+        break;
+    case ST_BTNACT:
+        if(index == 0) {
+            snprintf(app->save_name, sizeof(app->save_name), "%s", BOTONES[app->btn].canon);
+            app->learn_custom = false;
             iniciar_envio(app);
+        } else if(index == 1) {
+            snprintf(app->save_name, sizeof(app->save_name), "%s", BOTONES[app->btn].canon);
+            app->learn_custom = false;
+            iniciar_captura(app);
+        } else if(index == IDX_VOLVER) {
+            menu_botones(app);
+        }
         break;
     case ST_LEARN_GOT:
         if(index == IDX_SAVEBTN) {
-            bool ok = escribir_senal(app, BOTONES[app->btn].canon, &app->cap);
+            bool ok = escribir_senal(app, app->save_name, &app->cap);
             liberar_cap(app);
-            char t[160];
+            char t[220];
             if(ok) {
                 snprintf(
                     t,
                     sizeof(t),
                     "'%s' en el mando\n\"%s\".\nBACK = otro boton",
-                    BOTONES[app->btn].canon,
+                    app->save_name,
                     app->target);
                 popup_msg(app, "Boton guardado!", t, ST_SAVED);
             } else {
@@ -1195,14 +1203,16 @@ static bool back_cb(void* context) {
     case ST_TEXT:
         if(app->text_mode == TXM_NEW)
             menu_target(app);
+        else if(app->text_mode == TXM_CUSTOM)
+            menu_botones(app);
         else
             menu_myremotes(app);
         return true;
-    case ST_MODE:
+    case ST_BUTTONS:
         menu_target(app);
         return true;
-    case ST_BUTTONS:
-        menu_modo(app);
+    case ST_BTNACT:
+        menu_botones(app);
         return true;
     case ST_LEARN:
         detener_captura(app);

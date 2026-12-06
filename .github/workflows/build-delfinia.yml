@@ -47,8 +47,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create delfinia-v1.2 \
-            --title "DelfinIA 1.2 - Leer tu control (aprender) + porton arreglado" \
-            --notes "NUEVO: modo 'Leer mi control (aprender)'. Al armar un mando elegis entre 'Buscar marca (automatico)' -prueba la base IR- o 'Leer mi control': apuntas tu control real al borde de arriba del Flipper, apretas el boton y DelfinIA lo CAPTURA y lo guarda con nombre estandar (Power, Vol_up, Home...). Vas boton por boton; en cada uno podes 'Leer de nuevo' si no quedo. ARREGLADO: 'Porton / garaje' ya abre Sub-GHz de verdad (antes se quedaba colgado: ahora usa arranque detached). Sigue el modo automatico, 'Probar SOLO este codigo', 'Guardar mando COMPLETO', y 'Mis mandos' para renombrar/borrar. Requiere la base IR en /ext/infrared/ solo para el modo automatico." \
+          gh release create delfinia-v1.3 \
+            --title "DelfinIA 1.3 - Leer control integrado por boton + funciones nuevas" \
+            --notes "Ahora 'leer el control' va JUNTO con lo automatico, por cada boton. Elegis un boton (Power, Vol, etc.) y decides: 'Buscar marca (automatico)' o 'Leer de mi control' (apuntas tu control real al borde de arriba, apretas, y DelfinIA lo CAPTURA). Todo se guarda en el MISMO mando. NUEVO: '+ Funcion nueva (escanear)': para botones que solo tiene tu control original (una funcion que la base no trae), le pones nombre y lo escaneas. ARREGLADO: 'Porton / garaje' abre Sub-GHz de verdad (antes se colgaba; ahora arranque detached). Sigue 'Probar SOLO este codigo', 'Guardar mando COMPLETO' y 'Mis mandos' (renombrar/borrar)." \
             || true
-          gh release upload delfinia-v1.2 "${{ steps.fap.outputs.path }}" --clobber
+          gh release upload delfinia-v1.3 "${{ steps.fap.outputs.path }}" --clobber

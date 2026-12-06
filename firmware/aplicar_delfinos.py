@@ -351,6 +351,26 @@ def animaciones(fw, idioma="es"):
     print(f"   ✓ burbujas traducidas en {n} animaciones")
 
 
+def incluir_delfinia(fw):
+    """Copia la app DelfinIA (mando universal) al arbol del firmware, en
+    applications/external, para que se compile y quede PREINSTALADA en la SD
+    (el updater empaqueta las .fap de external en /ext/apps). Se copia tal cual
+    (ya esta en espanol y con los nombres de botones estandar), sin traducir."""
+    paso("7", "Incluir la app DelfinIA (mando universal) preinstalada")
+    src = RAIZ_DELFINOS / "delfinia"
+    dst = fw / "applications/external/delfinia"
+    if not (src / "application.fam").exists():
+        print("   ! no encuentro la app delfinia, se omite")
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    copiados = 0
+    for f in src.iterdir():
+        if f.is_file() and f.suffix in (".fam", ".c", ".h", ".png"):
+            shutil.copy(f, dst / f.name)
+            copiados += 1
+    print(f"   ✓ DelfinIA copiada ({copiados} archivos) -> saldra en Apps > Tools")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Convierte Momentum en DelfínOS.")
     ap.add_argument("firmware", type=Path, help="carpeta del clon de Momentum (p. ej. ~/Documents/DelfinOS)")
@@ -384,6 +404,7 @@ def main():
     marca_delfinos(fw)
     paso(6, "Payloads BadUSB de demostración")
     payloads_badusb(fw)
+    incluir_delfinia(fw)
     marca = "es" if a.idioma == "es" else "en"
     print(f"\n✓ Listo (idioma: {a.idioma}). Ahora compila con:  ./compilar_delfinos.sh {fw} 0.1-{marca}")
 

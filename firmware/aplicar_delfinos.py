@@ -371,6 +371,31 @@ def incluir_delfinia(fw):
     print(f"   ✓ DelfinIA copiada ({copiados} archivos) -> saldra en Apps > Tools")
 
 
+def incluir_placa_aio(fw):
+    """Copia la app 'Placa AIO' (asistente de la placa 3 en 1: ESP32 + CC1101 +
+    NRF24). Detecta en que pines estan el ESP32 (UART 13/14 o 15/16) y el
+    CC1101 (CS pin 4 o 7) y los guarda en los ajustes CFW del sistema, que son
+    los que leen WiFi Marauder, ESP Flasher y el driver del CC1101 externo.
+    Usa la API cfw_settings de RogueMaster, por eso se compila dentro del
+    firmware y no con ufbt."""
+    paso("7b", "Incluir la app Placa AIO (asistente de la placa 3 en 1)")
+    src = RAIZ_DELFINOS / "placa_aio"
+    dst = fw / "applications/external/placa_aio"
+    if not (src / "application.fam").exists():
+        print("   ! no encuentro la app placa_aio, se omite")
+        return
+    if not (fw / "lib/cfw/settings.h").exists():
+        print("   ! esta base no tiene lib/cfw (no es RogueMaster), se omite Placa AIO")
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    copiados = 0
+    for f in src.iterdir():
+        if f.is_file() and f.suffix in (".fam", ".c", ".h", ".png"):
+            shutil.copy(f, dst / f.name)
+            copiados += 1
+    print(f"   ✓ Placa AIO copiada ({copiados} archivos) -> saldra en Apps > GPIO")
+
+
 def iconos_subghz(fw):
     """Reemplaza los iconos meme de RogueMaster en la pantalla de Sub-GHz 'Leer'
     (el Pikachu con audífonos / troll) por el delfín de DelfínOS.
@@ -426,6 +451,7 @@ def main():
     paso(6, "Payloads BadUSB de demostración")
     payloads_badusb(fw)
     incluir_delfinia(fw)
+    incluir_placa_aio(fw)
     marca = "es" if a.idioma == "es" else "en"
     print(f"\n✓ Listo (idioma: {a.idioma}). Ahora compila con:  ./compilar_delfinos.sh {fw} 0.1-{marca}")
 

@@ -64,6 +64,11 @@ jobs:
           ./fbt COMPACT=1 DEBUG=0 updater_package
           mkdir -p "$GITHUB_WORKSPACE/paquetes"
           cp dist/f7-C/flipper-z-f7-update-$DIST_SUFFIX.tgz "$GITHUB_WORKSPACE/paquetes/delfinos-${{ steps.v.outputs.ver }}-es.tgz"
+          # Apps propias de DelfínOS sueltas (para copiarlas a la SD sin reinstalar)
+          for app in placa_aio delfinia; do
+            f=$(find build -name "$app.fap" | head -1)
+            [ -n "$f" ] && cp "$f" "$GITHUB_WORKSPACE/paquetes/$app.fap" && echo "app suelta: $f"
+          done
 
       - name: Limpiar y construir DelfínOS en INGLÉS
         run: |
@@ -81,7 +86,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: delfinos-${{ steps.v.outputs.ver }}
-          path: paquetes/*.tgz
+          path: paquetes/*
 
       - name: Publicar en Releases
         env:
@@ -90,7 +95,7 @@ jobs:
         run: |
           VER="${{ steps.v.outputs.ver }}"
           gh release view "v$VER" >/dev/null 2>&1 \
-            && gh release upload "v$VER" paquetes/*.tgz --clobber \
-            || gh release create "v$VER" paquetes/*.tgz \
+            && gh release upload "v$VER" paquetes/* --clobber \
+            || gh release create "v$VER" paquetes/* \
                  --title "DelfínOS $VER" \
                  --notes "Paquetes de DelfínOS $VER (español e inglés), base RogueMaster. Instala desde la web o por USB (./fbt flash_usb_full)."

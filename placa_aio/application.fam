@@ -1,0 +1,12 @@
+App(
+    appid="placa_aio",
+    name="Placa AIO",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="placa_aio_app",
+    stack_size=4 * 1024,
+    fap_category="GPIO",
+    fap_icon="placa_aio_10px.png",
+    fap_author="Chu",
+    fap_version="1.0",
+    fap_description="DelfinOS: configura sola la placa 3 en 1 (ESP32 + CC1101 + NRF24). Detecta los pines del WiFi y del Sub-GHz externo y los guarda.",
+)

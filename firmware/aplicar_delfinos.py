@@ -216,6 +216,27 @@ def quitar_juegos(fw):
     print(f"   ✓ {quitados} carpetas de juego eliminadas ({len(dirs)-quitados} ya no estaban)")
 
 
+# Apps inhibidoras (jammers): bloquear señales es ilegal casi en todo el mundo y
+# perjudica a terceros, así que DelfínOS no las trae. El detector de jammers se queda.
+INHIBIDORES = [
+    "applications/external/nrfjammer",
+    "applications/external/fz_nrf24_jammer",
+    "applications/external/ir_jammer",
+]
+
+
+def quitar_inhibidores(fw):
+    paso("1c", "Quitando apps inhibidoras (jammers)")
+    quitados = 0
+    for rel in INHIBIDORES:
+        d = fw / rel
+        if d.resolve().is_relative_to(fw.resolve()) and d.is_dir():
+            shutil.rmtree(d)
+            quitados += 1
+            print(f"   ✓ fuera: {rel}")
+    print(f"   ✓ {quitados} apps inhibidoras eliminadas")
+
+
 def aplicar_parches(fw):
     paso(2, "Aplicando parches de código (opcionales)")
     for p in sorted((AQUI / "parches").glob("*.patch")):
@@ -435,6 +456,7 @@ def main():
     if a.version:
         cambiar_version(fw, a.version)
     quitar_juegos(fw)
+    quitar_inhibidores(fw)
     fuentes = preparar_fuentes(fw)
     if a.idioma == "es":
         aplicar_parches(fw)

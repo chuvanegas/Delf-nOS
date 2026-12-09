@@ -1,6 +1,6 @@
 App(
     appid="delfinia",
-    name="delfinia-IR_v2.3",
+    name="DelfinIA-IR",
     apptype=FlipperAppType.EXTERNAL,
     entry_point="delfinia_app",
     stack_size=4 * 1024,

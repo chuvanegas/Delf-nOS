@@ -522,7 +522,14 @@ def main():
     incluir_delfinia(fw)
     incluir_biblia(fw)
     incluir_placa_aio(fw)
-    instalar_base_ir(fw)
+    # NOTA: la base IR mundial (12.000+ controles) NO se mete en el firmware.
+    # El empaquetador de recursos de RogueMaster (fbt_resources.py) solo despliega
+    # los .fap y los recursos propios de cada app; ignora assets/resources/infrared.
+    # Ademas meter 12.000 archivos en el updater hace la instalacion lentisima y
+    # puede corromper la SD. La base se entrega como zip aparte para copiar a
+    # /ext/infrared en la SD (ver release). Dejamos la funcion por si una base
+    # distinta a RogueMaster si despliega assets/resources, pero por defecto NO se llama.
+    # instalar_base_ir(fw)
     marca = "es" if a.idioma == "es" else "en"
     print(f"\n✓ Listo (idioma: {a.idioma}). Ahora compila con:  ./compilar_delfinos.sh {fw} 0.1-{marca}")
 

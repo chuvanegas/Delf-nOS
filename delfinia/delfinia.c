@@ -589,34 +589,87 @@ static void enviar_desde_archivo(
     flipper_format_free(ff);
 }
 
-static void enviar_en_carpeta(DelfinIA* app, const char* path, const char* marca) {
-    if(app->stop) return;
+// Profundidad maxima de recursion (protege la pila del hilo con bases enormes)
+#define DELFINIA_MAX_DEPTH 8
+
+// Recorre una carpeta en dos fases: primero LEE todas las entradas y CIERRA el
+// directorio, y recien despues envia los .ir y recursa las subcarpetas. Asi solo
+// hay un descriptor de directorio abierto a la vez y la pila no crece con el
+// numero de archivos (clave con la base IR de 12.000+ controles).
+static void enviar_en_carpeta_d(DelfinIA* app, const char* path, const char* marca, int depth) {
+    if(app->stop || depth > DELFINIA_MAX_DEPTH) return;
+
     File* dir = storage_file_alloc(app->storage);
-    if(storage_dir_open(dir, path)) {
-        FileInfo info;
-        char name[96];
-        while(!app->stop && storage_dir_read(dir, &info, name, sizeof(name))) {
-            if(name[0] == '.') continue;
-            FuriString* child = furi_string_alloc_printf("%s/%s", path, name);
-            if(info.flags & FSF_DIRECTORY) {
-                enviar_en_carpeta(app, furi_string_get_cstr(child), marca ? marca : name);
-            } else {
-                size_t l = strlen(name);
-                if(l > 3 && strcmp(name + l - 3, ".ir") == 0) {
-                    char modelo[42];
-                    size_t ml = l - 3;
-                    if(ml >= sizeof(modelo)) ml = sizeof(modelo) - 1;
-                    memcpy(modelo, name, ml);
-                    modelo[ml] = 0;
-                    enviar_desde_archivo(
-                        app, furi_string_get_cstr(child), marca ? marca : "(raiz)", modelo);
-                }
+    if(!storage_dir_open(dir, path)) {
+        storage_file_free(dir);
+        return;
+    }
+
+    FuriString** subs = NULL;
+    size_t nsub = 0, csub = 0;
+    FuriString** files = NULL;
+    size_t nfile = 0, cfile = 0;
+    FileInfo info;
+    char name[96];
+
+    while(!app->stop && storage_dir_read(dir, &info, name, sizeof(name))) {
+        if(name[0] == '.') continue;
+        if(info.flags & FSF_DIRECTORY) {
+            if(nsub == csub) {
+                size_t nc = csub ? csub * 2 : 8;
+                FuriString** t = realloc(subs, nc * sizeof(FuriString*));
+                if(!t) continue; // sin memoria: se salta esta subcarpeta
+                subs = t;
+                csub = nc;
             }
-            furi_string_free(child);
+            subs[nsub++] = furi_string_alloc_set_str(name);
+        } else {
+            size_t l = strlen(name);
+            if(l > 3 && strcmp(name + l - 3, ".ir") == 0) {
+                if(nfile == cfile) {
+                    size_t nc = cfile ? cfile * 2 : 8;
+                    FuriString** t = realloc(files, nc * sizeof(FuriString*));
+                    if(!t) continue;
+                    files = t;
+                    cfile = nc;
+                }
+                files[nfile++] = furi_string_alloc_set_str(name);
+            }
         }
     }
+    // Cerramos el directorio ANTES de enviar/recursar: libera el descriptor.
     storage_dir_close(dir);
     storage_file_free(dir);
+
+    // Fase 2: enviar los .ir de este nivel
+    for(size_t i = 0; i < nfile && !app->stop; i++) {
+        const char* n = furi_string_get_cstr(files[i]);
+        size_t l = strlen(n);
+        char modelo[42];
+        size_t ml = l - 3;
+        if(ml >= sizeof(modelo)) ml = sizeof(modelo) - 1;
+        memcpy(modelo, n, ml);
+        modelo[ml] = 0;
+        FuriString* child = furi_string_alloc_printf("%s/%s", path, n);
+        enviar_desde_archivo(app, furi_string_get_cstr(child), marca ? marca : "(raiz)", modelo);
+        furi_string_free(child);
+    }
+    for(size_t i = 0; i < nfile; i++) furi_string_free(files[i]);
+    if(files) free(files);
+
+    // Fase 3: recursar subcarpetas (una a la vez, sin descriptores abiertos arriba)
+    for(size_t i = 0; i < nsub && !app->stop; i++) {
+        const char* n = furi_string_get_cstr(subs[i]);
+        FuriString* child = furi_string_alloc_printf("%s/%s", path, n);
+        enviar_en_carpeta_d(app, furi_string_get_cstr(child), marca ? marca : n, depth + 1);
+        furi_string_free(child);
+    }
+    for(size_t i = 0; i < nsub; i++) furi_string_free(subs[i]);
+    if(subs) free(subs);
+}
+
+static void enviar_en_carpeta(DelfinIA* app, const char* path, const char* marca) {
+    enviar_en_carpeta_d(app, path, marca, 0);
 }
 
 static int32_t tx_worker(void* ctx) {
@@ -906,7 +959,7 @@ static void iniciar_envio(DelfinIA* app) {
         },
         true);
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_TX);
-    app->worker = furi_thread_alloc_ex("delfiniaTX", 8192, tx_worker, app);
+    app->worker = furi_thread_alloc_ex("delfiniaTX", 16384, tx_worker, app);
     furi_thread_start(app->worker);
 }
 

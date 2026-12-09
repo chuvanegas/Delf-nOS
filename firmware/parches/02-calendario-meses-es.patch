@@ -1,0 +1,12 @@
+diff --git a/applications/external/calendar/views/calendar_month_picker.c b/applications/external/calendar/views/calendar_month_picker.c
+--- a/applications/external/calendar/views/calendar_month_picker.c
++++ b/applications/external/calendar/views/calendar_month_picker.c
+@@ -22,7 +22,7 @@
+ } MonthPickerViewModel;
+
+ static const char* months[NUMBER_OF_MONTHS] =
+-    {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
++    {"Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"};
+
+ static void calendar_month_picker_draw_callback(Canvas* canvas, MonthPickerViewModel* model) {
+     furi_assert(canvas);

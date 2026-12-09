@@ -1,0 +1,27 @@
+SUPER DICCIONARIO IR MUNDIAL — DelfinIA / DelfinOS
+==================================================
+12,221 codigos infrarrojos UNICOS (sin duplicados), fusion de 7 bases publicas
+del Flipper (Lucaslhm, amec0e, UberGuidoZ, oficial flipperdevices, FroggMaster,
+honeer, shipcod3). De 42,375 archivos crudos se quitaron 30,154 duplicados.
+45 categorias en espanol = TODO lo que se controla por IR, todas las marcas
+del mundo (chinas, rusas, indias, arabes, latinas, etc.).
+
+INSTALAR:  copia la carpeta "infrared" a la SD en /ext/infrared/ (se fusiona).
+
+USAR:  DelfinIA (Apps>Tools) -> elige el tipo de equipo -> elige la marca
+(o "No se la marca / Todas") -> prueba y guarda. O la app Infrared normal:
+Saved -> tipo -> marca.
+
+TIP OLIMPO (Colombia) y marcas regionales:
+  El TV Olimpo responde a codigos SAMSUNG. Elige marca Samsung
+  (Televisores/Samsung, hay 105 codigos). Funciona power, volumen, canales...
+  Si falta algun boton prueba tambien TCL, Hisense o AOC.
+
+NOTA HONESTA — lo que NO existe con control IR (en ninguna base del mundo):
+  - Licuadoras/batidoras: no traen control remoto.
+  - Carritos/juguetes: casi todos usan RADIO (27/40MHz, 2.4GHz), no IR; el
+    Flipper no los controla. Solo los juguetes IR (42) estan aqui.
+  - Parlantes Bluetooth portatiles (JBL Flip/Charge/Go): usan Bluetooth, no IR.
+
+Las 4 bases grandes ya contienen casi todo el IR publico del planeta: sumar
+mas repos aporta casi nada (son copias de las mismas fuentes).

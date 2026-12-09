@@ -392,6 +392,31 @@ def incluir_delfinia(fw):
     print(f"   ✓ DelfinIA copiada ({copiados} archivos) -> saldra en Apps > Tools")
 
 
+def instalar_base_ir(fw):
+    """Copia el Super Diccionario IR (mandos_extra/infrared) a los recursos de
+    la SD del firmware (assets/resources/infrared), para que DelfinOS venga con
+    la base de 12.000+ controles PRECARGADA en /ext/infrared. DelfinIA y la app
+    Infrared normal la encuentran de una. Es aditivo: no borra lo que ya trae
+    el firmware, solo suma las carpetas por tipo de equipo (en espanol)."""
+    paso("9", "Instalar la base IR mundial (mandos_extra/infrared) en la SD")
+    src = RAIZ_DELFINOS / "mandos_extra" / "infrared"
+    dst = fw / "assets" / "resources" / "infrared"
+    if not src.is_dir():
+        print("   ! no encuentro mandos_extra/infrared, se omite")
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    copiados = 0
+    for f in src.rglob("*"):
+        if f.is_file():
+            rel = f.relative_to(src)
+            destino = dst / rel
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, destino)
+            if f.suffix == ".ir":
+                copiados += 1
+    print(f"   ✓ Base IR instalada ({copiados} controles) -> SD /ext/infrared")
+
+
 def incluir_placa_aio(fw):
     """Copia la app 'Placa AIO' (asistente de la placa 3 en 1: ESP32 + CC1101 +
     NRF24). Detecta en que pines estan el ESP32 (UART 13/14 o 15/16) y el
@@ -474,6 +499,7 @@ def main():
     payloads_badusb(fw)
     incluir_delfinia(fw)
     incluir_placa_aio(fw)
+    instalar_base_ir(fw)
     marca = "es" if a.idioma == "es" else "en"
     print(f"\n✓ Listo (idioma: {a.idioma}). Ahora compila con:  ./compilar_delfinos.sh {fw} 0.1-{marca}")
 

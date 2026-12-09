@@ -1,10 +1,13 @@
-# Mandos extra de DelfínOS
+# Base IR mundial de DelfínOS
 
-Dejá acá tus propios `.ir` para que se sumen a la base, **sin tocar la base original**.
+`infrared/` contiene el **Súper Diccionario IR**: 12.221 controles únicos
+(sin duplicados) de las bases públicas más grandes del Flipper, organizados
+por tipo de equipo (en español) y marca.
 
-- Usá las **mismas categorías en español** que la base (ej: `Televisores/`, `Aires_Acondicionados/`,
-  `Ventiladores/`, `Barras_de_Sonido/`…). Si creás una carpeta nueva, también se incluye.
-- Cada archivo `.ir` es un mando (formato del Flipper).
-- Al hacer *push*, la GitHub Action **reempaqueta el ZIP** y publica una nueva descarga.
+Al compilar DelfínOS, `firmware/aplicar_delfinos.py` → `instalar_base_ir()`
+copia esta carpeta a `assets/resources/infrared/` del firmware, para que
+**DelfínOS venga con la base precargada** en la SD (`/ext/infrared`).
+DelfinIA (Apps → Tools) y la app Infrared normal la usan directamente.
 
-Ejemplo: `mandos_extra/Televisores/MiTV_Marca.ir`
+Fuentes: Lucaslhm, amec0e, UberGuidoZ, flipperdevices (oficial), FroggMaster,
+honeer, shipcod3. Reorganizada para DelfínOS.

@@ -45,7 +45,7 @@
 #define EVT_REMOTE_OK 4u
 #define EVT_REMOTE_DEL 5u
 
-#define DELFINIA_VER "3.1"
+#define DELFINIA_VER "3.2"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -73,7 +73,6 @@ enum {
     ST_REMOTE_BTNS,
     ST_CONFIRM_DEL,
     ST_CONFIRM_DELBTN,
-    ST_DELBTN_LIST,
     ST_RESULT,
 };
 
@@ -394,7 +393,6 @@ static void menu_myremotes(DelfinIA* app);
 static void menu_remote_act(DelfinIA* app);
 static void menu_remote_buttons(DelfinIA* app);
 static void menu_confirm_del(DelfinIA* app);
-static void menu_del_btn_list(DelfinIA* app);
 static void menu_confirm_del_btn(DelfinIA* app);
 
 // ---------- utilidades ----------
@@ -1117,23 +1115,20 @@ typedef struct {
     DelfinIA* app;
 } RemoteModel;
 
-// Filas de la vista del mando: los N botones guardados y luego 3 acciones
-// visibles (Agregar / Borrar un boton / Ajustes del mando). "Borrar" solo
-// aparece si hay al menos un boton.
-typedef enum { ROW_BTN, ROW_ADD, ROW_DEL, ROW_OPT } RemoteRow;
+// Filas de la vista del mando: los N botones guardados y luego 2 acciones
+// visibles (Agregar un boton / Borrar el mando completo). Un boton suelto se
+// borra manteniendo pulsado OK sobre el (gesto), sin ocupar una fila.
+typedef enum { ROW_BTN, ROW_ADD, ROW_DELM } RemoteRow;
 
 static uint8_t remote_total(DelfinIA* app) {
-    uint8_t n = app->btn_n;
-    // botones + Agregar + (Borrar si hay botones) + Ajustes
-    return (uint8_t)(n + 1u + (n > 0 ? 1u : 0u) + 1u);
+    return (uint8_t)(app->btn_n + 2u); // botones + Agregar + Borrar mando
 }
 
 static RemoteRow remote_row_kind(DelfinIA* app, uint8_t idx) {
     uint8_t n = app->btn_n;
     if(idx < n) return ROW_BTN;
     if(idx == n) return ROW_ADD;
-    if(n > 0 && idx == (uint8_t)(n + 1)) return ROW_DEL;
-    return ROW_OPT;
+    return ROW_DELM;
 }
 
 static void remote_draw(Canvas* canvas, void* model) {
@@ -1178,18 +1173,16 @@ static void remote_draw(Canvas* canvas, void* model) {
             }
             canvas_draw_str_aligned(canvas, tx, cy, AlignLeft, AlignCenter, lbl);
         } else {
-            const Icon* ic = &I_add;
-            const char* lbl = "Agregar";
-            RemoteRow k = remote_row_kind(app, idx);
-            if(k == ROW_DEL) {
-                ic = &I_trash;
-                lbl = "Borrar";
-            } else if(k == ROW_OPT) {
-                ic = &I_settings;
-                lbl = "Ajustes";
+            if(remote_row_kind(app, idx) == ROW_DELM) {
+                // Fila de borrar mando: texto centrado a todo el ancho para
+                // que "Borrar mando" entre completo en la pantalla angosta.
+                canvas_draw_icon(canvas, x0 + 2, y + 1, &I_trash);
+                canvas_draw_str_aligned(
+                    canvas, x0 + w / 2 + 6, cy, AlignCenter, AlignCenter, "Borrar mando");
+            } else {
+                canvas_draw_icon(canvas, x0 + 2, y + 1, &I_add);
+                canvas_draw_str_aligned(canvas, x0 + 17, cy, AlignLeft, AlignCenter, "Agregar");
             }
-            canvas_draw_icon(canvas, x0 + 2, y + 1, ic);
-            canvas_draw_str_aligned(canvas, x0 + 17, cy, AlignLeft, AlignCenter, lbl);
         }
     }
     canvas_set_color(canvas, ColorBlack);
@@ -1613,9 +1606,9 @@ static void volver_al_mando(DelfinIA* app) {
 static void menu_confirm_del(DelfinIA* app) {
     submenu_reset(app->submenu);
     char hdr[96];
-    snprintf(hdr, sizeof(hdr), "Borrar %s?", app->remotes[app->sel_remote]);
+    snprintf(hdr, sizeof(hdr), "Borrar TODO el mando '%s'?", app->remotes[app->sel_remote]);
     submenu_set_header(app->submenu, hdr);
-    submenu_add_item(app->submenu, "SI, borrar", IDX_YES, menu_cb, app);
+    submenu_add_item(app->submenu, "SI, borrar el mando", IDX_YES, menu_cb, app);
     submenu_add_item(app->submenu, "No", IDX_VOLVER, menu_cb, app);
     app->state = ST_CONFIRM_DEL;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
@@ -1630,21 +1623,6 @@ static void menu_confirm_del_btn(DelfinIA* app) {
     submenu_add_item(app->submenu, "SI, borrar boton", IDX_YES, menu_cb, app);
     submenu_add_item(app->submenu, "No", IDX_VOLVER, menu_cb, app);
     app->state = ST_CONFIRM_DELBTN;
-    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
-}
-
-// Lista los botones del mando para elegir cual borrar (index = posicion).
-static void menu_del_btn_list(DelfinIA* app) {
-    submenu_reset(app->submenu);
-    submenu_set_header(app->submenu, "Que boton borrar?");
-    for(uint8_t i = 0; i < app->btn_n; i++) {
-        const Icon* ic;
-        const char* lbl;
-        info_boton(app->btns[i], &ic, &lbl);
-        submenu_add_item(app->submenu, lbl, i, menu_cb, app);
-    }
-    submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
-    app->state = ST_DELBTN_LIST;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
@@ -1808,14 +1786,6 @@ static void menu_cb(void* context, uint32_t index) {
             menu_remote_buttons(app);
         }
         break;
-    case ST_DELBTN_LIST:
-        if(index == IDX_VOLVER) {
-            menu_remote_buttons(app);
-        } else if(index < app->btn_n) {
-            app->del_idx = (uint8_t)index;
-            menu_confirm_del_btn(app);
-        }
-        break;
     case ST_CONFIRM_DEL:
         if(index == IDX_YES) {
             char path[200];
@@ -1844,12 +1814,9 @@ static bool custom_event_cb(void* context, uint32_t event) {
             app->adding_to_remote = true;
             snprintf(app->target, sizeof(app->target), "%s", app->remotes[app->sel_remote]);
             menu_dispositivos(app);
-        } else if(k == ROW_DEL) {
-            // "Borrar": lista los botones para elegir cual borrar.
-            menu_del_btn_list(app);
         } else {
-            // "Ajustes": renombrar o borrar el mando completo.
-            menu_remote_act(app);
+            // "Borrar mando": confirma y borra el mando completo.
+            menu_confirm_del(app);
         }
         return true;
     }
@@ -1987,9 +1954,6 @@ static bool back_cb(void* context) {
         menu_remote_act(app);
         return true;
     case ST_CONFIRM_DELBTN:
-        menu_remote_buttons(app);
-        return true;
-    case ST_DELBTN_LIST:
         menu_remote_buttons(app);
         return true;
     case ST_CONFIRM_DEL:

@@ -40,7 +40,7 @@
 #define EVT_PAUSE 2u
 #define EVT_RX_GOT 3u
 
-#define DELFINIA_VER "2.3"
+#define DELFINIA_VER "2.4"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6

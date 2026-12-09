@@ -43,8 +43,9 @@
 #define EVT_PAUSE 2u
 #define EVT_RX_GOT 3u
 #define EVT_REMOTE_OK 4u
+#define EVT_REMOTE_DEL 5u
 
-#define DELFINIA_VER "2.9"
+#define DELFINIA_VER "3.0"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -70,8 +71,8 @@ enum {
     ST_MYREMOTES,
     ST_REMOTE_ACT,
     ST_REMOTE_BTNS,
-    ST_ADDBTN,
     ST_CONFIRM_DEL,
+    ST_CONFIRM_DELBTN,
     ST_RESULT,
 };
 
@@ -366,6 +367,7 @@ typedef struct {
     View* remote_view; // vista "mando" con botones tipo pastilla + iconos
     uint8_t rsel; // boton seleccionado en la vista mando
     uint8_t rtop; // primer boton visible (scroll)
+    uint8_t del_idx; // boton a borrar (confirmacion)
     bool adding_to_remote; // true: estamos agregando un boton a un mando guardado
 
     char marca_filtro[64]; // marca elegida para buscar; vacio = todas
@@ -390,8 +392,8 @@ static void menu_cand(DelfinIA* app);
 static void menu_myremotes(DelfinIA* app);
 static void menu_remote_act(DelfinIA* app);
 static void menu_remote_buttons(DelfinIA* app);
-static void menu_add_button(DelfinIA* app);
 static void menu_confirm_del(DelfinIA* app);
+static void menu_confirm_del_btn(DelfinIA* app);
 
 // ---------- utilidades ----------
 
@@ -970,6 +972,82 @@ static void listar_senales(DelfinIA* app, const char* path) {
     flipper_format_free(ff);
 }
 
+// Borra el boton numero 'target' (0..n-1) de un mando guardado, reescribiendo
+// el .ir sin ese bloque. Va por POSICION porque los nombres pueden repetirse.
+static bool borrar_senal_idx(DelfinIA* app, uint8_t target) {
+    char path[200];
+    snprintf(path, sizeof(path), "%s/%s.ir", SAVE_DIR, app->remotes[app->sel_remote]);
+    File* f = storage_file_alloc(app->storage);
+    if(!storage_file_open(f, path, FSAM_READ, FSOM_OPEN_EXISTING)) {
+        storage_file_free(f);
+        return false;
+    }
+    uint64_t sz = storage_file_size(f);
+    if(sz == 0 || sz > 200000) {
+        storage_file_close(f);
+        storage_file_free(f);
+        return false;
+    }
+    char* buf = malloc((size_t)sz + 1);
+    if(!buf) {
+        storage_file_close(f);
+        storage_file_free(f);
+        return false;
+    }
+    size_t got = 0;
+    while(got < sz) { // leer en bloques (count es de 16 bits)
+        size_t pedir = sz - got;
+        if(pedir > 4096) pedir = 4096;
+        size_t r = storage_file_read(f, buf + got, (uint16_t)pedir);
+        if(r == 0) break;
+        got += r;
+    }
+    buf[got] = 0;
+    storage_file_close(f);
+
+    char* out = malloc(got + 1);
+    if(!out) {
+        free(buf);
+        storage_file_free(f);
+        return false;
+    }
+    size_t oi = 0;
+    int block = -1; // -1 = cabecera (antes del primer "name:")
+    bool skip = false;
+    char* p = buf;
+    while(*p) {
+        char* nl = strchr(p, '\n');
+        size_t len = nl ? (size_t)(nl - p) + 1 : strlen(p);
+        if(strncmp(p, "name:", 5) == 0) {
+            block++;
+            skip = (block == (int)target);
+        }
+        if(!skip) {
+            memcpy(out + oi, p, len);
+            oi += len;
+        }
+        p += len;
+    }
+    free(buf);
+
+    bool ok = false;
+    if(storage_file_open(f, path, FSAM_WRITE, FSOM_CREATE_ALWAYS)) {
+        size_t wr = 0;
+        while(wr < oi) {
+            size_t pedir = oi - wr;
+            if(pedir > 4096) pedir = 4096;
+            size_t w = storage_file_write(f, out + wr, (uint16_t)pedir);
+            if(w == 0) break;
+            wr += w;
+        }
+        ok = (wr == oi);
+        storage_file_close(f);
+    }
+    free(out);
+    storage_file_free(f);
+    return ok;
+}
+
 // Transmite un boton guardado (por nombre) desde el mando que se esta usando.
 static void enviar_boton_guardado(DelfinIA* app, const char* signame) {
     char path[200];
@@ -1089,8 +1167,19 @@ static void remote_draw(Canvas* canvas, void* model) {
 
 static bool remote_input(InputEvent* event, void* context) {
     DelfinIA* app = context;
-    if(event->type != InputTypeShort && event->type != InputTypeRepeat) return false;
     uint8_t total = (uint8_t)(app->btn_n + 1);
+    if(event->key == InputKeyOk) {
+        if(event->type == InputTypeShort) {
+            view_dispatcher_send_custom_event(app->view_dispatcher, EVT_REMOTE_OK);
+            return true;
+        }
+        if(event->type == InputTypeLong) { // mantener OK = borrar ese boton
+            view_dispatcher_send_custom_event(app->view_dispatcher, EVT_REMOTE_DEL);
+            return true;
+        }
+        return true; // consume Repeat de OK (no reenvia muchas veces)
+    }
+    if(event->type != InputTypeShort && event->type != InputTypeRepeat) return false;
     if(event->key == InputKeyUp) {
         if(app->rsel > 0) app->rsel--;
         if(app->rsel < app->rtop) app->rtop = app->rsel;
@@ -1101,10 +1190,6 @@ static bool remote_input(InputEvent* event, void* context) {
         if(app->rsel + 1 < total) app->rsel++;
         if(app->rsel >= app->rtop + RV_VIS) app->rtop = (uint8_t)(app->rsel - (RV_VIS - 1));
         with_view_model(app->remote_view, RemoteModel * m, { m->app = app; }, true);
-        return true;
-    }
-    if(event->key == InputKeyOk) {
-        view_dispatcher_send_custom_event(app->view_dispatcher, EVT_REMOTE_OK);
         return true;
     }
     return false; // Back y otras -> navegacion (back_cb)
@@ -1441,7 +1526,9 @@ static void menu_cand(DelfinIA* app) {
     char lbl[64];
     snprintf(lbl, sizeof(lbl), "Guardar este boton (%s)", BOTONES[app->btn].canon);
     submenu_add_item(app->submenu, lbl, IDX_SAVEBTN, menu_cb, app);
-    submenu_add_item(app->submenu, "Guardar mando COMPLETO", IDX_SAVEFULL, menu_cb, app);
+    // "Mando COMPLETO" solo al armar; al agregar a un mando no tiene sentido.
+    if(!app->adding_to_remote)
+        submenu_add_item(app->submenu, "Guardar mando COMPLETO", IDX_SAVEFULL, menu_cb, app);
     submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
     app->state = ST_CAND;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
@@ -1492,23 +1579,6 @@ static void volver_al_mando(DelfinIA* app) {
 }
 
 // Botones comunes que se pueden agregar a un mando guardado (mapean a iconos).
-static const uint8_t ADD_LIST[] = {
-    P_POWER, P_VOLUP,   P_VOLDN,   P_MUTE,  P_CHUP,  P_CHDN, P_HOME,
-    P_OK,    P_UP,      P_DOWN,    P_LEFT,  P_RIGHT, P_BACK, P_MENU,
-    P_SRC,   P_NETFLIX, P_YOUTUBE, P_PRIME, P_DISNEY, P_PLAY};
-#define N_ADD (sizeof(ADD_LIST) / sizeof(ADD_LIST[0]))
-
-static void menu_add_button(DelfinIA* app) {
-    submenu_reset(app->submenu);
-    submenu_set_header(app->submenu, "Agregar: elegi y lee tu control");
-    for(uint8_t i = 0; i < N_ADD; i++)
-        submenu_add_item(app->submenu, BOTONES[ADD_LIST[i]].label, i, menu_cb, app);
-    submenu_add_item(app->submenu, "+ Otro nombre...", IDX_NEWFUNC, menu_cb, app);
-    submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
-    app->state = ST_ADDBTN;
-    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
-}
-
 static void menu_confirm_del(DelfinIA* app) {
     submenu_reset(app->submenu);
     char hdr[96];
@@ -1517,6 +1587,18 @@ static void menu_confirm_del(DelfinIA* app) {
     submenu_add_item(app->submenu, "SI, borrar", IDX_YES, menu_cb, app);
     submenu_add_item(app->submenu, "No", IDX_VOLVER, menu_cb, app);
     app->state = ST_CONFIRM_DEL;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
+static void menu_confirm_del_btn(DelfinIA* app) {
+    submenu_reset(app->submenu);
+    char hdr[80];
+    const char* nom = app->del_idx < app->btn_n ? app->btns[app->del_idx] : "boton";
+    snprintf(hdr, sizeof(hdr), "Borrar boton '%s'?", nom);
+    submenu_set_header(app->submenu, hdr);
+    submenu_add_item(app->submenu, "SI, borrar boton", IDX_YES, menu_cb, app);
+    submenu_add_item(app->submenu, "No", IDX_VOLVER, menu_cb, app);
+    app->state = ST_CONFIRM_DELBTN;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
@@ -1544,7 +1626,11 @@ static void menu_cb(void* context, uint32_t index) {
             view_dispatcher_stop(app->view_dispatcher);
             return;
         }
-        menu_target(app);
+        // Agregando a un mando: saltar el nombre, ir directo a los botones.
+        if(app->adding_to_remote)
+            menu_botones(app);
+        else
+            menu_target(app);
         break;
     }
     case ST_TARGET:
@@ -1668,17 +1754,12 @@ static void menu_cb(void* context, uint32_t index) {
             menu_myremotes(app);
         }
         break;
-    case ST_ADDBTN:
-        if(index == IDX_NEWFUNC) {
-            app->text_mode = TXM_CUSTOM;
-            abrir_texto(app, "Nombre de la funcion", NULL);
-        } else if(index == IDX_VOLVER) {
+    case ST_CONFIRM_DELBTN:
+        if(index == IDX_YES) {
+            borrar_senal_idx(app, app->del_idx);
+            volver_al_mando(app); // recarga la lista sin ese boton
+        } else {
             menu_remote_buttons(app);
-        } else if(index < N_ADD) {
-            uint8_t b = ADD_LIST[index];
-            snprintf(app->save_name, sizeof(app->save_name), "%s", BOTONES[b].canon);
-            app->learn_custom = false;
-            iniciar_captura(app);
         }
         break;
     case ST_CONFIRM_DEL:
@@ -1704,10 +1785,18 @@ static bool custom_event_cb(void* context, uint32_t event) {
             // Transmite el boton elegido (varias tramas) y se queda en la vista.
             enviar_boton_guardado(app, app->btns[app->rsel]);
         } else {
-            // "Agregar boton": elegir cual y leerlo del control real.
+            // "Agregar boton": elegi aparato -> boton -> Buscar marca o Leer.
             app->adding_to_remote = true;
             snprintf(app->target, sizeof(app->target), "%s", app->remotes[app->sel_remote]);
-            menu_add_button(app);
+            menu_dispositivos(app);
+        }
+        return true;
+    }
+    if(event == EVT_REMOTE_DEL) {
+        if(app->state != ST_REMOTE_BTNS) return true;
+        if(app->rsel < app->btn_n) {
+            app->del_idx = app->rsel;
+            menu_confirm_del_btn(app);
         }
         return true;
     }
@@ -1758,7 +1847,10 @@ static bool back_cb(void* context) {
         view_dispatcher_stop(app->view_dispatcher);
         return true;
     case ST_DEVICES:
-        menu_home(app);
+        if(app->adding_to_remote)
+            volver_al_mando(app); // veniamos de "Agregar" en un mando
+        else
+            menu_home(app);
         return true;
     case ST_TARGET:
         menu_dispositivos(app);
@@ -1767,14 +1859,17 @@ static bool back_cb(void* context) {
         if(app->text_mode == TXM_NEW)
             menu_target(app);
         else if(app->text_mode == TXM_CUSTOM)
-            app->adding_to_remote ? menu_add_button(app) : menu_botones(app);
+            menu_botones(app);
         else if(app->text_mode == TXM_SEARCH)
             menu_marcas(app);
         else
             menu_myremotes(app);
         return true;
     case ST_BUTTONS:
-        menu_target(app);
+        if(app->adding_to_remote)
+            menu_dispositivos(app);
+        else
+            menu_target(app);
         return true;
     case ST_BTNACT:
         menu_botones(app);
@@ -1830,7 +1925,7 @@ static bool back_cb(void* context) {
     case ST_REMOTE_BTNS:
         menu_remote_act(app);
         return true;
-    case ST_ADDBTN:
+    case ST_CONFIRM_DELBTN:
         menu_remote_buttons(app);
         return true;
     case ST_CONFIRM_DEL:

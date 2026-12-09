@@ -6,7 +6,7 @@ App(
     stack_size=4 * 1024,
     fap_category="Tools",
     fap_author="Chu",
-    fap_version="2.9",
+    fap_version="3.0",
     fap_icon="icon.png",
     fap_icon_assets="icons",
     fap_description="DelfinIA: arma tu mando boton por boton. Por cada boton: busca marca (auto) o lee tu control real. Elegis marca (o Todas si no sabes) para buscar rapido. Agrega funciones escaneando el control.",

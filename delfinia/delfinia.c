@@ -44,7 +44,7 @@
 #define EVT_RX_GOT 3u
 #define EVT_REMOTE_OK 4u
 
-#define DELFINIA_VER "2.6"
+#define DELFINIA_VER "2.7"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -1009,10 +1009,11 @@ static const Icon* icono_de(const char* n) {
 
 // ---------- vista "mando" (pastillas + iconos) ----------
 
-#define RV_TOP 13 // y donde empieza la primera pastilla
-#define RV_STEP 13
-#define RV_PH 12 // alto de pastilla
-#define RV_VIS 4 // pastillas visibles a la vez
+// Layout vertical (pantalla 64x128: ancho 64, alto 128).
+#define RV_TOP 16 // y donde empieza la primera pastilla
+#define RV_STEP 15
+#define RV_PH 14 // alto de pastilla
+#define RV_VIS 7 // pastillas visibles a la vez
 
 typedef struct {
     DelfinIA* app;
@@ -1022,19 +1023,23 @@ static void remote_draw(Canvas* canvas, void* model) {
     RemoteModel* rm = model;
     DelfinIA* app = rm->app;
     if(!app) return;
+    int W = canvas_width(canvas); // 64 en vertical
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 2, 10, app->remotes[app->sel_remote]);
-    canvas_draw_line(canvas, 0, 12, 127, 12);
+    // titulo recortado para que entre en lo angosto
+    char title[16];
+    snprintf(title, sizeof(title), "%s", app->remotes[app->sel_remote]);
+    canvas_draw_str(canvas, 2, 11, title);
+    canvas_draw_line(canvas, 0, 14, W - 1, 14);
 
     uint8_t total = (uint8_t)(app->btn_n + 1); // +1 por "Agregar boton"
     canvas_set_font(canvas, FontSecondary);
+    int x0 = 2, w = W - 7, h = RV_PH; // deja hueco a la derecha para scrollbar
     for(uint8_t s = 0; s < RV_VIS; s++) {
         uint8_t idx = (uint8_t)(app->rtop + s);
         if(idx >= total) break;
         int y = RV_TOP + s * RV_STEP;
-        int x0 = 2, w = 118, h = RV_PH;
         bool sel = (idx == app->rsel);
         if(sel) {
             canvas_set_color(canvas, ColorBlack);
@@ -1047,15 +1052,15 @@ static void remote_draw(Canvas* canvas, void* model) {
         int cy = y + h / 2;
         if(idx < app->btn_n) {
             const Icon* ic = icono_de(app->btns[idx]);
-            int tx = x0 + 6;
+            int tx = x0 + 5;
             if(ic) {
-                canvas_draw_icon(canvas, x0 + 4, y + 1, ic);
-                tx = x0 + 18;
+                canvas_draw_icon(canvas, x0 + 3, y + 2, ic);
+                tx = x0 + 16;
             }
             canvas_draw_str_aligned(canvas, tx, cy, AlignLeft, AlignCenter, app->btns[idx]);
         } else {
-            canvas_draw_icon(canvas, x0 + 4, y + 1, &I_add);
-            canvas_draw_str_aligned(canvas, x0 + 18, cy, AlignLeft, AlignCenter, "Agregar boton");
+            canvas_draw_icon(canvas, x0 + 3, y + 2, &I_add);
+            canvas_draw_str_aligned(canvas, x0 + 16, cy, AlignLeft, AlignCenter, "Agregar");
         }
     }
     canvas_set_color(canvas, ColorBlack);
@@ -1825,6 +1830,9 @@ int32_t delfinia_app(void* p) {
     view_allocate_model(app->remote_view, ViewModelTypeLocking, sizeof(RemoteModel));
     view_set_draw_callback(app->remote_view, remote_draw);
     view_set_input_callback(app->remote_view, remote_input);
+    // Vertical: se sostiene el Flipper parado y el emisor IR (borde de arriba)
+    // queda apuntando al aparato, con la pantalla legible (como el mando nativo).
+    view_set_orientation(app->remote_view, ViewOrientationVertical);
 
     view_dispatcher_attach_to_gui(app->view_dispatcher, app->gui, ViewDispatcherTypeFullscreen);
     view_dispatcher_set_event_callback_context(app->view_dispatcher, app);

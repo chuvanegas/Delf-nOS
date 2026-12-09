@@ -65,7 +65,7 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/paquetes"
           cp dist/f7-C/flipper-z-f7-update-$DIST_SUFFIX.tgz "$GITHUB_WORKSPACE/paquetes/delfinos-${{ steps.v.outputs.ver }}-es.tgz"
           # Apps propias de DelfínOS sueltas (para copiarlas a la SD sin reinstalar)
-          for app in placa_aio delfinia; do
+          for app in placa_aio delfinia biblia_rv1909; do
             f=$(find build -name "$app.fap" | head -1)
             [ -n "$f" ] && cp "$f" "$GITHUB_WORKSPACE/paquetes/$app.fap" && echo "app suelta: $f"
           done

@@ -159,7 +159,7 @@ static const Boton BOTONES[P_N] = {
 };
 
 // ---- Dispositivos ----
-#define MAX_BOT 14
+#define MAX_BOT 16
 typedef struct {
     const char* label;
     const char* folders[3];
@@ -170,7 +170,21 @@ typedef struct {
 static const Dispositivo DISPOSITIVOS[] = {
     {"Televisor",
      {"Televisores", NULL, NULL},
-     {P_POWER, P_VOLUP, P_VOLDN, P_CHUP, P_CHDN, P_MUTE, P_SRC, P_MENU, P_INFO, -1},
+     {P_POWER,
+      P_VOLUP,
+      P_VOLDN,
+      P_CHUP,
+      P_CHDN,
+      P_MUTE,
+      P_MENU,
+      P_OK,
+      P_UP,
+      P_DOWN,
+      P_LEFT,
+      P_RIGHT,
+      P_SRC,
+      P_INFO,
+      -1},
      NULL},
     {"TV Android / Google",
      {"Televisores", "Dispositivos_Streaming", NULL},

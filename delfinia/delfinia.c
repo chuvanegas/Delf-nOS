@@ -40,6 +40,7 @@
 #define EVT_PAUSE 2u
 #define EVT_RX_GOT 3u
 
+#define DELFINIA_VER "2.1"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -935,6 +936,10 @@ static void menu_botones(DelfinIA* app) {
 }
 
 static void iniciar_envio(DelfinIA* app) {
+    // Libera los ~500 items del submenu de marcas ANTES de reservar el hilo:
+    // con la base grande esa lista ocupa mucha RAM y, si el heap queda justo,
+    // la reserva de la pila del hilo falla y el Flipper se reinicia.
+    submenu_reset(app->submenu);
     app->stop = false;
     app->paused = false;
     app->sent = 0;
@@ -952,7 +957,7 @@ static void iniciar_envio(DelfinIA* app) {
         },
         true);
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_TX);
-    app->worker = furi_thread_alloc_ex("delfiniaTX", 16384, tx_worker, app);
+    app->worker = furi_thread_alloc_ex("delfiniaTX", 8192, tx_worker, app);
     furi_thread_start(app->worker);
 }
 
@@ -1094,7 +1099,7 @@ static void menu_marcas(DelfinIA* app) {
         furi_string_free(base);
     }
     submenu_reset(app->submenu);
-    submenu_set_header(app->submenu, "Elegi marca (o Todas)");
+    submenu_set_header(app->submenu, "Marca v" DELFINIA_VER " (o Todas)");
     submenu_add_item(app->submenu, "No se la marca / Todas", IDX_ALLBRANDS, menu_cb, app);
     char lbl[64];
     for(uint16_t i = 0; i < app->marca_n; i++) {

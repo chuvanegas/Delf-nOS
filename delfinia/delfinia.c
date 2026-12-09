@@ -44,7 +44,7 @@
 #define EVT_RX_GOT 3u
 #define EVT_REMOTE_OK 4u
 
-#define DELFINIA_VER "2.7"
+#define DELFINIA_VER "2.8"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -988,23 +988,40 @@ static bool igual_ci(const char* a, const char* b) {
     return a[i] == 0 && b[i] == 0;
 }
 
-// Devuelve el icono para un nombre de boton guardado, o NULL si no hay (se
-// muestra el texto, ej: Netflix, YouTube...).
-static const Icon* icono_de(const char* n) {
-    static const struct {
-        const char* k;
-        const Icon* i;
-    } T[] = {
-        {"power", &I_power},      {"on", &I_power},      {"off", &I_power},
-        {"vol_up", &I_vol_up},    {"vol_dn", &I_vol_dn}, {"mute", &I_mute},
-        {"ch_next", &I_ch_up},    {"ch_prev", &I_ch_dn}, {"home", &I_home},
-        {"ok", &I_ok},            {"up", &I_up},         {"down", &I_down},
-        {"left", &I_left},        {"right", &I_right},   {"back", &I_back},
-        {"menu", &I_menu},        {"source", &I_source}, {"play_pause", &I_play},
-    };
-    for(size_t j = 0; j < sizeof(T) / sizeof(T[0]); j++)
-        if(igual_ci(n, T[j].k)) return T[j].i;
-    return NULL;
+// Tabla de botones conocidos: nombre guardado -> icono + etiqueta linda.
+static const struct {
+    const char* k; // nombre con el que se guarda (canon)
+    const Icon* i; // icono (NULL = sin icono, solo texto)
+    const char* lbl; // etiqueta bonita a mostrar
+} BTN_INFO[] = {
+    {"power", &I_power, "Power"},         {"on", &I_power, "Encender"},
+    {"off", &I_power, "Apagar"},          {"vol_up", &I_vol_up, "Vol +"},
+    {"vol_dn", &I_vol_dn, "Vol -"},       {"mute", &I_mute, "Silencio"},
+    {"ch_next", &I_ch_up, "Canal +"},     {"ch_prev", &I_ch_dn, "Canal -"},
+    {"home", &I_home, "Home"},            {"ok", &I_ok, "OK"},
+    {"up", &I_up, "Arriba"},              {"down", &I_down, "Abajo"},
+    {"left", &I_left, "Izq"},             {"right", &I_right, "Der"},
+    {"back", &I_back, "Atras"},           {"menu", &I_menu, "Menu"},
+    {"source", &I_source, "Fuente"},      {"play_pause", &I_play, "Play"},
+    {"netflix", &I_netflix, "Netflix"},   {"youtube", &I_youtube, "YouTube"},
+    {"prime_video", &I_prime, "Prime"},   {"disney_plus", &I_disney, "Disney+"},
+    {"hbo_max", &I_hbo, "HBO Max"},       {"spotify", &I_spotify, "Spotify"},
+    {"apple_tv", &I_appletv, "Apple TV"}, {"google_tv", &I_google, "Google"},
+    {"assistant", &I_assistant, "Voz"},   {"info", &I_info, "Info"},
+    {"guide", &I_guide, "Guia"},          {"setup", &I_settings, "Ajustes"},
+};
+
+// Busca icono+etiqueta de un boton. Si no esta, icono NULL y etiqueta = nombre.
+static void info_boton(const char* n, const Icon** ic, const char** lbl) {
+    for(size_t j = 0; j < sizeof(BTN_INFO) / sizeof(BTN_INFO[0]); j++) {
+        if(igual_ci(n, BTN_INFO[j].k)) {
+            *ic = BTN_INFO[j].i;
+            *lbl = BTN_INFO[j].lbl;
+            return;
+        }
+    }
+    *ic = NULL;
+    *lbl = n;
 }
 
 // ---------- vista "mando" (pastillas + iconos) ----------
@@ -1051,16 +1068,18 @@ static void remote_draw(Canvas* canvas, void* model) {
         }
         int cy = y + h / 2;
         if(idx < app->btn_n) {
-            const Icon* ic = icono_de(app->btns[idx]);
+            const Icon* ic;
+            const char* lbl;
+            info_boton(app->btns[idx], &ic, &lbl);
             int tx = x0 + 5;
             if(ic) {
-                canvas_draw_icon(canvas, x0 + 3, y + 2, ic);
-                tx = x0 + 16;
+                canvas_draw_icon(canvas, x0 + 2, y + 1, ic);
+                tx = x0 + 17;
             }
-            canvas_draw_str_aligned(canvas, tx, cy, AlignLeft, AlignCenter, app->btns[idx]);
+            canvas_draw_str_aligned(canvas, tx, cy, AlignLeft, AlignCenter, lbl);
         } else {
-            canvas_draw_icon(canvas, x0 + 3, y + 2, &I_add);
-            canvas_draw_str_aligned(canvas, x0 + 16, cy, AlignLeft, AlignCenter, "Agregar");
+            canvas_draw_icon(canvas, x0 + 2, y + 1, &I_add);
+            canvas_draw_str_aligned(canvas, x0 + 17, cy, AlignLeft, AlignCenter, "Agregar");
         }
     }
     canvas_set_color(canvas, ColorBlack);

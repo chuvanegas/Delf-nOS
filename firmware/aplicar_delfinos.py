@@ -392,6 +392,28 @@ def incluir_delfinia(fw):
     print(f"   ✓ DelfinIA copiada ({copiados} archivos) -> saldra en Apps > Tools")
 
 
+def incluir_biblia(fw):
+    """Copia la app Biblia RV1909 (Santa Biblia Reina-Valera 1909, dominio
+    publico) al arbol del firmware, en applications/external, para que se
+    compile y quede PREINSTALADA. Es un arbol con subcarpetas (src/ y files/
+    con los binarios de los 66 libros ~4 MB), por eso se copia recursivo
+    conservando la estructura. Ya esta en espanol; no se traduce."""
+    paso("8", "Incluir la app Biblia RV1909 (Reina-Valera) preinstalada")
+    src = RAIZ_DELFINOS / "biblia"
+    dst = fw / "applications/external/biblia"
+    if not (src / "application.fam").exists():
+        print("   ! no encuentro la app biblia, se omite")
+        return
+    if dst.exists():
+        shutil.rmtree(dst)
+    # Copia todo menos basura de build/VCS
+    shutil.copytree(
+        src, dst,
+        ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git"))
+    n = sum(1 for _ in dst.rglob("*") if _.is_file())
+    print(f"   ✓ Biblia RV1909 copiada ({n} archivos) -> saldra en Apps > Tools")
+
+
 def instalar_base_ir(fw):
     """Copia el Super Diccionario IR (mandos_extra/infrared) a los recursos de
     la SD del firmware (assets/resources/infrared), para que DelfinOS venga con
@@ -498,6 +520,7 @@ def main():
     paso(6, "Payloads BadUSB de demostración")
     payloads_badusb(fw)
     incluir_delfinia(fw)
+    incluir_biblia(fw)
     incluir_placa_aio(fw)
     instalar_base_ir(fw)
     marca = "es" if a.idioma == "es" else "en"

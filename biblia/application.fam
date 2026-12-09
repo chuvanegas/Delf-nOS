@@ -1,0 +1,14 @@
+App(
+    appid="biblia_rv1909",
+    name="Biblia RV1909",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="catholic_bible_app",
+    stack_size=4096,
+    icon="A_Book_14",
+    fap_icon="icon.png",
+    fap_category="Tools",
+    fap_version="1.0",
+    fap_description="Santa Biblia Reina-Valera 1909 (dominio publico). 66 libros, sin conexion. DelfinOS por Chu.",
+    fap_author="Chu",
+    fap_file_assets="files",
+)

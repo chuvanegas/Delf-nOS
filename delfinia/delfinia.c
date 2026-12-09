@@ -605,67 +605,60 @@ static void enviar_en_carpeta_d(DelfinIA* app, const char* path, const char* mar
         return;
     }
 
-    FuriString** subs = NULL;
-    size_t nsub = 0, csub = 0;
-    FuriString** files = NULL;
-    size_t nfile = 0, cfile = 0;
+    // Arena compacta: guarda los nombres de subcarpetas en UN solo buffer
+    // ("Samsung\0LG\0Sony\0..."), en vez de cientos de allocs por separado.
+    // Con 716 marcas en Televisores esto gasta ~10 KB en vez de ~35 KB y no
+    // fragmenta el heap (era la causa del reinicio).
+    char* arena = NULL;
+    size_t arena_len = 0, arena_cap = 0, nsub = 0;
     FileInfo info;
     char name[96];
 
     while(!app->stop && storage_dir_read(dir, &info, name, sizeof(name))) {
         if(name[0] == '.') continue;
         if(info.flags & FSF_DIRECTORY) {
-            if(nsub == csub) {
-                size_t nc = csub ? csub * 2 : 8;
-                FuriString** t = realloc(subs, nc * sizeof(FuriString*));
+            size_t need = strlen(name) + 1;
+            if(arena_len + need > arena_cap) {
+                size_t nc = arena_cap ? arena_cap * 2 : 256;
+                while(nc < arena_len + need) nc *= 2;
+                char* t = realloc(arena, nc);
                 if(!t) continue; // sin memoria: se salta esta subcarpeta
-                subs = t;
-                csub = nc;
+                arena = t;
+                arena_cap = nc;
             }
-            subs[nsub++] = furi_string_alloc_set_str(name);
+            memcpy(arena + arena_len, name, need);
+            arena_len += need;
+            nsub++;
         } else {
             size_t l = strlen(name);
             if(l > 3 && strcmp(name + l - 3, ".ir") == 0) {
-                if(nfile == cfile) {
-                    size_t nc = cfile ? cfile * 2 : 8;
-                    FuriString** t = realloc(files, nc * sizeof(FuriString*));
-                    if(!t) continue;
-                    files = t;
-                    cfile = nc;
-                }
-                files[nfile++] = furi_string_alloc_set_str(name);
+                // Enviar el .ir al vuelo (el dir sigue abierto: 2 handles como mucho)
+                char modelo[42];
+                size_t ml = l - 3;
+                if(ml >= sizeof(modelo)) ml = sizeof(modelo) - 1;
+                memcpy(modelo, name, ml);
+                modelo[ml] = 0;
+                FuriString* child = furi_string_alloc_printf("%s/%s", path, name);
+                enviar_desde_archivo(
+                    app, furi_string_get_cstr(child), marca ? marca : "(raiz)", modelo);
+                furi_string_free(child);
             }
         }
     }
-    // Cerramos el directorio ANTES de enviar/recursar: libera el descriptor.
+    // Cerramos el directorio ANTES de recursar: deja 0 handles abiertos aqui.
     storage_dir_close(dir);
     storage_file_free(dir);
 
-    // Fase 2: enviar los .ir de este nivel
-    for(size_t i = 0; i < nfile && !app->stop; i++) {
-        const char* n = furi_string_get_cstr(files[i]);
-        size_t l = strlen(n);
-        char modelo[42];
-        size_t ml = l - 3;
-        if(ml >= sizeof(modelo)) ml = sizeof(modelo) - 1;
-        memcpy(modelo, n, ml);
-        modelo[ml] = 0;
-        FuriString* child = furi_string_alloc_printf("%s/%s", path, n);
-        enviar_desde_archivo(app, furi_string_get_cstr(child), marca ? marca : "(raiz)", modelo);
-        furi_string_free(child);
-    }
-    for(size_t i = 0; i < nfile; i++) furi_string_free(files[i]);
-    if(files) free(files);
-
-    // Fase 3: recursar subcarpetas (una a la vez, sin descriptores abiertos arriba)
+    // Recursar subcarpetas leyendo los nombres de la arena (uno tras otro).
+    const char* p = arena;
     for(size_t i = 0; i < nsub && !app->stop; i++) {
-        const char* n = furi_string_get_cstr(subs[i]);
-        FuriString* child = furi_string_alloc_printf("%s/%s", path, n);
-        enviar_en_carpeta_d(app, furi_string_get_cstr(child), marca ? marca : n, depth + 1);
+        size_t l = strlen(p);
+        FuriString* child = furi_string_alloc_printf("%s/%s", path, p);
+        enviar_en_carpeta_d(app, furi_string_get_cstr(child), marca ? marca : p, depth + 1);
         furi_string_free(child);
+        p += l + 1;
     }
-    for(size_t i = 0; i < nsub; i++) furi_string_free(subs[i]);
-    if(subs) free(subs);
+    if(arena) free(arena);
 }
 
 static void enviar_en_carpeta(DelfinIA* app, const char* path, const char* marca) {

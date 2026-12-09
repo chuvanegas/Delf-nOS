@@ -40,7 +40,7 @@
 #define EVT_PAUSE 2u
 #define EVT_RX_GOT 3u
 
-#define DELFINIA_VER "2.4"
+#define DELFINIA_VER "2.5"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -65,6 +65,7 @@ enum {
     ST_LEARN_GOT,
     ST_MYREMOTES,
     ST_REMOTE_ACT,
+    ST_REMOTE_BTNS,
     ST_CONFIRM_DEL,
     ST_RESULT,
 };
@@ -82,10 +83,16 @@ enum {
 #define IDX_YES 1009u
 #define IDX_NEWFUNC 1010u
 #define IDX_ALLBRANDS 1011u
+#define IDX_SEARCH 1012u
+#define IDX_CLEARSEARCH 1013u
+#define IDX_USE 1014u
 
 #define TXM_NEW 0
 #define TXM_RENAME 1
 #define TXM_CUSTOM 2
+#define TXM_SEARCH 3
+
+#define MAXSIG 64 // botones (senales) que se listan dentro de un mando guardado
 
 // ---- Botones ----
 typedef struct {
@@ -349,9 +356,13 @@ typedef struct {
     uint8_t remote_n;
     uint8_t sel_remote;
 
+    char btns[MAXSIG][40]; // nombres de botones dentro del mando que se esta usando
+    uint8_t btn_n;
+
     char marca_filtro[64]; // marca elegida para buscar; vacio = todas
     char marcas[MAXMARCAS][64]; // lista de marcas encontradas en la base
     uint16_t marca_n;
+    char marca_busq[32]; // texto del buscador de marcas; vacio = sin filtro
 } DelfinIA;
 
 static void menu_cb(void* context, uint32_t index);
@@ -368,6 +379,7 @@ static void menu_paused(DelfinIA* app);
 static void menu_cand(DelfinIA* app);
 static void menu_myremotes(DelfinIA* app);
 static void menu_remote_act(DelfinIA* app);
+static void menu_remote_buttons(DelfinIA* app);
 static void menu_confirm_del(DelfinIA* app);
 
 // ---------- utilidades ----------
@@ -908,6 +920,33 @@ static void listar_remotes(DelfinIA* app) {
     storage_file_free(dir);
 }
 
+// Lee los nombres de los botones (campos "name") que tiene un mando guardado,
+// para poder probarlos sin salir de la app.
+static void listar_senales(DelfinIA* app, const char* path) {
+    app->btn_n = 0;
+    FlipperFormat* ff = flipper_format_buffered_file_alloc(app->storage);
+    if(flipper_format_buffered_file_open_existing(ff, path)) {
+        FuriString* name = furi_string_alloc();
+        while(app->btn_n < MAXSIG && flipper_format_read_string(ff, "name", name)) {
+            snprintf(app->btns[app->btn_n], sizeof(app->btns[0]), "%s", furi_string_get_cstr(name));
+            app->btn_n++;
+        }
+        furi_string_free(name);
+        flipper_format_buffered_file_close(ff);
+    }
+    flipper_format_free(ff);
+}
+
+// Transmite un boton guardado (por nombre) desde el mando que se esta usando.
+static void enviar_boton_guardado(DelfinIA* app, const char* signame) {
+    char path[200];
+    snprintf(path, sizeof(path), "%s/%s.ir", SAVE_DIR, app->remotes[app->sel_remote]);
+    Senal s;
+    cargar_senal(app, path, signame, &s);
+    if(s.ok) enviar_senal(&s);
+    if(s.data) free(s.data);
+}
+
 // ---------- texto ----------
 
 static void text_done_cb(void* ctx) {
@@ -925,6 +964,13 @@ static void text_done_cb(void* ctx) {
             snprintf(app->save_name, sizeof(app->save_name), "%s", app->text_buf);
         app->learn_custom = true;
         iniciar_captura(app);
+    } else if(app->text_mode == TXM_SEARCH) {
+        // Guarda el texto en minusculas (contiene_ci compara asi) y re-filtra.
+        size_t i = 0;
+        for(; app->text_buf[i] && i < sizeof(app->marca_busq) - 1; i++)
+            app->marca_busq[i] = (char)tolower((unsigned char)app->text_buf[i]);
+        app->marca_busq[i] = 0;
+        menu_marcas(app);
     } else {
         char oldp[200], newp[200];
         snprintf(oldp, sizeof(oldp), "%s/%s.ir", SAVE_DIR, app->remotes[app->sel_remote]);
@@ -959,7 +1005,7 @@ static void menu_home(DelfinIA* app) {
     submenu_reset(app->submenu);
     submenu_set_header(app->submenu, "DelfinIA - Mando universal");
     submenu_add_item(app->submenu, "Armar / usar un mando", 0, menu_cb, app);
-    submenu_add_item(app->submenu, "Mis mandos (ver / borrar)", 1, menu_cb, app);
+    submenu_add_item(app->submenu, "Mis mandos (usar / borrar)", 1, menu_cb, app);
     app->state = ST_HOME;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
@@ -1168,13 +1214,28 @@ static void menu_marcas(DelfinIA* app) {
         furi_string_free(base);
     }
     submenu_reset(app->submenu);
-    submenu_set_header(app->submenu, "Marca v" DELFINIA_VER " (o Todas)");
-    submenu_add_item(app->submenu, "No se la marca / Todas", IDX_ALLBRANDS, menu_cb, app);
-    char lbl[64];
-    for(uint16_t i = 0; i < app->marca_n; i++) {
-        snprintf(lbl, sizeof(lbl), "%s", app->marcas[i]);
-        submenu_add_item(app->submenu, lbl, (uint32_t)i, menu_cb, app);
+    bool filtro = app->marca_busq[0] != 0;
+    if(filtro) {
+        char hdr[64];
+        snprintf(hdr, sizeof(hdr), "Buscar: \"%s\"", app->marca_busq);
+        submenu_set_header(app->submenu, hdr);
+    } else {
+        submenu_set_header(app->submenu, "Marca v" DELFINIA_VER " (o Todas)");
     }
+    submenu_add_item(app->submenu, "Buscar por nombre...", IDX_SEARCH, menu_cb, app);
+    if(filtro)
+        submenu_add_item(app->submenu, "Ver todas (quitar filtro)", IDX_CLEARSEARCH, menu_cb, app);
+    else
+        submenu_add_item(app->submenu, "No se la marca / Todas", IDX_ALLBRANDS, menu_cb, app);
+    uint16_t mostradas = 0;
+    for(uint16_t i = 0; i < app->marca_n; i++) {
+        // Con filtro activo, solo las marcas cuyo nombre contiene el texto.
+        if(filtro && !contiene_ci(app->marcas[i], app->marca_busq)) continue;
+        submenu_add_item(app->submenu, app->marcas[i], (uint32_t)i, menu_cb, app);
+        mostradas++;
+    }
+    if(filtro && mostradas == 0)
+        submenu_add_item(app->submenu, "(nada con ese nombre)", IDX_CLEARSEARCH, menu_cb, app);
     app->state = ST_BRANDS;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
@@ -1213,7 +1274,7 @@ static void menu_cand(DelfinIA* app) {
 static void menu_myremotes(DelfinIA* app) {
     listar_remotes(app);
     submenu_reset(app->submenu);
-    submenu_set_header(app->submenu, "Mis mandos");
+    submenu_set_header(app->submenu, "Mis mandos (abri para usar)");
     for(uint8_t i = 0; i < app->remote_n; i++)
         submenu_add_item(app->submenu, app->remotes[i], i, menu_cb, app);
     if(app->remote_n == 0)
@@ -1226,10 +1287,28 @@ static void menu_myremotes(DelfinIA* app) {
 static void menu_remote_act(DelfinIA* app) {
     submenu_reset(app->submenu);
     submenu_set_header(app->submenu, app->remotes[app->sel_remote]);
+    submenu_add_item(app->submenu, "Usar (probar botones)", IDX_USE, menu_cb, app);
     submenu_add_item(app->submenu, "Renombrar", IDX_RENAME, menu_cb, app);
     submenu_add_item(app->submenu, "Borrar", IDX_DELETE, menu_cb, app);
     submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
     app->state = ST_REMOTE_ACT;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
+// Lista los botones del mando guardado. Al tocar uno, lo transmite y se queda
+// en la lista (asi podes apretar Vol+ varias veces, cambiar de boton, etc.).
+static void menu_remote_buttons(DelfinIA* app) {
+    submenu_reset(app->submenu);
+    char hdr[80];
+    snprintf(hdr, sizeof(hdr), "%s: toca para enviar", app->remotes[app->sel_remote]);
+    submenu_set_header(app->submenu, hdr);
+    if(app->btn_n == 0) {
+        submenu_add_item(app->submenu, "(mando vacio)", IDX_VOLVER, menu_cb, app);
+    }
+    for(uint8_t i = 0; i < app->btn_n; i++)
+        submenu_add_item(app->submenu, app->btns[i], i, menu_cb, app);
+    submenu_add_item(app->submenu, "Volver", IDX_VOLVER, menu_cb, app);
+    app->state = ST_REMOTE_BTNS;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
@@ -1295,6 +1374,7 @@ static void menu_cb(void* context, uint32_t index) {
         if(index == 0) {
             snprintf(app->save_name, sizeof(app->save_name), "%s", BOTONES[app->btn].canon);
             app->learn_custom = false;
+            app->marca_busq[0] = 0; // sin filtro al empezar
             menu_marcas(app);
         } else if(index == 1) {
             snprintf(app->save_name, sizeof(app->save_name), "%s", BOTONES[app->btn].canon);
@@ -1305,7 +1385,13 @@ static void menu_cb(void* context, uint32_t index) {
         }
         break;
     case ST_BRANDS:
-        if(index == IDX_ALLBRANDS) {
+        if(index == IDX_SEARCH) {
+            app->text_mode = TXM_SEARCH;
+            abrir_texto(app, "Marca (ej: LG, Samsung)", NULL);
+        } else if(index == IDX_CLEARSEARCH) {
+            app->marca_busq[0] = 0;
+            menu_marcas(app);
+        } else if(index == IDX_ALLBRANDS) {
             app->marca_filtro[0] = 0; // todas
             iniciar_envio(app);
         } else if(index < app->marca_n) {
@@ -1368,13 +1454,26 @@ static void menu_cb(void* context, uint32_t index) {
         }
         break;
     case ST_REMOTE_ACT:
-        if(index == IDX_RENAME) {
+        if(index == IDX_USE) {
+            char path[200];
+            snprintf(path, sizeof(path), "%s/%s.ir", SAVE_DIR, app->remotes[app->sel_remote]);
+            listar_senales(app, path);
+            menu_remote_buttons(app);
+        } else if(index == IDX_RENAME) {
             app->text_mode = TXM_RENAME;
             abrir_texto(app, "Nuevo nombre", app->remotes[app->sel_remote]);
         } else if(index == IDX_DELETE) {
             menu_confirm_del(app);
         } else if(index == IDX_VOLVER) {
             menu_myremotes(app);
+        }
+        break;
+    case ST_REMOTE_BTNS:
+        if(index == IDX_VOLVER) {
+            menu_remote_act(app);
+        } else if(index < app->btn_n) {
+            // Transmite el boton y se queda en la lista (para repetir o cambiar).
+            enviar_boton_guardado(app, app->btns[index]);
         }
         break;
     case ST_CONFIRM_DEL:
@@ -1451,6 +1550,8 @@ static bool back_cb(void* context) {
             menu_target(app);
         else if(app->text_mode == TXM_CUSTOM)
             menu_botones(app);
+        else if(app->text_mode == TXM_SEARCH)
+            menu_marcas(app);
         else
             menu_myremotes(app);
         return true;
@@ -1497,6 +1598,9 @@ static bool back_cb(void* context) {
         return true;
     case ST_REMOTE_ACT:
         menu_myremotes(app);
+        return true;
+    case ST_REMOTE_BTNS:
+        menu_remote_act(app);
         return true;
     case ST_CONFIRM_DEL:
         menu_remote_act(app);

@@ -40,7 +40,7 @@
 #define EVT_PAUSE 2u
 #define EVT_RX_GOT 3u
 
-#define DELFINIA_VER "2.2"
+#define DELFINIA_VER "2.3"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -596,13 +596,21 @@ static void enviar_desde_archivo(
 // Marcas de TV mas conocidas: en "No me se la marca" se prueban PRIMERO estas
 // (para que el TV responda rapido) y al final las raras. Match sin importar
 // mayusculas/minusculas; solo afecta el ORDEN, no el resultado.
+// Primero las globales grandes (Olimpo y muchos TV colombianos usan chasis
+// Samsung/LG), luego las regionales LatAm/Colombia, luego el resto.
 static const char* const MARCAS_POP[] = {
-    "samsung", "lg",       "sony",    "tcl",     "hisense",      "panasonic",
-    "philips", "vizio",    "sharp",   "toshiba", "roku",         "sanyo",
-    "hitachi", "jvc",      "rca",     "insignia","haier",        "element",
-    "sceptre", "onn",      "kalley",  "challenger", "aoc",       "pioneer",
-    "magnavox","sylvania", "emerson", "skyworth","konka",        "changhong",
-    "hyundai", "westinghouse", NULL};
+    // globales mas comunes
+    "samsung", "lg",        "sony",     "tcl",      "hisense",  "panasonic",
+    "philips", "vizio",     "sharp",    "toshiba",  "roku",
+    // regionales LatAm / Colombia
+    "kalley",  "challenger","sankey",   "caixun",   "bgh",      "noblex",
+    "kennex",  "daewoo",    "aiwa",     "zenith",   "goldstar", "admiral",
+    "lloyd",   "coby",      "hyundai",
+    // resto de comunes
+    "sanyo",   "hitachi",   "jvc",      "rca",      "insignia", "haier",
+    "element", "sceptre",   "onn",      "aoc",      "pioneer",  "magnavox",
+    "sylvania","emerson",   "skyworth", "konka",    "changhong","westinghouse",
+    NULL};
 
 // Devuelve true si 'hay' contiene a 'buscar' sin importar mayus/minus.
 static bool contiene_ci(const char* hay, const char* buscar) {

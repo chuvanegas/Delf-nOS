@@ -44,6 +44,7 @@
 #define RAW_MAX 2048
 #define HIST 6
 #define MAXREM 40
+#define MAXMARCAS 500
 
 // estados
 enum {
@@ -52,6 +53,7 @@ enum {
     ST_TARGET,
     ST_TEXT,
     ST_BTNACT,
+    ST_BRANDS,
     ST_BUTTONS,
     ST_TX,
     ST_PAUSED,
@@ -78,6 +80,7 @@ enum {
 #define IDX_DELETE 1008u
 #define IDX_YES 1009u
 #define IDX_NEWFUNC 1010u
+#define IDX_ALLBRANDS 1011u
 
 #define TXM_NEW 0
 #define TXM_RENAME 1
@@ -226,9 +229,9 @@ static const Dispositivo DISPOSITIVOS[] = {
      NULL},
     {"Ventilador", {"Ventiladores", NULL, NULL}, {P_POWER, P_SPEED, P_OSC, P_TIMER, -1}, NULL},
     {"Aire acondicionado", {"Aires_Acondicionados", NULL, NULL}, {P_POWER, P_TIMER, -1}, NULL},
-    {"Audio / barra de sonido",
-     {"Barras_de_Sonido", "Receptores_AV", NULL},
-     {P_POWER, P_VOLUP, P_VOLDN, P_MUTE, P_SRC, P_PLAY, -1},
+    {"Audio / parlante / barra",
+     {"Barras_de_Sonido", "Parlantes", "Receptores_AV"},
+     {P_POWER, P_VOLUP, P_VOLDN, P_MUTE, P_SRC, P_PLAY, P_REW, P_FWD, -1},
      NULL},
     {"Proyector",
      {"Proyectores", NULL, NULL},
@@ -316,6 +319,10 @@ typedef struct {
     char remotes[MAXREM][64];
     uint8_t remote_n;
     uint8_t sel_remote;
+
+    char marca_filtro[64]; // marca elegida para buscar; vacio = todas
+    char marcas[MAXMARCAS][64]; // lista de marcas encontradas en la base
+    uint16_t marca_n;
 } DelfinIA;
 
 static void menu_cb(void* context, uint32_t index);
@@ -323,6 +330,7 @@ static void menu_home(DelfinIA* app);
 static void menu_dispositivos(DelfinIA* app);
 static void menu_target(DelfinIA* app);
 static void menu_boton_accion(DelfinIA* app);
+static void menu_marcas(DelfinIA* app);
 static void menu_botones(DelfinIA* app);
 static void menu_learn_got(DelfinIA* app);
 static void iniciar_captura(DelfinIA* app);
@@ -586,9 +594,19 @@ static void enviar_en_carpeta(DelfinIA* app, const char* path, const char* marca
 static int32_t tx_worker(void* ctx) {
     DelfinIA* app = ctx;
     const Dispositivo* d = &DISPOSITIVOS[app->dev];
+    bool filtrar = app->marca_filtro[0] != 0;
     for(int i = 0; i < 3 && d->folders[i] && !app->stop; i++) {
-        FuriString* base = furi_string_alloc_printf("%s/%s", IR_DIR, d->folders[i]);
-        enviar_en_carpeta(app, furi_string_get_cstr(base), NULL);
+        FuriString* base;
+        if(filtrar) {
+            // solo la carpeta de la marca elegida (si existe en esta categoria)
+            base = furi_string_alloc_printf(
+                "%s/%s/%s", IR_DIR, d->folders[i], app->marca_filtro);
+            if(storage_common_exists(app->storage, furi_string_get_cstr(base)))
+                enviar_en_carpeta(app, furi_string_get_cstr(base), app->marca_filtro);
+        } else {
+            base = furi_string_alloc_printf("%s/%s", IR_DIR, d->folders[i]);
+            enviar_en_carpeta(app, furi_string_get_cstr(base), NULL);
+        }
         furi_string_free(base);
     }
     view_dispatcher_send_custom_event(app->view_dispatcher, EVT_TX_DONE);
@@ -973,6 +991,46 @@ static void menu_boton_accion(DelfinIA* app) {
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
+static void agregar_marca(DelfinIA* app, const char* nombre) {
+    if(app->marca_n >= MAXMARCAS) return;
+    for(uint16_t i = 0; i < app->marca_n; i++)
+        if(strcmp(app->marcas[i], nombre) == 0) return; // ya esta
+    snprintf(app->marcas[app->marca_n], sizeof(app->marcas[0]), "%s", nombre);
+    app->marca_n++;
+}
+
+// Lista las marcas (subcarpetas) de la base para el dispositivo elegido.
+static void menu_marcas(DelfinIA* app) {
+    const Dispositivo* d = &DISPOSITIVOS[app->dev];
+    app->marca_n = 0;
+    for(int i = 0; i < 3 && d->folders[i]; i++) {
+        FuriString* base = furi_string_alloc_printf("%s/%s", IR_DIR, d->folders[i]);
+        File* dir = storage_file_alloc(app->storage);
+        if(storage_dir_open(dir, furi_string_get_cstr(base))) {
+            FileInfo info;
+            char name[64];
+            while(app->marca_n < MAXMARCAS &&
+                  storage_dir_read(dir, &info, name, sizeof(name))) {
+                if(name[0] == '.') continue;
+                if(info.flags & FSF_DIRECTORY) agregar_marca(app, name);
+            }
+        }
+        storage_dir_close(dir);
+        storage_file_free(dir);
+        furi_string_free(base);
+    }
+    submenu_reset(app->submenu);
+    submenu_set_header(app->submenu, "Elegi marca (o Todas)");
+    submenu_add_item(app->submenu, "No se la marca / Todas", IDX_ALLBRANDS, menu_cb, app);
+    char lbl[64];
+    for(uint16_t i = 0; i < app->marca_n; i++) {
+        snprintf(lbl, sizeof(lbl), "%s", app->marcas[i]);
+        submenu_add_item(app->submenu, lbl, (uint32_t)i, menu_cb, app);
+    }
+    app->state = ST_BRANDS;
+    view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
+}
+
 static void menu_paused(DelfinIA* app) {
     submenu_reset(app->submenu);
     submenu_set_header(app->submenu, "Reacciono? Elegi cual");
@@ -1089,13 +1147,22 @@ static void menu_cb(void* context, uint32_t index) {
         if(index == 0) {
             snprintf(app->save_name, sizeof(app->save_name), "%s", BOTONES[app->btn].canon);
             app->learn_custom = false;
-            iniciar_envio(app);
+            menu_marcas(app);
         } else if(index == 1) {
             snprintf(app->save_name, sizeof(app->save_name), "%s", BOTONES[app->btn].canon);
             app->learn_custom = false;
             iniciar_captura(app);
         } else if(index == IDX_VOLVER) {
             menu_botones(app);
+        }
+        break;
+    case ST_BRANDS:
+        if(index == IDX_ALLBRANDS) {
+            app->marca_filtro[0] = 0; // todas
+            iniciar_envio(app);
+        } else if(index < app->marca_n) {
+            snprintf(app->marca_filtro, sizeof(app->marca_filtro), "%s", app->marcas[index]);
+            iniciar_envio(app);
         }
         break;
     case ST_LEARN_GOT:
@@ -1244,6 +1311,9 @@ static bool back_cb(void* context) {
         return true;
     case ST_BTNACT:
         menu_botones(app);
+        return true;
+    case ST_BRANDS:
+        menu_boton_accion(app);
         return true;
     case ST_LEARN:
         detener_captura(app);

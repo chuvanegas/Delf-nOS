@@ -40,7 +40,7 @@
 #define EVT_PAUSE 2u
 #define EVT_RX_GOT 3u
 
-#define DELFINIA_VER "2.1"
+#define DELFINIA_VER "2.2"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -593,6 +593,29 @@ static void enviar_desde_archivo(
 // Profundidad maxima de recursion (protege la pila del hilo con bases enormes)
 #define DELFINIA_MAX_DEPTH 8
 
+// Marcas de TV mas conocidas: en "No me se la marca" se prueban PRIMERO estas
+// (para que el TV responda rapido) y al final las raras. Match sin importar
+// mayusculas/minusculas; solo afecta el ORDEN, no el resultado.
+static const char* const MARCAS_POP[] = {
+    "samsung", "lg",       "sony",    "tcl",     "hisense",      "panasonic",
+    "philips", "vizio",    "sharp",   "toshiba", "roku",         "sanyo",
+    "hitachi", "jvc",      "rca",     "insignia","haier",        "element",
+    "sceptre", "onn",      "kalley",  "challenger", "aoc",       "pioneer",
+    "magnavox","sylvania", "emerson", "skyworth","konka",        "changhong",
+    "hyundai", "westinghouse", NULL};
+
+// Devuelve true si 'hay' contiene a 'buscar' sin importar mayus/minus.
+static bool contiene_ci(const char* hay, const char* buscar) {
+    size_t lb = strlen(buscar);
+    if(lb == 0) return false;
+    for(const char* p = hay; *p; p++) {
+        size_t i = 0;
+        while(i < lb && p[i] && tolower((unsigned char)p[i]) == buscar[i]) i++;
+        if(i == lb) return true;
+    }
+    return false;
+}
+
 // Recorre una carpeta en dos fases: primero LEE todas las entradas y CIERRA el
 // directorio, y recien despues envia los .ir y recursa las subcarpetas. Asi solo
 // hay un descriptor de directorio abierto a la vez y la pila no crece con el
@@ -650,14 +673,52 @@ static void enviar_en_carpeta_d(DelfinIA* app, const char* path, const char* mar
     storage_dir_close(dir);
     storage_file_free(dir);
 
-    // Recursar subcarpetas leyendo los nombres de la arena (uno tras otro).
-    const char* p = arena;
-    for(size_t i = 0; i < nsub && !app->stop; i++) {
-        size_t l = strlen(p);
-        FuriString* child = furi_string_alloc_printf("%s/%s", path, p);
-        enviar_en_carpeta_d(app, furi_string_get_cstr(child), marca ? marca : p, depth + 1);
-        furi_string_free(child);
-        p += l + 1;
+    // Recursar subcarpetas. En el nivel 0 ("No me se la marca") se prueban
+    // primero las marcas conocidas (MARCAS_POP) y despues el resto en orden.
+    if(nsub > 0) {
+        size_t* off = malloc(nsub * sizeof(size_t));
+        uint8_t* hecho = calloc(nsub, 1);
+        if(off && hecho) {
+            size_t o = 0;
+            for(size_t i = 0; i < nsub; i++) {
+                off[i] = o;
+                o += strlen(arena + o) + 1;
+            }
+            // Pase 1: marcas populares primero (solo en el nivel superior)
+            if(depth == 0) {
+                for(int k = 0; MARCAS_POP[k] && !app->stop; k++) {
+                    for(size_t i = 0; i < nsub && !app->stop; i++) {
+                        if(hecho[i]) continue;
+                        if(!contiene_ci(arena + off[i], MARCAS_POP[k])) continue;
+                        hecho[i] = 1;
+                        FuriString* c = furi_string_alloc_printf("%s/%s", path, arena + off[i]);
+                        enviar_en_carpeta_d(
+                            app, furi_string_get_cstr(c), marca ? marca : (arena + off[i]), depth + 1);
+                        furi_string_free(c);
+                    }
+                }
+            }
+            // Pase 2: el resto en orden natural
+            for(size_t i = 0; i < nsub && !app->stop; i++) {
+                if(hecho[i]) continue;
+                FuriString* c = furi_string_alloc_printf("%s/%s", path, arena + off[i]);
+                enviar_en_carpeta_d(
+                    app, furi_string_get_cstr(c), marca ? marca : (arena + off[i]), depth + 1);
+                furi_string_free(c);
+            }
+        } else {
+            // Sin memoria para el indice: recursar en orden simple
+            const char* p = arena;
+            for(size_t i = 0; i < nsub && !app->stop; i++) {
+                size_t l = strlen(p);
+                FuriString* c = furi_string_alloc_printf("%s/%s", path, p);
+                enviar_en_carpeta_d(app, furi_string_get_cstr(c), marca ? marca : p, depth + 1);
+                furi_string_free(c);
+                p += l + 1;
+            }
+        }
+        if(off) free(off);
+        if(hecho) free(hecho);
     }
     if(arena) free(arena);
 }

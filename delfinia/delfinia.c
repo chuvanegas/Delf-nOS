@@ -44,7 +44,7 @@
 #define EVT_RX_GOT 3u
 #define EVT_REMOTE_OK 4u
 
-#define DELFINIA_VER "2.8"
+#define DELFINIA_VER "2.9"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -369,12 +369,13 @@ typedef struct {
     bool adding_to_remote; // true: estamos agregando un boton a un mando guardado
 
     char marca_filtro[64]; // marca elegida para buscar; vacio = todas
-    char marcas[MAXMARCAS][64]; // lista de marcas encontradas en la base
+    char (*marcas)[64]; // lista de marcas (reservada SOLO al buscar marca, 32KB)
     uint16_t marca_n;
     char marca_busq[32]; // texto del buscador de marcas; vacio = sin filtro
 } DelfinIA;
 
 static void menu_cb(void* context, uint32_t index);
+static void liberar_marcas(DelfinIA* app);
 static void menu_home(DelfinIA* app);
 static void menu_dispositivos(DelfinIA* app);
 static void menu_target(DelfinIA* app);
@@ -1217,6 +1218,7 @@ static void iniciar_envio(DelfinIA* app) {
     // con la base grande esa lista ocupa mucha RAM y, si el heap queda justo,
     // la reserva de la pila del hilo falla y el Flipper se reinicia.
     submenu_reset(app->submenu);
+    liberar_marcas(app); // suelta los 32KB de la lista de marcas antes del hilo
     app->stop = false;
     app->paused = false;
     app->sent = 0;
@@ -1347,11 +1349,20 @@ static void menu_boton_accion(DelfinIA* app) {
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
+// Libera el arreglo grande de marcas (32KB). Se llama al salir de elegir marca.
+static void liberar_marcas(DelfinIA* app) {
+    if(app->marcas) {
+        free(app->marcas);
+        app->marcas = NULL;
+    }
+    app->marca_n = 0;
+}
+
 static void agregar_marca(DelfinIA* app, const char* nombre) {
-    if(app->marca_n >= MAXMARCAS) return;
+    if(!app->marcas || app->marca_n >= MAXMARCAS) return;
     for(uint16_t i = 0; i < app->marca_n; i++)
         if(strcmp(app->marcas[i], nombre) == 0) return; // ya esta
-    snprintf(app->marcas[app->marca_n], sizeof(app->marcas[0]), "%s", nombre);
+    snprintf(app->marcas[app->marca_n], 64, "%s", nombre);
     app->marca_n++;
 }
 
@@ -1359,6 +1370,9 @@ static void agregar_marca(DelfinIA* app, const char* nombre) {
 static void menu_marcas(DelfinIA* app) {
     const Dispositivo* d = &DISPOSITIVOS[app->dev];
     app->marca_n = 0;
+    // Reserva el arreglo grande SOLO ahora (no en el struct): si falla, se
+    // muestra igual "Todas" y el buscador, sin lista de marcas.
+    if(!app->marcas) app->marcas = malloc((size_t)MAXMARCAS * 64);
     for(int i = 0; i < 3 && d->folders[i]; i++) {
         FuriString* base = furi_string_alloc_printf("%s/%s", IR_DIR, d->folders[i]);
         File* dir = storage_file_alloc(app->storage);
@@ -1766,6 +1780,7 @@ static bool back_cb(void* context) {
         menu_botones(app);
         return true;
     case ST_BRANDS:
+        liberar_marcas(app); // suelta los 32KB al salir de elegir marca
         menu_boton_accion(app);
         return true;
     case ST_LEARN:
@@ -1830,6 +1845,7 @@ static bool back_cb(void* context) {
 int32_t delfinia_app(void* p) {
     UNUSED(p);
     DelfinIA* app = malloc(sizeof(DelfinIA));
+    if(!app) return 0; // sin memoria: salir limpio en vez de crashear
     memset(app, 0, sizeof(DelfinIA));
     snprintf(app->target, sizeof(app->target), "MiMando");
 
@@ -1880,6 +1896,7 @@ int32_t delfinia_app(void* p) {
     view_free(app->remote_view);
     text_input_free(app->text_input);
     view_dispatcher_free(app->view_dispatcher);
+    liberar_marcas(app);
     furi_record_close(RECORD_STORAGE);
     furi_record_close(RECORD_GUI);
     free(app);

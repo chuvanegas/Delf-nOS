@@ -518,31 +518,6 @@ def incluir_delfin_bt(fw):
     print(f"   ✓ DelfinBT copiada (banco: {n} perfiles) -> saldra en Apps > Bluetooth")
 
 
-def habilitar_ble_hid(fw):
-    """Habilita en la API del firmware los simbolos del perfil BLE HID
-    (ble_profile_hid*), que el SDK trae DESHABILITADOS (status '-') para apps
-    externas. Sin esto, DelfinBT compila pero no enlaza/arranca ('Symbols not
-    resolved'). Cambia '-' por '+' SOLO en esas lineas de targets/f7/
-    api_symbols.csv. Es idempotente (si ya estan en '+', no hace nada)."""
-    paso("7c", "Habilitar API BLE HID (ble_profile_hid*) para apps externas")
-    csv = fw / "targets" / "f7" / "api_symbols.csv"
-    if not csv.exists():
-        print("   ! no encuentro targets/f7/api_symbols.csv, se omite")
-        return
-    import re
-    txt = csv.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
-    cambiados = 0
-    out = []
-    pat = re.compile(r"^(Function|Variable),-,(ble_profile_hid[A-Za-z_]*)")
-    for ln in txt:
-        if pat.match(ln):
-            ln = pat.sub(r"\1,+,\2", ln)
-            cambiados += 1
-        out.append(ln)
-    csv.write_text("".join(out), encoding="utf-8")
-    print(f"   ✓ Simbolos BLE HID habilitados ({cambiados} entradas -> '+')")
-
-
 def incluir_biblia(fw):
     """Copia la app Biblia RV1909 (Santa Biblia Reina-Valera 1909, dominio
     publico) al arbol del firmware, en applications/external, para que se
@@ -688,7 +663,11 @@ def main():
     payloads_badusb(fw)
     incluir_delfinia(fw)
     incluir_delfin_bt(fw)
-    habilitar_ble_hid(fw)
+    # NOTA: DelfinBT enlaza el perfil BLE HID dentro de la propia FAP con
+    # fap_libs=["ble_profile"] (igual que la app "Bluetooth Remote" oficial).
+    # NO se toca targets/f7/api_symbols.csv: exportar ble_profile_hid* alli deja
+    # referencias sin definir en el firmware (la lib solo se enlaza a las FAP),
+    # lo que rompe el enlace del firmware (undefined reference to 'ble_profile_hid').
     incluir_biblia(fw)
     incluir_placa_aio(fw)
     # NOTA: la base IR mundial (12.000+ controles) NO se mete en el firmware.

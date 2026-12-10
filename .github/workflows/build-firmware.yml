@@ -19,6 +19,10 @@ on:
         description: "Rama o tag a clonar"
         required: true
         default: "dev"
+      traer_apps:
+        description: "Cosechar apps faltantes de otro firmware (si/no)"
+        required: true
+        default: "no"
 
 permissions:
   contents: write
@@ -52,7 +56,11 @@ jobs:
 
       - name: Traducir a espanol (tuberia DelfinOS)
         run: |
-          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" --con-apps
+          EXTRA=""
+          if [ "${{ github.event.inputs.traer_apps }}" != "si" ]; then
+            EXTRA="--sin-extra-apps"
+          fi
+          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" --con-apps $EXTRA
 
       - name: Probar apps cosechadas y descartar las que no compilen
         run: |

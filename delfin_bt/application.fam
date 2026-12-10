@@ -8,6 +8,7 @@ App(
     fap_author="Chu",
     fap_version="1.0",
     fap_icon="icon.png",
+    fap_libs=["ble_profile"],
     fap_file_assets="profiles_db",
     fap_description="Control Bluetooth (BLE HID) para Android TV / Google TV y cajas Claro: navegacion, teclado para escribir en buscadores, raton, volumen, media y power. Empareja el Flipper como un control mas.",
 )

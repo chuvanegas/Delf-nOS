@@ -321,7 +321,7 @@ def traer_apps_faltantes(fw, sources=None):
     paso("1d", "Cosechar apps de la comunidad que falten (dedupe + filtro de prohibidas)")
     ids, carpetas = _appids_y_carpetas(fw)
     added, lines = [], []
-    saltadas_prohibidas = tope = 0
+    saltadas_prohibidas = saltadas_juegos = tope = 0
     for url, branch, kind, roots, etiqueta in sources:
         if len(added) >= MAX_HARVEST:
             break
@@ -369,7 +369,13 @@ def traer_apps_faltantes(fw, sources=None):
                 continue
             m = re.search(r'appid\s*=\s*["\']([^"\']+)["\']', t)
             appid = (m.group(1).lower() if m else "")
+            mc = re.search(r'fap_category\s*=\s*["\']([^"\']+)["\']', t)
+            categoria = (mc.group(1).lower() if mc else "")
             hay = low + " " + appid
+            # NADA de juegos: solo apps utiles. Se omite categoria Games.
+            if categoria == "games" or categoria == "game":
+                saltadas_juegos += 1
+                continue
             if "detect" not in hay and any(p in hay for p in BANNED_PAT):
                 saltadas_prohibidas += 1
                 continue  # jammers/BLE spam/fuerza bruta: NO se copian
@@ -393,7 +399,8 @@ def traer_apps_faltantes(fw, sources=None):
         shutil.rmtree(tmp, ignore_errors=True)
     (fw / ".delfinos_added_apps.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     extra = f"; {tope}+ quedan para otra tanda (tope {MAX_HARVEST})" if tope else ""
-    print(f"   ✓ {len(added)} apps nuevas copiadas; {saltadas_prohibidas} prohibidas omitidas{extra}")
+    print(f"   ✓ {len(added)} apps utiles nuevas copiadas; {saltadas_juegos} juegos omitidos; "
+          f"{saltadas_prohibidas} prohibidas omitidas{extra}")
     print("   · el workflow probara cada una y descartara las que no compilen")
 
 

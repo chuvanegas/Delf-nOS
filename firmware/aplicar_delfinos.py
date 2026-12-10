@@ -374,8 +374,8 @@ def traer_apps_faltantes(fw, sources=None):
             mc = re.search(r'fap_category\s*=\s*["\']([^"\']+)["\']', t)
             categoria = (mc.group(1).lower() if mc else "")
             hay = low + " " + appid
-            # NADA de juegos: solo apps utiles. Se omite categoria Games.
-            if categoria == "games" or categoria == "game":
+            # NADA de juegos ni demos/ejemplos: solo apps utiles.
+            if categoria in ("games", "game", "examples", "example", "demo", "demos"):
                 saltadas_juegos += 1
                 continue
             if "detect" not in hay and any(p in hay for p in BANNED_PAT):
@@ -603,28 +603,20 @@ def incluir_biblia(fw):
     shutil.copytree(
         src, dst,
         ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git", "files"))
-    # Desplegar los textos a los recursos de la SD en /ext/apps_data/bible/, que es
-    # la ruta que la app busca PRIMERO. Asi funciona sin despliegue en caliente.
+    # Desplegar los textos a la SD en /ext/apps_data/bible/ (la ruta que la app abre).
+    # Mecanismo de RogueMaster/Flipper: los ficheros de <app>/.resources/apps_data/<x>/
+    # se copian a /ext/apps_data/<x>/ al empaquetar (igual que esp_flasher).
     textos = src / "files"
-    res = None
-    for cand in (fw / "assets/resources", fw / "assets" / "resources"):
-        if cand.is_dir():
-            res = cand
-            break
-    if res is None and (fw / "assets").is_dir():
-        res = fw / "assets/resources"
-        res.mkdir(parents=True, exist_ok=True)
+    destb = dst / ".resources" / "apps_data" / "bible"
+    destb.mkdir(parents=True, exist_ok=True)
     copiados = 0
-    if res is not None:
-        destb = res / "apps_data" / "bible"
-        destb.mkdir(parents=True, exist_ok=True)
-        for b in ("bible_text.bin", "verse_index.bin"):
-            if (textos / b).exists():
-                shutil.copy(textos / b, destb / b)
-                copiados += 1
+    for b in ("bible_text.bin", "verse_index.bin"):
+        if (textos / b).exists():
+            shutil.copy(textos / b, destb / b)
+            copiados += 1
     n = sum(1 for _ in dst.rglob("*") if _.is_file())
-    print(f"   ✓ Biblia RV1909 copiada ({n} archivos, .fap ligera) + {copiados} textos "
-          f"desplegados a /ext/apps_data/bible/ -> saldra en Apps > Tools")
+    print(f"   ✓ Biblia RV1909 copiada (.fap ligera) + {copiados} textos en "
+          f".resources/apps_data/bible/ -> se desplegaran a /ext/apps_data/bible/ (Apps > Tools)")
 
 
 def instalar_base_ir(fw):

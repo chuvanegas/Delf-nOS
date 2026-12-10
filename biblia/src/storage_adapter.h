@@ -9,7 +9,7 @@
  * Phase 2.2: SD Card Storage Adapter
  */
 
-#define STORAGE_BASE_PATH "/apps_data/bible"
+#define STORAGE_BASE_PATH "/ext/apps_data/bible"
 #define STORAGE_BIBLE_TEXT STORAGE_BASE_PATH "/bible_text.bin"
 #define STORAGE_VERSE_INDEX STORAGE_BASE_PATH "/verse_index.bin"
 #define STORAGE_CANON_TABLE STORAGE_BASE_PATH "/canon_table.bin"

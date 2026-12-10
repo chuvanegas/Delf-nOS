@@ -604,10 +604,10 @@ def incluir_biblia(fw):
         src, dst,
         ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git", "files"))
     # Desplegar los textos a la SD en /ext/apps_data/bible/ (la ruta que la app abre).
-    # Mecanismo de RogueMaster/Flipper: los ficheros de <app>/.resources/apps_data/<x>/
-    # se copian a /ext/apps_data/<x>/ al empaquetar (igual que esp_flasher).
+    # Mecanismo de Flipper: el fam declara resources="resources" y los ficheros de
+    # <app>/resources/apps_data/<x>/ se copian a /ext/apps_data/<x>/ (igual que esp_flasher).
     textos = src / "files"
-    destb = dst / ".resources" / "apps_data" / "bible"
+    destb = dst / "resources" / "apps_data" / "bible"
     destb.mkdir(parents=True, exist_ok=True)
     copiados = 0
     for b in ("bible_text.bin", "verse_index.bin"):

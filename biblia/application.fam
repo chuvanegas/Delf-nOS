@@ -10,7 +10,9 @@ App(
     fap_version="1.0",
     fap_description="Santa Biblia Reina-Valera 1909 (dominio publico). 66 libros, sin conexion. DelfinOS por Chu.",
     fap_author="Chu",
-    # Los textos (4 MB) NO se embeben en la FAP (eso colgaba la app al abrir por el
-    # despliegue en caliente). La tuberia los despliega a /ext/apps_data/bible/, que
-    # es la ruta que la app busca PRIMERO. Asi la .fap es pequena y abre al instante.
+    # Los textos (4 MB) NO se embeben en la FAP (eso colgaba la app al abrir). Van en
+    # la carpeta resources/ (apps_data/bible/) que fbt despliega a /ext/apps_data/bible/,
+    # la ruta que la app abre. Asi la .fap es pequena y abre al instante.
+    # (igual que esp_flasher: resources="resources" + resources/apps_data/<app>/...)
+    resources="resources",
 )

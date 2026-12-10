@@ -225,16 +225,46 @@ INHIBIDORES = [
 ]
 
 
+# Patrones de apps prohibidas por ley/seguridad: jammers (bloquear señales),
+# BLE spam (acoso por anuncios BLE) y fuerza bruta de garajes/puertas. Se busca
+# en el nombre de carpeta y en el appid, NO en la descripción, para no borrar por
+# error el DETECTOR de jammers (ese se queda).
+BANNED_PAT = [
+    "jammer", "ble_spam", "blespam", "sour_apple", "sourapple",
+    "ble_spammer", "blespammer", "bruteforce", "brute_force", "subbrute",
+]
+
+
 def quitar_inhibidores(fw):
-    paso("1c", "Quitando apps inhibidoras (jammers)")
+    import re
+    paso("1c", "Quitando apps prohibidas (jammers, BLE spam, fuerza bruta)")
     quitados = 0
+    # 1) lista explícita conocida
     for rel in INHIBIDORES:
         d = fw / rel
         if d.resolve().is_relative_to(fw.resolve()) and d.is_dir():
             shutil.rmtree(d)
             quitados += 1
             print(f"   ✓ fuera: {rel}")
-    print(f"   ✓ {quitados} apps inhibidoras eliminadas")
+    # 2) barrido por patrón (base-agnóstico: atrapa las de Unleashed u otras bases)
+    for fam in fw.glob("applications/**/application.fam"):
+        appdir = fam.parent
+        base = appdir.name.lower()
+        try:
+            txt = fam.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            txt = ""
+        m = re.search(r'appid\s*=\s*["\']([^"\']+)["\']', txt)
+        appid = (m.group(1).lower() if m else "")
+        hay = base + " " + appid
+        if "detect" in hay:  # NUNCA quitar detectores (el detector de jammers se queda)
+            continue
+        if any(p in hay for p in BANNED_PAT):
+            if appdir.resolve().is_relative_to(fw.resolve()) and appdir.is_dir():
+                shutil.rmtree(appdir)
+                quitados += 1
+                print(f"   ✓ prohibida fuera: {appdir.relative_to(fw)} (appid={appid or base})")
+    print(f"   ✓ {quitados} apps prohibidas eliminadas (jammers/BLE spam/fuerza bruta)")
 
 
 def aplicar_parches(fw):
@@ -539,6 +569,9 @@ def main():
     ap.add_argument("--idioma", choices=["es", "en"], default="es",
                     help="es: DelfínOS en español (por defecto). en: DelfínOS en inglés "
                          "(logo, animaciones y nombres de DelfínOS, pero sin traducir los textos)")
+    ap.add_argument("--sin-juegos", dest="sin_juegos", action="store_true",
+                    help="recorta los juegos segun juegos_fuera.txt. Por defecto DelfínOS "
+                         "CONSERVA todas las apps y juegos de la base ('de todo').")
     a = ap.parse_args()
     fw = a.firmware.expanduser().resolve()
     if not (fw / "fbt").exists() or not (fw / "applications").is_dir():
@@ -548,7 +581,10 @@ def main():
                  f"  cd {fw} && git checkout -- . && git clean -fd assets applications")
     if a.version:
         cambiar_version(fw, a.version)
-    quitar_juegos(fw)
+    if a.sin_juegos:
+        quitar_juegos(fw)
+    else:
+        paso("1b", "Conservando TODAS las apps y juegos de la base (modo 'de todo')")
     quitar_inhibidores(fw)
     fuentes = preparar_fuentes(fw)
     if a.idioma == "es":

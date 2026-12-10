@@ -488,13 +488,15 @@ def incluir_delfinia(fw):
     if not (src / "application.fam").exists():
         print("   ! no encuentro la app delfinia, se omite")
         return
-    dst.mkdir(parents=True, exist_ok=True)
-    copiados = 0
-    for f in src.iterdir():
-        if f.is_file() and f.suffix in (".fam", ".c", ".h", ".png"):
-            shutil.copy(f, dst / f.name)
-            copiados += 1
-    print(f"   ✓ DelfinIA copiada ({copiados} archivos) -> saldra en Apps > Tools")
+    # Copia recursiva: hay que llevar TAMBIEN la carpeta icons/ (fap_icon_assets),
+    # si no el firmware genera delfinia_icons.h vacio y falla con 'I_power undeclared'.
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(
+        src, dst,
+        ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git"))
+    n = sum(1 for _ in dst.rglob("*") if _.is_file())
+    print(f"   ✓ DelfinIA copiada ({n} archivos, con icons/) -> saldra en Apps > Tools")
 
 
 def incluir_delfin_bt(fw):

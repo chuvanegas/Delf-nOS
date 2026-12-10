@@ -392,6 +392,52 @@ def incluir_delfinia(fw):
     print(f"   ✓ DelfinIA copiada ({copiados} archivos) -> saldra en Apps > Tools")
 
 
+def incluir_delfin_bt(fw):
+    """Copia la app DelfinBT (control Bluetooth BLE HID para Android/Google TV
+    y cajas Claro/Tigo/Movistar) al arbol del firmware, en applications/external.
+    Trae su banco de PERFILES (.dbt) en profiles_db/, que se empaqueta como
+    fap_file_assets y se despliega en /ext/apps_assets/delfin_bt. Se copia
+    recursivo (hay subcarpeta profiles_db) sin basura de build."""
+    paso("7b", "Incluir la app DelfinBT (control Bluetooth) preinstalada")
+    src = RAIZ_DELFINOS / "delfin_bt"
+    dst = fw / "applications/external/delfin_bt"
+    if not (src / "application.fam").exists():
+        print("   ! no encuentro la app delfin_bt, se omite")
+        return
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(
+        src, dst,
+        ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git"))
+    n = sum(1 for _ in (dst / "profiles_db").glob("*.dbt")) if (dst / "profiles_db").is_dir() else 0
+    print(f"   ✓ DelfinBT copiada (banco: {n} perfiles) -> saldra en Apps > Bluetooth")
+
+
+def habilitar_ble_hid(fw):
+    """Habilita en la API del firmware los simbolos del perfil BLE HID
+    (ble_profile_hid*), que el SDK trae DESHABILITADOS (status '-') para apps
+    externas. Sin esto, DelfinBT compila pero no enlaza/arranca ('Symbols not
+    resolved'). Cambia '-' por '+' SOLO en esas lineas de targets/f7/
+    api_symbols.csv. Es idempotente (si ya estan en '+', no hace nada)."""
+    paso("7c", "Habilitar API BLE HID (ble_profile_hid*) para apps externas")
+    csv = fw / "targets" / "f7" / "api_symbols.csv"
+    if not csv.exists():
+        print("   ! no encuentro targets/f7/api_symbols.csv, se omite")
+        return
+    import re
+    txt = csv.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
+    cambiados = 0
+    out = []
+    pat = re.compile(r"^(Function|Variable),-,(ble_profile_hid[A-Za-z_]*)")
+    for ln in txt:
+        if pat.match(ln):
+            ln = pat.sub(r"\1,+,\2", ln)
+            cambiados += 1
+        out.append(ln)
+    csv.write_text("".join(out), encoding="utf-8")
+    print(f"   ✓ Simbolos BLE HID habilitados ({cambiados} entradas -> '+')")
+
+
 def incluir_biblia(fw):
     """Copia la app Biblia RV1909 (Santa Biblia Reina-Valera 1909, dominio
     publico) al arbol del firmware, en applications/external, para que se
@@ -520,6 +566,8 @@ def main():
     paso(6, "Payloads BadUSB de demostración")
     payloads_badusb(fw)
     incluir_delfinia(fw)
+    incluir_delfin_bt(fw)
+    habilitar_ble_hid(fw)
     incluir_biblia(fw)
     incluir_placa_aio(fw)
     # NOTA: la base IR mundial (12.000+ controles) NO se mete en el firmware.

@@ -1,0 +1,22 @@
+Filetype: DelfinBT profile
+Version: 1
+name: Android TV (generico)
+platform: AndroidTV
+device: Delfin
+note: Mapa estandar HID. Sirve para casi todas las cajas Android.
+up: kb 0x52
+down: kb 0x51
+left: kb 0x50
+right: kb 0x4F
+ok: kb 0x28
+back: kb 0x29
+home: cc 0x223
+menu: cc 0x40
+volup: cc 0xE9
+voldn: cc 0xEA
+mute: cc 0xE2
+play: cc 0xCD
+power: cc 0x30
+search: cc 0x221
+next: cc 0xB5
+prev: cc 0xB6

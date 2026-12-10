@@ -54,6 +54,32 @@ jobs:
         run: |
           python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" --con-apps
 
+      - name: Probar apps cosechadas y descartar las que no compilen
+        run: |
+          cd base
+          LISTA=.delfinos_added_apps.txt
+          if [ ! -f "$LISTA" ]; then
+            echo "No hay apps cosechadas que probar."
+            exit 0
+          fi
+          echo "=== Probando a compilar cada app traida de otro firmware ==="
+          ok=0; ko=0
+          while IFS='|' read -r NAME APPID; do
+            [ -z "$NAME" ] && continue
+            [ -z "$APPID" ] && APPID="$NAME"
+            echo "--- probando $NAME (fap_$APPID) ---"
+            if ./fbt "fap_$APPID" >/tmp/build_$APPID.log 2>&1; then
+              echo "   OK  $NAME"
+              ok=$((ok+1))
+            else
+              echo "   FALLA $NAME -> se descarta"
+              tail -n 15 /tmp/build_$APPID.log || true
+              rm -rf "applications/external/$NAME"
+              ko=$((ko+1))
+            fi
+          done < "$LISTA"
+          echo "=== Cosecha: $ok compilan, $ko descartadas ==="
+
       - name: Compilar
         run: |
           cd base

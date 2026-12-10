@@ -267,6 +267,81 @@ def quitar_inhibidores(fw):
     print(f"   ✓ {quitados} apps prohibidas eliminadas (jammers/BLE spam/fuerza bruta)")
 
 
+def _appids_y_carpetas(fw):
+    """Devuelve (set de appids, set de nombres de carpeta) de todas las apps que
+    ya tiene el firmware, para no copiar duplicados."""
+    ids, carpetas = set(), set()
+    for fam in fw.glob("applications/**/application.fam"):
+        carpetas.add(fam.parent.name.lower())
+        try:
+            t = fam.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            t = ""
+        for m in re.finditer(r'appid\s*=\s*["\']([^"\']+)["\']', t):
+            ids.add(m.group(1).lower())
+    return ids, carpetas
+
+
+def traer_apps_faltantes(fw, url, branch):
+    """Clona OTRO firmware (p.ej. Unleashed) y copia a applications/external SOLO
+    las apps externas que NO tenemos ya (por appid y por carpeta). Respeta el
+    filtro de prohibidas (jammers/BLE spam/fuerza bruta, conservando detectores)
+    y solo trae apptype EXTERNAL (no servicios/plugins). Escribe la lista de lo
+    copiado en .delfinos_added_apps.txt (name|appid) para que el workflow pruebe
+    cada una y descarte las que no compilen."""
+    import tempfile
+    paso("1d", f"Traer apps faltantes desde {url.rstrip('/').split('/')[-1]} ({branch})")
+    ids, carpetas = _appids_y_carpetas(fw)
+    tmp = Path(tempfile.mkdtemp(prefix="extrafw_"))
+    r = subprocess.run(
+        ["git", "clone", "--depth", "1", "--branch", branch, url, str(tmp / "fw")],
+        capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"   ! no pude clonar {url}: {r.stderr.strip()[:200]}")
+        shutil.rmtree(tmp, ignore_errors=True)
+        return
+    base_ext = tmp / "fw" / "applications"
+    added, lines = [], []
+    saltadas_prohibidas = 0
+    for fam in base_ext.glob("external/**/application.fam"):
+        appdir = fam.parent
+        name = appdir.name
+        low = name.lower()
+        try:
+            t = fam.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            t = ""
+        if "EXTERNAL" not in t:  # solo apps externas, no servicios/plugins/settings
+            continue
+        m = re.search(r'appid\s*=\s*["\']([^"\']+)["\']', t)
+        appid = (m.group(1).lower() if m else "")
+        hay = low + " " + appid
+        if "detect" not in hay and any(p in hay for p in BANNED_PAT):
+            saltadas_prohibidas += 1
+            continue  # jammers/BLE spam/fuerza bruta: NO se copian
+        if (appid and appid in ids) or low in carpetas:
+            continue  # ya la tenemos
+        dst = fw / "applications" / "external" / name
+        if dst.exists():
+            continue
+        try:
+            shutil.copytree(
+                appdir, dst,
+                ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git"))
+        except Exception as e:
+            print(f"   ! no copie {name}: {e}")
+            continue
+        if appid:
+            ids.add(appid)
+        carpetas.add(low)
+        added.append(name)
+        lines.append(f"{name}|{appid}")
+    (fw / ".delfinos_added_apps.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"   ✓ {len(added)} apps nuevas copiadas; {saltadas_prohibidas} prohibidas omitidas")
+    print("   · el workflow probara cada una y descartara las que no compilen")
+
+
 def aplicar_parches(fw):
     paso(2, "Aplicando parches de código (opcionales)")
     for p in sorted((AQUI / "parches").glob("*.patch")):
@@ -572,6 +647,13 @@ def main():
     ap.add_argument("--sin-juegos", dest="sin_juegos", action="store_true",
                     help="recorta los juegos segun juegos_fuera.txt. Por defecto DelfínOS "
                          "CONSERVA todas las apps y juegos de la base ('de todo').")
+    ap.add_argument("--extra-apps-repo", dest="extra_apps_repo",
+                    default="https://github.com/DarkFlippers/unleashed-firmware.git",
+                    help="firmware del que copiar las apps externas que nos falten (por defecto Unleashed).")
+    ap.add_argument("--extra-apps-branch", dest="extra_apps_branch", default="dev",
+                    help="rama del firmware extra (por defecto dev).")
+    ap.add_argument("--sin-extra-apps", dest="sin_extra_apps", action="store_true",
+                    help="no cosechar apps faltantes de otro firmware (por defecto SÍ trae las que falten).")
     a = ap.parse_args()
     fw = a.firmware.expanduser().resolve()
     if not (fw / "fbt").exists() or not (fw / "applications").is_dir():
@@ -586,6 +668,9 @@ def main():
     else:
         paso("1b", "Conservando TODAS las apps y juegos de la base (modo 'de todo')")
     quitar_inhibidores(fw)
+    if a.con_apps and not a.sin_extra_apps:
+        traer_apps_faltantes(fw, a.extra_apps_repo, a.extra_apps_branch)
+        quitar_inhibidores(fw)  # re-filtra por si la cosecha trajo algo prohibido
     fuentes = preparar_fuentes(fw)
     if a.idioma == "es":
         aplicar_parches(fw)

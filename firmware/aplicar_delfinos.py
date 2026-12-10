@@ -292,8 +292,10 @@ def _appids_y_carpetas(fw):
 # contra la base (RogueMaster) evita duplicados, y el workflow descarta lo que no
 # compile. Asi barremos "todo lo de Flipper" sin romper el build.
 APP_SOURCES = [
+    # Solo apps_source_code = apps del CATALOGO oficial de Flipper (pasaron revision
+    # y se mantienen vivas). Se omite non_catalog_apps (cajon sin vetar/abandonadas).
     ("https://github.com/xMasterX/all-the-plugins.git", "dev", "pack",
-     ["apps_source_code", "non_catalog_apps"], "all-the-plugins"),
+     ["apps_source_code"], "all-the-plugins (catalogo)"),
     ("https://github.com/Next-Flip/Momentum-Firmware.git", "dev", "fw",
      ["applications"], "Momentum"),
     ("https://github.com/Flipper-XFW/Xtreme-Firmware.git", "dev", "fw",

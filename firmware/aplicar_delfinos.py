@@ -282,17 +282,30 @@ def _appids_y_carpetas(fw):
     return ids, carpetas
 
 
-# Repos de donde cosechar apps de la comunidad que no tengamos. Cada fuente:
-#   (url, rama, [carpetas donde buscar app/ (una por nivel)], etiqueta)
-# all-the-plugins (xMasterX, ~1.6k estrellas) = el pack grande de apps de la
-# comunidad de Flipper. apps_source_code/<app>/ y non_catalog_apps/<app>/.
+# Repos de donde cosechar apps de la comunidad/firmwares que no tengamos. Cada fuente:
+#   (url, rama, kind, [carpetas], etiqueta)
+#   kind "pack": apps en <carpeta>/<app>/application.fam (clon shallow completo).
+#   kind "fw"  : firmware; se hace sparse-checkout de applications/ y se recorre
+#                applications/**/application.fam (ligero, solo esa carpeta).
+# Orden = prioridad. all-the-plugins primero (agrega los repos individuales de la
+# comunidad); luego los firmwares grandes para no dejar ninguno fuera. El dedupe
+# contra la base (RogueMaster) evita duplicados, y el workflow descarta lo que no
+# compile. Asi barremos "todo lo de Flipper" sin romper el build.
 APP_SOURCES = [
-    ("https://github.com/xMasterX/all-the-plugins.git", "dev",
+    ("https://github.com/xMasterX/all-the-plugins.git", "dev", "pack",
      ["apps_source_code", "non_catalog_apps"], "all-the-plugins"),
+    ("https://github.com/Next-Flip/Momentum-Firmware.git", "dev", "fw",
+     ["applications"], "Momentum"),
+    ("https://github.com/Flipper-XFW/Xtreme-Firmware.git", "dev", "fw",
+     ["applications"], "Xtreme"),
+    ("https://github.com/DarkFlippers/unleashed-firmware.git", "dev", "fw",
+     ["applications"], "Unleashed"),
+    ("https://github.com/flipperdevices/flipperzero-firmware.git", "dev", "fw",
+     ["applications"], "Oficial"),
 ]
 # Tope de apps nuevas por build (para no disparar el tiempo/disco de CI probando
 # cientos de una vez). Si quedan mas, se traen en una segunda tanda.
-MAX_HARVEST = 160
+MAX_HARVEST = 250
 
 
 def traer_apps_faltantes(fw, sources=None):
@@ -309,22 +322,37 @@ def traer_apps_faltantes(fw, sources=None):
     ids, carpetas = _appids_y_carpetas(fw)
     added, lines = [], []
     saltadas_prohibidas = tope = 0
-    for url, branch, roots, etiqueta in sources:
+    for url, branch, kind, roots, etiqueta in sources:
         if len(added) >= MAX_HARVEST:
             break
         tmp = Path(tempfile.mkdtemp(prefix="apps_"))
-        r = subprocess.run(
-            ["git", "clone", "--depth", "1", "--branch", branch, url, str(tmp / "r")],
-            capture_output=True, text=True)
+        repo = tmp / "r"
+        if kind == "fw":
+            # Firmware grande: traer SOLO applications/ (sparse, sin blobs de lo demas).
+            ok = subprocess.run(
+                ["git", "clone", "--filter=blob:none", "--no-checkout", "--depth", "1",
+                 "--branch", branch, url, str(repo)], capture_output=True, text=True)
+            if ok.returncode == 0:
+                subprocess.run(["git", "-C", str(repo), "sparse-checkout", "init", "--cone"],
+                               capture_output=True, text=True)
+                subprocess.run(["git", "-C", str(repo), "sparse-checkout", "set"] + list(roots),
+                               capture_output=True, text=True)
+                ok = subprocess.run(["git", "-C", str(repo), "checkout"],
+                                    capture_output=True, text=True)
+            r = ok
+            glob_pat = "**/application.fam"  # firmwares anidan apps en varias carpetas
+        else:
+            r = subprocess.run(
+                ["git", "clone", "--depth", "1", "--branch", branch, url, str(repo)],
+                capture_output=True, text=True)
+            glob_pat = "*/application.fam"  # packs: <root>/<app>/application.fam (un nivel)
         if r.returncode != 0:
             print(f"   ! no pude clonar {etiqueta}: {r.stderr.strip()[:160]}")
             shutil.rmtree(tmp, ignore_errors=True)
             continue
-        repo = tmp / "r"
-        # Cada app es <root>/<carpeta>/application.fam (un nivel).
         fams = []
         for root in (roots or ["."]):
-            fams += sorted((repo / root).glob("*/application.fam"))
+            fams += sorted((repo / root).glob(glob_pat))
         print(f"   · {etiqueta}: {len(fams)} apps candidatas")
         for fam in fams:
             if len(added) >= MAX_HARVEST:

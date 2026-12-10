@@ -534,12 +534,33 @@ def incluir_biblia(fw):
         return
     if dst.exists():
         shutil.rmtree(dst)
-    # Copia todo menos basura de build/VCS
+    # La app ya NO embebe los textos (fap_file_assets quitado) para que abra al
+    # instante; no hace falta copiar files/ al arbol de la app.
     shutil.copytree(
         src, dst,
-        ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git"))
+        ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git", "files"))
+    # Desplegar los textos a los recursos de la SD en /ext/apps_data/bible/, que es
+    # la ruta que la app busca PRIMERO. Asi funciona sin despliegue en caliente.
+    textos = src / "files"
+    res = None
+    for cand in (fw / "assets/resources", fw / "assets" / "resources"):
+        if cand.is_dir():
+            res = cand
+            break
+    if res is None and (fw / "assets").is_dir():
+        res = fw / "assets/resources"
+        res.mkdir(parents=True, exist_ok=True)
+    copiados = 0
+    if res is not None:
+        destb = res / "apps_data" / "bible"
+        destb.mkdir(parents=True, exist_ok=True)
+        for b in ("bible_text.bin", "verse_index.bin"):
+            if (textos / b).exists():
+                shutil.copy(textos / b, destb / b)
+                copiados += 1
     n = sum(1 for _ in dst.rglob("*") if _.is_file())
-    print(f"   ✓ Biblia RV1909 copiada ({n} archivos) -> saldra en Apps > Tools")
+    print(f"   ✓ Biblia RV1909 copiada ({n} archivos, .fap ligera) + {copiados} textos "
+          f"desplegados a /ext/apps_data/bible/ -> saldra en Apps > Tools")
 
 
 def instalar_base_ir(fw):

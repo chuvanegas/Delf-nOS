@@ -11,9 +11,9 @@ on:
         description: "Versión (ej. 0.1)"
         default: "0.1"
       con_apps:
-        description: "Traducir también las apps externas (más lento)"
+        description: "Traducir las apps externas y cosechar las que falten (más lento)"
         type: boolean
-        default: false
+        default: true
   push:
     tags: ["v*"]
 
@@ -60,12 +60,29 @@ jobs:
           [ "${{ steps.v.outputs.con_apps }}" = "true" ] && APPS="--con-apps"
           python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" $APPS
           cd base
+          # Probar a compilar cada app cosechada de otro firmware y descartar (rm -rf)
+          # las que no compilen, para que el updater_package nunca falle por una app ajena.
+          if [ -f .delfinos_added_apps.txt ]; then
+            echo "=== Probando apps cosechadas ==="
+            ok=0; ko=0
+            while IFS='|' read -r NAME APPID; do
+              [ -z "$NAME" ] && continue
+              [ -z "$APPID" ] && APPID="$NAME"
+              if ./fbt "fap_$APPID" >/tmp/b_$APPID.log 2>&1; then
+                echo "   OK  $NAME"; ok=$((ok+1))
+              else
+                echo "   FALLA $NAME -> descartada"; tail -n 8 /tmp/b_$APPID.log || true
+                rm -rf "applications/external/$NAME"; ko=$((ko+1))
+              fi
+            done < .delfinos_added_apps.txt
+            echo "=== Cosecha: $ok compilan, $ko descartadas ==="
+          fi
           export DIST_SUFFIX="delfinos-${{ steps.v.outputs.ver }}-es"
           ./fbt COMPACT=1 DEBUG=0 updater_package
           mkdir -p "$GITHUB_WORKSPACE/paquetes"
           cp dist/f7-C/flipper-z-f7-update-$DIST_SUFFIX.tgz "$GITHUB_WORKSPACE/paquetes/delfinos-${{ steps.v.outputs.ver }}-es.tgz"
           # Apps propias de DelfínOS sueltas (para copiarlas a la SD sin reinstalar)
-          for app in placa_aio delfinia biblia_rv1909; do
+          for app in placa_aio delfinia biblia_rv1909 delfin_bt; do
             f=$(find build -name "$app.fap" | head -1)
             [ -n "$f" ] && cp "$f" "$GITHUB_WORKSPACE/paquetes/$app.fap" && echo "app suelta: $f"
           done

@@ -10,5 +10,7 @@ App(
     fap_version="1.0",
     fap_description="Santa Biblia Reina-Valera 1909 (dominio publico). 66 libros, sin conexion. DelfinOS por Chu.",
     fap_author="Chu",
-    fap_file_assets="files",
+    # Los textos (4 MB) NO se embeben en la FAP (eso colgaba la app al abrir por el
+    # despliegue en caliente). La tuberia los despliega a /ext/apps_data/bible/, que
+    # es la ruta que la app busca PRIMERO. Asi la .fap es pequena y abre al instante.
 )

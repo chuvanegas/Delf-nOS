@@ -45,12 +45,12 @@
 #define EVT_REMOTE_OK 4u
 #define EVT_REMOTE_DEL 5u
 
-#define DELFINIA_VER "3.2"
+#define DELFINIA_VER "3.3"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
 #define MAXREM 40
-#define MAXMARCAS 500
+#define MAXHITS 60 // maximo de marcas que se listan tras filtrar (memoria acotada)
 
 // estados
 enum {
@@ -371,13 +371,12 @@ typedef struct {
     bool adding_to_remote; // true: estamos agregando un boton a un mando guardado
 
     char marca_filtro[64]; // marca elegida para buscar; vacio = todas
-    char (*marcas)[64]; // lista de marcas (reservada SOLO al buscar marca, 32KB)
-    uint16_t marca_n;
+    char marca_hits[MAXHITS][64]; // marcas mostradas tras filtrar (pocas, en RAM fija)
+    uint8_t hit_n; // cuantas marcas se muestran ahora
     char marca_busq[32]; // texto del buscador de marcas; vacio = sin filtro
 } DelfinIA;
 
 static void menu_cb(void* context, uint32_t index);
-static void liberar_marcas(DelfinIA* app);
 static void menu_home(DelfinIA* app);
 static void menu_dispositivos(DelfinIA* app);
 static void menu_target(DelfinIA* app);
@@ -1323,11 +1322,10 @@ static void menu_botones(DelfinIA* app) {
 }
 
 static void iniciar_envio(DelfinIA* app) {
-    // Libera los ~500 items del submenu de marcas ANTES de reservar el hilo:
-    // con la base grande esa lista ocupa mucha RAM y, si el heap queda justo,
-    // la reserva de la pila del hilo falla y el Flipper se reinicia.
+    // Libera los items del submenu de marcas ANTES de reservar el hilo, para
+    // dejar el maximo de heap libre a la pila del worker.
     submenu_reset(app->submenu);
-    liberar_marcas(app); // suelta los 32KB de la lista de marcas antes del hilo
+    app->hit_n = 0;
     app->stop = false;
     app->paused = false;
     app->sent = 0;
@@ -1458,69 +1456,67 @@ static void menu_boton_accion(DelfinIA* app) {
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
 
-// Libera el arreglo grande de marcas (32KB). Se llama al salir de elegir marca.
-static void liberar_marcas(DelfinIA* app) {
-    if(app->marcas) {
-        free(app->marcas);
-        app->marcas = NULL;
-    }
-    app->marca_n = 0;
-}
-
-static void agregar_marca(DelfinIA* app, const char* nombre) {
-    if(!app->marcas || app->marca_n >= MAXMARCAS) return;
-    for(uint16_t i = 0; i < app->marca_n; i++)
-        if(strcmp(app->marcas[i], nombre) == 0) return; // ya esta
-    snprintf(app->marcas[app->marca_n], 64, "%s", nombre);
-    app->marca_n++;
-}
-
-// Lista las marcas (subcarpetas) de la base para el dispositivo elegido.
+// Busca marcas (subcarpetas) del dispositivo que CONTIENEN el texto del
+// buscador y las agrega directo al menu, guardando solo unas pocas en RAM fija
+// (marca_hits). Sin texto de busqueda NO lista cientos de marcas (eso reservaba
+// ~32KB y reiniciaba el Flipper por falta de memoria): ofrece solo "Buscar por
+// nombre" y "Todas".
 static void menu_marcas(DelfinIA* app) {
     const Dispositivo* d = &DISPOSITIVOS[app->dev];
-    app->marca_n = 0;
-    // Reserva el arreglo grande SOLO ahora (no en el struct): si falla, se
-    // muestra igual "Todas" y el buscador, sin lista de marcas.
-    if(!app->marcas) app->marcas = malloc((size_t)MAXMARCAS * 64);
-    for(int i = 0; i < 3 && d->folders[i]; i++) {
-        FuriString* base = furi_string_alloc_printf("%s/%s", IR_DIR, d->folders[i]);
-        File* dir = storage_file_alloc(app->storage);
-        if(storage_dir_open(dir, furi_string_get_cstr(base))) {
-            FileInfo info;
-            char name[64];
-            while(app->marca_n < MAXMARCAS &&
-                  storage_dir_read(dir, &info, name, sizeof(name))) {
-                if(name[0] == '.') continue;
-                if(info.flags & FSF_DIRECTORY) agregar_marca(app, name);
-            }
-        }
-        storage_dir_close(dir);
-        storage_file_free(dir);
-        furi_string_free(base);
-    }
-    submenu_reset(app->submenu);
     bool filtro = app->marca_busq[0] != 0;
+    app->hit_n = 0;
+    bool truncado = false;
+
+    if(filtro) {
+        for(int i = 0; i < 3 && d->folders[i] && !truncado; i++) {
+            FuriString* base = furi_string_alloc_printf("%s/%s", IR_DIR, d->folders[i]);
+            File* dir = storage_file_alloc(app->storage);
+            if(storage_dir_open(dir, furi_string_get_cstr(base))) {
+                FileInfo info;
+                char name[64];
+                while(storage_dir_read(dir, &info, name, sizeof(name))) {
+                    if(name[0] == '.') continue;
+                    if(!(info.flags & FSF_DIRECTORY)) continue;
+                    if(!contiene_ci(name, app->marca_busq)) continue;
+                    bool dup = false;
+                    for(uint8_t k = 0; k < app->hit_n; k++)
+                        if(strcmp(app->marca_hits[k], name) == 0) {
+                            dup = true;
+                            break;
+                        }
+                    if(dup) continue;
+                    if(app->hit_n >= MAXHITS) {
+                        truncado = true;
+                        break;
+                    }
+                    snprintf(app->marca_hits[app->hit_n], 64, "%s", name);
+                    app->hit_n++;
+                }
+            }
+            storage_dir_close(dir);
+            storage_file_free(dir);
+            furi_string_free(base);
+        }
+    }
+
+    submenu_reset(app->submenu);
     if(filtro) {
         char hdr[64];
         snprintf(hdr, sizeof(hdr), "Buscar: \"%s\"", app->marca_busq);
         submenu_set_header(app->submenu, hdr);
     } else {
-        submenu_set_header(app->submenu, "Marca v" DELFINIA_VER " (o Todas)");
+        submenu_set_header(app->submenu, "Marca v" DELFINIA_VER " (escribi o Todas)");
     }
     submenu_add_item(app->submenu, "Buscar por nombre...", IDX_SEARCH, menu_cb, app);
     if(filtro)
         submenu_add_item(app->submenu, "Ver todas (quitar filtro)", IDX_CLEARSEARCH, menu_cb, app);
     else
         submenu_add_item(app->submenu, "No se la marca / Todas", IDX_ALLBRANDS, menu_cb, app);
-    uint16_t mostradas = 0;
-    for(uint16_t i = 0; i < app->marca_n; i++) {
-        // Con filtro activo, solo las marcas cuyo nombre contiene el texto.
-        if(filtro && !contiene_ci(app->marcas[i], app->marca_busq)) continue;
-        submenu_add_item(app->submenu, app->marcas[i], (uint32_t)i, menu_cb, app);
-        mostradas++;
-    }
-    if(filtro && mostradas == 0)
+    for(uint8_t i = 0; i < app->hit_n; i++)
+        submenu_add_item(app->submenu, app->marca_hits[i], (uint32_t)i, menu_cb, app);
+    if(filtro && app->hit_n == 0)
         submenu_add_item(app->submenu, "(nada con ese nombre)", IDX_CLEARSEARCH, menu_cb, app);
+    if(truncado) submenu_add_item(app->submenu, "(afina mas la busqueda)", IDX_CLEARSEARCH, menu_cb, app);
     app->state = ST_BRANDS;
     view_dispatcher_switch_to_view(app->view_dispatcher, VIEW_MENU);
 }
@@ -1701,8 +1697,8 @@ static void menu_cb(void* context, uint32_t index) {
         } else if(index == IDX_ALLBRANDS) {
             app->marca_filtro[0] = 0; // todas
             iniciar_envio(app);
-        } else if(index < app->marca_n) {
-            snprintf(app->marca_filtro, sizeof(app->marca_filtro), "%s", app->marcas[index]);
+        } else if(index < app->hit_n) {
+            snprintf(app->marca_filtro, sizeof(app->marca_filtro), "%s", app->marca_hits[index]);
             iniciar_envio(app);
         }
         break;
@@ -1903,7 +1899,7 @@ static bool back_cb(void* context) {
         menu_botones(app);
         return true;
     case ST_BRANDS:
-        liberar_marcas(app); // suelta los 32KB al salir de elegir marca
+        app->hit_n = 0;
         menu_boton_accion(app);
         return true;
     case ST_LEARN:
@@ -2019,7 +2015,6 @@ int32_t delfinia_app(void* p) {
     view_free(app->remote_view);
     text_input_free(app->text_input);
     view_dispatcher_free(app->view_dispatcher);
-    liberar_marcas(app);
     furi_record_close(RECORD_STORAGE);
     furi_record_close(RECORD_GUI);
     free(app);

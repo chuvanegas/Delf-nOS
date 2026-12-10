@@ -282,63 +282,90 @@ def _appids_y_carpetas(fw):
     return ids, carpetas
 
 
-def traer_apps_faltantes(fw, url, branch):
-    """Clona OTRO firmware (p.ej. Unleashed) y copia a applications/external SOLO
+# Repos de donde cosechar apps de la comunidad que no tengamos. Cada fuente:
+#   (url, rama, [carpetas donde buscar app/ (una por nivel)], etiqueta)
+# all-the-plugins (xMasterX, ~1.6k estrellas) = el pack grande de apps de la
+# comunidad de Flipper. apps_source_code/<app>/ y non_catalog_apps/<app>/.
+APP_SOURCES = [
+    ("https://github.com/xMasterX/all-the-plugins.git", "dev",
+     ["apps_source_code", "non_catalog_apps"], "all-the-plugins"),
+]
+# Tope de apps nuevas por build (para no disparar el tiempo/disco de CI probando
+# cientos de una vez). Si quedan mas, se traen en una segunda tanda.
+MAX_HARVEST = 160
+
+
+def traer_apps_faltantes(fw, sources=None):
+    """Clona repos de apps de la comunidad y copia a applications/external SOLO
     las apps externas que NO tenemos ya (por appid y por carpeta). Respeta el
-    filtro de prohibidas (jammers/BLE spam/fuerza bruta, conservando detectores)
-    y solo trae apptype EXTERNAL (no servicios/plugins). Escribe la lista de lo
+    filtro de prohibidas (jammers/BLE spam/fuerza bruta, conservando detectores),
+    solo trae apptype EXTERNAL, y respeta MAX_HARVEST. Escribe la lista de lo
     copiado en .delfinos_added_apps.txt (name|appid) para que el workflow pruebe
     cada una y descarte las que no compilen."""
     import tempfile
-    paso("1d", f"Traer apps faltantes desde {url.rstrip('/').split('/')[-1]} ({branch})")
+    if sources is None:
+        sources = APP_SOURCES
+    paso("1d", "Cosechar apps de la comunidad que falten (dedupe + filtro de prohibidas)")
     ids, carpetas = _appids_y_carpetas(fw)
-    tmp = Path(tempfile.mkdtemp(prefix="extrafw_"))
-    r = subprocess.run(
-        ["git", "clone", "--depth", "1", "--branch", branch, url, str(tmp / "fw")],
-        capture_output=True, text=True)
-    if r.returncode != 0:
-        print(f"   ! no pude clonar {url}: {r.stderr.strip()[:200]}")
-        shutil.rmtree(tmp, ignore_errors=True)
-        return
-    base_ext = tmp / "fw" / "applications"
     added, lines = [], []
-    saltadas_prohibidas = 0
-    for fam in base_ext.glob("external/**/application.fam"):
-        appdir = fam.parent
-        name = appdir.name
-        low = name.lower()
-        try:
-            t = fam.read_text(encoding="utf-8", errors="ignore")
-        except Exception:
-            t = ""
-        if "EXTERNAL" not in t:  # solo apps externas, no servicios/plugins/settings
+    saltadas_prohibidas = tope = 0
+    for url, branch, roots, etiqueta in sources:
+        if len(added) >= MAX_HARVEST:
+            break
+        tmp = Path(tempfile.mkdtemp(prefix="apps_"))
+        r = subprocess.run(
+            ["git", "clone", "--depth", "1", "--branch", branch, url, str(tmp / "r")],
+            capture_output=True, text=True)
+        if r.returncode != 0:
+            print(f"   ! no pude clonar {etiqueta}: {r.stderr.strip()[:160]}")
+            shutil.rmtree(tmp, ignore_errors=True)
             continue
-        m = re.search(r'appid\s*=\s*["\']([^"\']+)["\']', t)
-        appid = (m.group(1).lower() if m else "")
-        hay = low + " " + appid
-        if "detect" not in hay and any(p in hay for p in BANNED_PAT):
-            saltadas_prohibidas += 1
-            continue  # jammers/BLE spam/fuerza bruta: NO se copian
-        if (appid and appid in ids) or low in carpetas:
-            continue  # ya la tenemos
-        dst = fw / "applications" / "external" / name
-        if dst.exists():
-            continue
-        try:
-            shutil.copytree(
-                appdir, dst,
-                ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git"))
-        except Exception as e:
-            print(f"   ! no copie {name}: {e}")
-            continue
-        if appid:
-            ids.add(appid)
-        carpetas.add(low)
-        added.append(name)
-        lines.append(f"{name}|{appid}")
+        repo = tmp / "r"
+        # Cada app es <root>/<carpeta>/application.fam (un nivel).
+        fams = []
+        for root in (roots or ["."]):
+            fams += sorted((repo / root).glob("*/application.fam"))
+        print(f"   · {etiqueta}: {len(fams)} apps candidatas")
+        for fam in fams:
+            if len(added) >= MAX_HARVEST:
+                tope += 1
+                continue
+            appdir = fam.parent
+            name = appdir.name
+            low = name.lower()
+            try:
+                t = fam.read_text(encoding="utf-8", errors="ignore")
+            except Exception:
+                t = ""
+            if "EXTERNAL" not in t:  # solo apps externas
+                continue
+            m = re.search(r'appid\s*=\s*["\']([^"\']+)["\']', t)
+            appid = (m.group(1).lower() if m else "")
+            hay = low + " " + appid
+            if "detect" not in hay and any(p in hay for p in BANNED_PAT):
+                saltadas_prohibidas += 1
+                continue  # jammers/BLE spam/fuerza bruta: NO se copian
+            if (appid and appid in ids) or low in carpetas:
+                continue  # ya la tenemos
+            dst = fw / "applications" / "external" / name
+            if dst.exists():
+                continue
+            try:
+                shutil.copytree(
+                    appdir, dst,
+                    ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git"))
+            except Exception as e:
+                print(f"   ! no copie {name}: {e}")
+                continue
+            if appid:
+                ids.add(appid)
+            carpetas.add(low)
+            added.append(name)
+            lines.append(f"{name}|{appid}")
+        shutil.rmtree(tmp, ignore_errors=True)
     (fw / ".delfinos_added_apps.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    shutil.rmtree(tmp, ignore_errors=True)
-    print(f"   ✓ {len(added)} apps nuevas copiadas; {saltadas_prohibidas} prohibidas omitidas")
+    extra = f"; {tope}+ quedan para otra tanda (tope {MAX_HARVEST})" if tope else ""
+    print(f"   ✓ {len(added)} apps nuevas copiadas; {saltadas_prohibidas} prohibidas omitidas{extra}")
     print("   · el workflow probara cada una y descartara las que no compilen")
 
 
@@ -645,13 +672,8 @@ def main():
     ap.add_argument("--sin-juegos", dest="sin_juegos", action="store_true",
                     help="recorta los juegos segun juegos_fuera.txt. Por defecto DelfínOS "
                          "CONSERVA todas las apps y juegos de la base ('de todo').")
-    ap.add_argument("--extra-apps-repo", dest="extra_apps_repo",
-                    default="https://github.com/DarkFlippers/unleashed-firmware.git",
-                    help="firmware del que copiar las apps externas que nos falten (por defecto Unleashed).")
-    ap.add_argument("--extra-apps-branch", dest="extra_apps_branch", default="dev",
-                    help="rama del firmware extra (por defecto dev).")
     ap.add_argument("--sin-extra-apps", dest="sin_extra_apps", action="store_true",
-                    help="no cosechar apps faltantes de otro firmware (por defecto SÍ trae las que falten).")
+                    help="no cosechar apps de la comunidad (por defecto SÍ trae las que falten).")
     a = ap.parse_args()
     fw = a.firmware.expanduser().resolve()
     if not (fw / "fbt").exists() or not (fw / "applications").is_dir():
@@ -667,7 +689,7 @@ def main():
         paso("1b", "Conservando TODAS las apps y juegos de la base (modo 'de todo')")
     quitar_inhibidores(fw)
     if a.con_apps and not a.sin_extra_apps:
-        traer_apps_faltantes(fw, a.extra_apps_repo, a.extra_apps_branch)
+        traer_apps_faltantes(fw)
         quitar_inhibidores(fw)  # re-filtra por si la cosecha trajo algo prohibido
     fuentes = preparar_fuentes(fw)
     if a.idioma == "es":

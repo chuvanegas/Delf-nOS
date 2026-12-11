@@ -34,6 +34,14 @@ Copia el `.tgz` a la tarjeta SD (carpeta `/update/`) y aplícalo desde
 
 ---
 
+### Solo mis apps (DelfinIA, Biblia, DelfinBT, Placa AIO)
+Están aparte en el Release **[mis-apps](https://github.com/chuvanegas/Delf-nOS/releases/tag/mis-apps)**:
+`delfinos-mis-apps.zip` trae la estructura de la SD (copias su contenido a la raíz de la
+tarjeta) y cada `.fap` suelto. Se recompila solo cada vez que cambia una de las apps
+(workflow **Compilar mis apps**).
+
+---
+
 ## ✨ Qué trae
 
 - **Base RogueMaster completa**, con todas sus apps (seguridad, Sub-GHz, NFC, RFID,

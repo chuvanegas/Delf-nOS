@@ -1,0 +1,104 @@
+name: Compilar mis apps
+
+# Compila SOLO las apps propias de DelfínOS (DelfinIA, Biblia, DelfinBT, Placa AIO)
+# contra RogueMaster, sin armar el firmware entero (unos minutos). Deja un ZIP con la
+# estructura de la SD y cada .fap suelto, en el Release "mis-apps" y como artefacto.
+# Se lanza solo al cambiar alguna de las apps, o a mano desde Actions -> Run workflow.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'delfinia/**'
+      - 'biblia/**'
+      - 'delfin_bt/**'
+      - 'placa_aio/**'
+      - '.github/workflows/build-mis-apps.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mis-apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Traer DelfínOS
+        uses: actions/checkout@v4
+        with:
+          path: delfinos
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clonar RogueMaster (rama 420)
+        run: |
+          git clone --depth 1 --branch 420 --recurse-submodules --shallow-submodules \
+            https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git base
+          git -C base log --oneline -1
+
+      - name: Copiar mis apps al árbol
+        run: |
+          cd delfinos/firmware
+          python3 - <<'EOF'
+          from pathlib import Path
+          import aplicar_delfinos as ad
+          fw = Path("../../base").resolve()
+          ad.incluir_delfinia(fw)
+          ad.incluir_delfin_bt(fw)
+          ad.incluir_biblia(fw)
+          ad.incluir_placa_aio(fw)
+          EOF
+
+      - name: Compilar
+        run: |
+          cd base
+          ./fbt COMPACT=1 DEBUG=0 fap_delfinia fap_biblia_rv1909 fap_delfin_bt fap_placa_aio
+
+      - name: Armar el ZIP para la SD
+        run: |
+          set -e
+          SD="$GITHUB_WORKSPACE/SD"; OUT="$GITHUB_WORKSPACE/salida"
+          mkdir -p "$SD/apps/Tools" "$SD/apps/Bluetooth" "$SD/apps/GPIO" "$SD/apps_data/bible" "$OUT"
+          buscar() { f=$(find base/build -name "$1.fap" | head -1); [ -n "$f" ] || { echo "falta $1.fap"; exit 1; }; echo "$f"; }
+          cp "$(buscar delfinia)"      "$SD/apps/Tools/delfinia.fap"
+          cp "$(buscar biblia_rv1909)" "$SD/apps/Tools/biblia_rv1909.fap"
+          cp "$(buscar delfin_bt)"     "$SD/apps/Bluetooth/delfin_bt.fap"
+          cp "$(buscar placa_aio)"     "$SD/apps/GPIO/placa_aio.fap"
+          cp delfinos/biblia/files/bible_text.bin delfinos/biblia/files/verse_index.bin "$SD/apps_data/bible/"
+          cat > "$SD/LEEME.txt" <<'EOF'
+          MIS APPS DE DELFINOS (compiladas contra RogueMaster rama 420)
+
+          Copia el CONTENIDO de esta carpeta a la raiz de la tarjeta SD del Flipper
+          (qFlipper -> Archivos -> SD Card: arrastra "apps" y "apps_data").
+
+            apps/Tools/delfinia.fap        DelfinIA-IR (mando universal)
+            apps/Tools/biblia_rv1909.fap   Biblia RV1909
+            apps/Bluetooth/delfin_bt.fap   DelfinBT Control
+            apps/GPIO/placa_aio.fap        Placa AIO (necesita DelfinOS o RogueMaster)
+            apps_data/bible/               textos de la Biblia (los necesita la app Biblia)
+          EOF
+          (cd "$SD" && zip -qr9 "$OUT/delfinos-mis-apps.zip" .)
+          cp "$SD"/apps/*/*.fap "$OUT/"
+          ls -la "$OUT"
+
+      - name: Guardar como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: delfinos-mis-apps
+          path: salida/*
+
+      - name: Publicar en el Release "mis-apps"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view mis-apps >/dev/null 2>&1 || gh release create mis-apps \
+            --title "Mis apps de DelfínOS" --latest=false \
+            --notes "Las apps propias de DelfínOS, compiladas aparte. Baja delfinos-mis-apps.zip y copia su contenido a la raíz de la SD (o cada .fap suelto). Se actualiza solo cada vez que cambia una de las apps."
+          gh release upload mis-apps salida/* --clobber

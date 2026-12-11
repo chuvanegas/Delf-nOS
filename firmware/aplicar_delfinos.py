@@ -329,6 +329,11 @@ def _bajar_commit(origin, sha, destino):
                            env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
         if r.returncode != 0:
             return False
+    # Algunas apps traen sus librerías como submódulos (p. ej. flipper-gblink): sin
+    # ellas fbt ni siquiera puede leer el árbol de apps.
+    subprocess.run(["git", "-C", str(destino), "submodule", "update", "--init", "--recursive",
+                    "--depth", "1"], capture_output=True, text=True,
+                   env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
     return True
 
 

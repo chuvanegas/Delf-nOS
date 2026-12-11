@@ -37,9 +37,13 @@ Copia el `.tgz` a la tarjeta SD (carpeta `/update/`) y aplícalo desde
 ## ✨ Qué trae
 
 - **Base RogueMaster completa**, con todas sus apps (seguridad, Sub-GHz, NFC, RFID,
-  infrarrojo, GPIO, USB/BadUSB…), **sin quitar ninguna** — solo traducidas.
-- **Juegos curados:** se dejan los mejores (clásicos y ports pulidos) y se quitan los
-  menores/duplicados, para un sistema más limpio.
+  infrarrojo, GPIO, Bluetooth, USB/BadUSB, radio FM…), **sin quitar ninguna** — solo traducidas.
+- **Todas las apps de Momentum y Unleashed** que RogueMaster no tenía, **sin repetidas**
+  (se comparan por id, por nombre y por código; ver `firmware/cosecha.py`).
+- **Juegos: solo los básicos** — Snake, Tetris, Flappy Bird, 2048, Arkanoid, Tic Tac Toe,
+  Buscaminas, Solitario, Sudoku y Pong (`firmware/juegos_basicos.txt`).
+- Cada versión trae un **informe de apps** (`informe_apps-es.md`): qué entró, de dónde,
+  qué estaba repetido y qué no compiló.
 - **Sistema y menús en español**, con tildes y ñ, fuentes adaptadas y animaciones del delfín.
 - **Catálogo de apps** curado (RogueMaster + catálogo oficial de Flipper + comunidad),
   **sin jammers**.

@@ -1,13 +1,12 @@
-# 🎮 Juegos — qué se dejó y qué se quitó
+# 🎮 Juegos en DelfínOS
 
-DelfínOS conserva **todas** las apps del firmware base; lo único curado son los juegos: se dejaron los mejores y los demás se quitaron del firmware para aligerarlo. Esta lista deja constancia (identificados) de cuáles se quitaron.
+DelfínOS trae **todas** las apps de RogueMaster, Momentum y Unleashed; de juegos deja
+**solo los básicos**:
 
-## ✅ Juegos que quedan (56)
+Snake Game, Tetris, Flappy Bird, 2048 (Improved), Arkanoid, Tic Tac Toe, Minesweeper,
+Solitaire, Sudoku y Pong.
 
-2048 (Improved), 4 in a Row, Arduventure, Arkanoid, Asteroids, BlackJack, Bomberduck, Catacombs Of The Damned!, Checkers, Chess, Crossy Road, DOOM, DopeWars, Drifter, Flappy Bird, Flight Assault, Flipper Hero, FlipRogue, Furious Birds, Game 15, GameBoy Emu, Geometry Dash, Hangman, Heap Defence, Hold 'em, Jetpack Joyride, Lights Out Flipper Zero, Magic 8-ball, Mancala, MicroCity, Mine Sweeper, Monster Slayer, Morse Trainer, Oregon Trail, Paper Plane, Pinball0, Quadrastic, Reversi, Rush Hour, Scorched Tanks, Simon Says, Slot Machine, Snake Game, Solitaire, Space Invaders, Stack Attack, Sudoku, Swimmy Fish, T-Rex Runner, TAMA P1, Tetris, Tetris Modern, Tic Tac Toe, Video Poker, Wolfenduino, Zombiez
-
-## ❌ Juegos quitados del firmware (151)
-
-Siguen existiendo en el ecosistema; si quieres alguno de vuelta, se puede re-incluir o instalar aparte.
-
-1D Pacman, 20 Questions, 2048, 2048 (Original), 99 Bottles, Air Arkanoid, Air Labyrinth, Apple Grabber, Ardudrivin, ArduGolf, Arduventure experemental, Avocado Zero, Banana, BEEPBACK, Blackjack By RocketGod, Bomber Fox, Bounce, Brainy, BzzBzz, CarJacker, Cell Lab, Chess Clock, CIDR Challenge, Cigarette, City Bloxx, Cognizant Flipper, Color Guess, Connect Wires, CountDown, Cribbage Calc, DeadZone, Decision Maker, Devillier's Platformer, Dice [RM], Dice D&D, DigiPet, Digital Kaleidoscope, DnD Dice, DNDAdventure, DNDBackup & Restore, DNDBestiary, DNDCharacter Sheet, DNDCombat, DNDGrants, DNDInitiative, DNDInventory, DNDJournal, DNDolphins, DNDSpellbook, Dolphin Dash, Dragotchi, DVD Bouncer, Elementis Zeta, Etch A Sketch, Fighter Jet, Five Nights at Flipper's, Flipcraft, Flipper Poser, Flippy Road, FMatrix, Fortune Cookie, Fortune Spinner, Game of Life, Gauntlet, Geometry Flip, Grimoire, Groks Adventure, Guess The Number, Gurpil, Hanoi Towers, Hazke, Hirn - Crack Color Codes, Hunter Killer, Impostor, Impostor Game, Infinite Tic Tac Toe, Insults, IRONWYRM, Jetpack, Jetpack Game, Jumping Pawns, KC Line, Keilerei, Laser Tag, Lettercade, Lifecounter, Loteria Zero, Mandelbrot Set, Matagotchi, Maze 3D, Maze of doom, Mind Probe, Mode 7 Demo, Monty Hall, Multi-Dice, Mystic Balloon, Nah 2 da Nah Nah Nah, Network Defender, Nu pogodi, NW Crawl, Optimal Blackjack, P1X Adventure, P1X Your Own Adventure, PacMan WIP, Panis - A Grumpy Bread, Partition Panic, Pocket Battle+, Pod, Pong, Portal Putt, Prince Of Arabia, Puck Girl, Questions, Race, Race Game, Reaction test, Reaction Time, Reaction Time Stats, Rock Paper Scissors, Rock Paper Scissors 2, Rock Paper Scissors 3, Roots of Life, Roulette, Rubik's Cube Scrambler, Ruleta de Decisiones, SecretToggle, Slots, Snake 2.0, Sokoban, Space Impact, Space Impact II, Spectre, Stack, Stratagem Hero, Stratagem Zero, SUPER-CHIP, Tanks, Tarot, Tic-Tac-Toe Multi, Tower Defense, Trivia Zero, Tutu, Ultimate Tic-Tac-Toe, Umpire Indicator, Vexed, Volor Savanna, Wave, Yappy Invaders, Yatzee, Yulia's Cats, ZERO!
+La lista vive en [`firmware/juegos_basicos.txt`](../firmware/juegos_basicos.txt) (un
+appid por línea). Se quita toda app de categoría *Games* que no esté ahí, y de los otros
+firmwares no entra ningún juego. La lista exacta de lo quitado en cada versión está en
+el `informe_apps-es.md` del Release.

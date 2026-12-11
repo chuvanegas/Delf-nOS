@@ -17,6 +17,8 @@ Qué hace, en orden:
 
 | Paso | Qué cambia |
 |---|---|
+| Juegos | Deja solo los 10 juegos básicos de `juegos_basicos.txt` (las demás apps quedan todas) |
+| Apps de otros firmwares | Con `--con-apps`: trae TODAS las apps de Momentum (Momentum-Apps), Unleashed (all-the-plugins) y demás que falten, sin repetidas ni juegos (`cosecha.py`) |
 | Parches | Nombres del menú en español si la base lo admite; si no, se omiten (la traducción los cubre) |
 | Traducción | ~1.287 textos del sistema, con el glosario; con `--con-apps` también las apps externas |
 | Fuentes | Las 4 fuentes de pantalla con á é í ó ú ü ñ ¿ ¡ (+734 bytes) |
@@ -25,7 +27,10 @@ Qué hace, en orden:
 Opciones:
 - `--idioma es` (por defecto): DelfínOS en español.
 - `--idioma en`: DelfínOS en **inglés** — con el logo, las fuentes y las animaciones de DelfínOS, pero sin traducir los textos. Para ofrecer las dos versiones en la web.
-- `--con-apps`: traduce también las apps externas con lo que haya en el glosario (lo que falte queda en inglés, sin romper nada).
+- `--con-apps`: trae las apps de los otros firmwares y traduce también las apps externas con lo que haya en el glosario (lo que falte queda en inglés, sin romper nada).
+- `--todos-los-juegos`: no quita ningún juego.
+
+Después, `./probar_cosecha.sh <firmware> informe_apps.md` compila cada app traída y escribe el informe (las que no compilan no van en el paquete y quedan anotadas).
 - `--version <etiqueta>`: fija una etiqueta/rama concreta de la base antes de convertir (opcional).
 
 Para deshacer todo y volver a la base limpia:

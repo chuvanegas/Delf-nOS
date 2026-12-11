@@ -29,6 +29,8 @@ sys.path.insert(0, str(RAIZ_DELFINOS / "herramientas"))
 sys.path.insert(0, str(RAIZ_DELFINOS / "fuentes"))
 import delfin_traductor as dt  # noqa: E402
 import u8g2_fuente as u  # noqa: E402
+sys.path.insert(0, str(AQUI))
+import cosecha  # noqa: E402
 
 CARPETAS_SISTEMA = ["applications/main", "applications/services", "applications/settings", "applications/system"]
 FUENTES = {  # nombre en el firmware -> nombre en u8g2_fuentes_es.c
@@ -192,28 +194,22 @@ def relajar_werror_apps(fw):
     print("   ✓ apps externas: truncación degradada a aviso (el core mantiene -Werror)")
 
 
-def quitar_juegos(fw):
-    """Elimina del firmware los juegos que no están en la lista de 'los mejores'.
-    Lee firmware/juegos_fuera.txt (una carpeta de app por línea, relativa a la raíz
-    del firmware) y borra cada una antes de compilar, así su .fap no entra en el
-    paquete. Solo afecta a juegos; las demás apps de RogueMaster quedan intactas.
-    Idempotente: si una carpeta ya no está, la salta."""
-    lista = AQUI / "juegos_fuera.txt"
-    if not lista.exists():
-        return
-    dirs = [l.strip() for l in lista.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
-    paso("1b", f"Quitando {len(dirs)} juegos del firmware (se conservan los mejores)")
-    quitados = 0
-    for rel in dirs:
-        d = fw / rel
-        # seguridad: nunca salir de la carpeta del firmware
-        if not d.resolve().is_relative_to(fw.resolve()):
-            print(f"   ! ruta fuera del firmware, se omite: {rel}")
-            continue
-        if d.is_dir():
-            shutil.rmtree(d)
-            quitados += 1
-    print(f"   ✓ {quitados} carpetas de juego eliminadas ({len(dirs)-quitados} ya no estaban)")
+def dejar_solo_juegos_basicos(fw):
+    """Quita del firmware los juegos (categoría Games) que NO están en
+    firmware/juegos_basicos.txt. Las demás apps de la base quedan intactas.
+    Devuelve (juegos quitados, juegos básicos que no se encontraron)."""
+    basicos = cosecha.leer_lista(AQUI / "juegos_basicos.txt")
+    base = cosecha.apps_en(fw / "applications/external", "RogueMaster")
+    quitar = cosecha.juegos_a_quitar(base, basicos)
+    faltan = cosecha.basicos_faltantes(base, basicos)
+    paso("1b", f"Juegos: quedan solo los {len(basicos)} básicos, se quitan {len(quitar)}")
+    for a in quitar:
+        if a.carpeta.resolve().is_relative_to(fw.resolve()) and a.carpeta.is_dir():
+            shutil.rmtree(a.carpeta)
+    if faltan:
+        print(f"   ! juegos básicos que no están en esta base: {', '.join(faltan)}")
+    print(f"   ✓ {len(quitar)} juegos quitados; quedan: {', '.join(sorted(basicos - set(faltan)))}")
+    return quitar, faltan
 
 
 # Apps inhibidoras (jammers): bloquear señales es ilegal casi en todo el mundo y
@@ -282,128 +278,87 @@ def _appids_y_carpetas(fw):
     return ids, carpetas
 
 
-# Repos de donde cosechar apps de la comunidad/firmwares que no tengamos. Cada fuente:
-#   (url, rama, kind, [carpetas], etiqueta)
-#   kind "pack": apps en <carpeta>/<app>/application.fam (clon shallow completo).
-#   kind "fw"  : firmware; se hace sparse-checkout de applications/ y se recorre
-#                applications/**/application.fam (ligero, solo esa carpeta).
-# Orden = prioridad. all-the-plugins primero (agrega los repos individuales de la
-# comunidad); luego los firmwares grandes para no dejar ninguno fuera. El dedupe
-# contra la base (RogueMaster) evita duplicados, y el workflow descarta lo que no
-# compile. Asi barremos "todo lo de Flipper" sin romper el build.
+# Repos de donde cosechar apps que la base no tenga. Cada fuente:
+#   (url, rama, [carpetas donde están las apps], etiqueta)
+# En cada carpeta se buscan apps a un nivel (<carpeta>/<app>/application.fam), como
+# fbt. Orden = prioridad: ante una app repetida gana la que llegó primero, y la base
+# (RogueMaster) va antes que todas. Ver firmware/cosecha.py para la regla de repetidas.
 APP_SOURCES = [
-    # Solo apps_source_code = apps del CATALOGO oficial de Flipper (pasaron revision
-    # y se mantienen vivas). Se omite non_catalog_apps (cajon sin vetar/abandonadas).
-    ("https://github.com/xMasterX/all-the-plugins.git", "dev", "pack",
-     ["apps_source_code"], "all-the-plugins (catalogo)"),
-    ("https://github.com/Next-Flip/Momentum-Firmware.git", "dev", "fw",
-     ["applications"], "Momentum"),
-    ("https://github.com/Flipper-XFW/Xtreme-Firmware.git", "dev", "fw",
-     ["applications"], "Xtreme"),
-    ("https://github.com/DarkFlippers/unleashed-firmware.git", "dev", "fw",
-     ["applications"], "Unleashed"),
-    ("https://github.com/flipperdevices/flipperzero-firmware.git", "dev", "fw",
-     ["applications"], "Oficial"),
+    # Las apps externas de Momentum viven en este repo (submódulo del firmware).
+    ("https://github.com/Next-Flip/Momentum-Apps.git", "dev", ["."], "Momentum"),
+    # Las apps de Unleashed (sus paquetes "e" / extra): las tres carpetas.
+    ("https://github.com/xMasterX/all-the-plugins.git", "dev",
+     ["apps_source_code", "base_pack", "non_catalog_apps"], "Unleashed"),
+    # Apps que vienen dentro de cada firmware (applications/<grupo>/<app>).
+    ("https://github.com/Next-Flip/Momentum-Firmware.git", "dev",
+     ["applications/*"], "Momentum (firmware)"),
+    ("https://github.com/DarkFlippers/unleashed-firmware.git", "dev",
+     ["applications/*"], "Unleashed (firmware)"),
+    ("https://github.com/Flipper-XFW/Xtreme-Firmware.git", "dev",
+     ["applications/*"], "Xtreme"),
+    ("https://github.com/flipperdevices/flipperzero-firmware.git", "dev",
+     ["applications/*"], "Oficial"),
 ]
-# Tope de apps nuevas por build (para no disparar el tiempo/disco de CI probando
-# cientos de una vez). Si quedan mas, se traen en una segunda tanda.
-MAX_HARVEST = 250
+
+
+def _prohibida(app):
+    hay = (app.carpeta.name + " " + app.appid).lower()
+    return "detect" not in hay and any(p in hay for p in BANNED_PAT)
+
+
+def _clonar(url, branch, destino):
+    """Clon superficial y sin submódulos (solo hace falta el código de las apps)."""
+    return subprocess.run(["git", "clone", "--depth", "1", "--branch", branch, url, str(destino)],
+                          capture_output=True, text=True)
 
 
 def traer_apps_faltantes(fw, sources=None):
-    """Clona repos de apps de la comunidad y copia a applications/external SOLO
-    las apps externas que NO tenemos ya (por appid y por carpeta). Respeta el
-    filtro de prohibidas (jammers/BLE spam/fuerza bruta, conservando detectores),
-    solo trae apptype EXTERNAL, y respeta MAX_HARVEST. Escribe la lista de lo
-    copiado en .delfinos_added_apps.txt (name|appid) para que el workflow pruebe
-    cada una y descarte las que no compilen."""
+    """Trae a applications/external TODAS las apps externas de las otras fuentes que
+    la base no tenga (sin repetidas, sin juegos, sin prohibidas). Devuelve la
+    Seleccion de cosecha.py. Escribe .delfinos_added_apps.txt (carpeta|appid) para
+    que probar_cosecha.sh compruebe que cada una compila."""
     import tempfile
     if sources is None:
         sources = APP_SOURCES
-    paso("1d", "Cosechar apps de la comunidad que falten (dedupe + filtro de prohibidas)")
-    ids, carpetas = _appids_y_carpetas(fw)
-    added, lines = [], []
-    saltadas_prohibidas = saltadas_juegos = tope = 0
-    for url, branch, kind, roots, etiqueta in sources:
-        if len(added) >= MAX_HARVEST:
-            break
-        tmp = Path(tempfile.mkdtemp(prefix="apps_"))
-        repo = tmp / "r"
-        if kind == "fw":
-            # Firmware grande: traer SOLO applications/ (sparse, sin blobs de lo demas).
-            ok = subprocess.run(
-                ["git", "clone", "--filter=blob:none", "--no-checkout", "--depth", "1",
-                 "--branch", branch, url, str(repo)], capture_output=True, text=True)
-            if ok.returncode == 0:
-                subprocess.run(["git", "-C", str(repo), "sparse-checkout", "init", "--cone"],
-                               capture_output=True, text=True)
-                subprocess.run(["git", "-C", str(repo), "sparse-checkout", "set"] + list(roots),
-                               capture_output=True, text=True)
-                ok = subprocess.run(["git", "-C", str(repo), "checkout"],
-                                    capture_output=True, text=True)
-            r = ok
-            glob_pat = "**/application.fam"  # firmwares anidan apps en varias carpetas
-        else:
-            r = subprocess.run(
-                ["git", "clone", "--depth", "1", "--branch", branch, url, str(repo)],
-                capture_output=True, text=True)
-            glob_pat = "*/application.fam"  # packs: <root>/<app>/application.fam (un nivel)
+    paso("1d", "Traer las apps de Momentum, Unleashed y demás que falten (sin repetidas)")
+    base = cosecha.apps_en(fw / "applications/external", "RogueMaster")
+    for grupo in ("main", "system", "settings", "services", "debug", "examples"):
+        base += cosecha.apps_en(fw / "applications" / grupo, "RogueMaster")
+    tmp = Path(tempfile.mkdtemp(prefix="apps_"))
+    candidatas = []
+    for i, (url, branch, roots, etiqueta) in enumerate(sources):
+        repo = tmp / f"r{i}"
+        r = _clonar(url, branch, repo)
         if r.returncode != 0:
             print(f"   ! no pude clonar {etiqueta}: {r.stderr.strip()[:160]}")
-            shutil.rmtree(tmp, ignore_errors=True)
             continue
-        fams = []
-        for root in (roots or ["."]):
-            fams += sorted((repo / root).glob(glob_pat))
-        print(f"   · {etiqueta}: {len(fams)} apps candidatas")
-        for fam in fams:
-            if len(added) >= MAX_HARVEST:
-                tope += 1
-                continue
-            appdir = fam.parent
-            name = appdir.name
-            low = name.lower()
-            try:
-                t = fam.read_text(encoding="utf-8", errors="ignore")
-            except Exception:
-                t = ""
-            if "EXTERNAL" not in t:  # solo apps externas
-                continue
-            m = re.search(r'appid\s*=\s*["\']([^"\']+)["\']', t)
-            appid = (m.group(1).lower() if m else "")
-            mc = re.search(r'fap_category\s*=\s*["\']([^"\']+)["\']', t)
-            categoria = (mc.group(1).lower() if mc else "")
-            hay = low + " " + appid
-            # NADA de juegos ni demos/ejemplos: solo apps utiles.
-            if categoria in ("games", "game", "examples", "example", "demo", "demos"):
-                saltadas_juegos += 1
-                continue
-            if "detect" not in hay and any(p in hay for p in BANNED_PAT):
-                saltadas_prohibidas += 1
-                continue  # jammers/BLE spam/fuerza bruta: NO se copian
-            if (appid and appid in ids) or low in carpetas:
-                continue  # ya la tenemos
-            dst = fw / "applications" / "external" / name
-            if dst.exists():
-                continue
-            try:
-                shutil.copytree(
-                    appdir, dst,
-                    ignore=shutil.ignore_patterns("dist", ".vscode", "__pycache__", "*.elf", ".git"))
-            except Exception as e:
-                print(f"   ! no copie {name}: {e}")
-                continue
-            if appid:
-                ids.add(appid)
-            carpetas.add(low)
-            added.append(name)
-            lines.append(f"{name}|{appid}")
-        shutil.rmtree(tmp, ignore_errors=True)
-    (fw / ".delfinos_added_apps.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    extra = f"; {tope}+ quedan para otra tanda (tope {MAX_HARVEST})" if tope else ""
-    print(f"   ✓ {len(added)} apps utiles nuevas copiadas; {saltadas_juegos} juegos omitidos; "
-          f"{saltadas_prohibidas} prohibidas omitidas{extra}")
-    print("   · el workflow probara cada una y descartara las que no compilen")
+        antes = len(candidatas)
+        for root in roots:
+            for carpeta in ([repo] if root == "." else sorted(repo.glob(root))):
+                if carpeta.is_dir():
+                    candidatas += cosecha.apps_en(carpeta, etiqueta)
+        print(f"   · {etiqueta}: {len(candidatas) - antes} apps")
+    sel = cosecha.elegir_nuevas(base, candidatas, _prohibida)
+    lineas = []
+    sufijos = {}
+    for a in sel.nuevas:
+        nombre = a.carpeta.name
+        dst = fw / "applications/external" / nombre
+        if dst.exists():  # carpeta ocupada por otra app: se guarda con sufijo de la fuente
+            suf = sufijos.setdefault(a.fuente, re.sub(r"[^a-z0-9]", "", a.fuente.lower())[:8])
+            nombre = f"{nombre}_{suf}"
+            dst = fw / "applications/external" / nombre
+        shutil.copytree(a.carpeta, dst, ignore=shutil.ignore_patterns(
+            "dist", ".vscode", "__pycache__", "*.elf", ".git", "build"))
+        lineas.append(f"{nombre}|{a.appid}")
+    shutil.rmtree(tmp, ignore_errors=True)
+    (fw / ".delfinos_added_apps.txt").write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    print(f"   ✓ {len(sel.nuevas)} apps nuevas copiadas · {len(sel.repetidas)} repetidas · "
+          f"{len(sel.juegos)} juegos y {len(sel.prohibidas)} prohibidas no incluidos")
+    for a in sel.nuevas:
+        print(f"     + {a.nombre} ({a.appid}) de {a.fuente}")
+    print("   · probar_cosecha.sh comprueba que cada una compile")
+    return sel
 
 
 def aplicar_parches(fw):
@@ -698,11 +653,11 @@ def main():
     ap.add_argument("--idioma", choices=["es", "en"], default="es",
                     help="es: DelfínOS en español (por defecto). en: DelfínOS en inglés "
                          "(logo, animaciones y nombres de DelfínOS, pero sin traducir los textos)")
-    ap.add_argument("--sin-juegos", dest="sin_juegos", action="store_true",
-                    help="recorta los juegos segun juegos_fuera.txt. Por defecto DelfínOS "
-                         "CONSERVA todas las apps y juegos de la base ('de todo').")
+    ap.add_argument("--todos-los-juegos", dest="todos_los_juegos", action="store_true",
+                    help="no quitar juegos. Por defecto DelfínOS deja solo los juegos "
+                         "básicos de juegos_basicos.txt (las demás apps quedan todas).")
     ap.add_argument("--sin-extra-apps", dest="sin_extra_apps", action="store_true",
-                    help="no cosechar apps de la comunidad (por defecto SÍ trae las que falten).")
+                    help="no traer apps de otros firmwares (por defecto, con --con-apps, SÍ trae las que falten).")
     a = ap.parse_args()
     fw = a.firmware.expanduser().resolve()
     if not (fw / "fbt").exists() or not (fw / "applications").is_dir():
@@ -712,14 +667,17 @@ def main():
                  f"  cd {fw} && git checkout -- . && git clean -fd assets applications")
     if a.version:
         cambiar_version(fw, a.version)
-    if a.sin_juegos:
-        quitar_juegos(fw)
+    juegos_quitados, faltan_basicos = [], []
+    if a.todos_los_juegos:
+        paso("1b", "Conservando TODOS los juegos de la base (--todos-los-juegos)")
     else:
-        paso("1b", "Conservando TODAS las apps y juegos de la base (modo 'de todo')")
+        juegos_quitados, faltan_basicos = dejar_solo_juegos_basicos(fw)
     quitar_inhibidores(fw)
+    sel = cosecha.Seleccion()
     if a.con_apps and not a.sin_extra_apps:
-        traer_apps_faltantes(fw)
+        sel = traer_apps_faltantes(fw)
         quitar_inhibidores(fw)  # re-filtra por si la cosecha trajo algo prohibido
+    cosecha.guardar_estado(fw, sel, juegos_quitados, faltan_basicos)
     fuentes = preparar_fuentes(fw)
     if a.idioma == "es":
         aplicar_parches(fw)

@@ -1,0 +1,12 @@
+# Juegos que se quedan en DelfínOS (appid de RogueMaster). Todo lo demás de
+# categoría Games se quita. Uno por línea.
+snake
+tetris
+flappy_bird
+2048_improved
+arkanoid
+tictactoe
+minesweeper
+solitaire
+sudoku
+pong

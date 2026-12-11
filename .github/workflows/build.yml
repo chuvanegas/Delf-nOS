@@ -14,6 +14,10 @@ on:
         description: "Traducir las apps externas y cosechar las que falten (más lento)"
         type: boolean
         default: true
+      publicar:
+        description: "Publicar en Releases (si no, solo deja el artefacto para probar)"
+        type: boolean
+        default: true
   push:
     tags: ["v*"]
 
@@ -41,7 +45,9 @@ jobs:
           [ -z "$VER" ] && VER="${GITHUB_REF_NAME#v}"
           [ -z "$VER" ] && VER="0.1"
           echo "ver=$VER" >> "$GITHUB_OUTPUT"
-          echo "con_apps=${{ github.event.inputs.con_apps }}" >> "$GITHUB_OUTPUT"
+          CON_APPS="${{ github.event.inputs.con_apps }}"
+          [ -z "$CON_APPS" ] && CON_APPS="true"   # al compilar por etiqueta (push) tambien trae las apps
+          echo "con_apps=$CON_APPS" >> "$GITHUB_OUTPUT"
 
       - name: Liberar disco del runner
         run: |
@@ -59,24 +65,10 @@ jobs:
           APPS=""
           [ "${{ steps.v.outputs.con_apps }}" = "true" ] && APPS="--con-apps"
           python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" $APPS
+          mkdir -p "$GITHUB_WORKSPACE/paquetes"
+          # Cada app traída de otro firmware se prueba; la que no compila queda en el informe.
+          delfinos/firmware/probar_cosecha.sh "$PWD/base" "$GITHUB_WORKSPACE/paquetes/informe_apps-es.md"
           cd base
-          # Probar a compilar cada app cosechada de otro firmware y descartar (rm -rf)
-          # las que no compilen, para que el updater_package nunca falle por una app ajena.
-          if [ -f .delfinos_added_apps.txt ]; then
-            echo "=== Probando apps cosechadas ==="
-            ok=0; ko=0
-            while IFS='|' read -r NAME APPID; do
-              [ -z "$NAME" ] && continue
-              [ -z "$APPID" ] && APPID="$NAME"
-              if ./fbt "fap_$APPID" >/tmp/b_$APPID.log 2>&1; then
-                echo "   OK  $NAME"; ok=$((ok+1))
-              else
-                echo "   FALLA $NAME -> descartada"; tail -n 8 /tmp/b_$APPID.log || true
-                rm -rf "applications/external/$NAME"; ko=$((ko+1))
-              fi
-            done < .delfinos_added_apps.txt
-            echo "=== Cosecha: $ok compilan, $ko descartadas ==="
-          fi
           export DIST_SUFFIX="delfinos-${{ steps.v.outputs.ver }}-es"
           ./fbt COMPACT=1 DEBUG=0 updater_package
           mkdir -p "$GITHUB_WORKSPACE/paquetes"
@@ -93,7 +85,10 @@ jobs:
           git checkout -- . ; git clean -fdq
           git submodule foreach --quiet 'git checkout -- . ; git clean -fdq' || true
           cd "$GITHUB_WORKSPACE"
-          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" --idioma en
+          APPS=""
+          [ "${{ steps.v.outputs.con_apps }}" = "true" ] && APPS="--con-apps"
+          python3 delfinos/firmware/aplicar_delfinos.py "$PWD/base" --idioma en $APPS
+          delfinos/firmware/probar_cosecha.sh "$PWD/base" "$GITHUB_WORKSPACE/paquetes/informe_apps-en.md"
           cd base
           export DIST_SUFFIX="delfinos-${{ steps.v.outputs.ver }}-en"
           ./fbt COMPACT=1 DEBUG=0 updater_package
@@ -105,7 +100,11 @@ jobs:
           name: delfinos-${{ steps.v.outputs.ver }}
           path: paquetes/*
 
+      - name: Resumen del informe de apps
+        run: head -n 12 paquetes/informe_apps-es.md >> "$GITHUB_STEP_SUMMARY" || true
+
       - name: Publicar en Releases
+        if: github.event_name == 'push' || inputs.publicar
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -115,4 +114,4 @@ jobs:
             && gh release upload "v$VER" paquetes/* --clobber \
             || gh release create "v$VER" paquetes/* \
                  --title "DelfínOS $VER" \
-                 --notes "Paquetes de DelfínOS $VER (español e inglés), base RogueMaster. Instala desde la web o por USB (./fbt flash_usb_full)."
+                 --notes "Paquetes de DelfínOS $VER (español e inglés). Base RogueMaster + todas las apps de Momentum y Unleashed que faltaban, sin repetidas, con solo los juegos básicos. Detalle en informe_apps-es.md. Instala desde la web o por USB (./fbt flash_usb_full)."

@@ -17,6 +17,7 @@ Se puede deshacer todo con:  git checkout -- . && git clean -fd assets applicati
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -289,6 +290,13 @@ APP_SOURCES = [
     # Las apps de Unleashed (sus paquetes "e" / extra): las tres carpetas.
     ("https://github.com/xMasterX/all-the-plugins.git", "dev",
      ["apps_source_code", "base_pack", "non_catalog_apps"], "Unleashed"),
+    # Apps oficiales extra de Flipper (las que el oficial no trae en el firmware).
+    ("https://github.com/flipperdevices/flipperzero-good-faps.git", "dev", ["."],
+     "Oficial (good-faps)"),
+    # Catálogo oficial de Flipper (lab.flipper.net/apps): cada app en su propio repo,
+    # fijada a un commit. Se baja una por una, solo las que todavía no tenemos.
+    ("https://github.com/flipperdevices/flipper-application-catalog.git", "main", "catalogo",
+     "Catálogo oficial"),
     # Apps que vienen dentro de cada firmware (applications/<grupo>/<app>).
     ("https://github.com/Next-Flip/Momentum-Firmware.git", "dev",
      ["applications/*"], "Momentum (firmware)"),
@@ -312,6 +320,42 @@ def _clonar(url, branch, destino):
                           capture_output=True, text=True)
 
 
+def _bajar_commit(origin, sha, destino):
+    """Baja un único commit de un repo (para las apps del catálogo oficial)."""
+    destino.mkdir(parents=True, exist_ok=True)
+    for args in (["init", "-q"], ["remote", "add", "origin", origin],
+                 ["fetch", "-q", "--depth", "1", "origin", sha], ["checkout", "-q", "FETCH_HEAD"]):
+        r = subprocess.run(["git", "-C", str(destino), *args], capture_output=True, text=True,
+                           env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        if r.returncode != 0:
+            return False
+    return True
+
+
+def apps_del_catalogo(catalogo, ids_conocidos, tmp, etiqueta):
+    """Baja (en paralelo) las apps del catálogo oficial que faltan y las devuelve como App."""
+    from concurrent.futures import ThreadPoolExecutor
+    pendientes = cosecha.pendientes_catalogo(catalogo, ids_conocidos)
+    print(f"   · {etiqueta}: {len(pendientes)} apps que no son juegos y aún no tenemos; bajando…")
+
+    def una(p):
+        appid, _cat, origin, sha, subdir = p
+        repo = tmp / "catalogo" / appid
+        if not _bajar_commit(origin, sha, repo):
+            return None, appid
+        app = cosecha.leer_manifiesto((repo / subdir / "application.fam") if subdir
+                                      else repo / "application.fam", etiqueta)
+        return app, appid
+
+    apps, sin_bajar = [], []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for app, appid in ex.map(una, pendientes):
+            (apps.append(app) if app else sin_bajar.append(appid))
+    if sin_bajar:
+        print(f"   ! {len(sin_bajar)} del catálogo no se pudieron bajar o leer: {', '.join(sin_bajar[:15])}")
+    return apps
+
+
 def traer_apps_faltantes(fw, sources=None):
     """Trae a applications/external TODAS las apps externas de las otras fuentes que
     la base no tenga (sin repetidas, sin juegos, sin prohibidas). Devuelve la
@@ -333,6 +377,11 @@ def traer_apps_faltantes(fw, sources=None):
             print(f"   ! no pude clonar {etiqueta}: {r.stderr.strip()[:160]}")
             continue
         antes = len(candidatas)
+        if roots == "catalogo":
+            conocidos = {a.appid for a in base} | {a.appid for a in candidatas}
+            candidatas += apps_del_catalogo(repo, conocidos, tmp, etiqueta)
+            print(f"   · {etiqueta}: {len(candidatas) - antes} apps")
+            continue
         for root in roots:
             for carpeta in ([repo] if root == "." else sorted(repo.glob(root))):
                 if carpeta.is_dir():

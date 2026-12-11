@@ -34,8 +34,10 @@ controller, NRF24 Channel Scan de Momentum).
 
 - Fuentes de apps, en este orden de prioridad (ante repetidos gana la primera):
   RogueMaster (base) > Momentum-Apps > all-the-plugins (Unleashed:
-  `apps_source_code`, `base_pack`, `non_catalog_apps`) > Momentum-Firmware >
-  Unleashed-Firmware > Xtreme > Oficial.
+  `apps_source_code`, `base_pack`, `non_catalog_apps`) > flipperzero-good-faps >
+  catálogo oficial de Flipper (`flipper-application-catalog`, cada app en su commit) >
+  Momentum-Firmware > Unleashed-Firmware > Xtreme > Oficial.
+  (Chu pidió "todas las fuentes"; el catálogo oficial y good-faps se sumaron después.)
 - Sin tope de cantidad.
 - **Repetida** = mismo appid, o mismo nombre visible normalizado, o código con
   parecido ≥ 0,75 (líneas de `.c/.h` compartidas / máximo de líneas de las dos).

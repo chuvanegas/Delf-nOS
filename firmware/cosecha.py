@@ -188,6 +188,32 @@ def leer_lista(ruta: Path) -> set[str]:
             if l.strip() and not l.lstrip().startswith("#")}
 
 
+def leer_manifiesto_catalogo(texto: str):
+    """manifest.yml del catálogo oficial de Flipper -> (origin, commit_sha, subdir) o None."""
+    def valor(clave):
+        m = re.search(r"^\s*" + clave + r"""\s*:\s*["']?([^"'\s#]+)""", texto, re.M)
+        return m.group(1) if m else ""
+    origin, sha = valor("origin"), valor("commit_sha")
+    if not origin or not sha:
+        return None
+    return origin, sha, valor("subdir")
+
+
+def pendientes_catalogo(catalogo: Path, ids_conocidos: set[str]) -> list:
+    """Apps del catálogo oficial (applications/<categoría>/<appid>/manifest.yml) que no son
+    juegos y cuyo appid todavía no está. Devuelve [(appid, categoría, origin, sha, subdir)]."""
+    conocidos = {i.lower() for i in ids_conocidos}
+    salida = []
+    for man in sorted(Path(catalogo).glob("applications/*/*/manifest.yml")):
+        appid, categoria = man.parent.name, man.parent.parent.name
+        if categoria.lower() == "games" or appid.lower() in conocidos:
+            continue
+        datos = leer_manifiesto_catalogo(man.read_text(encoding="utf-8", errors="ignore"))
+        if datos:
+            salida.append((appid, categoria, *datos))
+    return salida
+
+
 ESTADO = ".delfinos_cosecha.json"
 FALLIDAS = ".delfinos_fallidas.txt"
 

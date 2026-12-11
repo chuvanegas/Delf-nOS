@@ -107,3 +107,30 @@ def test_estado_e_informe_ida_y_vuelta(tmp_path):
     assert "Sub-GHz Editor" in md and "'Otra', 50%" in md and "mismo appid" in md
     assert "DOOM" in md and "`rota`" in md and "no compilaron: **1**" in md
     assert c.main(["informe", str(tmp_path)]) == 0
+
+
+def test_manifiesto_catalogo_oficial():
+    con_subdir = (
+        "sourcecode:\n  type: git\n  location:\n"
+        "    origin: https://github.com/xMasterX/all-the-plugins.git\n"
+        "    commit_sha: a2004a3539c50ced20f6f24e61ba17c1dd86460b\n"
+        "    subdir: apps_source_code/t5577_multiwriter\n"
+        'description: "@./catalog/docs/Readme.md"\n')
+    assert c.leer_manifiesto_catalogo(con_subdir) == (
+        "https://github.com/xMasterX/all-the-plugins.git",
+        "a2004a3539c50ced20f6f24e61ba17c1dd86460b", "apps_source_code/t5577_multiwriter")
+    sin = ("sourcecode:\n  type: git\n  location:\n    origin: 'https://github.com/a/b'\n"
+           "    commit_sha: \"abc123\"\n")
+    assert c.leer_manifiesto_catalogo(sin) == ("https://github.com/a/b", "abc123", "")
+    assert c.leer_manifiesto_catalogo("description: x\n") is None
+
+
+def test_pendientes_catalogo_salta_juegos_y_ids_conocidos(tmp_path):
+    for cat, appid in (("Tools", "nueva"), ("Tools", "ya_esta"), ("Games", "juego"), ("NFC", "otra")):
+        d = tmp_path / "applications" / cat / appid
+        d.mkdir(parents=True)
+        (d / "manifest.yml").write_text(
+            f"sourcecode:\n  location:\n    origin: https://x/{appid}\n    commit_sha: s{appid}\n")
+    (tmp_path / "applications" / "NFC" / "otra" / "manifest.yml").write_text("description: rota\n")
+    pend = c.pendientes_catalogo(tmp_path, {"ya_esta"})
+    assert pend == [("nueva", "Tools", "https://x/nueva", "snueva", "")]

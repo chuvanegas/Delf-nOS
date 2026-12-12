@@ -1,0 +1,62 @@
+Filetype: IR signals file
+Version: 1
+#
+name: PAL-SCAM_NTSC1_NTSC2
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 13 EC 00 00
+#
+name: TRACKING+
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 17 E8 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 18 E7 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 19 E6 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 1A E5 00 00
+#
+name: FF_SRCH
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 1B E4 00 00
+#
+name: REW_SRCH
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 1C E3 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 1D E2 00 00
+#
+name: REC
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 1E E1 00 00
+#
+name: TRACKING-
+type: parsed
+protocol: NECext
+address: 82 6F 00 00
+command: 1F E0 00 00

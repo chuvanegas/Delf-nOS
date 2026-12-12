@@ -1,0 +1,1418 @@
+Filetype: IR signals file
+Version: 1
+#
+name: AUTO_TRACKING
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 00 FF 00 00
+#
+name: VCR2_TRACKING
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 00 FF 00 00
+#
+name: VCR2_AUTO_TRK
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 00 FF 00 00
+#
+name: VCR2_MANUAL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 00 FF 00 00
+#
+name: TRACKING
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 00 FF 00 00
+#
+name: VTR2_TRACKING
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 00 FF 00 00
+#
+name: AUTO_TRACKING_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 01 FE 00 00
+#
+name: VCR2_TRACKING_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 01 FE 00 00
+#
+name: VCR2_AUTO_TRK_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 01 FE 00 00
+#
+name: VCR2_MANUAL_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 01 FE 00 00
+#
+name: TRACKING_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 01 FE 00 00
+#
+name: VTR2_TRACKING_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 01 FE 00 00
+#
+name: SLOW_SPEED+
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 02 FD 00 00
+#
+name: VCR2_SLOW+
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 02 FD 00 00
+#
+name: VCR2_SLOW_SPEED+
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 02 FD 00 00
+#
+name: VCR2_SLOW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 02 FD 00 00
+#
+name: VTR2_SLOW_SPEED+
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 02 FD 00 00
+#
+name: VCR2_SLOW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 02 FD 00 00
+#
+name: SLOW_SPEED-
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 03 FC 00 00
+#
+name: VCR2_SLOW-
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 03 FC 00 00
+#
+name: VCR2_SLOW_SPEED-
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 03 FC 00 00
+#
+name: VCR2_SLOW_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 03 FC 00 00
+#
+name: VTR2_SLOW_SPEED-
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 03 FC 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 04 FB 00 00
+#
+name: VCR2_8
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 04 FB 00 00
+#
+name: VCR2_8_AM
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 04 FB 00 00
+#
+name: CAM_8
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 04 FB 00 00
+#
+name: VTR2_8_T_U_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 04 FB 00 00
+#
+name: VCR2_8_AM
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 04 FB 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 05 FA 00 00
+#
+name: VCR2_9
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 05 FA 00 00
+#
+name: VCR2_9_PM
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 05 FA 00 00
+#
+name: CAM_9
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 05 FA 00 00
+#
+name: VTR2_9_W_X_Y
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 05 FA 00 00
+#
+name: VCR2_9_PM
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 05 FA 00 00
+#
+name: VCR2_100_ENT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 06 F9 00 00
+#
+name: CAM_100_ENT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 06 F9 00 00
+#
+name: FFWD_VISUAL_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: VCR2_FFWD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: VCR2_FFWD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: VCR2_FF_V_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: VCR2_F_FWD_VI_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: CAM_F_FWD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: VCR2_F_FWD_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: VCR2_F_FWD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: F_FWD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: VTR2_FF_VI_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 09 F6 00 00
+#
+name: REW_VISUAL_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0A F5 00 00
+#
+name: VCR2_REW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0A F5 00 00
+#
+name: VCR2_REW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0A F5 00 00
+#
+name: VCR2_REW_V_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0A F5 00 00
+#
+name: VCR2_REW_VISUAL_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0A F5 00 00
+#
+name: CAM_REW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0A F5 00 00
+#
+name: VCR2_REW_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0A F5 00 00
+#
+name: REW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0A F5 00 00
+#
+name: VTR2_REW_VI_SRCH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0A F5 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0B F4 00 00
+#
+name: VCR2_STOP
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0B F4 00 00
+#
+name: VCR2_STOP
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0B F4 00 00
+#
+name: CAM_STOP
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0B F4 00 00
+#
+name: VTR2_STOP
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0B F4 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0C F3 00 00
+#
+name: VCR2_0
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0C F3 00 00
+#
+name: CAM_0
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0C F3 00 00
+#
+name: VTR2_0
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0C F3 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0D F2 00 00
+#
+name: VCR2_1
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0D F2 00 00
+#
+name: CAM_1
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0D F2 00 00
+#
+name: VTR2_1_Q_Z
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0D F2 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0E F1 00 00
+#
+name: VCR2_2
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0E F1 00 00
+#
+name: CAM_2
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0E F1 00 00
+#
+name: VTR2_2_A_B_C
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0E F1 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0F F0 00 00
+#
+name: VCR2_3
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0F F0 00 00
+#
+name: CAM_3
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0F F0 00 00
+#
+name: VTR2_3_D_E_F
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 0F F0 00 00
+#
+name: F_ADV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 10 EF 00 00
+#
+name: VCR2_F_ADV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 10 EF 00 00
+#
+name: VCR2_F_ADV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 10 EF 00 00
+#
+name: VCR2_SKIP_F_ADV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 10 EF 00 00
+#
+name: F_ADV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 10 EF 00 00
+#
+name: VTR2_F_ADV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 10 EF 00 00
+#
+name: SLOW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 11 EE 00 00
+#
+name: VCR2_SLOW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 11 EE 00 00
+#
+name: VCR2_SLOW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 11 EE 00 00
+#
+name: VTR2_SLOW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 11 EE 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 14 EB 00 00
+#
+name: VCR2_PLAY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 14 EB 00 00
+#
+name: VCR2_PLAY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 14 EB 00 00
+#
+name: CAM_PLAY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 14 EB 00 00
+#
+name: VTR2_PLAY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 14 EB 00 00
+#
+name: VCR2_AUDIO_MONITOR
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 15 EA 00 00
+#
+name: VTR2_UNKNOWN_2
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 15 EA 00 00
+#
+name: VCR2_CH1_2
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 15 EA 00 00
+#
+name: VCR2_MONITOR
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 15 EA 00 00
+#
+name: VCR_TV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 16 E9 00 00
+#
+name: VCR2_VCR_TV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 16 E9 00 00
+#
+name: CAM_VCR_TV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 16 E9 00 00
+#
+name: VTR2_UNKNOWN_1
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 16 E9 00 00
+#
+name: VCR2_TV_VCR
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 16 E9 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 17 E8 00 00
+#
+name: VCR2_OPERATE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 17 E8 00 00
+#
+name: VCR2_POWER
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 17 E8 00 00
+#
+name: CAM_POWER
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 17 E8 00 00
+#
+name: VTR2_OPERATE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 17 E8 00 00
+#
+name: CHANNEL_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 18 E7 00 00
+#
+name: VCR2_CHANNEL_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 18 E7 00 00
+#
+name: VCR2_CH_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 18 E7 00 00
+#
+name: CAM_CH_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 18 E7 00 00
+#
+name: VTR2_TV_PROGRAMME_V
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 18 E7 00 00
+#
+name: CHANNEL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 19 E6 00 00
+#
+name: VCR2_CHANNEL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 19 E6 00 00
+#
+name: VCR2_CH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 19 E6 00 00
+#
+name: CAM_CH
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 19 E6 00 00
+#
+name: VTR2_TV_PROGRAMME
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 19 E6 00 00
+#
+name: PAUSE_STILL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1A E5 00 00
+#
+name: VCR2_PAUSE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1A E5 00 00
+#
+name: VCR2_PAUSE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1A E5 00 00
+#
+name: VCR2_PAUSE_STILL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1A E5 00 00
+#
+name: CAM_PAUSE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1A E5 00 00
+#
+name: VTR2_PAUSE_STILL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1A E5 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1C E3 00 00
+#
+name: VCR2_4
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1C E3 00 00
+#
+name: CAM_4
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1C E3 00 00
+#
+name: VTR2_4_G_H_I
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1C E3 00 00
+#
+name: VCR2_4_DAILY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1C E3 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1D E2 00 00
+#
+name: VCR2_5
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1D E2 00 00
+#
+name: VCR2_5_DAILY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1D E2 00 00
+#
+name: CAM_5
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1D E2 00 00
+#
+name: VTR2_5_J_K_L
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1D E2 00 00
+#
+name: VCR2_5_DAILY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1D E2 00 00
+#
+name: 6_PL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: VCR2_6_CL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: VCR2_6
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: VCR2_6_PL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: VCR2_6_WEEKLY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: CAM_6
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: VCR2_6_PL
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: VTR2_6_M_N_O
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: VCR2_6_WEEKLY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1E E1 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1F E0 00 00
+#
+name: VCR2_7
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1F E0 00 00
+#
+name: CAM_7
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1F E0 00 00
+#
+name: VTR2_7_P_R_S
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1F E0 00 00
+#
+name: VCR2_7_WEEKLY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 1F E0 00 00
+#
+name: VCR2_A_DUB
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 2C D3 00 00
+#
+name: TAPE_SPEED
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 30 CF 00 00
+#
+name: VCR2_T_SPEED
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 30 CF 00 00
+#
+name: VCR2_TAPE_SPEED
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 30 CF 00 00
+#
+name: VCR2_SP_EP
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 30 CF 00 00
+#
+name: VTR2_TAPE_SPEED
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 30 CF 00 00
+#
+name: AVX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 34 CB 00 00
+#
+name: VCR2_AUX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 34 CB 00 00
+#
+name: VCR2_AVX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 34 CB 00 00
+#
+name: VCR2_INPUT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 34 CB 00 00
+#
+name: CAM_AVX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 34 CB 00 00
+#
+name: VTR2_TRANS_AUX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 34 CB 00 00
+#
+name: VCR2_MTS_MONO
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 38 C7 00 00
+#
+name: EJECT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 39 C6 00 00
+#
+name: VCR2_EJECT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 39 C6 00 00
+#
+name: VTR2_EJECT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 39 C6 00 00
+#
+name: VCR2_V_DUB
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 3A C5 00 00
+#
+name: GUIDE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 3B C4 00 00
+#
+name: VCR2_GUIDE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 3B C4 00 00
+#
+name: TV_GUIDE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 3B C4 00 00
+#
+name: AUTO
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 3E C1 00 00
+#
+name: VCR2_AUTO
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 3E C1 00 00
+#
+name: VCR2_TRACKING_AUTO
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 3E C1 00 00
+#
+name: VTR2_AUTO
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 3E C1 00 00
+#
+name: VCR2_AUTO_TRACKING
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 3E C1 00 00
+#
+name: VCR2_MENU
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 40 BF 00 00
+#
+name: VCR2_GUIDE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 40 BF 00 00
+#
+name: CAM_GUIDE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 40 BF 00 00
+#
+name: VTR2_MENU_OSD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 40 BF 00 00
+#
+name: CLEAR_COUNT_RESET
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 41 BE 00 00
+#
+name: VCR2_0000
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 41 BE 00 00
+#
+name: VCR2_CLEAR
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 41 BE 00 00
+#
+name: VCR2_CLEAR_CNT_RESET
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 41 BE 00 00
+#
+name: VCR2_RESET
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 41 BE 00 00
+#
+name: CAM_CLEAR
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 41 BE 00 00
+#
+name: CLEAR
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 41 BE 00 00
+#
+name: VTR2_COUNTER_0000
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 41 BE 00 00
+#
+name: VCR2_T-160_RESET
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 41 BE 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 42 BD 00 00
+#
+name: VCR2_DISPLAY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 42 BD 00 00
+#
+name: CAM_DISPLAY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 42 BD 00 00
+#
+name: VTR2_DISP_OSD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 42 BD 00 00
+#
+name: MEMORY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 44 BB 00 00
+#
+name: VCR2_MEMORY
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 44 BB 00 00
+#
+name: VCR2_TAPE_RETURN
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 44 BB 00 00
+#
+name: VTR2_COUNTER_MEMO
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 44 BB 00 00
+#
+name: INDEX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 45 BA 00 00
+#
+name: VCR2_INDEX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 45 BA 00 00
+#
+name: VCR2_GO-TO_INDEX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 45 BA 00 00
+#
+name: GO-TO_INDEX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 45 BA 00 00
+#
+name: VTR2_INDEX
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 45 BA 00 00
+#
+name: VCR2_INDEX_GO-TO
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 45 BA 00 00
+#
+name: COUNTER_REMAIN
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 46 B9 00 00
+#
+name: VCR2_COUNT_CLOCK
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 46 B9 00 00
+#
+name: VCR2_COUNTER_REMAIN
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 46 B9 00 00
+#
+name: VCR2_REMAIN_MODE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 46 B9 00 00
+#
+name: VTR2_COUNT_REMAIN
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 46 B9 00 00
+#
+name: VCR2_MODE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 46 B9 00 00
+#
+name: VCR2_REPEAT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 47 B8 00 00
+#
+name: VCR2_TV_MONITOR
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 63 9C 00 00
+#
+name: VCR2_EDIT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 64 9B 00 00
+#
+name: EDIT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 64 9B 00 00
+#
+name: VCR2_SET
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 65 9A 00 00
+#
+name: VCR2_JOG_SHUTTLE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 68 97 00 00
+#
+name: VCR2_SHUTTLE_FWD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 75 8A 00 00
+#
+name: VCR2_SHUT_FWD_F_S
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 75 8A 00 00
+#
+name: VCR2_SHUT_FFWD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 75 8A 00 00
+#
+name: CAM_SHUT_FWD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 75 8A 00 00
+#
+name: VCR2_SHU_FWD_F_S
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 75 8A 00 00
+#
+name: VCR2_SHUTTLE_REW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 76 89 00 00
+#
+name: VCR2_SHUT_REV_F_S
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 76 89 00 00
+#
+name: VCR2_SHUT_REV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 76 89 00 00
+#
+name: CAM_SHUT_REV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 76 89 00 00
+#
+name: VCR2_SHU_REV_F_S
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 76 89 00 00
+#
+name: VCR2_JOG_FWD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 7D 82 00 00
+#
+name: VCR2_JOG_SHU_FORWARD
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 7D 82 00 00
+#
+name: VCR2_JOG_REW
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 7E 81 00 00
+#
+name: VCR2_JOG_REV
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 7E 81 00 00
+#
+name: VCR2_JOG_SHU_REVERSE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 7E 81 00 00
+#
+name: VCR2_GO-TO
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 86 79 00 00
+#
+name: VCR2_TITLE
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 8A 75 00 00
+#
+name: 100_ENT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 8B 74 00 00
+#
+name: VCR2_100_ENT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 8B 74 00 00
+#
+name: VCR2_+100
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 8B 74 00 00
+#
+name: VCR2_+100_ENT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 8B 74 00 00
+#
+name: VCR2_MTS_SA_SET
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 8C 73 00 00
+#
+name: VCR2_PRINT
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 8E 71 00 00
+#
+name: VCR2_SPECTRA_SONIC
+type: parsed
+protocol: NECext
+address: 60 9E 00 00
+command: 8F 70 00 00

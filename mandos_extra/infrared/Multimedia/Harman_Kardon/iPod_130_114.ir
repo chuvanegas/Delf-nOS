@@ -1,0 +1,50 @@
+Filetype: IR signals file
+Version: 1
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: F0 0F 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: F1 0E 00 00
+#
+name: REWIND
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: F2 0D 00 00
+#
+name: FAST_FOWARD
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: F3 0C 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: F4 0B 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: F5 0A 00 00
+#
+name: SCROLL_FOWARD
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: F6 09 00 00
+#
+name: SCROLL_BACK
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: F7 08 00 00

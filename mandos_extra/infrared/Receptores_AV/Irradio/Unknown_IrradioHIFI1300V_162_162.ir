@@ -1,0 +1,116 @@
+Filetype: IR signals file
+Version: 1
+#
+name: skip_tuning-
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 04 00 00 00
+#
+name: mode_remain
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 05 00 00 00
+#
+name: POWER
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 06 00 00 00
+#
+name: TUNER
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 07 00 00 00
+#
+name: skip_tuning+
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 0C 00 00 00
+#
+name: random
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 0D 00 00 00
+#
+name: band
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 0E 00 00 00
+#
+name: CD
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 0F 00 00 00
+#
+name: PLAYPAUSE
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 13 00 00 00
+#
+name: memory_clock
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 14 00 00 00
+#
+name: intro
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 15 00 00 00
+#
+name: SLEEP
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 17 00 00 00
+#
+name: STOP
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 1B 00 00 00
+#
+name: AGAIN
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 1C 00 00 00
+#
+name: xbass
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 1D 00 00 00
+#
+name: TAPE
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 1E 00 00 00
+#
+name: timer
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 1F 00 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 20 00 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: Samsung32
+address: A2 00 00 00
+command: 60 00 00 00

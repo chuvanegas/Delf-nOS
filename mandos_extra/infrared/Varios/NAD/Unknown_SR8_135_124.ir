@@ -1,0 +1,98 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 25 DA 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 85 7A 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 88 77 00 00
+#
+name: DISC
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 89 76 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 8C 73 00 00
+#
+name: TAPE1
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 8D 72 00 00
+#
+name: TAPE2
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 91 6E 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 94 6B 00 00
+#
+name: AUX
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 9B 64 00 00
+#
+name: MP
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: C0 3F 00 00
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: C2 3D 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: C8 37 00 00
+#
+name: SPK_A
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: CE 31 00 00
+#
+name: SPK_B
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: CF 30 00 00
+#
+name: TONE_DFT
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: DC 23 00 00
+#
+name: TUNER
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: DD 22 00 00

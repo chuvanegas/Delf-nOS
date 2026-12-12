@@ -1,0 +1,434 @@
+Filetype: IR signals file
+Version: 1
+#
+name: TV
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 00 00 00 00
+#
+name: SELECT_TV
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 00 00 00 00
+#
+name: AV
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 02 00 00 00
+#
+name: SELECT_AV
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 02 00 00 00
+#
+name: DAB_AM
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 03 00 00 00
+#
+name: SELECT_DAB_AM
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 03 00 00 00
+#
+name: TAPE
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 05 00 00 00
+#
+name: SELECT_TAPE
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 05 00 00 00
+#
+name: GAME
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 06 00 00 00
+#
+name: SELECT_GAME
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 06 00 00 00
+#
+name: CD
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 07 00 00 00
+#
+name: SELECT_CD
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 07 00 00 00
+#
+name: FRONT_INPUT
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 08 00 00 00
+#
+name: SELECT_FRONT
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 08 00 00 00
+#
+name: POWER
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0C 00 00 00
+#
+name: STANDBY
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0C 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0D 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 10 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 11 00 00 00
+#
+name: BASS+
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 16 00 00 00
+#
+name: BASS-
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 17 00 00 00
+#
+name: TREBLE+
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 18 00 00 00
+#
+name: TREBLE-
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 19 00 00 00
+#
+name: BALANCE+
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 1A 00 00 00
+#
+name: BALANCE-
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 1B 00 00 00
+#
+name: FM
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 35 00 00 00
+#
+name: SELECT_FM
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 35 00 00 00
+#
+name: INFO_1
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 37 00 00 00
+#
+name: DISP
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 3B 00 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 3B 00 00 00
+#
+name: VOL_ZONE_1+
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 03 00 00 00
+#
+name: VOL_ZONE_1-
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 04 00 00 00
+#
+name: MUTE_ZONE_1_TOGGLE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 05 00 00 00
+#
+name: MUTE_ZONE_1_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 06 00 00 00
+#
+name: MUTE_ZONE_1_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 07 00 00 00
+#
+name: ZONE_2_VOL+
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 08 00 00 00
+#
+name: VOL_ZONE_2+
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 08 00 00 00
+#
+name: ZONE_2_VOL-
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 09 00 00 00
+#
+name: VOL_ZONE_2-
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 09 00 00 00
+#
+name: ZONE_2_MUTE_TOGGLE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0A 00 00 00
+#
+name: MUTE_ZONE_2_TOGGL
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0A 00 00 00
+#
+name: MUTE_ZONE_2_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0B 00 00 00
+#
+name: MUTE_ZONE_2_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0C 00 00 00
+#
+name: Right
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 10 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 10 00 00 00
+#
+name: NAVIGATE_RIGHT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 10 00 00 00
+#
+name: Left
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 11 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 11 00 00 00
+#
+name: NAVIGATE_LEFT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 11 00 00 00
+#
+name: MENU
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 12 00 00 00
+#
+name: Down
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 15 00 00 00
+#
+name: NAVIGATE_DOWN
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 15 00 00 00
+#
+name: Up
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 16 00 00 00
+#
+name: NAVIGATE_UP
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 16 00 00 00
+#
+name: ENTER
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 17 00 00 00
+#
+name: OK_ENTER
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 17 00 00 00
+#
+name: OK
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 17 00 00 00
+#
+name: ALARM1_ON_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 31 00 00 00
+#
+name: ALARM_1
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 31 00 00 00
+#
+name: ALARM2_ON_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 32 00 00 00
+#
+name: ALARM_2
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 32 00 00 00
+#
+name: ALARM3_ON_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 33 00 00 00
+#
+name: ALARM_3
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 33 00 00 00
+#
+name: ALARM4_ON_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 34 00 00 00
+#
+name: ALARM_4
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 34 00 00 00
+#
+name: SLEEP_ON_REDUCE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 36 00 00 00
+#
+name: MUTE_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 37 00 00 00
+#
+name: MUTE_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 38 00 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3B 00 00 00
+#
+name: STANDBY_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3B 00 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3C 00 00 00
+#
+name: Power
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3C 00 00 00

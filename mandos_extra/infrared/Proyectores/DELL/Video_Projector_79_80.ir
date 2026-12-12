@@ -1,0 +1,176 @@
+Filetype: IR signals file
+Version: 1
+#
+name: ASPECT
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 01 FE 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 02 FD 00 00
+#
+name: PWRTOGGLE
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 02 FD 00 00
+#
+name: VIDEO_MODE
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 03 FC 00 00
+#
+name: INPUT_DVI
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 04 FB 00 00
+#
+name: INPUT_NEXT
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 04 FB 00 00
+#
+name: PGUP
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 05 FA 00 00
+#
+name: PGDOWN
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 06 F9 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 08 F7 00 00
+#
+name: KEYSTONE_UP
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 09 F6 00 00
+#
+name: PICTURE
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 0A F5 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 0B F4 00 00
+#
+name: HIDE
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 0C F3 00 00
+#
+name: KEYSTONE_DOWN
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 0D F2 00 00
+#
+name: GAMMA
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 10 EF 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 11 EE 00 00
+#
+name: R-SYNC
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 18 E7 00 00
+#
+name: INPUT_S-VIDEO_2
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 19 E6 00 00
+#
+name: INPUT_COMPOSITE
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 1B E4 00 00
+#
+name: INPUTBNC
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 1C E3 00 00
+#
+name: INPUT_DVI_SAT
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 1D E2 00 00
+#
+name: INPUT_RCA
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 1E E1 00 00
+#
+name: INPUT_VGA
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 20 DF 00 00
+#
+name: INPUT_S-VIDEO
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 23 DC 00 00
+#
+name: INPUT_VIDEO
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 24 DB 00 00
+#
+name: FORMAT
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 25 DA 00 00
+#
+name: BRIGHTNESS
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 26 D9 00 00
+#
+name: CONTRAST
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 27 D8 00 00
+#
+name: COLOR
+type: parsed
+protocol: NECext
+address: 4F 50 00 00
+command: 28 D7 00 00

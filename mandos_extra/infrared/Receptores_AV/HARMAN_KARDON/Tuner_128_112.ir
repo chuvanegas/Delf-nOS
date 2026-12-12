@@ -1,0 +1,380 @@
+Filetype: IR signals file
+Version: 1
+#
+name: AM_FM
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 81 7E 00 00
+#
+name: FM
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 81 7E 00 00
+#
+name: BAND
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 81 7E 00 00
+#
+name: AM
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 82 7D 00 00
+#
+name: AM_FM_TUNE_SRCH
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 84 7B 00 00
+#
+name: TUNE_UP
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 84 7B 00 00
+#
+name: SCROLL+
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 84 7B 00 00
+#
+name: TUNE+
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 84 7B 00 00
+#
+name: AM_FM_TUNE_SRCH
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 85 7A 00 00
+#
+name: TUNE_DOWN
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 85 7A 00 00
+#
+name: SCROLL-
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 85 7A 00 00
+#
+name: TUNE-
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 85 7A 00 00
+#
+name: AM_FM_MEMO
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 86 79 00 00
+#
+name: MEMO
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 86 79 00 00
+#
+name: MEMORY
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 86 79 00 00
+#
+name: AM_FM_1_ABC
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 87 78 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 87 78 00 00
+#
+name: AM_FM_2_DEF
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 88 77 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 88 77 00 00
+#
+name: AM_FM_3_GHI
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 89 76 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 89 76 00 00
+#
+name: AM_FM_4_JKL
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8A 75 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8A 75 00 00
+#
+name: AM_FM_5_MNO
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8B 74 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8B 74 00 00
+#
+name: AM_FM_6_PQR
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8C 73 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8C 73 00 00
+#
+name: AM_FM_7_STU
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8D 72 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8D 72 00 00
+#
+name: AM_FM_8_VWX
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8E 71 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8E 71 00 00
+#
+name: SHIFT
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 8F 70 00 00
+#
+name: SEEK
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 91 6E 00 00
+#
+name: AUTO_TUNING
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 91 6E 00 00
+#
+name: HI-BLEND
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 92 6D 00 00
+#
+name: AM_FM_FM_MODE
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 93 6C 00 00
+#
+name: FUNCTION_FM_MODE
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 93 6C 00 00
+#
+name: ACT_TRACK
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 94 6B 00 00
+#
+name: FINE_TUNE
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 95 6A 00 00
+#
+name: AM_FM_P-SCAN
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 96 69 00 00
+#
+name: P_SCAN_PRESET_SCAN
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 96 69 00 00
+#
+name: ANT_1_ANTENNA_1
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 97 68 00 00
+#
+name: ANT_2_ANTENNA_2
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 98 67 00 00
+#
+name: ON_MAIN_POWER
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 9C 63 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 9C 63 00 00
+#
+name: AM_FM_9_YZ
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 9D 62 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 9D 62 00 00
+#
+name: AM_FM_0_CLEAR
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 9E 61 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 9E 61 00 00
+#
+name: OFF_MAIN_POWER
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: 9F 60 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: A8 57 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: AA 55 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C1 3E 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C4 3B 00 00
+#
+name: VOLUME
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C7 38 00 00
+#
+name: VOLUME_V
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C8 37 00 00
+#
+name: VID1
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: CA 35 00 00
+#
+name: VID2
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: CB 34 00 00
+#
+name: VID3
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: CE 31 00 00
+#
+name: DVD
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: D0 2F 00 00
+#
+name: TV
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: D3 2C 00 00
+#
+name: SLEEP
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: DB 24 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: DC 23 00 00

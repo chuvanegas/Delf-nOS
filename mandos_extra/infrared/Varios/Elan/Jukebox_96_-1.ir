@@ -1,0 +1,74 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 12_NOW_PLAYING
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 81 00 00 00
+#
+name: 1_UP_REPEAT
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 86 00 00 00
+#
+name: 2_DOWN_SHUFFLE
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 87 00 00 00
+#
+name: 4_LIBRARY_MENU
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 88 00 00 00
+#
+name: 6_SKIP-
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 89 00 00 00
+#
+name: 8_PAUSE
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 8A 00 00 00
+#
+name: 10_SKIP+
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 8B 00 00 00
+#
+name: 5_X_HIDE_BACK
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 8E 00 00 00
+#
+name: 7_DISPLAY_X_REMOVE
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 8F 00 00 00
+#
+name: 9_STOP_I_CLEAR
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 90 00 00 00
+#
+name: 11_PLAY_SELECT
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 91 00 00 00
+#
+name: 3_I_VIEW_ALPHA
+type: parsed
+protocol: NEC
+address: 60 00 00 00
+command: 94 00 00 00

@@ -1,0 +1,344 @@
+Filetype: IR signals file
+Version: 1
+#
+name: S_TONE
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 2A D5 00 00
+#
+name: CONTRAST
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 2C D3 00 00
+#
+name: CONTRAST-
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 2C D3 00 00
+#
+name: COLOR_TEMP
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 2D D2 00 00
+#
+name: COLOR_TEMP
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 2D D2 00 00
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+#
+name: SOURCE_VIDEO
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+#
+name: INPUT_VIDEO
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+#
+name: SOURCE_INPUT_A
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 71 8E 00 00
+#
+name: INPUT_A
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 71 8E 00 00
+#
+name: COMPONENT
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 71 8E 00 00
+#
+name: SOURCE_D4
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 72 8D 00 00
+#
+name: INPUT_D4_SCART
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 72 8D 00 00
+#
+name: INPUT_HDMI
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 73 8C 00 00
+#
+name: HDMI_1
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 73 8C 00 00
+#
+name: USB
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 76 89 00 00
+#
+name: HDMI_2
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 77 88 00 00
+#
+name: GAMMA
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 7E 81 00 00
+#
+name: ESC
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+#
+name: ESCAPE
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+#
+name: Ok
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+#
+name: ASPECT
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8A 75 00 00
+#
+name: MEMORY
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8B 74 00 00
+#
+name: SOURCE_SEARCH
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+#
+name: FOCUS
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+#
+name: ZOOM
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8E 71 00 00
+#
+name: COLOR_MODE
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8F 70 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+#
+name: ON
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+#
+name: OFF
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 91 6E 00 00
+#
+name: FREEZE
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+#
+name: A_V_MUTE
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+#
+name: BLANK
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+#
+name: COMPUTER
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 94 6B 00 00
+#
+name: HELP
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+#
+name: PATTERN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 96 69 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+#
+name: SOURCE_S-VIDEO
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9C 63 00 00
+#
+name: INPUT_S-VIDEO
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9C 63 00 00
+#
+name: S-VIDEO
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9C 63 00 00
+#
+name: SOURCE_INPUT_B
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9D 62 00 00
+#
+name: INPUT_B
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9D 62 00 00
+#
+name: PC
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9D 62 00 00
+#
+name: AUTO
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9E 61 00 00
+#
+name: USER
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9F 60 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+#
+name: RIGHT
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+#
+name: LEFT
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00

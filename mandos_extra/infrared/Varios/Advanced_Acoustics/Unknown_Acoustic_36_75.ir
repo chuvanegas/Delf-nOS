@@ -1,0 +1,56 @@
+Filetype: IR signals file
+Version: 1
+#
+name: CD
+type: parsed
+protocol: NECext
+address: 24 4B 00 00
+command: 08 F7 00 00
+#
+name: AUX
+type: parsed
+protocol: NECext
+address: 24 4B 00 00
+command: 0C F3 00 00
+#
+name: digital
+type: parsed
+protocol: NECext
+address: 24 4B 00 00
+command: 10 EF 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 24 4B 00 00
+command: 14 EB 00 00
+#
+name: TUNER
+type: parsed
+protocol: NECext
+address: 24 4B 00 00
+command: 48 B7 00 00
+#
+name: phono
+type: parsed
+protocol: NECext
+address: 24 4B 00 00
+command: 4C B3 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 24 4B 00 00
+command: 50 AF 00 00
+#
+name: SLEEP
+type: parsed
+protocol: NECext
+address: 24 4B 00 00
+command: 54 AB 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 24 4B 00 00
+command: 55 AA 00 00

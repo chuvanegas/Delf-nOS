@@ -1,0 +1,218 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 0
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 00 FF 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 01 FE 00 00
+#
+name: display_mode
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 02 FD 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 02 FD 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 04 FB 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 05 FA 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 06 F9 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 06 F9 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 07 F8 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 08 F7 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 09 F6 00 00
+#
+name: 10CHANNELSUP
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 0A F5 00 00
+#
+name: +100
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 0B F4 00 00
+#
+name: md_stop
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 11 EE 00 00
+#
+name: q_m_clear
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 12 ED 00 00
+#
+name: md_move_backward
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 14 EB 00 00
+#
+name: md_move_forward
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 15 EA 00 00
+#
+name: md_backward
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 16 E9 00 00
+#
+name: md_forward
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 17 E8 00 00
+#
+name: time_display
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 18 E7 00 00
+#
+name: AGAIN
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 19 E6 00 00
+#
+name: Clear_Delete
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 1A E5 00 00
+#
+name: check_space
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 1B E4 00 00
+#
+name: p_mode_priority
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 1F E0 00 00
+#
+name: q_m_check_record
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 50 AF 00 00
+#
+name: auto_manual
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 52 AD 00 00
+#
+name: o_t_e
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 53 AC 00 00
+#
+name: md_play
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 9A 65 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: 9D 62 00 00
+#
+name: RECORD
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: C5 3A 00 00
+#
+name: titlesearch
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: C6 39 00 00
+#
+name: sez
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: C7 38 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: C8 37 00 00
+#
+name: quickmove
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: C9 36 00 00
+#
+name: trackedit
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: CA 35 00 00
+#
+name: title_input
+type: parsed
+protocol: NECext
+address: B6 04 00 00
+command: DC 23 00 00

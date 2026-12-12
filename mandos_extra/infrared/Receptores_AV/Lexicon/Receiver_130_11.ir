@@ -1,0 +1,236 @@
+Filetype: IR signals file
+Version: 1
+#
+name: UP
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 01 FE 00 00
+#
+name: M_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 06 F9 00 00
+#
+name: RIGHT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 08 F7 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 09 F6 00 00
+#
+name: LEFT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0A F5 00 00
+#
+name: THX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0B F4 00 00
+#
+name: DOLBY
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0C F3 00 00
+#
+name: L7_FILM
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0D F2 00 00
+#
+name: L7_TV
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0E F1 00 00
+#
+name: DTS
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0F F0 00 00
+#
+name: L7_MUSIC
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 10 EF 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 15 EA 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 16 E9 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 17 E8 00 00
+#
+name: STAT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1C E3 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1D E2 00 00
+#
+name: 2_CHANNEL
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1F E0 00 00
+#
+name: DVD_1
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 20 DF 00 00
+#
+name: DVD_2
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 21 DE 00 00
+#
+name: TV
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 23 DC 00 00
+#
+name: SAT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 24 DB 00 00
+#
+name: VCR_1
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 25 DA 00 00
+#
+name: PHONO
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 2B D4 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 30 CF 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 31 CE 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 32 CD 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 33 CC 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 34 CB 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 35 CA 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 36 C9 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 37 C8 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 38 C7 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 39 C6 00 00
+#
+name: ENT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 3A C5 00 00
+#
+name: L7_MS
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 90 6F 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9A 65 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9B 64 00 00
+#
+name: A_D
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9E 61 00 00
+#
+name: A_BYP
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9F 60 00 00

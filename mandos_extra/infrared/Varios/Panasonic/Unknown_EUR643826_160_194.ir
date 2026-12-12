@@ -1,0 +1,158 @@
+Filetype: IR signals file
+Version: 1
+#
+name: cdstop
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 0C 00 00 00
+#
+name: AGAIN
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 1C 00 00 00
+#
+name: random
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 2C 00 00 00
+#
+name: cdhome
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 4C 00 00 00
+#
+name: cdend
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 5C 00 00 00
+#
+name: cdplaypause
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 7C 00 00 00
+#
+name: display
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: FC 00 00 00
+#
+name: tapestop
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 0C 02 00 00
+#
+name: taperew
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 2C 02 00 00
+#
+name: tapeff
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 3C 02 00 00
+#
+name: tapeplay
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 6C 02 00 00
+#
+name: deck12
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: DC 02 00 00
+#
+name: revmode
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: EC 02 00 00
+#
+name: creset
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: FC 02 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 0C 03 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 1C 03 00 00
+#
+name: band
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 8C 03 00 00
+#
+name: SLEEP
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: CC 03 00 00
+#
+name: POWER
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: FC 03 00 00
+#
+name: preseteq
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 9C 01 00 00
+#
+name: virtualizer
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: AC 01 00 00
+#
+name: stmonobp
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 4C 02 00 00
+#
+name: tune
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 7C 02 00 00
+#
+name: preset
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 8C 02 00 00
+#
+name: panelopen
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 4C 03 00 00
+#
+name: panelclose
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 5C 03 00 00

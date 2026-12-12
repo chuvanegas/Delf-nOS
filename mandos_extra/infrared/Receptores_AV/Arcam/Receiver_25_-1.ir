@@ -1,0 +1,44 @@
+Filetype: IR signals file
+Version: 1
+#
+name: TUNER_+_A
+type: parsed
+protocol: RC5
+address: 19 00 00 00
+command: 20 00 00 00
+#
+name: TUNER_+_B
+type: parsed
+protocol: RC5
+address: 19 00 00 00
+command: 20 00 00 00
+#
+name: Ch_next
+type: parsed
+protocol: RC5
+address: 19 00 00 00
+command: 20 00 00 00
+#
+name: TUNER_-_A
+type: parsed
+protocol: RC5
+address: 19 00 00 00
+command: 21 00 00 00
+#
+name: TUNER_-_B
+type: parsed
+protocol: RC5
+address: 19 00 00 00
+command: 21 00 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: RC5
+address: 19 00 00 00
+command: 21 00 00 00
+#
+name: EXIT_OPEN
+type: parsed
+protocol: RC5
+address: 19 00 00 00
+command: 2D 00 00 00

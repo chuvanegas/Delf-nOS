@@ -1,0 +1,146 @@
+Filetype: IR signals file
+Version: 1
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 08 F7 00 00
+#
+name: MOUSE
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 10 EF 00 00
+#
+name: ZOOM
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 18 E7 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 20 DF 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 28 D7 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 30 CF 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 40 BF 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 48 B7 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 50 AF 00 00
+#
+name: PREVIOUS
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 60 9F 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 68 97 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 70 8F 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 80 7F 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 88 77 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: 90 6F 00 00
+#
+name: REWIND
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: A0 5F 00 00
+#
+name: SHIFT
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: A8 57 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: B0 4F 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: C0 3F 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: C8 37 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: D0 2F 00 00
+#
+name: FASTFORWARD
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: E0 1F 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: E8 17 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 21 AC 00 00
+command: F0 0F 00 00

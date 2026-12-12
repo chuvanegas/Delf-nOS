@@ -1,0 +1,320 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 00 FF 00 00
+#
+name: SOURCE
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 02 FD 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 03 FC 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 04 FB 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 05 FA 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 06 F9 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 07 F8 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 08 F7 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 09 F6 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 0A F5 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 0B F4 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 0C F3 00 00
+#
+name: TV_RADIO
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 0D F2 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 0E F1 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 0F F0 00 00
+#
+name: Ch_next
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 10 EF 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 11 EE 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 12 ED 00 00
+#
+name: CURSOR_OK_LIST
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 13 EC 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 14 EB 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 15 EA 00 00
+#
+name: EXIT
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 16 E9 00 00
+#
+name: HELP
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 17 E8 00 00
+#
+name: VOLUME_MUTE
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 18 E7 00 00
+#
+name: COLOR_3_YELLOW
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 1A E5 00 00
+#
+name: GUIDE
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 1B E4 00 00
+#
+name: COLOR_1_RED
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 1C E3 00 00
+#
+name: COLOR_2_GREEN
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 1D E2 00 00
+#
+name: COLOR_4_BLUE
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 1E E1 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 1F E0 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 40 BF 00 00
+#
+name: LAST
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 41 BE 00 00
+#
+name: OPTIONS
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 42 BD 00 00
+#
+name: INFO
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 43 BC 00 00
+#
+name: AUDIO
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 45 BA 00 00
+#
+name: SUBTITLE
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 46 B9 00 00
+#
+name: SLEEP
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 4C B3 00 00
+#
+name: WIDE
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 4E B1 00 00
+#
+name: V-FORMAT
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 4F B0 00 00
+#
+name: TR_PLAY
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 60 9F 00 00
+#
+name: TR_REC
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 61 9E 00 00
+#
+name: TR_PAUSE
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 62 9D 00 00
+#
+name: TR_STOP
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 63 9C 00 00
+#
+name: TR_SCAN
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 64 9B 00 00
+#
+name: TR_SCAN
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 65 9A 00 00
+#
+name: TR_SKIP
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 66 99 00 00
+#
+name: TR_SKIP
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 67 98 00 00
+#
+name: BOK+
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 6A 95 00 00
+#
+name: BOK
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 6B 94 00 00
+#
+name: TR_SLOW
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 6C 93 00 00
+#
+name: EDIT
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 6D 92 00 00
+#
+name: TEXT
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 6E 91 00 00
+#
+name: MEDIA
+type: parsed
+protocol: NECext
+address: 00 41 00 00
+command: 6F 90 00 00

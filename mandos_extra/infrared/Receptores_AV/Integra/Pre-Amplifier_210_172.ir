@@ -1,0 +1,80 @@
+Filetype: IR signals file
+Version: 1
+#
+name: MODE_STRAIGHT_DECODE
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 52 AD 00 00
+#
+name: MODE_DOLBY_EX
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 53 AC 00 00
+#
+name: MODE_MONO
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 54 AB 00 00
+#
+name: SETUP_VIDEO
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 87 78 00 00
+#
+name: INPUT_UNIVERSAL_PORT
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 8A 75 00 00
+#
+name: INPUT_USB_FRONT
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 9E 61 00 00
+#
+name: INPUT_USB_REAR
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 9F 60 00 00
+#
+name: MODE_LISTEN_MODEMOVI
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: D0 2F 00 00
+#
+name: MODE_LISTEN_MODEGAME
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: D2 2D 00 00
+#
+name: HDMI_OUT_NO_ANALOG
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: D3 2C 00 00
+#
+name: HDMI_OUT_MAIN
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: D4 2B 00 00
+#
+name: HDMI_OUT_SUB
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: D5 2A 00 00
+#
+name: INPUT_SIRIUS
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: DB 24 00 00

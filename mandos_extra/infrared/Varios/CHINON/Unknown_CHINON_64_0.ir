@@ -1,0 +1,26 @@
+Filetype: IR signals file
+Version: 1
+#
+name: PLAYPAUSE
+type: parsed
+protocol: NEC42
+address: 40 00 00 00
+command: 00 00 00 00
+#
+name: NEXT
+type: parsed
+protocol: NEC42
+address: 40 00 00 00
+command: 01 00 00 00
+#
+name: PREVIOUS
+type: parsed
+protocol: NEC42
+address: 40 00 00 00
+command: 02 00 00 00
+#
+name: STOP
+type: parsed
+protocol: NEC42
+address: 40 00 00 00
+command: 03 00 00 00

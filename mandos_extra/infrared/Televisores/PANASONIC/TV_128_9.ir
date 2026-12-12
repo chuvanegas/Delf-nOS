@@ -1,0 +1,146 @@
+Filetype: IR signals file
+Version: 1
+#
+name: GUIDE
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: 70 00 00 00
+#
+name: LIST
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: 80 00 00 00
+#
+name: APPS
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: F0 00 00 00
+#
+name: VIERA_CAST_INTERNET
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: 30 01 00 00
+#
+name: MENU_HOME
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: 50 01 00 00
+#
+name: MENU_SUB_OPTION
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: 70 02 00 00
+#
+name: SD_CARD_USB_MEDIA_PLAYER
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: B0 02 00 00
+#
+name: FAVORITE_CHANNEL
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: E0 02 00 00
+#
+name: VIERA_LINK
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: 10 03 00 00
+#
+name: IPOD
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: 40 03 00 00
+#
+name: 3D
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: 70 03 00 00
+#
+name: USB
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 02
+command: 80 03 00 00
+#
+name: PAUSE
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: 10 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: 00 00 00 00
+#
+name: STOP
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: 20 00 00 00
+#
+name: FAST_FORWARD
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: 30 00 00 00
+#
+name: REWIND
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: 40 00 00 00
+#
+name: RECORD
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: 50 00 00 00
+#
+name: INPUT_ANTENNA_A
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: D0 00 00 00
+#
+name: INPUT_ANTENNA_B
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: E0 00 00 00
+#
+name: SD_RECORD
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: 50 01 00 00
+#
+name: PREVIOUS
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: C0 01 00 00
+#
+name: NEXT
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: D0 01 00 00
+#
+name: NETFLIX
+type: parsed
+protocol: Kaseikyo
+address: 89 02 20 03
+command: 20 03 00 00

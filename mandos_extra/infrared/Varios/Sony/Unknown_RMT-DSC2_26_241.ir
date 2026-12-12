@@ -1,0 +1,68 @@
+Filetype: IR signals file
+Version: 1
+#
+name: HOME
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 26 00 00 00
+#
+name: TRIGGER
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 2D 00 00 00
+#
+name: MENU
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 38 00 00 00
+#
+name: SELECT
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 39 00 00 00
+#
+name: UP
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 3A 00 00 00
+#
+name: DOWN
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 3B 00 00 00
+#
+name: LEFT
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 3E 00 00 00
+#
+name: RIGHT
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 3F 00 00 00
+#
+name: EXTRA
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 47 00 00 00
+#
+name: T
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 4A 00 00 00
+#
+name: W
+type: parsed
+protocol: SIRC20
+address: 3A 1E 00 00
+command: 4B 00 00 00

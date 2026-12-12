@@ -1,0 +1,200 @@
+Filetype: IR signals file
+Version: 1
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 08 F7 00 00
+#
+name: PAUSE_STOP
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 09 F6 00 00
+#
+name: SKIP+
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 0A F5 00 00
+#
+name: SKIP-
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 0B F4 00 00
+#
+name: REMOTE_VOL_UP
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 11 EE 00 00
+#
+name: REMOTE_VOL_DOWN
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 12 ED 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 40 BF 00 00
+#
+name: HOLOGRAM
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 41 BE 00 00
+#
+name: VOLUME_MASTER_UP
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 42 BD 00 00
+#
+name: VOLUME_MASTER_DOWN
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 43 BC 00 00
+#
+name: REMOTE
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 45 BA 00 00
+#
+name: TUNING_UP
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 46 B9 00 00
+#
+name: TUNING_DOWN
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 47 B8 00 00
+#
+name: FM
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 48 B7 00 00
+#
+name: AM
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 49 B6 00 00
+#
+name: 1_11
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 4A B5 00 00
+#
+name: 2_12
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 4B B4 00 00
+#
+name: 3_13
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 4C B3 00 00
+#
+name: 4_14
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 4D B2 00 00
+#
+name: 5_15
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 4E B1 00 00
+#
+name: 6_16
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 4F B0 00 00
+#
+name: 7_17
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 50 AF 00 00
+#
+name: 8_18
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 51 AE 00 00
+#
+name: PHONO
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 52 AD 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 53 AC 00 00
+#
+name: VIDEO1
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 54 AB 00 00
+#
+name: TUNER
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 55 AA 00 00
+#
+name: 9_19
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 58 A7 00 00
+#
+name: 10_20
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 59 A6 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 5B A4 00 00
+#
+name: AUX
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 5C A3 00 00
+#
+name: VIDEO2
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 5D A2 00 00
+#
+name: ACCD
+type: parsed
+protocol: NECext
+address: 87 7B 00 00
+command: 5F A0 00 00

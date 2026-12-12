@@ -1,0 +1,392 @@
+Filetype: IR signals file
+Version: 1
+#
+name: MUTE_TOGGLE
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 01 FE 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 02 FD 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 03 FC 00 00
+#
+name: MONO_5_DECODING_ON
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 04 FB 00 00
+#
+name: MONO_5_DECODING_OFF
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 05 FA 00 00
+#
+name: AM_FM_INPUT_TOGGLE
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 06 F9 00 00
+#
+name: CENTER_VOLUME-
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 08 F7 00 00
+#
+name: CENTER_VOLUME+
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 09 F6 00 00
+#
+name: SURROUND_VOLUME-
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 0A F5 00 00
+#
+name: SURROUND_VOLUME+
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 0B F4 00 00
+#
+name: AM_INPUT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 0C F3 00 00
+#
+name: VIDEO_2
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 0D F2 00 00
+#
+name: VIDEO_1
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 0E F1 00 00
+#
+name: AUX_INPUT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 0F F0 00 00
+#
+name: FM_INPUT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 10 EF 00 00
+#
+name: DIGITAL_1
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 11 EE 00 00
+#
+name: DIGITAL_2
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 12 ED 00 00
+#
+name: DIGITAL_3
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 13 EC 00 00
+#
+name: DIGITAL_4
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 14 EB 00 00
+#
+name: NO_DIGITAL_INPUT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 15 EA 00 00
+#
+name: NO_DIGITAL
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 15 EA 00 00
+#
+name: TOGGLE_1_5
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 16 E9 00 00
+#
+name: TOGGLE_DRC
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 17 E8 00 00
+#
+name: CD_TRACK_SKIP_XAA
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 18 E7 00 00
+#
+name: SKIP_XAA
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 18 E7 00 00
+#
+name: TRACK_SKIP_XAA
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 18 E7 00 00
+#
+name: CD_TRACK_SKIP_XBA
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 19 E6 00 00
+#
+name: SKIP_XBA
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 19 E6 00 00
+#
+name: TRACK_SKIP_XBA
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 19 E6 00 00
+#
+name: CD_X86
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 1A E5 00 00
+#
+name: VIDEO_5_SE-1
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 1C E3 00 00
+#
+name: MRI_PRESET+
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 1D E2 00 00
+#
+name: DYN_RNG_COMP_OFF
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 1E E1 00 00
+#
+name: MRI_PRESET-
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 1F E0 00 00
+#
+name: FILM_EQ_OFF
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 2F D0 00 00
+#
+name: RANDOM_DISC_TOGGLE
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 4A B5 00 00
+#
+name: STEREO_MODE
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 4B B4 00 00
+#
+name: OFF
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 4C B3 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 4C B3 00 00
+#
+name: TREBLE_FLAT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 4D B2 00 00
+#
+name: SURROUND_MODE
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 4E B1 00 00
+#
+name: FRONT_3_SPEAKER_MODE
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 4F B0 00 00
+#
+name: TREBLE+
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 50 AF 00 00
+#
+name: TREBLE-
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 51 AE 00 00
+#
+name: TAPE_INPUT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 52 AD 00 00
+#
+name: CD_INPUT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 53 AC 00 00
+#
+name: CD_DISC_SKIP-
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 54 AB 00 00
+#
+name: CD_X87
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 55 AA 00 00
+#
+name: CD_X85
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 56 A9 00 00
+#
+name: SEEK_XA0
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 57 A8 00 00
+#
+name: SEEK_XB3
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 58 A7 00 00
+#
+name: DYNA_RNG_COMP_ON
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 59 A6 00 00
+#
+name: TOGGLE_FEQ
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 5A A5 00 00
+#
+name: BASS_FLAT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 5B A4 00 00
+#
+name: RANDOM_ALL_TOGGLE
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 5C A3 00 00
+#
+name: RANDOM_ALL
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 5C A3 00 00
+#
+name: CD_DISC_SKIP+
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 5D A2 00 00
+#
+name: BASS+
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 5E A1 00 00
+#
+name: BASS-
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 5F A0 00 00
+#
+name: AMP_OFF
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 6F 90 00 00
+#
+name: SURROUND_FLAT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: 9F 60 00 00
+#
+name: AMP_ON
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: AF 50 00 00
+#
+name: FILM_EQ_ON
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: CF 30 00 00
+#
+name: MUTE_ALL
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: DF 20 00 00
+#
+name: CENTER_FLAT
+type: parsed
+protocol: NECext
+address: BA 55 00 00
+command: EF 10 00 00

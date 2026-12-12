@@ -1,0 +1,116 @@
+Filetype: IR signals file
+Version: 1
+#
+name: PRESET_1
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 01 00 00 00
+#
+name: PRESET_2
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 02 00 00 00
+#
+name: PRESET_3
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 03 00 00 00
+#
+name: PRESET_4
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 04 00 00 00
+#
+name: PRESET_5
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 05 00 00 00
+#
+name: PRESET_6
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 06 00 00 00
+#
+name: PRESET_7
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 07 00 00 00
+#
+name: PRESET_8
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 08 00 00 00
+#
+name: PRESET_9
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 09 00 00 00
+#
+name: PRESET_TUNE+
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 20 00 00 00
+#
+name: PRESET_TUNE-
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 21 00 00 00
+#
+name: PRESET_TUNE_MODE
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 25 00 00 00
+#
+name: PRESET_10
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 2E 00 00 00
+#
+name: PRESET_11
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 2F 00 00 00
+#
+name: PRESET_12
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 30 00 00 00
+#
+name: PRESET_13
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 31 00 00 00
+#
+name: PRESET_14
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 32 00 00 00
+#
+name: PRESET_15
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 33 00 00 00
+#
+name: PRESET_16
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 34 00 00 00

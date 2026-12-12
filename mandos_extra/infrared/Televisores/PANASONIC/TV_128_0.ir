@@ -1,0 +1,554 @@
+Filetype: IR signals file
+Version: 1
+#
+name: INPUT_TUNER
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 00 00 00 00
+#
+name: INPUT_VIDEO_1
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 10 00 00 00
+#
+name: INPUT_VIDEO_2
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 20 00 00 00
+#
+name: INPUT_VIDEO_3
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 30 00 00 00
+#
+name: INPUT_VIDEO_4
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 40 00 00 00
+#
+name: INPUT_SELECT_SCROLL
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 50 00 00 00
+#
+name: PICTURE_MENU
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 60 00 00 00
+#
+name: SOUND_SELECT
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 70 00 00 00
+#
+name: P-NR
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: A0 00 00 00
+#
+name: NORMALIZE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: C0 00 00 00
+#
+name: SLEEP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: F0 00 00 00
+#
+name: DIGIT_1
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 00 01 00 00
+#
+name: DIGIT_2
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 10 01 00 00
+#
+name: DIGIT_3
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 20 01 00 00
+#
+name: DIGIT_4
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 30 01 00 00
+#
+name: DIGIT_5
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 40 01 00 00
+#
+name: DIGIT_6
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 50 01 00 00
+#
+name: DIGIT_7
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 60 01 00 00
+#
+name: DIGIT_8
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 70 01 00 00
+#
+name: DIGIT_9
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 80 01 00 00
+#
+name: DIGIT_0_10
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 90 01 00 00
+#
+name: DIGIT_11
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: A0 01 00 00
+#
+name: DIGIT_12
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: B0 01 00 00
+#
+name: DIGIT_13
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: C0 01 00 00
+#
+name: DIGIT_14
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: D0 01 00 00
+#
+name: DIGIT_15
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: E0 01 00 00
+#
+name: DIGIT_16
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: F0 01 00 00
+#
+name: VOLUME_UP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 00 02 00 00
+#
+name: VOLUME_DOWN
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 10 02 00 00
+#
+name: VOLUME_MUTE_TOGGLE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 20 03 00 00
+#
+name: SAP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 30 03 00 00
+#
+name: CHANNEL_UP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 40 03 00 00
+#
+name: CHANNEL_DOWN
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 50 03 00 00
+#
+name: CHANNEL_PREVIOUS
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 70 03 00 00
+#
+name: SEARCH
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 80 03 00 00
+#
+name: INFO_RECALL
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: 90 03 00 00
+#
+name: POWER_TOGGLE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: D0 03 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: E0 03 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 00
+command: F0 03 00 00
+#
+name: CONTRAST_UP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 20 00 00 00
+#
+name: CONTRAST_DOWN
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 30 00 00 00
+#
+name: BRIGHTNESS_UP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 40 00 00 00
+#
+name: BRIGHTNESS_DOWN
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 50 00 00 00
+#
+name: CURSOR_ENTER_SELECT
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 90 00 00 00
+#
+name: Up
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: A0 00 00 00
+#
+name: Down
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: B0 00 00 00
+#
+name: Left
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: E0 00 00 00
+#
+name: Right
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: F0 00 00 00
+#
+name: PICTURE_SELECT
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 00 01 00 00
+#
+name: SOUND_MENU
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 10 01 00 00
+#
+name: MENU
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 20 01 00 00
+#
+name: PIP_VOLUME_UP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 30 01 00 00
+#
+name: PIP_VOLUME_DOWN
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 40 01 00 00
+#
+name: PIP_INPUT_SCROLL
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 60 01 00 00
+#
+name: PIP_POSITION_UP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 70 01 00 00
+#
+name: PIP_POSITION_DOWN
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 80 01 00 00
+#
+name: PIP_POSITION_LEFT
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 90 01 00 00
+#
+name: PIP_POSITION_RIGHT
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: A0 01 00 00
+#
+name: PIP_SIZE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: B0 01 00 00
+#
+name: PIP_FREEZE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: C0 01 00 00
+#
+name: PIP_TOGGLE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: D0 01 00 00
+#
+name: PIP_SWAP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: E0 01 00 00
+#
+name: PIP_FRAME_ADVANCE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: F0 01 00 00
+#
+name: FREEZE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 30 02 00 00
+#
+name: PIP_CHANNEL_UP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 40 02 00 00
+#
+name: PIP_CHANNEL_DOWN
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 50 02 00 00
+#
+name: PIP_MODE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 60 02 00 00
+#
+name: PIP_POSITION_SWITCH
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 70 02 00 00
+#
+name: PIP_AUDIO_SWITCH
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 80 02 00 00
+#
+name: PIP_REPLAY
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 90 02 00 00
+#
+name: TUNING
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: C0 02 00 00
+#
+name: COLOR_BUTTON_RED
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 00 03 00 00
+#
+name: COLOR_BUTTON_GREEN
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 10 03 00 00
+#
+name: COLOR_BUTTON_YELLOW
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 20 03 00 00
+#
+name: COLOR_BUTTON_BLUE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: 30 03 00 00
+#
+name: INPUT_PC_VGA
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: A0 03 00 00
+#
+name: BBE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 01
+command: E0 03 00 00
+#
+name: CLOSED_CAPTION
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 02
+command: D0 01 00 00
+#
+name: CHANNEL_SKIP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 02
+command: E0 01 00 00
+#
+name: LANGUAGE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 02
+command: 00 02 00 00
+#
+name: AUTO_SEARCH
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 02
+command: 60 02 00 00
+#
+name: HELP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 02
+command: C0 02 00 00
+#
+name: GAME_ZOOM
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 02
+command: B0 03 00 00
+#
+name: PROG_DASH
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 03
+command: 00 01 00 00
+#
+name: EXIT
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 03
+command: 30 01 00 00
+#
+name: RETURN
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 03
+command: 40 01 00 00
+#
+name: STORE
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 03
+command: 50 01 00 00
+#
+name: PIP_RECORD
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 03
+command: 00 02 00 00
+#
+name: PIP
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 03
+command: 20 02 00 00
+#
+name: PIP_MULTI_WINDOW
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 03
+command: 60 02 00 00
+#
+name: PIP_MOVE_ZOOM
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 03
+command: 70 02 00 00
+#
+name: VIERA_TOOLS
+type: parsed
+protocol: Kaseikyo
+address: 80 02 20 03
+command: F0 02 00 00

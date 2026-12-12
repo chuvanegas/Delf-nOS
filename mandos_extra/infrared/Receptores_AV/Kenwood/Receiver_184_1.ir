@@ -1,0 +1,362 @@
+Filetype: IR signals file
+Version: 1
+#
+name: PROLOGIC
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 00 FF 00 00
+#
+name: PRO-LOGIC
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 00 FF 00 00
+#
+name: PRO_LOGIC
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 00 FF 00 00
+#
+name: PRO_LOGIC
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 00 FF 00 00
+#
+name: DOLBY_PRO_LOGIC
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 00 FF 00 00
+#
+name: MIDNIGHT_MODE-
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 04 FB 00 00
+#
+name: PRESENCE_LEVEL_V
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 04 FB 00 00
+#
+name: MIDNIGHT_MODE+
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 05 FA 00 00
+#
+name: PRESENCE_LEVEL
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 05 FA 00 00
+#
+name: AUDIO_STOP
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 05 FA 00 00
+#
+name: AM_FM_PRESET-
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 06 F9 00 00
+#
+name: REW
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 06 F9 00 00
+#
+name: AM_FM_PRESET+
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 07 F8 00 00
+#
+name: FF
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 07 F8 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 0C F3 00 00
+#
+name: 3STEREO
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 0E F1 00 00
+#
+name: 3_STEREO
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 0E F1 00 00
+#
+name: FREQUENCY-
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 16 E9 00 00
+#
+name: RCVR_TUNING
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 16 E9 00 00
+#
+name: TUNE-
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 16 E9 00 00
+#
+name: FREQUENCY+
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 17 E8 00 00
+#
+name: RCVR_TUNING
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 17 E8 00 00
+#
+name: TUNE+
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 17 E8 00 00
+#
+name: AM_FM_AUTO
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 18 E7 00 00
+#
+name: RCVR_AUTO
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 18 E7 00 00
+#
+name: AUTO_MONO
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 18 E7 00 00
+#
+name: AUDIO
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 18 E7 00 00
+#
+name: MODE
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 18 E7 00 00
+#
+name: ARENA
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 44 BB 00 00
+#
+name: STADIUM_1
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 46 B9 00 00
+#
+name: CATHEDRAL
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 48 B7 00 00
+#
+name: THEATRE_1
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 49 B6 00 00
+#
+name: N_B
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 4B B4 00 00
+#
+name: AUDIO_PAUSE
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 51 AE 00 00
+#
+name: MULTI_LVL_CTRL_V
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 54 AB 00 00
+#
+name: RCVR_ANY_V
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 54 AB 00 00
+#
+name: LEVEL-
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 54 AB 00 00
+#
+name: MULTI_LVL_CTRL
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 55 AA 00 00
+#
+name: RCVR_ANY
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 55 AA 00 00
+#
+name: LEVEL+
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 55 AA 00 00
+#
+name: SOUND
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 57 A8 00 00
+#
+name: LEVEL_MODE
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 57 A8 00 00
+#
+name: THEATRE_2
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 83 7C 00 00
+#
+name: DSP_LOGIC
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 85 7A 00 00
+#
+name: M_4
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 8E 71 00 00
+#
+name: VISUAL_FIX
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 8F 70 00 00
+#
+name: SURR_MULTILEVEL_V
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 91 6E 00 00
+#
+name: LEVEL-
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 91 6E 00 00
+#
+name: SURR_MULTI_LEVEL_V
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 91 6E 00 00
+#
+name: SURR_MULTILEVEL
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 92 6D 00 00
+#
+name: LEVEL+
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 92 6D 00 00
+#
+name: SURR_MULTI_LEVEL
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 92 6D 00 00
+#
+name: PTY
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: 9C 63 00 00
+#
+name: THX
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: C2 3D 00 00
+#
+name: THX
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: C2 3D 00 00
+#
+name: INPUT
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: CC 33 00 00
+#
+name: INPUT
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: CC 33 00 00
+#
+name: TONE
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: D5 2A 00 00
+#
+name: INPUT_V
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: D6 29 00 00
+#
+name: PANEL_OPEN-CLOSE
+type: parsed
+protocol: NECext
+address: B8 01 00 00
+command: D7 28 00 00

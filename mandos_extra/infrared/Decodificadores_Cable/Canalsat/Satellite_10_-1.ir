@@ -1,0 +1,182 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 0
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 00 00 00 00
+#
+name: 1
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 01 00 00 00
+#
+name: 2
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 02 00 00 00
+#
+name: 3
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 03 00 00 00
+#
+name: 4
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 04 00 00 00
+#
+name: 5
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 05 00 00 00
+#
+name: 6
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 06 00 00 00
+#
+name: 7
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 07 00 00 00
+#
+name: 8
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 08 00 00 00
+#
+name: 9
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 09 00 00 00
+#
+name: POWER
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 0C 00 00 00
+#
+name: PILOTE
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 0F 00 00 00
+#
+name: TV_SAT
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 28 00 00 00
+#
+name: +
+type: parsed
+protocol: RC5
+address: 0A 00 00 00
+command: 2F 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 06 00 00 00
+#
+name: PROGR
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 0F 00 00 00
+#
+name: Up
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 10 00 00 00
+#
+name: Down
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 11 00 00 00
+#
+name: SERV
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 12 00 00 00
+#
+name: SORTIE
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 13 00 00 00
+#
+name: Left
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 15 00 00 00
+#
+name: Right
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 16 00 00 00
+#
+name: Ok
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 17 00 00 00
+#
+name: PREFER
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 21 00 00 00
+#
+name: PERSO
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 2A 00 00 00
+#
+name: A
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 2B 00 00 00
+#
+name: B
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 2C 00 00 00
+#
+name: C
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 2D 00 00 00
+#
+name: D
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 2E 00 00 00
+#
+name: E
+type: parsed
+protocol: RC5X
+address: 0A 00 00 00
+command: 2F 00 00 00

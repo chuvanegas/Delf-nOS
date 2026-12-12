@@ -1,0 +1,338 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 00 00 00 00
+#
+name: 1
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 01 00 00 00
+#
+name: 2
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 02 00 00 00
+#
+name: 3
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 03 00 00 00
+#
+name: 4
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 04 00 00 00
+#
+name: 5
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 05 00 00 00
+#
+name: 6
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 06 00 00 00
+#
+name: 7
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 07 00 00 00
+#
+name: 8
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 08 00 00 00
+#
+name: 9
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 09 00 00 00
+#
+name: 0
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 0A 00 00 00
+#
+name: TV_VCR
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 0D 00 00 00
+#
+name: INPUT
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 0E 00 00 00
+#
+name: Counter_Display
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 10 00 00 00
+#
+name: F_Fwd
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 11 00 00 00
+#
+name: REWIND
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 12 00 00 00
+#
+name: Audio_MONI
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 13 00 00 00
+#
+name: RECORD
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 14 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 15 00 00 00
+#
+name: Pause_Still_Jog
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 17 00 00 00
+#
+name: Index_SkipForward
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 18 00 00 00
+#
+name: Index_SkipBack
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 19 00 00 00
+#
+name: STOP
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 1A 00 00 00
+#
+name: CLEAR
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 1F 00 00 00
+#
+name: CHANNELUP
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 40 00 00 00
+#
+name: CHANNELDOWN
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 41 00 00 00
+#
+name: Audio_DUB
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 42 00 00 00
+#
+name: SAT
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 44 00 00 00
+#
+name: Zero_Return
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 45 00 00 00
+#
+name: Tracking_+
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 46 00 00 00
+#
+name: Tracking_-
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 47 00 00 00
+#
+name: EJECTCD
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 48 00 00 00
+#
+name: AD-Skip
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 49 00 00 00
+#
+name: Counter_Reset
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 4C 00 00 00
+#
+name: Tape_Speed
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 50 00 00 00
+#
+name: A-TR
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 5C 00 00 00
+#
+name: Tape_Remain
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 5E 00 00 00
+#
+name: Fwd_Jog
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 65 00 00 00
+#
+name: Rev_Jog
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 74 00 00 00
+#
+name: MENU
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 81 00 00 00
+#
+name: VPS_PDC
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 82 00 00 00
+#
+name: Right
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 83 00 00 00
+#
+name: Left
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 84 00 00 00
+#
+name: OTPB
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 89 00 00 00
+#
+name: Up
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 8D 00 00 00
+#
+name: Down
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 8E 00 00 00
+#
+name: Showview_DeLuxe
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 98 00 00 00
+#
+name: Add_T
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 99 00 00 00
+#
+name: D_WLY
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 9A 00 00 00
+#
+name: Set_Ch_No
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 9D 00 00 00
+#
+name: Set_Auto
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 9E 00 00 00
+#
+name: OK
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: 9F 00 00 00
+#
+name: Audio_MIX
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: B5 00 00 00
+#
+name: TheatreMode_BBE
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: B9 00 00 00
+#
+name: TheatreMode_Q_Surround
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: BA 00 00 00
+#
+name: TheatreMode_Midnight
+type: parsed
+protocol: NEC42
+address: 7F 00 00 00
+command: BB 00 00 00

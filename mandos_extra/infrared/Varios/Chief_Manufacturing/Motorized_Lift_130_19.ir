@@ -1,0 +1,44 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 1D E2 00 00
+#
+name: DOWN_RT_TOP
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 1D E2 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 40 BF 00 00
+#
+name: UP_LT_TOP
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 40 BF 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 41 BE 00 00
+#
+name: DOTTON_RT
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 41 BE 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 43 BC 00 00

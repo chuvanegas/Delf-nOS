@@ -1,0 +1,236 @@
+Filetype: IR signals file
+Version: 1
+#
+name: REM_INPUT_ADJUST
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 00 FF 00 00
+#
+name: NAV_UP
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 01 FE 00 00
+#
+name: NAV_DOWN
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 02 FD 00 00
+#
+name: INPUT_S-VIDEO_2
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 04 FB 00 00
+#
+name: NAV_LEFT
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 05 FA 00 00
+#
+name: REM_PAN
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 07 F8 00 00
+#
+name: REM_CURTAIN
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 08 F7 00 00
+#
+name: INPUT_VIDEO_2
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 0A F5 00 00
+#
+name: NAV_ENTER
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 0B F4 00 00
+#
+name: REM_ZOOM
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 0C F3 00 00
+#
+name: REM_OUTPUT_SETUP
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 0E F1 00 00
+#
+name: INPUT_SDI
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 10 EF 00 00
+#
+name: TEST_NEXT
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 11 EE 00 00
+#
+name: REM_CONFIGURATION
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 12 ED 00 00
+#
+name: NAV_RIGHT
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 13 EC 00 00
+#
+name: INPUT_COMPONENT_2
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 14 EB 00 00
+#
+name: REM_PIC_CONTROL
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 1A E5 00 00
+#
+name: TEST_PREVIOUS
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 1B E4 00 00
+#
+name: REM_INFORMATION
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 40 BF 00 00
+#
+name: NAV_MENU
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 43 BC 00 00
+#
+name: NAV_EXIT
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 44 BB 00 00
+#
+name: REM_4_3
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 45 BA 00 00
+#
+name: REM_16_9
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 47 B8 00 00
+#
+name: INPUT_VIDEO_1
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 4A B5 00 00
+#
+name: INPUT_AUTO
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 4B B4 00 00
+#
+name: INPUT_S-VIDEO_1
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 4E B1 00 00
+#
+name: INPUT_COMPONENT_1
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 4F B0 00 00
+#
+name: REM_DISP_PROFILES
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 50 AF 00 00
+#
+name: REM_VIEW_MODES
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 51 AE 00 00
+#
+name: REM_INPUT_AR
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 52 AD 00 00
+#
+name: TEST_ON_OFF
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 52 AD 00 00
+#
+name: REM_BORDER
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 53 AC 00 00
+#
+name: REM_CROP
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 54 AB 00 00
+#
+name: REM_ASPECT
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 55 AA 00 00
+#
+name: INPUT_HDMI_1
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 56 A9 00 00
+#
+name: INPUT_HDMI_2
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 57 A8 00 00
+#
+name: INPUT_HDMI_3
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 58 A7 00 00
+#
+name: INPUT_HDMI_4
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 59 A6 00 00
+#
+name: INPUT_RGBHV
+type: parsed
+protocol: NECext
+address: 84 20 00 00
+command: 5A A5 00 00

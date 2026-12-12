@@ -1,0 +1,158 @@
+Filetype: IR signals file
+Version: 1
+#
+name: ZONE_2_VOL_UP
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 01 00 00 00
+#
+name: ZONE_2_VOL_DOWN
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 02 00 00 00
+#
+name: ZONE_2_MUTE_TOG
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 03 00 00 00
+#
+name: ZONE_2_MUTE_ON
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 04 00 00 00
+#
+name: ZONE_2_MUTE_OFF
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 05 00 00 00
+#
+name: ZONE_2_CD
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 06 00 00 00
+#
+name: ZONE_2_DVD
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 07 00 00 00
+#
+name: ZONE_2_SAT
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 08 00 00 00
+#
+name: ZONE_2_AV
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 09 00 00 00
+#
+name: ZONE_2_TAPE
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 0A 00 00 00
+#
+name: ZONE_2_VCR
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 0B 00 00 00
+#
+name: ZONE_2_DVR
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 0C 00 00 00
+#
+name: ZONE_2_AUX
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 0D 00 00 00
+#
+name: ZONE_2_FM
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 0E 00 00 00
+#
+name: ZONE_2_AM
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 0F 00 00 00
+#
+name: ZONE_2_SIRIUS
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 10 00 00 00
+#
+name: ZONE_2_NET
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 13 00 00 00
+#
+name: ZONE_3_VOL_UP
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 14 00 00 00
+#
+name: ZONE_3_VOL_DOWN
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 15 00 00 00
+#
+name: ZONE_3_MUTE
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 16 00 00 00
+#
+name: ZONE_3_MUTE_ON
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 17 00 00 00
+#
+name: ZONE_3_MUTE_OFF
+type: parsed
+protocol: RC5
+address: 17 00 00 00
+command: 18 00 00 00
+#
+name: ZONE_3_POWER_ON
+type: parsed
+protocol: RC5X
+address: 17 00 00 00
+command: 39 00 00 00
+#
+name: ZONE_3_POWER_OFF
+type: parsed
+protocol: RC5X
+address: 17 00 00 00
+command: 3A 00 00 00
+#
+name: ZONE_2_PWR_ON
+type: parsed
+protocol: RC5X
+address: 17 00 00 00
+command: 3B 00 00 00
+#
+name: ZONE_2_PWR_OFF
+type: parsed
+protocol: RC5X
+address: 17 00 00 00
+command: 3C 00 00 00

@@ -1,0 +1,122 @@
+Filetype: IR signals file
+Version: 1
+#
+name: PLAY
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: A1 00 00 00
+#
+name: 1
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 01 01 00 00
+#
+name: 2
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 11 01 00 00
+#
+name: 3
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 21 01 00 00
+#
+name: 4
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 31 01 00 00
+#
+name: 5
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 41 01 00 00
+#
+name: 6
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 51 01 00 00
+#
+name: 7
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 61 01 00 00
+#
+name: 8
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 71 01 00 00
+#
+name: 9
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 81 01 00 00
+#
+name: 0
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: 91 01 00 00
+#
+name: POWER
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 00
+command: D1 03 00 00
+#
+name: SKIP
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 01
+command: 91 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 01
+command: 91 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 01
+command: A1 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 01
+command: A1 00 00 00
+#
+name: 10_-_--
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 02
+command: 41 00 00 00
+#
+name: TIMER
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 02
+command: 61 01 00 00
+#
+name: FL_DISPLAY
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 02
+command: 71 01 00 00
+#
+name: A_V_EFFECT
+type: parsed
+protocol: Kaseikyo
+address: AC 02 20 03
+command: 01 02 00 00

@@ -1,0 +1,1466 @@
+Filetype: IR signals file
+Version: 1
+#
+name: IN_MULTI_CH
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 04 FB 00 00
+#
+name: MULTI_CHANNEL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 04 FB 00 00
+#
+name: MULTI-CH
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 04 FB 00 00
+#
+name: MULTICHANNEL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 04 FB 00 00
+#
+name: INPUT_MULTI_CHANNEL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 04 FB 00 00
+#
+name: MULTI_CH
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 04 FB 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: MODE_DSP_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: MODE_DSP_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: DSP+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: DSP+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: 8_DSP+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: 3_DSP_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: DSP_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: DSP_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 18 E7 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: MODE_DSP_DOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: MODE_DSP_DOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: DSP-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: 7_DSP-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: 6_DSP_DN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: DSP_DOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: DSP-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: DSP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 19 E6 00 00
+#
+name: AUDIO_INPUT-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1B E4 00 00
+#
+name: INPUT+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1C E3 00 00
+#
+name: INPUT-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1D E2 00 00
+#
+name: INPUT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1E E1 00 00
+#
+name: INPUT+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1E E1 00 00
+#
+name: INPUT_SELECT_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1E E1 00 00
+#
+name: INPUT_SELECTOR_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1E E1 00 00
+#
+name: INPUT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1F E0 00 00
+#
+name: INPUT-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1F E0 00 00
+#
+name: INPUT_SELECT_DOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1F E0 00 00
+#
+name: INPUT_SELECTOR_DN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 1F E0 00 00
+#
+name: LEVEL+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: CHANNEL_LEVEL+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: 6_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: LEVEL_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: SPK_LEVEL_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: LEVEL+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: LEV_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: SPEAKER_LEVEL_DN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: SPEAKER_LEVEL_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: CH_LEVEL+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: LEVEL_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: LEV+
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 42 BD 00 00
+#
+name: LEVEL-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: CHANNEL_LEVEL-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: 9_DOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: LEVEL_DOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: SPK_LEVEL_DOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: LEVEL-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: LEV_DN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: SUB_LEVEL_CONTROL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: CH_LEVEL-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: ENT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: LEVEL_DOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: LEV-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 43 BC 00 00
+#
+name: CH_SEL_TOP_MENU
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: CHANNEL_SELECT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: 3_CH_SET
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: SPK_CHANNEL_SELECT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: CH_SEL_TOP_MENU
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: CH_SEL_TOP_MENU
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: CH_SEL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: CH_SELECT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: CH_SEL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 44 BB 00 00
+#
+name: LISTEN_MODE_DOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 45 BA 00 00
+#
+name: MODE_LISTEN_MODEDOWN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 45 BA 00 00
+#
+name: LISTENING_MODE-
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 45 BA 00 00
+#
+name: LISTENING_MODE_DN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 45 BA 00 00
+#
+name: MODE_LEFT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 45 BA 00 00
+#
+name: STANDBY
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 47 B8 00 00
+#
+name: STANDY
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 47 B8 00 00
+#
+name: OFF
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 47 B8 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 47 B8 00 00
+#
+name: STANDBY_OFF
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 47 B8 00 00
+#
+name: RECIEVER_OFF
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 47 B8 00 00
+#
+name: TIMER
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 48 B7 00 00
+#
+name: STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4C B3 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4C B3 00 00
+#
+name: MODE_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4C B3 00 00
+#
+name: MODE_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4C B3 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4C B3 00 00
+#
+name: LM_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4C B3 00 00
+#
+name: 3_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4C B3 00 00
+#
+name: 1_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4C B3 00 00
+#
+name: STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4C B3 00 00
+#
+name: SURR
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: SURROUND
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: MODE_SURR_TOGGLE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: MODE_SURR_WRAP_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: SURROUND_-_WRAPAROUN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: 4_SURR
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: MODE_SURROUND
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: 4_DPL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: MODE_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: MODE_SURROUND
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: SURROUND
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4D B2 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4E B1 00 00
+#
+name: THX
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4E B1 00 00
+#
+name: MODE_THX_WRAP_UP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4E B1 00 00
+#
+name: 5_THX
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4E B1 00 00
+#
+name: MODE_THX
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4E B1 00 00
+#
+name: 5_THX
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4E B1 00 00
+#
+name: MODE_THX
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4E B1 00 00
+#
+name: THX
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 4E B1 00 00
+#
+name: ALL_ST
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: MODE_ALL_CH_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: MODE_ALL_CH_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: ALL_5_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: ALL_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: 6_ALL_ST
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: ALL_CH_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: MODE_ALL_ST
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: ALL_CHANNEL_STEREO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: ALL_ST
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 52 AD 00 00
+#
+name: SETUP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 53 AC 00 00
+#
+name: OSD_MENU
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 53 AC 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 53 AC 00 00
+#
+name: RETURN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 54 AB 00 00
+#
+name: EXIT_RETURN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 54 AB 00 00
+#
+name: EXIT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 54 AB 00 00
+#
+name: RETURN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 54 AB 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 55 AA 00 00
+#
+name: DISPLAY_DVD_SET
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 55 AA 00 00
+#
+name: DISPLAY_MODE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 55 AA 00 00
+#
+name: DIMMER
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 55 AA 00 00
+#
+name: +10_DISPLAY
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 55 AA 00 00
+#
+name: PREV_CH
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 55 AA 00 00
+#
+name: MUTE_ON
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 84 7B 00 00
+#
+name: MT-ON
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 84 7B 00 00
+#
+name: MUTING_ON
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 84 7B 00 00
+#
+name: MUTE_OFF
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 85 7A 00 00
+#
+name: MT-OFF
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 85 7A 00 00
+#
+name: MUTING_OFF
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 85 7A 00 00
+#
+name: SPEAKER_LAYOUT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 88 77 00 00
+#
+name: SP_A_B
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 88 77 00 00
+#
+name: INPUT_DVD
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 8C 73 00 00
+#
+name: DVD
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 8C 73 00 00
+#
+name: INPUT_DVD_BD
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 8C 73 00 00
+#
+name: IN_DVD
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 8C 73 00 00
+#
+name: DVD
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 8C 73 00 00
+#
+name: INPUT_DVD
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 8C 73 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 8D 72 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 8E 71 00 00
+#
+name: NEXT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 8F 70 00 00
+#
+name: PREVIOUS
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 90 6F 00 00
+#
+name: FWD
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 91 6E 00 00
+#
+name: REW
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 92 6D 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 93 6C 00 00
+#
+name: LAST_M
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 94 6B 00 00
+#
+name: SUBTITLE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 96 69 00 00
+#
+name: SETUP_TV_INPUT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 97 68 00 00
+#
+name: TOP_MENU
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 98 67 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 99 66 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 9A 65 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 9B 64 00 00
+#
+name: CURSOR_LF
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 9C 63 00 00
+#
+name: CURSOR_RT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 9D 62 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 9E 61 00 00
+#
+name: RETURN
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: 9F 60 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: CB 34 00 00
+#
+name: STANDBY_ON_TOGGLE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: CB 34 00 00
+#
+name: POWER_ON_STANDBY
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: CB 34 00 00
+#
+name: POWER_TOGGLE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: CB 34 00 00
+#
+name: INPUT_HIDDEN_1
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: CD 32 00 00
+#
+name: INPUT_HIDDEN_2
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: CE 31 00 00
+#
+name: INPUT_HIDDEN_3
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: CF 30 00 00
+#
+name: DOLBY
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D0 2F 00 00
+#
+name: MODE_DOLBY
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D0 2F 00 00
+#
+name: DTS_-_WRAPAROUND
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D1 2E 00 00
+#
+name: MONO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D1 2E 00 00
+#
+name: DTS
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D1 2E 00 00
+#
+name: MODE_DTS
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D1 2E 00 00
+#
+name: HDMI_OUT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D2 2D 00 00
+#
+name: PURE_A
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D3 2C 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D3 2C 00 00
+#
+name: PURE_AUDIO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D3 2C 00 00
+#
+name: 1_PURE_A
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D3 2C 00 00
+#
+name: PURE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D3 2C 00 00
+#
+name: MODE_PURE_AUDIO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D3 2C 00 00
+#
+name: MODE_REPEAT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D3 2C 00 00
+#
+name: PURE_AUDIO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D3 2C 00 00
+#
+name: AUDIO_ADJUST
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D4 2B 00 00
+#
+name: SETUP_AUDIO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D4 2B 00 00
+#
+name: AUDIO_ADJ
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D4 2B 00 00
+#
+name: AUDIO
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D4 2B 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D4 2B 00 00
+#
+name: ZONE_2_OFF
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D5 2A 00 00
+#
+name: CINE_FLTR
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: RE-EQ
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: RE-EQ_CINEMA
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: AUDYSSEY_2EQ_WRAP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: RE-EQ_CINEMA_WRAP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: 9_RE-EQ
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: CINE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: RE_EQ
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: RE-EQ_CINEMA
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: RE-EQ_CINEMA
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: RE-EQ_HDD
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: RE_EQ
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D6 29 00 00
+#
+name: +10
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D7 28 00 00
+#
+name: LATE_NIGHT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D7 28 00 00
+#
+name: LATE_NIGHT_STATE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D7 28 00 00
+#
+name: LATE_NIGHT_WRAP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D7 28 00 00
+#
+name: L_NIGHT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D7 28 00 00
+#
+name: LATE_NITE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D7 28 00 00
+#
+name: OPEN_CLOSE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D8 27 00 00
+#
+name: OPEN_CLOSE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D8 27 00 00
+#
+name: AUDIO_SEL_A
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D9 26 00 00
+#
+name: AUDIO_SELECT
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D9 26 00 00
+#
+name: AUDIO_SELECT_WRAP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D9 26 00 00
+#
+name: AUDIO_SEL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D9 26 00 00
+#
+name: AUDIO_SELECTOR
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: D9 26 00 00
+#
+name: 7_IPM
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DA 25 00 00
+#
+name: 1_SP_SETUP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DB 24 00 00
+#
+name: T-D_ST
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DC 23 00 00
+#
+name: MODE_THTR_DIMENSION
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DC 23 00 00
+#
+name: MODE_THTR_DIMENSION
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DC 23 00 00
+#
+name: THEATREDIMENSIONAL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DC 23 00 00
+#
+name: 8_T-D_SETUP
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DD 22 00 00
+#
+name: 4_SW_MODE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DE 21 00 00
+#
+name: SUB_LEVEL_CONTROL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DE 21 00 00
+#
+name: SPK_SUB_LVL_CONTROL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DE 21 00 00
+#
+name: SUBWOOFER_LEVEL
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DE 21 00 00
+#
+name: 5_DISTANCE
+type: parsed
+protocol: NECext
+address: D2 6C 00 00
+command: DF 20 00 00

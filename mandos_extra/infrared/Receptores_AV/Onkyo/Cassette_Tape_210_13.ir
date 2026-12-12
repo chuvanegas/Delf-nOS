@@ -1,0 +1,56 @@
+Filetype: IR signals file
+Version: 1
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: D2 0D 00 00
+command: 13 EC 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: D2 0D 00 00
+command: 15 EA 00 00
+#
+name: PLAY_REV
+type: parsed
+protocol: NECext
+address: D2 0D 00 00
+command: 16 E9 00 00
+#
+name: REC_PAUSE_O
+type: parsed
+protocol: NECext
+address: D2 0D 00 00
+command: 18 E7 00 00
+#
+name: FFWD
+type: parsed
+protocol: NECext
+address: D2 0D 00 00
+command: 19 E6 00 00
+#
+name: REW
+type: parsed
+protocol: NECext
+address: D2 0D 00 00
+command: 1A E5 00 00
+#
+name: REC_MUTE
+type: parsed
+protocol: NECext
+address: D2 0D 00 00
+command: 1B E4 00 00
+#
+name: MUSIC_SEARCH
+type: parsed
+protocol: NECext
+address: D2 0D 00 00
+command: 1D E2 00 00
+#
+name: RESET
+type: parsed
+protocol: NECext
+address: D2 0D 00 00
+command: 5D A2 00 00

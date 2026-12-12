@@ -1,0 +1,8 @@
+Filetype: IR signals file
+Version: 1
+#
+name: SCREEN_16_9
+type: parsed
+protocol: NECext
+address: 50 8F 00 00
+command: 6F 90 00 00

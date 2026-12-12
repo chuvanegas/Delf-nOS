@@ -1,0 +1,50 @@
+Filetype: IR signals file
+Version: 1
+#
+name: Snap
+type: parsed
+protocol: NECext
+address: CA B1 00 00
+command: 1F E0 00 00
+#
+name: RIGHT
+type: parsed
+protocol: NECext
+address: CA B1 00 00
+command: 40 BF 00 00
+#
+name: LEFT
+type: parsed
+protocol: NECext
+address: CA B1 00 00
+command: 41 BE 00 00
+#
+name: ZOOMOUT
+type: parsed
+protocol: NECext
+address: CA B1 00 00
+command: 42 BD 00 00
+#
+name: ZOOMIN
+type: parsed
+protocol: NECext
+address: CA B1 00 00
+command: 43 BC 00 00
+#
+name: Multi
+type: parsed
+protocol: NECext
+address: CA B1 00 00
+command: 44 BB 00 00
+#
+name: Magnify
+type: parsed
+protocol: NECext
+address: CA B1 00 00
+command: 46 B9 00 00
+#
+name: Display
+type: parsed
+protocol: NECext
+address: CA B1 00 00
+command: 47 B8 00 00

@@ -1,0 +1,560 @@
+Filetype: IR signals file
+Version: 1
+#
+name: tv_0
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 00 00 00 00
+#
+name: vcr_0
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 00 00 00 00
+#
+name: tv_1
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 01 00 00 00
+#
+name: vcr_1
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 01 00 00 00
+#
+name: tv_2
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 02 00 00 00
+#
+name: vcr_2
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 02 00 00 00
+#
+name: tv_3
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 03 00 00 00
+#
+name: vcr_3
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 03 00 00 00
+#
+name: tv_4
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 04 00 00 00
+#
+name: vcr_4
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 04 00 00 00
+#
+name: tv_5
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 05 00 00 00
+#
+name: vcr_5
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 05 00 00 00
+#
+name: tv_6
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 06 00 00 00
+#
+name: vcr_6
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 06 00 00 00
+#
+name: tv_7
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 07 00 00 00
+#
+name: vcr_7
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 07 00 00 00
+#
+name: tv_8
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 08 00 00 00
+#
+name: vcr_8
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 08 00 00 00
+#
+name: tv_9
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 09 00 00 00
+#
+name: vcr_9
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 09 00 00 00
+#
+name: tv_digits
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 0A 00 00 00
+#
+name: vcr_digits
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 0A 00 00 00
+#
+name: tv_sdigits
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 0B 00 00 00
+#
+name: vcr_stt_suspend
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 0B 00 00 00
+#
+name: tv_standby
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 0C 00 00 00
+#
+name: vcr_standby
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 0C 00 00 00
+#
+name: tv_mute
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 0D 00 00 00
+#
+name: tv_s1
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 0E 00 00 00
+#
+name: vcr_s1
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 0E 00 00 00
+#
+name: tv_sext
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 0F 00 00 00
+#
+name: tv_sok
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 0F 00 00 00
+#
+name: vcr_select
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 0F 00 00 00
+#
+name: tv_volume+
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 10 00 00 00
+#
+name: tv_volume-
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 11 00 00 00
+#
+name: tv_s5
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 1D 00 00 00
+#
+name: vcr_tt_suspend
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 1D 00 00 00
+#
+name: tv_program+
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 20 00 00 00
+#
+name: vcr_program+
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 20 00 00 00
+#
+name: tv_program-
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 21 00 00 00
+#
+name: vcr_program-
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 21 00 00 00
+#
+name: tv_s0
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 22 00 00 00
+#
+name: tv_smute
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 23 00 00 00
+#
+name: vcr_sbackward
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 25 00 00 00
+#
+name: vcr_sforward
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 26 00 00 00
+#
+name: tv_tt_suspend
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 29 00 00 00
+#
+name: vcr_spause
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 29 00 00 00
+#
+name: tv_s3
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 2A 00 00 00
+#
+name: tv_tt_enlarge
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 2B 00 00 00
+#
+name: tv_s4
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 2D 00 00 00
+#
+name: tv_s2
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 2E 00 00 00
+#
+name: vcr_pause
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 30 00 00 00
+#
+name: vcr_sdisplay
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 31 00 00 00
+#
+name: vcr_backward
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 32 00 00 00
+#
+name: vcr_forward
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 34 00 00 00
+#
+name: vcr_play
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 35 00 00 00
+#
+name: vcr_stop
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 36 00 00 00
+#
+name: vcr_record
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 37 00 00 00
+#
+name: tv_ext
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 38 00 00 00
+#
+name: vcr_ext
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 38 00 00 00
+#
+name: vcr_stt_enlarge
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 3A 00 00 00
+#
+name: tv_text
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 3C 00 00 00
+#
+name: vcr_text
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 3C 00 00 00
+#
+name: vcr_stext
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 3D 00 00 00
+#
+name: tv_select
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 3F 00 00 00
+#
+name: vcr_tt_enlarge
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 05 00 00 00
+#
+name: vcr_s3
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 08 00 00 00
+#
+name: vcr_s2
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 09 00 00 00
+#
+name: tv_s9
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 0D 00 00 00
+#
+name: tv_s7
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 0E 00 00 00
+#
+name: tv_sprogram+
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 10 00 00 00
+#
+name: vcr_sprogram+
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 10 00 00 00
+#
+name: tv_sprogram-
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 11 00 00 00
+#
+name: vcr_sprogram-
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 11 00 00 00
+#
+name: tv_menu
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 12 00 00 00
+#
+name: vcr_menu
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 12 00 00 00
+#
+name: vcr_smenu
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 13 00 00 00
+#
+name: tv_svol-
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 15 00 00 00
+#
+name: vcr_svol-
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 15 00 00 00
+#
+name: tv_svol+
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 16 00 00 00
+#
+name: vcr_svol+
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 16 00 00 00
+#
+name: tv_ok
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 17 00 00 00
+#
+name: vcr_ok
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 17 00 00 00
+#
+name: tv_s6
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 18 00 00 00
+#
+name: tv_red
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 2B 00 00 00
+#
+name: tv_green
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 2C 00 00 00
+#
+name: tv_yellow
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 2D 00 00 00
+#
+name: tv_blue
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 2E 00 00 00
+#
+name: tv_grey
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 2F 00 00 00
+#
+name: vcr_splay
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 30 00 00 00
+#
+name: vcr_sstop
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 31 00 00 00
+#
+name: tv_smenu
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 3A 00 00 00
+#
+name: vcr_sok
+type: parsed
+protocol: RC5X
+address: 05 00 00 00
+command: 3D 00 00 00
+#
+name: tv_s8
+type: parsed
+protocol: RC5X
+address: 00 00 00 00
+command: 3E 00 00 00

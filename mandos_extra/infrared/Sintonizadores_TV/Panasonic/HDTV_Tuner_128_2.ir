@@ -1,0 +1,146 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 1
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 00 02 00 00
+#
+name: 2
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 10 02 00 00
+#
+name: 3
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 20 02 00 00
+#
+name: 4
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 30 02 00 00
+#
+name: 5
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 40 02 00 00
+#
+name: 6
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 50 02 00 00
+#
+name: 7
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 60 02 00 00
+#
+name: 8
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 70 02 00 00
+#
+name: 9
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 80 02 00 00
+#
+name: 0
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 90 02 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 60 03 00 00
+#
+name: Ch_next
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 70 03 00 00
+#
+name: INFO
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: 90 03 00 00
+#
+name: POWER
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 02
+command: D0 03 00 00
+#
+name: ENTER
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: 30 00 00 00
+#
+name: GUIDE
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: 50 00 00 00
+#
+name: EXIT
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: 60 00 00 00
+#
+name: Ch_next
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: A0 00 00 00
+#
+name: Up
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: A0 00 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: B0 00 00 00
+#
+name: Down
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: B0 00 00 00
+#
+name: Left
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: D0 00 00 00
+#
+name: Right
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: E0 00 00 00
+#
+name: LAST
+type: parsed
+protocol: Kaseikyo
+address: 82 02 20 03
+command: 10 01 00 00

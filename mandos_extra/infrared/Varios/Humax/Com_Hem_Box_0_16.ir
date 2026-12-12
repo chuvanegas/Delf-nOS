@@ -1,0 +1,218 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 00 FF 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 03 FC 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 04 FB 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 05 FA 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 06 F9 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 07 F8 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 08 F7 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 09 F6 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 0A F5 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 0B F4 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 0C F3 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 0E F1 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 0F F0 00 00
+#
+name: Ch_next
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 10 EF 00 00
+#
+name: PIL_UPP
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 11 EE 00 00
+#
+name: NSTER
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 12 ED 00 00
+#
+name: OK
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 13 EC 00 00
+#
+name: GER
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 14 EB 00 00
+#
+name: PIL_NER
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 15 EA 00 00
+#
+name: EXIT
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 16 E9 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 18 E7 00 00
+#
+name: GUL
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 1A E5 00 00
+#
+name: GUIDE
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 1B E4 00 00
+#
+name: D
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 1C E3 00 00
+#
+name: N
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 1D E2 00 00
+#
+name: VOLYM+
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 1F E0 00 00
+#
+name: VOLYM-
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 40 BF 00 00
+#
+name: BACK
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 41 BE 00 00
+#
+name: I
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 43 BC 00 00
+#
+name: LIST
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 4D B2 00 00
+#
+name: STOP_TEXT_WIDE
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 4E B1 00 00
+#
+name: G
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 65 9A 00 00
+#
+name: STOR_TEXT
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 69 96 00 00
+#
+name: TEXT
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 6A 95 00 00
+#
+name: HALV_TEXT
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 6C 93 00 00
+#
+name: TEXT_ON_OFF
+type: parsed
+protocol: NECext
+address: 00 10 00 00
+command: 6E 91 00 00

@@ -1,0 +1,50 @@
+Filetype: IR signals file
+Version: 1
+#
+name: STOP_PAUSE
+type: parsed
+protocol: NECext
+address: D2 6D 00 00
+command: 13 EC 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: D2 6D 00 00
+command: 15 EA 00 00
+#
+name: REV_PLAY_PLAYLIST
+type: parsed
+protocol: NECext
+address: D2 6D 00 00
+command: 16 E9 00 00
+#
+name: REC_PAUSE_BACKLIGHT
+type: parsed
+protocol: NECext
+address: D2 6D 00 00
+command: 18 E7 00 00
+#
+name: FF_TRACK_+
+type: parsed
+protocol: NECext
+address: D2 6D 00 00
+command: 19 E6 00 00
+#
+name: REW_TRACK_-
+type: parsed
+protocol: NECext
+address: D2 6D 00 00
+command: 1A E5 00 00
+#
+name: TRACK-
+type: parsed
+protocol: NECext
+address: D2 6D 00 00
+command: 93 6C 00 00
+#
+name: TRACK+
+type: parsed
+protocol: NECext
+address: D2 6D 00 00
+command: 94 6B 00 00

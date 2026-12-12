@@ -1,0 +1,80 @@
+Filetype: IR signals file
+Version: 1
+#
+name: CLOCK
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 2B 00 00 00
+#
+name: AUDIO_RED
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4C 00 00 00
+#
+name: AUDIO_MENU
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4C 00 00 00
+#
+name: RED
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4C 00 00 00
+#
+name: PICTURE_GREEN
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4D 00 00 00
+#
+name: GREEN
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4D 00 00 00
+#
+name: VIDEO_MENU
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4D 00 00 00
+#
+name: MULTISELECT_YELLOW
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4E 00 00 00
+#
+name: MULTI-PIP
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4E 00 00 00
+#
+name: YELLOW
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4E 00 00 00
+#
+name: 16_9_BLUE
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4F 00 00 00
+#
+name: BLUE
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4F 00 00 00
+#
+name: ZOOM
+type: parsed
+protocol: SIRC
+address: 03 00 00 00
+command: 4F 00 00 00

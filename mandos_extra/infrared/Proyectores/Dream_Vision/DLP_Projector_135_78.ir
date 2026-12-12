@@ -1,0 +1,248 @@
+Filetype: IR signals file
+Version: 1
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 02 FD 00 00
+#
+name: BRITE_UP
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 03 FC 00 00
+#
+name: BRITE+
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 03 FC 00 00
+#
+name: BRITE_DOWN
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 07 F8 00 00
+#
+name: BRITE-
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 07 F8 00 00
+#
+name: FREEZE
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 0E F1 00 00
+#
+name: SOURCE_SELECT
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 10 EF 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 10 EF 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 13 EC 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 14 EB 00 00
+#
+name: DN
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 14 EB 00 00
+#
+name: AUTO_TRACKING
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 17 E8 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 17 E8 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 17 E8 00 00
+#
+name: RIGHT
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 20 DF 00 00
+#
+name: LEFT
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 21 DE 00 00
+#
+name: PRESETS
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 2C D3 00 00
+#
+name: RESET
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 2C D3 00 00
+#
+name: SOURCE1
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 2D D2 00 00
+#
+name: DVI_1
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 2D D2 00 00
+#
+name: SOURCE2
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 2E D1 00 00
+#
+name: RGB_2
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 2E D1 00 00
+#
+name: SOURCE3
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 2F D0 00 00
+#
+name: COMPONENT_3
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 2F D0 00 00
+#
+name: SOURCE4
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 30 CF 00 00
+#
+name: SVHS_4
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 30 CF 00 00
+#
+name: BLANK
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 31 CE 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 32 CD 00 00
+#
+name: AUTO_IMAGE
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 33 CC 00 00
+#
+name: RESIZE
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 34 CB 00 00
+#
+name: OVERSCAN
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 35 CA 00 00
+#
+name: CONTRAST_UP
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 36 C9 00 00
+#
+name: CONTRAST+
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 36 C9 00 00
+#
+name: CONTRAST_DOWN
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 37 C8 00 00
+#
+name: CONTRAST-
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 37 C8 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 39 C6 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 3A C5 00 00
+#
+name: NATIVE
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 3B C4 00 00
+#
+name: 16_9
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 3C C3 00 00
+#
+name: 4_3
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 3D C2 00 00
+#
+name: LETTER_BOX
+type: parsed
+protocol: NECext
+address: 87 4E 00 00
+command: 3E C1 00 00

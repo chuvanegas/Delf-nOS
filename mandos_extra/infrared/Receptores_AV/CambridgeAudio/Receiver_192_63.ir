@@ -1,0 +1,116 @@
+Filetype: IR signals file
+Version: 1
+#
+name: MUTE_TOGGLE
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 00 00 00 00
+#
+name: Preset_1_5
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 03 00 00 00
+#
+name: Mode_Tuner
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 18 00 00 00
+#
+name: Stereo_Mono_Tuner
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 19 00 00 00
+#
+name: Speaker_A_B
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 1A 00 00 00
+#
+name: CD
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 1B 00 00 00
+#
+name: Skip_Scan_up_Tuner
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 1C 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 1D 00 00 00
+#
+name: Skip_Scan_down_Tuner
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 1E 00 00 00
+#
+name: BD_DVD
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 1F 00 00 00
+#
+name: Preset_2_6
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 40 00 00 00
+#
+name: Preset_4_8
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 41 00 00 00
+#
+name: Preset_3_7
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 42 00 00 00
+#
+name: SOURCE
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 52 00 00 00
+#
+name: FM
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 58 00 00 00
+#
+name: AM_TUNER
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 59 00 00 00
+#
+name: MP3_AUX
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 5C 00 00 00
+#
+name: PHONO
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 5D 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: C0 00 00 00
+command: 5E 00 00 00

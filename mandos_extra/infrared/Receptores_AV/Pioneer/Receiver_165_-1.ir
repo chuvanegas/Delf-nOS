@@ -1,0 +1,326 @@
+Filetype: IR signals file
+Version: 1
+#
+name: Vol_up
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 0A 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 0B 00 00 00
+#
+name: INPUT_TV_SAT
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 0C 00 00 00
+#
+name: TV
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 0C 00 00 00
+#
+name: LASER_DISC
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 0D 00 00 00
+#
+name: INPUT_VCR2
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 0E 00 00 00
+#
+name: VCR_2
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 0E 00 00 00
+#
+name: INPUT_VCR1
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 0F 00 00 00
+#
+name: VCR_1
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 0F 00 00 00
+#
+name: INPUT_TAPE1_MD
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 11 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 12 00 00 00
+#
+name: AUDIO_SOURCE_1
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 13 00 00 00
+#
+name: AUDIO_SOURCE_2
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 13 00 00 00
+#
+name: INPUT_VIDEO
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 16 00 00 00
+#
+name: VIDEO_1
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 16 00 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 1A 00 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 1B 00 00 00
+#
+name: POWER
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 1C 00 00 00
+#
+name: TAPE_2_MONITOR
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 1D 00 00 00
+#
+name: TAPE_2_MONITOR
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 1D 00 00 00
+#
+name: SURROUND_MODE
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 40 00 00 00
+#
+name: LEVEL_CENTER-
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 41 00 00 00
+#
+name: LEVEL_REAR+
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 41 00 00 00
+#
+name: LEVEL_CENTER+
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 42 00 00 00
+#
+name: LEVEL_REAR-
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 42 00 00 00
+#
+name: VCR_3
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 46 00 00 00
+#
+name: INPUT_TUNER
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 47 00 00 00
+#
+name: TUNER
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 47 00 00 00
+#
+name: SLEEP
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 48 00 00 00
+#
+name: BALLANCE_R
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 49 00 00 00
+#
+name: BALLANCE_L
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 4B 00 00 00
+#
+name: INPUT_CD
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 4C 00 00 00
+#
+name: CD
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 4C 00 00 00
+#
+name: PHONO
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 4D 00 00 00
+#
+name: TAPE_1_DAT
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 4E 00 00 00
+#
+name: LINE
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 4F 00 00 00
+#
+name: MUTE_ON
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 51 00 00 00
+#
+name: MUTE_OFF
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 52 00 00 00
+#
+name: VIDEO_SELECT
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 54 00 00 00
+#
+name: ACOUSTIC
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 56 00 00 00
+#
+name: ENHANCER
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 56 00 00 00
+#
+name: JOG_MODE
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 56 00 00 00
+#
+name: TEST_TONE
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 56 00 00 00
+#
+name: JOG-
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 57 00 00 00
+#
+name: JOG+
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 57 00 00 00
+#
+name: CONFIRM
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 59 00 00 00
+#
+name: SPEAKER_A
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 59 00 00 00
+#
+name: SPEAKER_B
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 59 00 00 00
+#
+name: CENTER_MODE
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 5A 00 00 00
+#
+name: REAR_BAL_L
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 5A 00 00 00
+#
+name: REAR_BAL_R
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 5A 00 00 00
+#
+name: DIRECT
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 5D 00 00 00
+#
+name: RETURN
+type: parsed
+protocol: Pioneer
+address: A5 00 00 00
+command: 5D 00 00 00
+#
+name: INPUT_DVD_LD
+type: parsed
+protocol: NEC
+address: A5 00 00 00
+command: 85 00 00 00

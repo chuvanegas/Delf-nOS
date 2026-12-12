@@ -1,0 +1,74 @@
+Filetype: IR signals file
+Version: 1
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: 82 7D 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: C0 3F 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: C1 3E 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: C2 3D 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: C3 3C 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: C4 3B 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: C5 3A 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: C6 39 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: C8 37 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: D8 27 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: D9 26 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 07 E8 00 00
+command: DA 25 00 00

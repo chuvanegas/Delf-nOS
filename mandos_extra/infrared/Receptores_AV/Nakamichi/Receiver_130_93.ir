@@ -1,0 +1,572 @@
+Filetype: IR signals file
+Version: 1
+#
+name: DVD
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 00 FF 00 00
+#
+name: INPUT_-_DVD
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 00 FF 00 00
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 01 FE 00 00
+#
+name: INPUT_-_VIDEO
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 01 FE 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 03 FC 00 00
+#
+name: INPUT_-_CD
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 03 FC 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 04 FB 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 05 FA 00 00
+#
+name: VOLUME
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 05 FA 00 00
+#
+name: VOLUME_-_UP
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 05 FA 00 00
+#
+name: VCR_2
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 07 F8 00 00
+#
+name: INPUT_-_VCR_2
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 07 F8 00 00
+#
+name: TUNER
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 08 F7 00 00
+#
+name: INPUT_-_TUNER
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 08 F7 00 00
+#
+name: AUX
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 0A F5 00 00
+#
+name: INPUT_-_AUX
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 0A F5 00 00
+#
+name: VCR_1
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 0B F4 00 00
+#
+name: VCR
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 0B F4 00 00
+#
+name: INPUT_-_VCR_1
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 0B F4 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 0C F3 00 00
+#
+name: VOLUME_-_MUTE
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 0C F3 00 00
+#
+name: DTS
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 0F F0 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 10 EF 00 00
+#
+name: VOLUME_V
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 10 EF 00 00
+#
+name: VOLUME_-_DOWN
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 10 EF 00 00
+#
+name: INPUT_ATT
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 11 EE 00 00
+#
+name: SURND_-_INPUT_ATT
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 11 EE 00 00
+#
+name: TAPE_MONITOR
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 12 ED 00 00
+#
+name: TAPE_MONITOR
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 12 ED 00 00
+#
+name: INPUT_-_TAPE_MONITOR
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 12 ED 00 00
+#
+name: DIGITAL_INPUT
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 1C E3 00 00
+#
+name: INPUT_-_DIGITAL
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 1C E3 00 00
+#
+name: DISPLY
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 1E E1 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 1E E1 00 00
+#
+name: DOLBY_DIGITAL
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 40 BF 00 00
+#
+name: SURR_-_DIGITAL_DOLBY
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 40 BF 00 00
+#
+name: DOLBY_PRO
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 41 BE 00 00
+#
+name: SURROUND_PRO_LOGIC
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 41 BE 00 00
+#
+name: SURR_-_PRO_LOGIC
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 41 BE 00 00
+#
+name: OFF
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 42 BD 00 00
+#
+name: SURROUND_OFF
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 42 BD 00 00
+#
+name: SURR_-_OFF
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 42 BD 00 00
+#
+name: SURROUND_CENTER_MODE
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 43 BC 00 00
+#
+name: DYN_RANGE_COMP
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 44 BB 00 00
+#
+name: SURND_-_D_RANG_COMP
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 44 BB 00 00
+#
+name: LFE_ATT
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 45 BA 00 00
+#
+name: SURND_-_LFE_ATT
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 45 BA 00 00
+#
+name: SURND_-_SPKR_SELECT
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 46 B9 00 00
+#
+name: SURND_-_SPKR_MODE
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 47 B8 00 00
+#
+name: TEST_TONE
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 48 B7 00 00
+#
+name: SURROUND_TEST_TONE
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 48 B7 00 00
+#
+name: SURND_-_TEST_TONE
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 48 B7 00 00
+#
+name: CALIBRATION_LEVEL+
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4A B5 00 00
+#
+name: SURROUND_CAL_+
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4A B5 00 00
+#
+name: SURND_-_CAL_+
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4A B5 00 00
+#
+name: CALIBRATION_LEVEL-
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4B B4 00 00
+#
+name: SURROUND_CAL_-
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4B B4 00 00
+#
+name: SURND_-_CAL_-
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4B B4 00 00
+#
+name: SUB
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4D B2 00 00
+#
+name: SURND_-_SW
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4D B2 00 00
+#
+name: RIGHT_REAR
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4E B1 00 00
+#
+name: SURND_-_REAR_R
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4E B1 00 00
+#
+name: REAR_DELAY
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4F B0 00 00
+#
+name: SURROUND_DELAY
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4F B0 00 00
+#
+name: SURND_-_DELAY_REAR
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 4F B0 00 00
+#
+name: Ok
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 51 AE 00 00
+#
+name: SURROUND_CENTER
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 51 AE 00 00
+#
+name: SURND_-_CENTER
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 51 AE 00 00
+#
+name: LEFT_REAR
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 52 AD 00 00
+#
+name: SURROUND_REAR
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 52 AD 00 00
+#
+name: SURND_-_REAR_L
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 52 AD 00 00
+#
+name: CENTER_DELAY
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 53 AC 00 00
+#
+name: SURND_-_DELAY_CNTR
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 53 AC 00 00
+#
+name: NATURAL
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 54 AB 00 00
+#
+name: SURROUND_NATURAL
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 54 AB 00 00
+#
+name: SURR_-_NATURAL
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 54 AB 00 00
+#
+name: HALL
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 55 AA 00 00
+#
+name: SURROUND_HALL
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 55 AA 00 00
+#
+name: SURR_-_HALL
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 55 AA 00 00
+#
+name: SURROUND_STADIUM
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 56 A9 00 00
+#
+name: SURR_-_STADIUM
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 56 A9 00 00
+#
+name: TUNER_FM
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 58 A7 00 00
+#
+name: TUNER_-_FM
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 58 A7 00 00
+#
+name: TUNER_AM
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 59 A6 00 00
+#
+name: TUNER_-_AM
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 59 A6 00 00
+#
+name: TUNER_SHIFT
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5A A5 00 00
+#
+name: TUNER_-_SHIFT
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5A A5 00 00
+#
+name: TUNER_PRESET
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5C A3 00 00
+#
+name: TUNER_-_PRESET_UP
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5C A3 00 00
+#
+name: TUNER_PRESET_V
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5D A2 00 00
+#
+name: TUNER_-_PRESET_DOWN
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5D A2 00 00
+#
+name: TUNER_SEEK
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5E A1 00 00
+#
+name: TUNER_-_SEEK_UP
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5E A1 00 00
+#
+name: TUNER_SEEK_V
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5F A0 00 00
+#
+name: TUNER_-_SEEK_DOWN
+type: parsed
+protocol: NECext
+address: 82 5D 00 00
+command: 5F A0 00 00

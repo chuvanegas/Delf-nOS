@@ -1,0 +1,392 @@
+Filetype: IR signals file
+Version: 1
+#
+name: INPUT_SAT
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 00 00 00 00
+#
+name: INPUT_AV
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 02 00 00 00
+#
+name: INPUT_TUNER
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 03 00 00 00
+#
+name: INPUT_DVD
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 04 00 00 00
+#
+name: INPUT_TAPE
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 05 00 00 00
+#
+name: INPUT_VCR
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 06 00 00 00
+#
+name: INPUT_CD
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 07 00 00 00
+#
+name: INPUT_AUX
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 08 00 00 00
+#
+name: INPUT_DVD-A
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 09 00 00 00
+#
+name: DIRECT
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0A 00 00 00
+#
+name: POWER
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0C 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0D 00 00 00
+#
+name: RESTORE_FAV
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0E 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 10 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 11 00 00 00
+#
+name: SAT_VIDEO
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 13 00 00 00
+#
+name: AV_VIDEO
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 14 00 00 00
+#
+name: DVD_VIDEO
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 16 00 00 00
+#
+name: TAPE_VIDEO
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 17 00 00 00
+#
+name: VCR_VIDEO
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 18 00 00 00
+#
+name: MODES
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 1C 00 00 00
+#
+name: THX_MODES
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 20 00 00 00
+#
+name: TRIM_MENU
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 25 00 00 00
+#
+name: LIP_SYNC
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 32 00 00 00
+#
+name: SUB_TRIM
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 33 00 00 00
+#
+name: INFO
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 37 00 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 3B 00 00 00
+#
+name: EFFECT_OFF
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 3F 00 00 00
+#
+name: EFFECT_MUSIC
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 00 00 00 00
+#
+name: EFFECT_PARTY
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 01 00 00 00
+#
+name: EFFECT_CLUB
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 02 00 00 00
+#
+name: EFFECT_HALL
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 03 00 00 00
+#
+name: EFFECT_SPORT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 04 00 00 00
+#
+name: EFFECT_CHURCH
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 05 00 00 00
+#
+name: EFFECTS_MODES
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 06 00 00 00
+#
+name: PRESET_1
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 08 00 00 00
+#
+name: PRESET_2
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 09 00 00 00
+#
+name: PRESET_3
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0A 00 00 00
+#
+name: PRESET_4
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0B 00 00 00
+#
+name: PRESET_5
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0C 00 00 00
+#
+name: DIRECT_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0E 00 00 00
+#
+name: DIRECT_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0F 00 00 00
+#
+name: NAV_RIGHT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 10 00 00 00
+#
+name: NAV_LEFT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 11 00 00 00
+#
+name: MENU
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 12 00 00 00
+#
+name: NAV_UP
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 15 00 00 00
+#
+name: NAV_DOWN
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 16 00 00 00
+#
+name: OK
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 17 00 00 00
+#
+name: MONO_MODE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2A 00 00 00
+#
+name: STEREO_MODE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2B 00 00 00
+#
+name: DOLBY_PL2_MOVIE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2C 00 00 00
+#
+name: DOLBY_PL2_MUSIC
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2D 00 00 00
+#
+name: DOLBY_PRO_EMULATION
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2E 00 00 00
+#
+name: DTS_NEO_6_CINEMA
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2F 00 00 00
+#
+name: DTS_NEO_6_MUSIC
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 30 00 00 00
+#
+name: THX_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 31 00 00 00
+#
+name: THX_CINEMA
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 32 00 00 00
+#
+name: THX_ULTRA2_CINEMA
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 33 00 00 00
+#
+name: THX_MUSIC
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 34 00 00 00
+#
+name: THX_SURROUND
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 35 00 00 00
+#
+name: MUTE_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 37 00 00 00
+#
+name: MUTE_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 38 00 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3B 00 00 00
+#
+name: STANDBY
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3C 00 00 00
+#
+name: VIDEO_TYPE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3E 00 00 00

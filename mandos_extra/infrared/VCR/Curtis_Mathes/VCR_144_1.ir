@@ -1,0 +1,50 @@
+Filetype: IR signals file
+Version: 1
+#
+name: PROGRAM
+type: parsed
+protocol: Kaseikyo
+address: 91 02 20 00
+command: 10 00 00 00
+#
+name: Up
+type: parsed
+protocol: Kaseikyo
+address: 91 02 20 00
+command: 20 00 00 00
+#
+name: Down
+type: parsed
+protocol: Kaseikyo
+address: 91 02 20 00
+command: 30 00 00 00
+#
+name: SET
+type: parsed
+protocol: Kaseikyo
+address: 91 02 20 00
+command: 40 00 00 00
+#
+name: CLEAR
+type: parsed
+protocol: Kaseikyo
+address: 91 02 20 00
+command: 50 00 00 00
+#
+name: SPEED
+type: parsed
+protocol: Kaseikyo
+address: 91 02 20 00
+command: A0 00 00 00
+#
+name: MENU
+type: parsed
+protocol: Kaseikyo
+address: 91 02 20 01
+command: 60 01 00 00
+#
+name: VCR_PLUS
+type: parsed
+protocol: Kaseikyo
+address: 91 02 20 01
+command: D0 01 00 00

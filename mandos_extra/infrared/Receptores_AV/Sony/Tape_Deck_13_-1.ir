@@ -1,0 +1,170 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 1
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 00 00 00 00
+#
+name: 2
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 01 00 00 00
+#
+name: 3
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 02 00 00 00
+#
+name: 4
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 03 00 00 00
+#
+name: memory
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 0E 00 00 00
+#
+name: reset
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 0F 00 00 00
+#
+name: Eject
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 16 00 00 00
+#
+name: monitor
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 17 00 00 00
+#
+name: stop_deck_2
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 18 00 00 00
+#
+name: pause_deck_2
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 19 00 00 00
+#
+name: play_forward
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 1A 00 00 00
+#
+name: rewind_deck_2
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 1B 00 00 00
+#
+name: Fast_forward
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 1C 00 00 00
+#
+name: record_pause
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 1F 00 00 00
+#
+name: play_reverse
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 20 00 00 00
+#
+name: play_deck_2
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 23 00 00 00
+#
+name: skip_rewind
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 30 00 00 00
+#
+name: skip_forward
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 31 00 00 00
+#
+name: Play_forward
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 32 00 00 00
+#
+name: play
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 32 00 00 00
+#
+name: rewind
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 33 00 00 00
+#
+name: fast_forward
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 34 00 00 00
+#
+name: record
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 36 00 00 00
+#
+name: Play_Reverse
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 37 00 00 00
+#
+name: stop
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 38 00 00 00
+#
+name: pause
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 39 00 00 00
+#
+name: blank_skip
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 3F 00 00 00
+#
+name: display
+type: parsed
+protocol: SIRC
+address: 0E 00 00 00
+command: 4B 00 00 00

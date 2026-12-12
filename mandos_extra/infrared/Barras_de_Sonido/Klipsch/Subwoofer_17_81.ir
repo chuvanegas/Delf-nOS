@@ -1,0 +1,122 @@
+Filetype: IR signals file
+Version: 1
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 00 FF 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 01 FE 00 00
+#
+name: LOW_PASS+
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 02 FD 00 00
+#
+name: LOW_PASS-
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 03 FC 00 00
+#
+name: PHASE+
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 04 FB 00 00
+#
+name: PHASE-
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 05 FA 00 00
+#
+name: ADAPTIVE_ROOM_CORR
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 06 F9 00 00
+#
+name: FLAT
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 10 EF 00 00
+#
+name: PUNCH
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 11 EE 00 00
+#
+name: DEPTH
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 12 ED 00 00
+#
+name: USER_1_RECALL
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 1B E4 00 00
+#
+name: USER_2_RECALL
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 1C E3 00 00
+#
+name: MUSIC_RECALL
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 20 DF 00 00
+#
+name: MOVIE_RECALL
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 21 DE 00 00
+#
+name: NIGHT_RECALL
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 22 DD 00 00
+#
+name: USER_1_SAVE
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 23 DC 00 00
+#
+name: USER_2_SAVE
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 24 DB 00 00
+#
+name: MUSIC_SAVE
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 28 D7 00 00
+#
+name: MOVIE_SAVE
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 29 D6 00 00
+#
+name: NIGHT_SAVE
+type: parsed
+protocol: NECext
+address: 11 51 00 00
+command: 2A D5 00 00

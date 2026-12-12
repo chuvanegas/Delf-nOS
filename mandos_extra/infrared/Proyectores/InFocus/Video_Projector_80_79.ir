@@ -1,0 +1,98 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 02 FD 00 00
+#
+name: DISP_MODE
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 06 F9 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 07 F8 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 0A F5 00 00
+#
+name: FREEZE
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 0C F3 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 11 EE 00 00
+#
+name: KEYSTONE+
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 13 EC 00 00
+#
+name: KEYSTONE-
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 14 EB 00 00
+#
+name: RESYNC
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 15 EA 00 00
+#
+name: SOURCE
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 16 E9 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 17 E8 00 00
+#
+name: SOURCE-LOCK
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 1B E4 00 00
+#
+name: VIDEO_1
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 1C E3 00 00
+#
+name: VIDEO_2
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 1D E2 00 00
+#
+name: COMPUTER
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 1E E1 00 00
+#
+name: AV_MUTE
+type: parsed
+protocol: NECext
+address: 50 4F 00 00
+command: 30 CF 00 00

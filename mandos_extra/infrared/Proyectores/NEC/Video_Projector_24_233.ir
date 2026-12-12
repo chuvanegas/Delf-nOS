@@ -1,0 +1,764 @@
+Filetype: IR signals file
+Version: 1
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 03 FC 00 00
+#
+name: RGB
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 04 FB 00 00
+#
+name: RGB1
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 04 FB 00 00
+#
+name: S-VIDEO
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 05 FA 00 00
+#
+name: RGB2
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 05 FA 00 00
+#
+name: SET_UP
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 06 F9 00 00
+#
+name: SET_UP_ON_SCRN_MGR
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 06 F9 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 07 F8 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 08 F7 00 00
+#
+name: ON
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 08 F7 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 08 F7 00 00
+#
+name: ZOOM_W
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 09 F6 00 00
+#
+name: ZOOM
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 09 F6 00 00
+#
+name: ZOOM+
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 09 F6 00 00
+#
+name: ZOOM_T
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0A F5 00 00
+#
+name: ZOOM_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0A F5 00 00
+#
+name: ZOOM-
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0A F5 00 00
+#
+name: FOCUS+
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0B F4 00 00
+#
+name: FOCUS
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0B F4 00 00
+#
+name: FOCUS-
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0C F3 00 00
+#
+name: FOCUS_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0C F3 00 00
+#
+name: CONTRAST
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0D F2 00 00
+#
+name: CONTRAST_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0E F1 00 00
+#
+name: BRIGHT
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 0F F0 00 00
+#
+name: BRIGHT_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 10 EF 00 00
+#
+name: DISPLAY_MUTE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 11 EE 00 00
+#
+name: OFF
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 14 EB 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 14 EB 00 00
+#
+name: CLEAR
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 15 EA 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 16 E9 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 17 E8 00 00
+#
+name: MENU_L-CLICK_UNDER
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 17 E8 00 00
+#
+name: 1_ABC
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 18 E7 00 00
+#
+name: 2_DEF
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 19 E6 00 00
+#
+name: 3_GHI
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 1A E5 00 00
+#
+name: 4_JKL
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 1B E4 00 00
+#
+name: 5_MNO
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 1C E3 00 00
+#
+name: 6_PQR
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 1D E2 00 00
+#
+name: 7_STU
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 1E E1 00 00
+#
+name: 8_VWX
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 1F E0 00 00
+#
+name: POSITION_MOUSE_NE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 21 DE 00 00
+#
+name: POSITION_MOUSE_NW
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 22 DD 00 00
+#
+name: POSITION_MOUSE_SE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 23 DC 00 00
+#
+name: POSITION_MOUSE_WEST
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 24 DB 00 00
+#
+name: POSITION_OFF
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 25 DA 00 00
+#
+name: 9_YZ-
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 40 BF 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 41 BE 00 00
+#
+name: FOCUS_PAT
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 42 BD 00 00
+#
+name: NORMAL
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 43 BC 00 00
+#
+name: RESET
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 43 BC 00 00
+#
+name: LOCK
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 44 BB 00 00
+#
+name: MUTE_AUDIO
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 45 BA 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 46 B9 00 00
+#
+name: MENU_ON_SCREEN_MGR
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 46 B9 00 00
+#
+name: MUTE_PICTURE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 47 B8 00 00
+#
+name: PICTURE_MUTE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 47 B8 00 00
+#
+name: PIC-MUTE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 47 B8 00 00
+#
+name: VOLUME
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 48 B7 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 48 B7 00 00
+#
+name: VOLUME_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 49 B6 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 49 B6 00 00
+#
+name: FREEZE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 4C B3 00 00
+#
+name: EXPAND
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 4D B2 00 00
+#
+name: RGB_MODE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 4D B2 00 00
+#
+name: +
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5C A3 00 00
+#
+name: +_ON_SCREEN_MGR
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5C A3 00 00
+#
+name: +
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5C A3 00 00
+#
+name: MENU_MOUSE_EAST_+
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5C A3 00 00
+#
+name: -
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5D A2 00 00
+#
+name: -_ON_SCREEN_MGR
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5D A2 00 00
+#
+name: -
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5D A2 00 00
+#
+name: MENU_MOUSE_WEST_-
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5D A2 00 00
+#
+name: POSITION
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5E A1 00 00
+#
+name: MENU_MOUSE_NORTH
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5E A1 00 00
+#
+name: V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5F A0 00 00
+#
+name: POSITION_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5F A0 00 00
+#
+name: MENU_MOUSE_SOUTH
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 5F A0 00 00
+#
+name: CTL_VIDEO
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 83 7C 00 00
+#
+name: CTL_RGB
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 84 7B 00 00
+#
+name: POSITION
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 84 7B 00 00
+#
+name: CTL_S-VIDEO
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 85 7A 00 00
+#
+name: POSITION
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 85 7A 00 00
+#
+name: CTL_SET_UP
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 86 79 00 00
+#
+name: 2X_4X
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 87 78 00 00
+#
+name: CTL_POWER
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 88 77 00 00
+#
+name: CTL_ZOOM_W
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 89 76 00 00
+#
+name: MAGNIFY_REDUCE+
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 89 76 00 00
+#
+name: CTL_ZOOM_T
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 8A 75 00 00
+#
+name: MAGNIFY_REDUCE-
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 8A 75 00 00
+#
+name: CTL_FOCUS+
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 8B 74 00 00
+#
+name: CTL_FOCUS-
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 8C 73 00 00
+#
+name: CTL_CONTRAST
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 8D 72 00 00
+#
+name: CTL_CONTRAST_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 8E 71 00 00
+#
+name: CTL_BRIGHT
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 8F 70 00 00
+#
+name: CTL_BRIGHT_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 90 6F 00 00
+#
+name: FREEZE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 91 6E 00 00
+#
+name: CTL_CLEAR
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 95 6A 00 00
+#
+name: CTL_DISPLAY
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 96 69 00 00
+#
+name: CTL_ENTER
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 97 68 00 00
+#
+name: CTL_1_ABC
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 98 67 00 00
+#
+name: CTL_2_DEF
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 99 66 00 00
+#
+name: CTL_3_GHI
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 9A 65 00 00
+#
+name: CTL_4_JKL
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 9B 64 00 00
+#
+name: CTL_5_MNO
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 9C 63 00 00
+#
+name: CTL_6_PQR
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 9D 62 00 00
+#
+name: CTL_7_STU
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 9E 61 00 00
+#
+name: CTL_8_VWX
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: 9F 60 00 00
+#
+name: CTL_9_YZ-
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C0 3F 00 00
+#
+name: CTL_0
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C1 3E 00 00
+#
+name: CTL_FOCUS_PAT
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C2 3D 00 00
+#
+name: CTL_NORMAL
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C3 3C 00 00
+#
+name: CTL_KEY_LOCK
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C4 3B 00 00
+#
+name: CTL_MUTE_AUDIO
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C5 3A 00 00
+#
+name: CTL_MENU
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C6 39 00 00
+#
+name: S-VIDEO
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C6 39 00 00
+#
+name: CTL_MUTE_PICTURE
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C7 38 00 00
+#
+name: CTL_VOLUME
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C8 37 00 00
+#
+name: CTL_VOLUME_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: C9 36 00 00
+#
+name: CTL_EXPAND
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: CD 32 00 00
+#
+name: CTL_+
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: DC 23 00 00
+#
+name: POSITION_MOUSE_EAST
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: DC 23 00 00
+#
+name: CTL_-
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: DD 22 00 00
+#
+name: POSITION_MOUSE_SW
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: DD 22 00 00
+#
+name: CTL
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: DE 21 00 00
+#
+name: POSITION_MOUSE_NORTH
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: DE 21 00 00
+#
+name: CTL_V
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: DF 20 00 00
+#
+name: POSITION_MOUSE_SOUTH
+type: parsed
+protocol: NECext
+address: 18 E9 00 00
+command: DF 20 00 00

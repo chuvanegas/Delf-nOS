@@ -1,0 +1,1178 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 1
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 00 00 00 00
+#
+name: 4
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 00 00 00 00
+#
+name: STOP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 00 00 00 00
+#
+name: 2
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 01 00 00 00
+#
+name: 0
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 01 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 01 00 00 00
+#
+name: SIDE_A_B
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 01 00 00 00
+#
+name: 3
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 02 00 00 00
+#
+name: 5
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 02 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 02 00 00 00
+#
+name: SLOW_MOTION+
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 02 00 00 00
+#
+name: 4
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 03 00 00 00
+#
+name: 3
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 03 00 00 00
+#
+name: 9
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 03 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 03 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 03 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 03 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 03 00 00 00
+#
+name: POWER
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 03 00 00 00
+#
+name: 5
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 04 00 00 00
+#
+name: 1
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 04 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 04 00 00 00
+#
+name: 6
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 05 00 00 00
+#
+name: 7
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 06 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 06 00 00 00
+#
+name: SLOW_MOTION-
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 06 00 00 00
+#
+name: 8
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 07 00 00 00
+#
+name: 2
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 07 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 07 00 00 00
+#
+name: 9
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 08 00 00 00
+#
+name: 7
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 08 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 08 00 00 00
+#
+name: 0
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 09 00 00 00
+#
+name: ENTER
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 0B 00 00 00
+#
+name: Ok
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 0B 00 00 00
+#
+name: EXECUTE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 0B 00 00 00
+#
+name: CURSOR_SELECT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 0B 00 00 00
+#
+name: MENU_ENTER
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 0B 00 00 00
+#
+name: RETURN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 0E 00 00 00
+#
+name: CLEAR
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 0F 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 10 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 11 00 00 00
+#
+name: POWER
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 15 00 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 15 00 00 00
+#
+name: POWER_TOGGLE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 15 00 00 00
+#
+name: OPEN_CLOSE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 16 00 00 00
+#
+name: TITLE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 1A 00 00 00
+#
+name: TOP_MENU
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 1A 00 00 00
+#
+name: DVD_MENU
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 1B 00 00 00
+#
+name: MENU
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 1B 00 00 00
+#
+name: PROGRAM
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 1F 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 20 00 00 00
+#
+name: SEARCH_STEP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 20 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 21 00 00 00
+#
+name: SEARCH_STEP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 21 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 22 00 00 00
+#
+name: SLOW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 22 00 00 00
+#
+name: SCAN_SLOW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 22 00 00 00
+#
+name: SCAN_SLOW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 22 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 23 00 00 00
+#
+name: SLOW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 23 00 00 00
+#
+name: SCAN_SLOW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 23 00 00 00
+#
+name: SCAN_SLOW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 23 00 00 00
+#
+name: TIME
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 28 00 00 00
+#
+name: TIME_TEXT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 28 00 00 00
+#
+name: TME_TEXT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 28 00 00 00
+#
+name: A-B
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2A 00 00 00
+#
+name: A_-_B
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2A 00 00 00
+#
+name: SIDE_A_B
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2A 00 00 00
+#
+name: A_--_B
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2A 00 00 00
+#
+name: A_-_B
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2A 00 00 00
+#
+name: REPEAT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2C 00 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2E 00 00 00
+#
+name: POWER_ON_MOST
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2E 00 00 00
+#
+name: POWER_ON_S7000
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2E 00 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2F 00 00 00
+#
+name: POWER_OFF_MOST
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2F 00 00 00
+#
+name: POWER_OFF_S7000
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 2F 00 00 00
+#
+name: PREVIOUS
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: PREV
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: PREVIOUS
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: PREV
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: PREV
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: PREV
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: SKIP_PREV
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: PREVIOUS
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: PREV
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 30 00 00 00
+#
+name: NEXT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 31 00 00 00
+#
+name: NEXT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 31 00 00 00
+#
+name: NEXT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 31 00 00 00
+#
+name: NEXT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 31 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 31 00 00 00
+#
+name: SKIP_NEXT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 31 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 31 00 00 00
+#
+name: NEXT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 31 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 32 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 32 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 33 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 34 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 34 00 00 00
+#
+name: SHUFFLE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 35 00 00 00
+#
+name: X2
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 36 00 00 00
+#
+name: X2
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 37 00 00 00
+#
+name: STOP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 38 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 39 00 00 00
+#
+name: JOG_CCW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 3A 00 00 00
+#
+name: STEP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 3A 00 00 00
+#
+name: JOG-
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 3A 00 00 00
+#
+name: JOG_CW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 3B 00 00 00
+#
+name: STEP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 3B 00 00 00
+#
+name: JOG+
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 3B 00 00 00
+#
+name: DISC_1
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 40 00 00 00
+#
+name: DISC_2
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 41 00 00 00
+#
+name: DISC_3
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 42 00 00 00
+#
+name: DISC_4
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 43 00 00 00
+#
+name: DISC_5
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 44 00 00 00
+#
+name: ONE_ALL_DISCS
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 47 00 00 00
+#
+name: 1_ALL_DISCS
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 47 00 00 00
+#
+name: 1_ALL_DISCS
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 47 00 00 00
+#
+name: 1_ALL_DISCS_LOAD
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 47 00 00 00
+#
+name: BNR
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 48 00 00 00
+#
+name: DNR
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 48 00 00 00
+#
+name: LOAD
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 49 00 00 00
+#
+name: 1_ALL_DISCS_LOAD
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 49 00 00 00
+#
+name: SEARCH_MODE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 4B 00 00 00
+#
+name: MEGA
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 4E 00 00 00
+#
+name: MEGA_CONTROL
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 4E 00 00 00
+#
+name: MEMO_INPUT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 4F 00 00 00
+#
+name: PICTURE_NAVI
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 50 00 00 00
+#
+name: EASY_PLAY
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 52 00 00 00
+#
+name: SET_UP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 53 00 00 00
+#
+name: MENU
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 53 00 00 00
+#
+name: SETUP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 53 00 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 54 00 00 00
+#
+name: VIDEO_ON_OFF
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 55 00 00 00
+#
+name: FL_ON_OFF
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 56 00 00 00
+#
+name: BOOK_MARK
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 57 00 00 00
+#
+name: DVE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 58 00 00 00
+#
+name: SUR
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 5A 00 00 00
+#
+name: SURROUND
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 5A 00 00 00
+#
+name: PICTURE_MODE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 5B 00 00 00
+#
+name: REPLAY
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 5C 00 00 00
+#
+name: INSTANT_REPLAY
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 5C 00 00 00
+#
+name: STEP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 5C 00 00 00
+#
+name: SACD_CD
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 5F 00 00 00
+#
+name: SLOW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 60 00 00 00
+#
+name: SLOW_MOTION
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 60 00 00 00
+#
+name: SLOW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 61 00 00 00
+#
+name: SLOW_MOTION
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 61 00 00 00
+#
+name: SUBTITLE_ON_OFF
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 62 00 00 00
+#
+name: SUB-TITLE_ON_OFF
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 62 00 00 00
+#
+name: SUBTITLE_CHANGE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 63 00 00 00
+#
+name: SUBTITLE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 63 00 00 00
+#
+name: SUBTITLE_EDIT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 63 00 00 00
+#
+name: SUBTITLE_ON_OFF
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 63 00 00 00
+#
+name: SUB-TITLE_CHANGE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 63 00 00 00
+#
+name: AUDIO_CHANGE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 64 00 00 00
+#
+name: AUDIO
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 64 00 00 00
+#
+name: AUDIO_FILE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 64 00 00 00
+#
+name: AUDIO_MODE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 64 00 00 00
+#
+name: ANGLE_CHANGE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 65 00 00 00
+#
+name: ANGLE
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 65 00 00 00
+#
+name: ANGLE_SORT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 65 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 72 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 72 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 72 00 00 00
+#
+name: SLOW_MOTION-
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 72 00 00 00
+#
+name: DIAL_CCW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 72 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 73 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 73 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 73 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 73 00 00 00
+#
+name: SLOW_MOTION+
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 73 00 00 00
+#
+name: DIAL_CW
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 73 00 00 00
+#
+name: PICTURE_MEMORY
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 76 00 00 00
+#
+name: Up
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 79 00 00 00
+#
+name: UP
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 79 00 00 00
+#
+name: Up
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 79 00 00 00
+#
+name: Up
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 79 00 00 00
+#
+name: Down
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7A 00 00 00
+#
+name: DOWN
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7A 00 00 00
+#
+name: Down
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7A 00 00 00
+#
+name: Down
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7A 00 00 00
+#
+name: Down
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7A 00 00 00
+#
+name: Left
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7B 00 00 00
+#
+name: LEFT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7B 00 00 00
+#
+name: CURSOR_LF
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7B 00 00 00
+#
+name: Left
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7B 00 00 00
+#
+name: Left
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7B 00 00 00
+#
+name: Right
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7C 00 00 00
+#
+name: RIGHT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7C 00 00 00
+#
+name: CURSOR_RT
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7C 00 00 00
+#
+name: Right
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7C 00 00 00
+#
+name: Right
+type: parsed
+protocol: SIRC20
+address: 3A 09 00 00
+command: 7C 00 00 00

@@ -1,0 +1,32 @@
+Filetype: IR signals file
+Version: 1
+#
+name: TV_GUIDE_+_ON_OFF
+type: parsed
+protocol: RC5
+address: 03 00 00 00
+command: 2C 00 00 00
+#
+name: TV_GUIDE_+_INFO
+type: parsed
+protocol: RC5
+address: 03 00 00 00
+command: 2D 00 00 00
+#
+name: TV_GUIDE_+_RECORD
+type: parsed
+protocol: RC5
+address: 03 00 00 00
+command: 3C 00 00 00
+#
+name: ANALOG_TV
+type: parsed
+protocol: RC5X
+address: 03 00 00 00
+command: 36 00 00 00
+#
+name: DTV
+type: parsed
+protocol: RC5X
+address: 03 00 00 00
+command: 37 00 00 00

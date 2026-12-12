@@ -1,0 +1,68 @@
+Filetype: IR signals file
+Version: 1
+#
+name: Vol_up
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 00
+command: 00 02 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 00
+command: 10 02 00 00
+#
+name: MUTE
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 00
+command: 20 03 00 00
+#
+name: DVD_CD
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 02
+command: 40 01 00 00
+#
+name: AUX
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 02
+command: A0 01 00 00
+#
+name: TV
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 02
+command: C0 01 00 00
+#
+name: VCR
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 02
+command: E0 01 00 00
+#
+name: PROLOGIC
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 02
+command: 40 03 00 00
+#
+name: CH_SELECT
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 02
+command: B0 03 00 00
+#
+name: SUBWOOFER_LEVEL
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 02
+command: C0 03 00 00
+#
+name: TEST
+type: parsed
+protocol: Kaseikyo
+address: A0 02 20 03
+command: 60 03 00 00

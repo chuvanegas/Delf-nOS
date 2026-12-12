@@ -1,0 +1,98 @@
+Filetype: IR signals file
+Version: 1
+#
+name: NEXT
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 01 FE 00 00
+#
+name: PREVIOUS
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 02 FD 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 03 FC 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 06 F9 00 00
+#
+name: SLOW
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 09 F6 00 00
+#
+name: Pic+
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 0D F2 00 00
+#
+name: Pic-
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 0E F1 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 0F F0 00 00
+#
+name: EJECTCD
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 10 EF 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 13 EC 00 00
+#
+name: RECORD
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 16 E9 00 00
+#
+name: TV
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 17 E8 00 00
+#
+name: Auto
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 18 E7 00 00
+#
+name: Tracking+
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 58 A7 00 00
+#
+name: Tracking-
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 59 A6 00 00
+#
+name: AGAIN
+type: parsed
+protocol: NECext
+address: 89 77 00 00
+command: 5E A1 00 00

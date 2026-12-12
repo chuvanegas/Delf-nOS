@@ -1,0 +1,194 @@
+Filetype: IR signals file
+Version: 1
+#
+name: R
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 00 FF 00 00
+#
+name: G
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 01 FE 00 00
+#
+name: B
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 02 FD 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 08 F7 00 00
+#
+name: END
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 09 F6 00 00
+#
+name: TEST
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 0B F4 00 00
+#
+name: COARSE_FINE
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 0F F0 00 00
+#
+name: STORE
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 12 ED 00 00
+#
+name: CANCEL
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 14 EB 00 00
+#
+name: STATIC
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 15 EA 00 00
+#
+name: CONV
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 16 E9 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 17 E8 00 00
+#
+name: 1_ABC
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 18 E7 00 00
+#
+name: 2_DEF
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 19 E6 00 00
+#
+name: 3_GHI
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 1A E5 00 00
+#
+name: 4_JKL
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 1B E4 00 00
+#
+name: 5_MNO
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 1C E3 00 00
+#
+name: 6_PQR
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 1D E2 00 00
+#
+name: 7_STU
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 1E E1 00 00
+#
+name: 8_VWX
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 1F E0 00 00
+#
+name: 9_YZ-
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 40 BF 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 41 BE 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 42 BD 00 00
+#
+name: NORMAL
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 43 BC 00 00
+#
+name: PICTURE_FUNCTION
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 46 B9 00 00
+#
+name: PICTURE_MUTE
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 47 B8 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 5C A3 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 5D A2 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 5E A1 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 5F A0 00 00
+#
+name: CTL_END
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 89 76 00 00
+#
+name: CTL_ENTER
+type: parsed
+protocol: NECext
+address: 18 F7 00 00
+command: 97 68 00 00

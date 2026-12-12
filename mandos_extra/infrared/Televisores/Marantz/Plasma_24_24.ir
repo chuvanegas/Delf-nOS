@@ -1,0 +1,224 @@
+Filetype: IR signals file
+Version: 1
+#
+name: DVD_INPUT
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: 1C E3 00 00
+#
+name: DVD_HD
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: 1C E3 00 00
+#
+name: INPUT_DVD
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: 1C E3 00 00
+#
+name: HD_3
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: 40 BF 00 00
+#
+name: PIC_MEMORY
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: 41 BE 00 00
+#
+name: CONTRAST
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: 42 BD 00 00
+#
+name: BRIGHT
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: 43 BC 00 00
+#
+name: PIC_MODE
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: 44 BB 00 00
+#
+name: COLOR_TEMP
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: 45 BA 00 00
+#
+name: WIDE
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: AD 52 00 00
+#
+name: CHANGE_SCRN_SIZE
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: AD 52 00 00
+#
+name: CHNG_SCRN_SIZE
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: AD 52 00 00
+#
+name: MODE_WIDE
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: AD 52 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: B0 4F 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: B1 4E 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: B2 4D 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: B3 4C 00 00
+#
+name: CURSON_RIGHT
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: B3 4C 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: B4 4B 00 00
+#
+name: OK
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: B5 4A 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: C0 3F 00 00
+#
+name: OFF
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: C0 3F 00 00
+#
+name: RGB_PC1
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: C1 3E 00 00
+#
+name: RGB_PC2
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: C2 3D 00 00
+#
+name: RGB_PC3
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: C3 3C 00 00
+#
+name: Ok
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: C4 3B 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: C4 3B 00 00
+#
+name: POINTER
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: C9 36 00 00
+#
+name: ZOOM+
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: CA 35 00 00
+#
+name: ZOOM-
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: CB 34 00 00
+#
+name: MULTISCREEN
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: CC 33 00 00
+#
+name: MULTI_SCREEN
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: CC 33 00 00
+#
+name: MULTI_SCRN_SEL
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: CD 32 00 00
+#
+name: DVD_HD2
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: DC 23 00 00
+#
+name: HD_2
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: DC 23 00 00
+#
+name: DVD_HD1
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: EB 14 00 00
+#
+name: HD_1
+type: parsed
+protocol: NECext
+address: 18 18 00 00
+command: EB 14 00 00

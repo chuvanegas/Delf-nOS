@@ -1,0 +1,98 @@
+Filetype: IR signals file
+Version: 1
+#
+name: FF
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 00 FF 00 00
+#
+name: REW
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 01 FE 00 00
+#
+name: STANDBY
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 46 B9 00 00
+#
+name: PLAY_MODE_SHUFFLE
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 8C 73 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 8D 72 00 00
+#
+name: STOP_PAUSE
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 8E 71 00 00
+#
+name: TRACK+
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 8F 70 00 00
+#
+name: TRACK-
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 90 6F 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 91 6E 00 00
+#
+name: REPEAT
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 94 6B 00 00
+#
+name: SCROLL_BACKLIGHT
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 96 69 00 00
+#
+name: POWER_TOGGLE
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 97 68 00 00
+#
+name: DISPLAY_BACKLIGHT
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 99 66 00 00
+#
+name: RANDOM_SHUFFLE
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 9A 65 00 00
+#
+name: MEMORY_PLAYLIST
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 9B 64 00 00
+#
+name: STANDBY
+type: parsed
+protocol: NECext
+address: D2 AC 00 00
+command: 9C 63 00 00

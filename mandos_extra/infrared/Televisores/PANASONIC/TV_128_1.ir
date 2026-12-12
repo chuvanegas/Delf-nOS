@@ -1,0 +1,74 @@
+Filetype: IR signals file
+Version: 1
+#
+name: TELETEXT_SELECT
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: 00 00 00 00
+#
+name: TELETEXT_MIX
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: 10 00 00 00
+#
+name: TELETEXT_TIME_TEXT
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: 30 00 00 00
+#
+name: TELETEXT_CANCEL
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: 40 00 00 00
+#
+name: SUBTITLE
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: 50 00 00 00
+#
+name: TELETEXT_INDEX_TIMER
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: 80 00 00 00
+#
+name: TELETEXT_HOLD
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: 90 00 00 00
+#
+name: TELETEXT_STORE_LIST
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: A0 00 00 00
+#
+name: TELETEXT_SIZE
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: C0 00 00 00
+#
+name: TELETEXT_REVEAL
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: C0 01 00 00
+#
+name: TELETEXT_LIST
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: D0 01 00 00
+#
+name: TELETEXT_RESET
+type: parsed
+protocol: Kaseikyo
+address: 81 02 20 00
+command: E0 01 00 00

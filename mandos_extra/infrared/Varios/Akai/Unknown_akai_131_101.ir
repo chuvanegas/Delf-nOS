@@ -1,0 +1,260 @@
+Filetype: IR signals file
+Version: 1
+#
+name: CD_STOP
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 00 FF 00 00
+#
+name: INPUT_TUNER
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 01 FE 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 02 FD 00 00
+#
+name: RECORD
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 03 FC 00 00
+#
+name: INPUT_TAPE
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 04 FB 00 00
+#
+name: CD_PLAY
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 05 FA 00 00
+#
+name: 10CHANNELSUP
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 06 F9 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 08 F7 00 00
+#
+name: INPUT_PHONO
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 09 F6 00 00
+#
+name: CD_PREV
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 0C F3 00 00
+#
+name: CD_REPEAT
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 0D F2 00 00
+#
+name: AUTOMUTE
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 0E F1 00 00
+#
+name: VOL_MUTE
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 10 EF 00 00
+#
+name: INPUT_VCR
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 11 EE 00 00
+#
+name: CD_FF
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 14 EB 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 18 E7 00 00
+#
+name: INPUT_CD
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 19 E6 00 00
+#
+name: TAPE1_PLAY
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 1B E4 00 00
+#
+name: CD_REW
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 1C E3 00 00
+#
+name: CD_PROG
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 1D E2 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 1E E1 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 1F E0 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 40 BF 00 00
+#
+name: TAPE2_FF
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 42 BD 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 43 BC 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 44 BB 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 45 BA 00 00
+#
+name: TAPE1_FF
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 46 B9 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 4A B5 00 00
+#
+name: SOUNDCHAR_NEXT
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 4C B3 00 00
+#
+name: SOUNDCHAR_PREV
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 4D B2 00 00
+#
+name: CD_RANDOM
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 4F B0 00 00
+#
+name: CD_NEXT
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 52 AD 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 54 AB 00 00
+#
+name: TAPE1_REW
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 56 A9 00 00
+#
+name: TAPE2_REW
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 57 A8 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 58 A7 00 00
+#
+name: TAPE2_BACK
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 5A A5 00 00
+#
+name: TAPE1_BACK
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 5B A4 00 00
+#
+name: TAPE2_STOP
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 5C A3 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 5D A2 00 00
+#
+name: TAPE2_PLAY
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 5E A1 00 00
+#
+name: TAPE1_STOP
+type: parsed
+protocol: NECext
+address: 83 65 00 00
+command: 5F A0 00 00

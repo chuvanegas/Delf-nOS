@@ -25,3 +25,14 @@ NOTA HONESTA — lo que NO existe con control IR (en ninguna base del mundo):
 
 Las 4 bases grandes ya contienen casi todo el IR publico del planeta: sumar
 mas repos aporta casi nada (son copias de las mismas fuentes).
+
+AGREGADO 2026-12 (scripts/agregar_a_base.py)
+--------------------------------------------
++1,175 mandos con 19,356 codigos que la base NO tenia, de:
+  - probonopd/irdb (miles de equipos que no estaban en las bases del Flipper;
+    convertidos con scripts/fuentes_ir.py, protocolos validados contra Flipper-IRDB)
+  - Flipper-IRDB actualizada
+  - listas "Mando universal" de los firmwares oficial, RogueMaster, Momentum y
+    Unleashed (carpetas "Universal" dentro de cada categoria)
+Solo entro un mando si traia al menos un codigo nuevo; no se borro ni piso nada.
+Total ahora: 13,396 mandos.

@@ -1,0 +1,80 @@
+Filetype: IR signals file
+Version: 1
+#
+name: CYCLEWINDOWS
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 80 7F 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 84 7B 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 88 77 00 00
+#
+name: trackNext
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 8C 73 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 8D 72 00 00
+#
+name: trackBack
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 90 6F 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 91 6E 00 00
+#
+name: soundEffect
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 93 6C 00 00
+#
+name: band
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 94 6B 00 00
+#
+name: MODE
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 95 6A 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 99 66 00 00
+#
+name: presUp
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 9C 63 00 00
+#
+name: presDown
+type: parsed
+protocol: NECext
+address: 80 FF 00 00
+command: 9D 62 00 00

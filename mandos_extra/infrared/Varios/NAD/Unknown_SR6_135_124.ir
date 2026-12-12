@@ -1,0 +1,368 @@
+Filetype: IR signals file
+Version: 1
+#
+name: cd-play
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 01 FE 00 00
+#
+name: cd-stop
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 02 FD 00 00
+#
+name: cd-scan-rev
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 04 FB 00 00
+#
+name: cd-prev
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 05 FA 00 00
+#
+name: cd-next
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 06 F9 00 00
+#
+name: cd-scan-fwd
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 07 F8 00 00
+#
+name: disp-info
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 08 F7 00 00
+#
+name: cd-disp-info
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 08 F7 00 00
+#
+name: rpt
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 0A F5 00 00
+#
+name: cd-rpt
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 0A F5 00 00
+#
+name: cd-1
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 0C F3 00 00
+#
+name: cd-2
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 0D F2 00 00
+#
+name: cd-3
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 0E F1 00 00
+#
+name: cd-4
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 0F F0 00 00
+#
+name: cd-5
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 10 EF 00 00
+#
+name: cd-6
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 11 EE 00 00
+#
+name: cd-7
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 12 ED 00 00
+#
+name: cd-8
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 13 EC 00 00
+#
+name: cd-9
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 15 EA 00 00
+#
+name: cd-0
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 16 E9 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 25 DA 00 00
+#
+name: tuner-disp-info
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 26 D9 00 00
+#
+name: tuner-blend
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 35 CA 00 00
+#
+name: tuner-fm-mute
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 37 C8 00 00
+#
+name: cd-eject
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 48 B7 00 00
+#
+name: cd-pause
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 4A B5 00 00
+#
+name: cd-10
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 4C B3 00 00
+#
+name: cd-+10
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 4D B2 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 85 7A 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 88 77 00 00
+#
+name: disc
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 89 76 00 00
+#
+name: tuner-1
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 8A 75 00 00
+#
+name: tuner-5
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 8B 74 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 8C 73 00 00
+#
+name: tape-mon
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 8D 72 00 00
+#
+name: tuner-2
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 8E 71 00 00
+#
+name: tuner-6
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 8F 70 00 00
+#
+name: tape2
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 91 6E 00 00
+#
+name: tuner-3
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 92 6D 00 00
+#
+name: tuner-7
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 93 6C 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 94 6B 00 00
+#
+name: tuner-4
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 96 69 00 00
+#
+name: tuner-8
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 97 68 00 00
+#
+name: tuner-9
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 98 67 00 00
+#
+name: AUX
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: 9B 64 00 00
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: C0 3F 00 00
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: C1 3E 00 00
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: C2 3D 00 00
+#
+name: tuner-enter
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: C5 3A 00 00
+#
+name: tuner-0
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: C7 38 00 00
+#
+name: off
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: C8 37 00 00
+#
+name: spk-a
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: CE 31 00 00
+#
+name: spk-b
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: CF 30 00 00
+#
+name: tuner-preset-down
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: D1 2E 00 00
+#
+name: tuner-preset-up
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: D2 2D 00 00
+#
+name: tuner-tune-left
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: D3 2C 00 00
+#
+name: tuner-tune-right
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: D4 2B 00 00
+#
+name: TUNER
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: DD 22 00 00
+#
+name: tuner-am-fm-dab
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: DD 22 00 00
+#
+name: tuner-10
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: F2 0D 00 00
+#
+name: tuner-+10
+type: parsed
+protocol: NECext
+address: 87 7C 00 00
+command: F3 0C 00 00

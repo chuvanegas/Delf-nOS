@@ -1,0 +1,908 @@
+Filetype: IR signals file
+Version: 1
+#
+name: MUTE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 01 00 00 00
+#
+name: MUTE_TOGGLE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 01 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 01 FE 00 00
+#
+name: MUTE_TOGGLE
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 01 FE 00 00
+#
+name: VOLYM-
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 02 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 02 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 02 FD 00 00
+#
+name: VOLUME_DOWN
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 02 FD 00 00
+#
+name: VOLYM+
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 03 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 03 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 03 FC 00 00
+#
+name: VOLUME_UP
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 03 FC 00 00
+#
+name: AM
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 05 FA 00 00
+#
+name: FM
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 06 00 00 00
+#
+name: FM_AM_TOGGLE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 06 00 00 00
+#
+name: FM-AM
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 06 F9 00 00
+#
+name: FM_AM_TOGGLE
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 06 F9 00 00
+#
+name: VCR
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 0D 00 00 00
+#
+name: VCR_1
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 0D 00 00 00
+#
+name: VCR
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 0D F2 00 00
+#
+name: TV
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 0E 00 00 00
+#
+name: TV
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 0E F1 00 00
+#
+name: AUX
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 0F 00 00 00
+#
+name: AUX
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 0F F0 00 00
+#
+name: CBL_SAT
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 15 00 00 00
+#
+name: SAT
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 15 00 00 00
+#
+name: CBL-SAT
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 15 EA 00 00
+#
+name: CBL_SAT
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 15 EA 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 18 00 00 00
+#
+name: TRACK_DOWN
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 18 E7 00 00
+#
+name: TCPC_DOWN
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 18 00 00 00
+#
+name: TRK_CHPTR_PRE_DWN
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 18 E7 00 00
+#
+name: TRACK_CH_PRE_DOWN
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 18 E7 00 00
+#
+name: Ch_next
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 19 00 00 00
+#
+name: TRACK_UP
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 19 E6 00 00
+#
+name: TCPC_UP
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 19 00 00 00
+#
+name: TRK_CHPTR_PRESET_UP
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 19 E6 00 00
+#
+name: TRACK_CH_PRE_UP
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 19 E6 00 00
+#
+name: STOPP
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 1A 00 00 00
+#
+name: STOP
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 1A 00 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 1A E5 00 00
+#
+name: CURSOR_NER
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 20 00 00 00
+#
+name: Down
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 20 00 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 20 DF 00 00
+#
+name: FM_ASSERT
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 25 DA 00 00
+#
+name: AM_ASSERT
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 28 D7 00 00
+#
+name: EXIT
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 30 00 00 00
+#
+name: EXIT
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 30 CF 00 00
+#
+name: 0
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 40 00 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 40 BF 00 00
+#
+name: 1
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 41 00 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 41 BE 00 00
+#
+name: 2
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 42 00 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 42 BD 00 00
+#
+name: 3
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 43 00 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 43 BC 00 00
+#
+name: 4
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 44 00 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 44 BB 00 00
+#
+name: 5
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 45 00 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 45 BA 00 00
+#
+name: 6
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 46 00 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 46 B9 00 00
+#
+name: 7
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 47 00 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 47 B8 00 00
+#
+name: 8
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 48 00 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 48 B7 00 00
+#
+name: 9
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 49 00 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 49 B6 00 00
+#
+name: POWER_ON_OFF
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 4C 00 00 00
+#
+name: POWER_TOGGLE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 4C 00 00 00
+#
+name: Power
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 4C B3 00 00
+#
+name: POWER_ON_OFF
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 4C B3 00 00
+#
+name: MUTE_ALL
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 4D 00 00 00
+#
+name: MUTE_ALL_TOGGLE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 4D 00 00 00
+#
+name: MUTE_ALL
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 4D B2 00 00
+#
+name: MUTE_ALL_TOGGLE
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 4D B2 00 00
+#
+name: CD_DVD
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 53 00 00 00
+#
+name: CD_DVD
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 53 00 00 00
+#
+name: CD-DVD
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 53 AC 00 00
+#
+name: CD_DVD
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 53 AC 00 00
+#
+name: PLAY
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 55 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 55 AA 00 00
+#
+name: PAUSE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 56 00 00 00
+#
+name: PAUSE_TOGGLE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 56 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 56 A9 00 00
+#
+name: PAUSE_TOGGLE
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 56 A9 00 00
+#
+name: SEARCH
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 57 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 57 00 00 00
+#
+name: I_SEEK
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 57 A8 00 00
+#
+name: SEEK_SCAN
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 57 A8 00 00
+#
+name: SEARCH
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 58 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 58 00 00 00
+#
+name: I_SEEK
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 58 A7 00 00
+#
+name: SEEK_SCAN
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 58 A7 00 00
+#
+name: FM
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 59 A6 00 00
+#
+name: SHUFFLE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 5C 00 00 00
+#
+name: SHUFFLE
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 5C A3 00 00
+#
+name: GER
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 60 00 00 00
+#
+name: Right
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 60 00 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 60 9F 00 00
+#
+name: CD
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 63 00 00 00
+#
+name: CD
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 63 00 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 63 9C 00 00
+#
+name: INFO
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 64 00 00 00
+#
+name: INFO
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 64 9B 00 00
+#
+name: ENCORE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 65 00 00 00
+#
+name: ENCORE
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 65 9A 00 00
+#
+name: SIMILAR_ENCOR
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 65 9A 00 00
+#
+name: UMUSIC
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 66 00 00 00
+#
+name: UMUSIC
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 66 99 00 00
+#
+name: WHOLE_CD
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 67 00 00 00
+#
+name: WHOLE_CD
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 67 98 00 00
+#
+name: UM-
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 68 00 00 00
+#
+name: RATING-
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 68 00 00 00
+#
+name: RATING-
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 68 97 00 00
+#
+name: UM+
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 69 00 00 00
+#
+name: RATING+
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 69 00 00 00
+#
+name: RATING+
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 69 96 00 00
+#
+name: SYSTEM
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 70 00 00 00
+#
+name: SYSTEM
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 70 8F 00 00
+#
+name: SETTING
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 80 00 00 00
+#
+name: SETTINGS
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 80 00 00 00
+#
+name: SETTINGS
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 80 7F 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 8C 73 00 00
+#
+name: POWER_ON_ASSERT
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 8C 73 00 00
+#
+name: DVD_MENY
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 90 00 00 00
+#
+name: DVD_MENU
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 90 00 00 00
+#
+name: DVD_MENU
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 90 6F 00 00
+#
+name: REPEAT
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 9D 00 00 00
+#
+name: REPEAT
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 9D 62 00 00
+#
+name: PLAYLIST
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: 9F 00 00 00
+#
+name: PLAYLIST
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: 9F 60 00 00
+#
+name: NSTER
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: A0 00 00 00
+#
+name: Left
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: A0 00 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: A0 5F 00 00
+#
+name: LIBARY
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: B0 00 00 00
+#
+name: LIBRARY
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: B0 00 00 00
+#
+name: LIBRARY
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: B0 4F 00 00
+#
+name: STORED_MUSIC
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: B3 00 00 00
+#
+name: STORED
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: B3 00 00 00
+#
+name: STORED
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: B3 4C 00 00
+#
+name: CURSOR_UPP
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: C0 00 00 00
+#
+name: Up
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: C0 00 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: C0 3F 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: CC 33 00 00
+#
+name: POWER_OFF_ASSERT
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: CC 33 00 00
+#
+name: GUIDE
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: D0 00 00 00
+#
+name: GUIDE
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: D0 2F 00 00
+#
+name: Ok
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: E0 00 00 00
+#
+name: ENTER
+type: parsed
+protocol: Pioneer
+address: BA 00 00 00
+command: E0 00 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: BA A0 00 00
+command: E0 1F 00 00

@@ -1,0 +1,146 @@
+Filetype: IR signals file
+Version: 1
+#
+name: MASTER_VOLUME
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 82 7D 00 00
+#
+name: MASTER_VOLUME_V
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 83 7C 00 00
+#
+name: FULL_MUTE
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 89 76 00 00
+#
+name: NORMAL
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 8D 72 00 00
+#
+name: WIDE
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 8E 71 00 00
+#
+name: PHANTOM
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 8F 70 00 00
+#
+name: FRONT_LEFT_V
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 95 6A 00 00
+#
+name: FRONT_RIGHT_V
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 96 69 00 00
+#
+name: REAR_LEFT_V
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 97 68 00 00
+#
+name: REAR_RIGHT_V
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 98 67 00 00
+#
+name: Ok
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 99 66 00 00
+#
+name: CENTER_V
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 9A 65 00 00
+#
+name: RESET
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 9B 64 00 00
+#
+name: FRONT_LEFT
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 9C 63 00 00
+#
+name: FRONT_RIGHT
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 9D 62 00 00
+#
+name: REAR_LEFT
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 9E 61 00 00
+#
+name: REAR_RIGHT
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: 9F 60 00 00
+#
+name: FRONT_L_R
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: C4 3B 00 00
+#
+name: FRONT_L_R_V
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: C5 3A 00 00
+#
+name: REAR_L_R
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: C6 39 00 00
+#
+name: REAR_L_R_V
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: C7 38 00 00
+#
+name: BY-PASS
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: CD 32 00 00
+#
+name: Ok
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: D5 2A 00 00
+#
+name: TEST_TONE
+type: parsed
+protocol: NECext
+address: 1A E4 00 00
+command: D6 29 00 00

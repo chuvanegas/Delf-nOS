@@ -1,0 +1,50 @@
+Filetype: IR signals file
+Version: 1
+#
+name: CASS_PLAY
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: 01 FE 00 00
+#
+name: CASS_REV_PLAY
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: 02 FD 00 00
+#
+name: CASS_STOP
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: 03 FC 00 00
+#
+name: CASS_FFWD
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: 04 FB 00 00
+#
+name: CASS_REW
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: 05 FA 00 00
+#
+name: CASS_REC_PAUSE
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: 06 F9 00 00
+#
+name: CASS_SKIP
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: 08 F7 00 00
+#
+name: CASS_SKIP
+type: parsed
+protocol: NECext
+address: 82 72 00 00
+command: 09 F6 00 00

@@ -1,0 +1,50 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 81 6A 00 00
+command: 12 ED 00 00
+#
+name: ATT
+type: parsed
+protocol: NECext
+address: 81 6A 00 00
+command: 14 EB 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 81 6A 00 00
+command: 19 E6 00 00
+#
+name: MODE
+type: parsed
+protocol: NECext
+address: 81 6A 00 00
+command: 1A E5 00 00
+#
+name: PRG
+type: parsed
+protocol: NECext
+address: 81 6A 00 00
+command: 1C E3 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 81 6A 00 00
+command: 1D E2 00 00
+#
+name: Tune_Track_Down
+type: parsed
+protocol: NECext
+address: 81 6A 00 00
+command: 1E E1 00 00
+#
+name: Tune_Track_Up
+type: parsed
+protocol: NECext
+address: 81 6A 00 00
+command: 1F E0 00 00

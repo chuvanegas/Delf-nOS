@@ -1,0 +1,1610 @@
+Filetype: IR signals file
+Version: 1
+#
+name: MENU+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 01 FE 00 00
+#
+name: MENU_UP_ARROW
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 01 FE 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 01 FE 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 01 FE 00 00
+#
+name: OSD_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 02 FD 00 00
+#
+name: DISPLAY_OSD_ON_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 02 FD 00 00
+#
+name: OSD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 02 FD 00 00
+#
+name: FRONT_PANEL_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 03 FC 00 00
+#
+name: DISPLAY_BACK_ON_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 03 FC 00 00
+#
+name: BLUE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 03 FC 00 00
+#
+name: BALANCE_RIGHT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 04 FB 00 00
+#
+name: FRONT_PANEL_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 04 FB 00 00
+#
+name: DISPLAY_FP_ON_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 04 FB 00 00
+#
+name: FP
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 04 FB 00 00
+#
+name: BALANCE_REAR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 05 FA 00 00
+#
+name: OSD_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 05 FA 00 00
+#
+name: PWR_ON_STDBY
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 05 FA 00 00
+#
+name: BALANCE_LEFT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 06 F9 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 08 F7 00 00
+#
+name: Ok
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 08 F7 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 08 F7 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 08 F7 00 00
+#
+name: MENU_ON_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 09 F6 00 00
+#
+name: DONE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0A F5 00 00
+#
+name: MENU_DONE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0A F5 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0A F5 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0A F5 00 00
+#
+name: MODE_THX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0B F4 00 00
+#
+name: THX_LISTING_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0B F4 00 00
+#
+name: TAPE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0C F3 00 00
+#
+name: INPUT_TAPE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0C F3 00 00
+#
+name: MODE_DOLBY
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0C F3 00 00
+#
+name: DD_LISTING_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0C F3 00 00
+#
+name: TUNER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0D F2 00 00
+#
+name: INPUT_TUNER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0D F2 00 00
+#
+name: MODE_LOGIC7
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0D F2 00 00
+#
+name: L7_LISTING_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0D F2 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0E F1 00 00
+#
+name: INPUT_CD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0E F1 00 00
+#
+name: MODE_TV_LOGIC7
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0E F1 00 00
+#
+name: TV_LISTING_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0E F1 00 00
+#
+name: AUX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0F F0 00 00
+#
+name: INPUT_AUX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0F F0 00 00
+#
+name: MODE_DTS
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0F F0 00 00
+#
+name: DTS_LISTING_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 0F F0 00 00
+#
+name: TV
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 10 EF 00 00
+#
+name: INPUT_TV
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 10 EF 00 00
+#
+name: MODE_MUSIC
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 10 EF 00 00
+#
+name: MUSIC_LISTING_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 10 EF 00 00
+#
+name: VIDEO_DISC
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 11 EE 00 00
+#
+name: INPUT_V-DISC
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 11 EE 00 00
+#
+name: VCR_2
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 12 ED 00 00
+#
+name: INPUT_DVD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 12 ED 00 00
+#
+name: VCR_1
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 13 EC 00 00
+#
+name: INPUT_VCR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 13 EC 00 00
+#
+name: RECORD_ZONE_II
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 14 EB 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 15 EA 00 00
+#
+name: VOLUME_MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 15 EA 00 00
+#
+name: MAIN_VOLUME_MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 15 EA 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 16 E9 00 00
+#
+name: MAIN_VOLUME_-1DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 16 E9 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 17 E8 00 00
+#
+name: MAIN_VOLUME_+1DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 17 E8 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 17 E8 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 18 E7 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 19 E6 00 00
+#
+name: EFFECT+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1A E5 00 00
+#
+name: FX_UP
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1A E5 00 00
+#
+name: MODE_+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1A E5 00 00
+#
+name: MODE+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1A E5 00 00
+#
+name: EFFECT-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1B E4 00 00
+#
+name: FX_DOWN
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1B E4 00 00
+#
+name: MODE_-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1B E4 00 00
+#
+name: MODE-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1B E4 00 00
+#
+name: MAIN_STATUS
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1C E3 00 00
+#
+name: STAT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1C E3 00 00
+#
+name: MENU-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1D E2 00 00
+#
+name: MENU_DOWN_ARROW
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1D E2 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1D E2 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1D E2 00 00
+#
+name: BALANCE_FRONT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1E E1 00 00
+#
+name: MODE_7_5_TOGGLE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1E E1 00 00
+#
+name: 7_5_LISTING_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1E E1 00 00
+#
+name: EFFECT_BYPASS
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1F E0 00 00
+#
+name: MODE_2-CH_TOGGLE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1F E0 00 00
+#
+name: 2_CH_LISTING_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 1F E0 00 00
+#
+name: FX_DOLBY
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 20 DF 00 00
+#
+name: MAIN_INPUT_DVD_1
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 20 DF 00 00
+#
+name: DVD_1
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 20 DF 00 00
+#
+name: FX_THX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 21 DE 00 00
+#
+name: MAIN_INPUT_DVD_2
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 21 DE 00 00
+#
+name: DVD_2
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 21 DE 00 00
+#
+name: FX_LOGIC_7
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 22 DD 00 00
+#
+name: MAIN_INPUT_LD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 22 DD 00 00
+#
+name: FX_DTS
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 23 DC 00 00
+#
+name: MAIN_INPUT_TV
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 23 DC 00 00
+#
+name: TV
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 23 DC 00 00
+#
+name: FX_2-CHANNEL
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 24 DB 00 00
+#
+name: MAIN_INPUT_SAT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 24 DB 00 00
+#
+name: SAT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 24 DB 00 00
+#
+name: FX_PARTY
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 25 DA 00 00
+#
+name: MAIN_INPUT_VCR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 25 DA 00 00
+#
+name: VCR_1
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 25 DA 00 00
+#
+name: FX_TV_MATRIX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 26 D9 00 00
+#
+name: MAIN_INPUT_CD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 26 D9 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 26 D9 00 00
+#
+name: FX_MUSIC
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 27 D8 00 00
+#
+name: MAIN_INPUT_PVR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 27 D8 00 00
+#
+name: MAIN_INPUT_GAME
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 28 D7 00 00
+#
+name: MAIN_INPUT_TAPE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 29 D6 00 00
+#
+name: MAIN_INPUT_TUNER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 2A D5 00 00
+#
+name: TUNER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 2A D5 00 00
+#
+name: MAIN_INPUT_AUX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 2B D4 00 00
+#
+name: AUX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 2B D4 00 00
+#
+name: R_Z-2_+_OSD_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 42 BD 00 00
+#
+name: R_Z-2_+_FP_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 43 BC 00 00
+#
+name: ZONE_VOLUME_TO_-30
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 43 BC 00 00
+#
+name: R_Z-2_+_FP_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 44 BB 00 00
+#
+name: ZONE_VOLUME_TO_-15
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 44 BB 00 00
+#
+name: MENU_STATUS
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 45 BA 00 00
+#
+name: Z-2_BALANCE_RIGHT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 48 B7 00 00
+#
+name: ZONE_BALANCE_RIGHT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 48 B7 00 00
+#
+name: ZONE_BALANCE_CENTER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 49 B6 00 00
+#
+name: Z-2_BALANCE_LEFT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 4A B5 00 00
+#
+name: ZONE_BALANCE_LEFT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 4A B5 00 00
+#
+name: R_Z-2_INPUT_TAPE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 4C B3 00 00
+#
+name: R_Z-2_INPUT_TUNER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 4D B2 00 00
+#
+name: R_Z-2_INPUT_CD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 4E B1 00 00
+#
+name: R_Z-2_INPUT_AUX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 4F B0 00 00
+#
+name: R_Z-2_INPUT_TV
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 50 AF 00 00
+#
+name: R_Z-2_INPUT_V-DISC
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 51 AE 00 00
+#
+name: R_Z-2_INPUT_DVD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 52 AD 00 00
+#
+name: R_Z-2_INPUT_VCR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 53 AC 00 00
+#
+name: Z-2_MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 55 AA 00 00
+#
+name: ZONE_VOL_FULL_MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 55 AA 00 00
+#
+name: Z-2_VOLUME-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 56 A9 00 00
+#
+name: ZONE_VOLUME_-1DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 56 A9 00 00
+#
+name: Z-2_VOLUME+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 57 A8 00 00
+#
+name: ZONE_VOLUME_+1DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 57 A8 00 00
+#
+name: Z-2_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 58 A7 00 00
+#
+name: Z-2_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 59 A6 00 00
+#
+name: MENU_LOCK_ON_LOCK
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 5A A5 00 00
+#
+name: TRIGGER_1_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 5A A5 00 00
+#
+name: R_Z-2_+_FX_DOWN
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 5B A4 00 00
+#
+name: TRIGGER_1_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 5B A4 00 00
+#
+name: ZONE_STATUS
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 5C A3 00 00
+#
+name: Z-2_VOLUME_TO_-30DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 60 9F 00 00
+#
+name: ZONE_INPUT_DVD_1
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 60 9F 00 00
+#
+name: Z-2_VOLUME_TO_-20DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 61 9E 00 00
+#
+name: ZONE_INPUT_DVD_2
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 61 9E 00 00
+#
+name: Z-2_VOLUME_TO_-10DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 62 9D 00 00
+#
+name: ZONE_INPUT_LD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 62 9D 00 00
+#
+name: Z-2_VOLUME_TO_+00DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 63 9C 00 00
+#
+name: ZONE_INPUT_TV
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 63 9C 00 00
+#
+name: VOLUME_TO_-30_DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 64 9B 00 00
+#
+name: ZONE_INPUT_SAT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 64 9B 00 00
+#
+name: VOLUME_TO_-20_DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 65 9A 00 00
+#
+name: ZONE_INPUT_VCR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 65 9A 00 00
+#
+name: VOLUME_TO_-10_DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 66 99 00 00
+#
+name: ZONE_INPUT_CD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 66 99 00 00
+#
+name: VOLUME_TO_+00_DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 67 98 00 00
+#
+name: ZONE_INPUT_PVR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 67 98 00 00
+#
+name: ZONE_INPUT_GAME
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 68 97 00 00
+#
+name: ZONE_INPUT_TAPE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 69 96 00 00
+#
+name: ZONE_INPUT_TUNER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 6A 95 00 00
+#
+name: ZONE_INPUT_AUX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 6B 94 00 00
+#
+name: BALANCE_FRONT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 81 7E 00 00
+#
+name: MAIN_BALANCE_FRONT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 81 7E 00 00
+#
+name: MENU_BACK_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 82 7D 00 00
+#
+name: MAIN_EQ_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 82 7D 00 00
+#
+name: SHIFT_+_FP_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 83 7C 00 00
+#
+name: MAIN_VOLUME_TO_-30
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 83 7C 00 00
+#
+name: +5DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 84 7B 00 00
+#
+name: SHIFT_+_FP_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 84 7B 00 00
+#
+name: MAIN_VOLUME_TO_-15
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 84 7B 00 00
+#
+name: REMOTE_TRIGGER_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 85 7A 00 00
+#
+name: MENU_BACK_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 85 7A 00 00
+#
+name: -5DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 86 79 00 00
+#
+name: DEACTIVATE_ZONE_2
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 88 77 00 00
+#
+name: BALANCE_RIGHT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 88 77 00 00
+#
+name: MAIN_BALANCE_RIGHT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 88 77 00 00
+#
+name: MAIN_BALANCE_CENTER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 89 76 00 00
+#
+name: U_R_HERE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8A 75 00 00
+#
+name: BALANCE_LEFT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8A 75 00 00
+#
+name: MAIN_BALANCE_LEFT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8A 75 00 00
+#
+name: MODE_ADJ_EX_ON_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8B 74 00 00
+#
+name: ACCY_+_TAPE_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8C 73 00 00
+#
+name: EQ_LOUDNESS_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8C 73 00 00
+#
+name: ACCY_+_TUNER_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8D 72 00 00
+#
+name: EQ_TILT-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8D 72 00 00
+#
+name: ACCY_+_CD_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8E 71 00 00
+#
+name: EQ_TREBLE-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8E 71 00 00
+#
+name: ACCY_+_AUX_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8F 70 00 00
+#
+name: EQ_BASS-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 8F 70 00 00
+#
+name: ACCY_+_TV_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 90 6F 00 00
+#
+name: EQ_LOUDNESS_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 90 6F 00 00
+#
+name: ACCY_+_V_DISC_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 91 6E 00 00
+#
+name: EQ_TILT+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 91 6E 00 00
+#
+name: ACCY_+_VCR2_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 92 6D 00 00
+#
+name: EQ_TREBLE+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 92 6D 00 00
+#
+name: ACCY_+_VCR1_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 93 6C 00 00
+#
+name: EQ_BASS+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 93 6C 00 00
+#
+name: ZONE_2_MODE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 94 6B 00 00
+#
+name: FULL_MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 95 6A 00 00
+#
+name: VOLUME_FULL_MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 95 6A 00 00
+#
+name: MAIN_VOL_FULL_MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 95 6A 00 00
+#
+name: TREBLE-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 96 69 00 00
+#
+name: VOLUME_-5_DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 96 69 00 00
+#
+name: MAIN_VOLUME_-3DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 96 69 00 00
+#
+name: TREBLE+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 97 68 00 00
+#
+name: VOLUME_+5_DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 97 68 00 00
+#
+name: MAIN_VOLUME_+3DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 97 68 00 00
+#
+name: OSD_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 98 67 00 00
+#
+name: PGM_TRIGGER_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 98 67 00 00
+#
+name: OSD_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 99 66 00 00
+#
+name: PGM_TRIGGER_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 99 66 00 00
+#
+name: BASS+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9A 65 00 00
+#
+name: BALANCE_CENTERED
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9A 65 00 00
+#
+name: PWR_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9A 65 00 00
+#
+name: BASS-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9B 64 00 00
+#
+name: EQ_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9B 64 00 00
+#
+name: PWR_STANDBY
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9B 64 00 00
+#
+name: MAIN_STATUS_INPUT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9C 63 00 00
+#
+name: BALANCE_REAR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9D 62 00 00
+#
+name: MAIN_BALANCE_REAR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9D 62 00 00
+#
+name: REMOTE_TRIGGER_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: 9E 61 00 00
+#
+name: FX_NIGHTCLUB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A0 5F 00 00
+#
+name: MAIN_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A0 5F 00 00
+#
+name: FX_CONCERT_HALL
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A1 5E 00 00
+#
+name: ZONE_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A1 5E 00 00
+#
+name: FX_CHURCH
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A2 5D 00 00
+#
+name: REC_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A2 5D 00 00
+#
+name: FX_CATHEDRAL
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A3 5C 00 00
+#
+name: MAIN_EQ_LOUD_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A3 5C 00 00
+#
+name: INPUT_EXPANSION_PORT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A4 5B 00 00
+#
+name: MAIN_EQ_LOUD_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A4 5B 00 00
+#
+name: FX_PANORAMA
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A5 5A 00 00
+#
+name: FX_MONO_LOGIC
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A6 59 00 00
+#
+name: MAIN_EQ_BASS+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A6 59 00 00
+#
+name: FX_MUSIC_SURROUND
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A7 58 00 00
+#
+name: MAIN_EQ_TREBLE+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A7 58 00 00
+#
+name: MAIN_EQ_TILT+
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A8 57 00 00
+#
+name: MAIN_EQ_BASS-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: A9 56 00 00
+#
+name: MAIN_EQ_TREBLE-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: AA 55 00 00
+#
+name: MAIN_EQ_TILT-
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: AB 54 00 00
+#
+name: REC_VOLUME_TO_-30
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: C3 3C 00 00
+#
+name: REC_VOLUME_TO_-15
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: C4 3B 00 00
+#
+name: REC_BALANCE_RIGHT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: C8 37 00 00
+#
+name: REC_BALANCE_CENTER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: C9 36 00 00
+#
+name: REC_BALANCE_LEFT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: CA 35 00 00
+#
+name: REC_VOL_FULL_MUTE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: D5 2A 00 00
+#
+name: REC_VOLUME_-1DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: D6 29 00 00
+#
+name: REC_VOLUME_+1DB
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: D7 28 00 00
+#
+name: TRIGGER_2_ON
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: DA 25 00 00
+#
+name: TRIGGER_2_OFF
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: DB 24 00 00
+#
+name: REC_STATUS
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: DC 23 00 00
+#
+name: REC_INPUT_DVD_1
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E0 1F 00 00
+#
+name: REC_INPUT_DVD_2
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E1 1E 00 00
+#
+name: REC_INPUT_LD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E2 1D 00 00
+#
+name: REC_INPUT_TV
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E3 1C 00 00
+#
+name: REC_INPUT_SAT
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E4 1B 00 00
+#
+name: REC_INPUT_VCR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E5 1A 00 00
+#
+name: REC_INPUT_CD
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E6 19 00 00
+#
+name: REC_INPUT_PVR
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E7 18 00 00
+#
+name: REC_INPUT_GAME
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E8 17 00 00
+#
+name: REC_INPUT_TAPE
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: E9 16 00 00
+#
+name: REC_INPUT_TUNER
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: EA 15 00 00
+#
+name: REC_INPUT_AUX
+type: parsed
+protocol: NECext
+address: 82 0B 00 00
+command: EB 14 00 00

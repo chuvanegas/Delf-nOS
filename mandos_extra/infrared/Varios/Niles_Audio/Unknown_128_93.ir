@@ -1,0 +1,410 @@
+Filetype: IR signals file
+Version: 1
+#
+name: ON
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 00 FF 00 00
+#
+name: ALL
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 01 FE 00 00
+#
+name: PROCESS
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 02 FD 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 03 FC 00 00
+#
+name: OFF
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 04 FB 00 00
+#
+name: BASS
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 05 FA 00 00
+#
+name: BASS_V
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 06 F9 00 00
+#
+name: TUNER
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 07 F8 00 00
+#
+name: BAL
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 08 F7 00 00
+#
+name: FLAT
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 09 F6 00 00
+#
+name: TAPE
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 0A F5 00 00
+#
+name: AUX_2
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 0B F4 00 00
+#
+name: BAL
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 0C F3 00 00
+#
+name: TREB
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 0D F2 00 00
+#
+name: TREB_V
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 0E F1 00 00
+#
+name: A
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 0F F0 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 10 EF 00 00
+#
+name: VOL
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 11 EE 00 00
+#
+name: VOL_V
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 12 ED 00 00
+#
+name: B
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 13 EC 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 14 EB 00 00
+#
+name: REC
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 15 EA 00 00
+#
+name: DISC_1
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 16 E9 00 00
+#
+name: DISC_6
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 17 E8 00 00
+#
+name: DISC_7
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 18 E7 00 00
+#
+name: F2
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 19 E6 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 1A E5 00 00
+#
+name: DISC_3
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 1B E4 00 00
+#
+name: DISC_4
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 1C E3 00 00
+#
+name: DISC_9
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 1D E2 00 00
+#
+name: F4
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 1E E1 00 00
+#
+name: SCAN
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 1F E0 00 00
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 40 BF 00 00
+#
+name: C_P_1
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 41 BE 00 00
+#
+name: C_P_6
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 42 BD 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 43 BC 00 00
+#
+name: AUX_1
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 44 BB 00 00
+#
+name: C_P_2
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 45 BA 00 00
+#
+name: C_P_7
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 46 B9 00 00
+#
+name: CUT
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 47 B8 00 00
+#
+name: C_P_3
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 48 B7 00 00
+#
+name: C_P_8
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 49 B6 00 00
+#
+name: FF
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 4A B5 00 00
+#
+name: CUT
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 4B B4 00 00
+#
+name: AM_FM
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 4C B3 00 00
+#
+name: C_P_4
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 4D B2 00 00
+#
+name: C_P_9
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 4E B1 00 00
+#
+name: REW
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 4F B0 00 00
+#
+name: LOCAL
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 50 AF 00 00
+#
+name: C_P_5
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 51 AE 00 00
+#
+name: C_P_10
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 52 AD 00 00
+#
+name: REV
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 53 AC 00 00
+#
+name: F1
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 54 AB 00 00
+#
+name: SAVE
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 55 AA 00 00
+#
+name: SHUFFLE
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 56 A9 00 00
+#
+name: DISC_2
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 57 A8 00 00
+#
+name: DISC_8
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 58 A7 00 00
+#
+name: F3
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 59 A6 00 00
+#
+name: SCAN
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 5A A5 00 00
+#
+name: REPEAT
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 5B A4 00 00
+#
+name: DISC_5
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 5C A3 00 00
+#
+name: DISC_10
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 5D A2 00 00
+#
+name: F5
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: 5E A1 00 00
+#
+name: SPEAKER_ON_OFF
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: C7 38 00 00
+#
+name: VOLUME_DOWN
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: CB 34 00 00
+#
+name: ALL_SPEAKERS_OFF
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: D3 2C 00 00
+#
+name: VOLUME_UP
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: D7 28 00 00
+#
+name: ALL_SPEAKERS_ON
+type: parsed
+protocol: NECext
+address: 80 5D 00 00
+command: DF 20 00 00

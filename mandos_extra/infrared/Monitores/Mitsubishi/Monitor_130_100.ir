@@ -1,0 +1,206 @@
+Filetype: IR signals file
+Version: 1
+#
+name: SET_STELLEN
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 00 FF 00 00
+#
+name: SET
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 00 FF 00 00
+#
+name: BRT
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 01 FE 00 00
+#
+name: CONT
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 02 FD 00 00
+#
+name: VOL
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 04 FB 00 00
+#
+name: BAL
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 05 FA 00 00
+#
+name: DEGAU_ENTMAGN
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 07 F8 00 00
+#
+name: DEGAU
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 07 F8 00 00
+#
+name: DISP_OFF_AUS
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 08 F7 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 08 F7 00 00
+#
+name: TTL
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 0C F3 00 00
+#
+name: ANALOG_2
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 0E F1 00 00
+#
+name: RGB_2
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 0E F1 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 10 EF 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 11 EE 00 00
+#
+name: UP_+
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 13 EC 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 13 EC 00 00
+#
+name: VIDEO_1
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 16 E9 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 17 E8 00 00
+#
+name: VIDEO_2
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 18 E7 00 00
+#
+name: ANALOG_1
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 1E E1 00 00
+#
+name: RGB_1
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 1E E1 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 44 BB 00 00
+#
+name: CAL_CLR
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 45 BA 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 46 B9 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 47 B8 00 00
+#
+name: DOWN_-
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 4C B3 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 4C B3 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 50 AF 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 52 AD 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 53 AC 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 54 AB 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 55 AA 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 82 64 00 00
+command: 56 A9 00 00

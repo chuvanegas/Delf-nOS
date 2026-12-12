@@ -1,0 +1,314 @@
+Filetype: IR signals file
+Version: 1
+#
+name: Z3_PRESET_UP
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 00 FF 00 00
+#
+name: PRESET_UP
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 00 FF 00 00
+#
+name: Z3_PRESET_DOWN
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 01 FE 00 00
+#
+name: PRESET_DOWN
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 01 FE 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 02 FD 00 00
+#
+name: Z3_VOLUME+
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 02 FD 00 00
+#
+name: VOLUME_UP
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 02 FD 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 03 FC 00 00
+#
+name: Z3_VOLUME-
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 03 FC 00 00
+#
+name: VOLUME_DOWN
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 03 FC 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 04 FB 00 00
+#
+name: Z3_POWER_ON
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 04 FB 00 00
+#
+name: ZONE_2_ON
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 04 FB 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 05 FA 00 00
+#
+name: Z3_MUTING_TOGGLE
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 05 FA 00 00
+#
+name: MUTE_TOGGLE
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 05 FA 00 00
+#
+name: Z3_TAPE1_TAPE
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 08 F7 00 00
+#
+name: INPUT_TAPE
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 08 F7 00 00
+#
+name: TAPE_1
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 08 F7 00 00
+#
+name: CD
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 09 F6 00 00
+#
+name: Z3_CD
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 09 F6 00 00
+#
+name: INPUT_CD
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 09 F6 00 00
+#
+name: PHONO
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0A F5 00 00
+#
+name: Z3_PHONO
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0A F5 00 00
+#
+name: INPUT_PHONO
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0A F5 00 00
+#
+name: TUNER
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0B F4 00 00
+#
+name: Z3_TUNER
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0B F4 00 00
+#
+name: INPUT_TUNER
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0B F4 00 00
+#
+name: VIDEO_3_GAME_TV
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0D F2 00 00
+#
+name: Z3_GAME_TV
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0D F2 00 00
+#
+name: INPUT_GAME_TV
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0D F2 00 00
+#
+name: VIDEO_3
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0D F2 00 00
+#
+name: VIDEO_2_CBL_SAT
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0E F1 00 00
+#
+name: Z3_CBL_SAT
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0E F1 00 00
+#
+name: INPUT_CBL_SAT
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0E F1 00 00
+#
+name: VIDEO_2
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0E F1 00 00
+#
+name: VIDEO_1_VCR_DVR
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0F F0 00 00
+#
+name: Z3_VCR_DVR
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0F F0 00 00
+#
+name: INPUT_VCR_DVR
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0F F0 00 00
+#
+name: VIDEO_1
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 0F F0 00 00
+#
+name: Z3_FM
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 46 B9 00 00
+#
+name: FM
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 46 B9 00 00
+#
+name: Z3_AM
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 47 B8 00 00
+#
+name: AM
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 47 B8 00 00
+#
+name: VIDEO_6_PC
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 9D 62 00 00
+#
+name: Z3_AUX2
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 9D 62 00 00
+#
+name: INPUT_AUX_2
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 9D 62 00 00
+#
+name: VIDEO_5
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 9D 62 00 00
+#
+name: VIDEO_4_AUX1
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 9F 60 00 00
+#
+name: Z3_AUX1_AUX
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 9F 60 00 00
+#
+name: INPUT_AUX_1
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 9F 60 00 00
+#
+name: VIDEO_4
+type: parsed
+protocol: NECext
+address: D2 15 00 00
+command: 9F 60 00 00

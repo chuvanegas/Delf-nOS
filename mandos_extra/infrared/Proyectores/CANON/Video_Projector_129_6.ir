@@ -1,0 +1,152 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 40 BF 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 41 BE 00 00
+#
+name: COMPUTER_1
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 42 BD 00 00
+#
+name: COMPUTER_2
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 43 BC 00 00
+#
+name: VIDEO_S
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 44 BB 00 00
+#
+name: AUTO_PC
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 45 BA 00 00
+#
+name: KEYSTONE
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 46 B9 00 00
+#
+name: CURSOR_UP_1
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 47 B8 00 00
+#
+name: CURSOR_DOWN_3
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 48 B7 00 00
+#
+name: CURSOR_LEFT_4
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 49 B6 00 00
+#
+name: CURSOR_RIGHT_2
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 4A B5 00 00
+#
+name: SPOT
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 4B B4 00 00
+#
+name: IMAGE
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 50 AF 00 00
+#
+name: FREEZE
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 51 AE 00 00
+#
+name: VOLUME_UP
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 52 AD 00 00
+#
+name: VOLUME_DOWN
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 53 AC 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 54 AB 00 00
+#
+name: P-TIMER
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 55 AA 00 00
+#
+name: D_ZOOM_UP
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 56 A9 00 00
+#
+name: D_ZOOM_DOWN
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 57 A8 00 00
+#
+name: NO_SHOW
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 58 A7 00 00
+#
+name: R-CLICK
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 59 A6 00 00
+#
+name: OK
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 5A A5 00 00
+#
+name: Ch_next
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 5B A4 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: NECext
+address: 81 06 00 00
+command: 5C A3 00 00

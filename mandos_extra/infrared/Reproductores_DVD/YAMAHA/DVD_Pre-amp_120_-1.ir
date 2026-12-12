@@ -1,0 +1,176 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 0F 00 00 00
+#
+name: PRESET+
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1B 00 00 00
+#
+name: PRESET-
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1C 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1E 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1F 00 00 00
+#
+name: AMP_LEVEL
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 48 00 00 00
+#
+name: INPUT_VCR
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 49 00 00 00
+#
+name: INPUT_DVD
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4A 00 00 00
+#
+name: INPUT_TUNER
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4B 00 00 00
+#
+name: SLEEP
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4F 00 00 00
+#
+name: AMP_STEREO
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 50 00 00 00
+#
+name: AMP_TEST
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 5F 00 00 00
+#
+name: AMP_BASS_BOOST
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 8B 00 00 00
+#
+name: AMP_MATRIX_6_1
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 90 00 00 00
+#
+name: AMP_HALL
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 91 00 00 00
+#
+name: AMP_JAZZ
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 92 00 00 00
+#
+name: ROCK
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 93 00 00 00
+#
+name: AMP_ENTERTAINMENT
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 94 00 00 00
+#
+name: AMP_SPORTS
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 95 00 00 00
+#
+name: AMP_MONO_MOVIE
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 96 00 00 00
+#
+name: AMP_MOVIE_1
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 97 00 00 00
+#
+name: AMP_MOVIE_2
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 98 00 00 00
+#
+name: AMP_DOLBY_DTS
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 99 00 00 00
+#
+name: AMP_SELECT
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9A 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9C 00 00 00
+#
+name: AMP_SET_MENU
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9D 00 00 00
+#
+name: INPUT_CD-R_MD
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: D0 00 00 00
+#
+name: INPUT_VIDEO_2
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: DE 00 00 00
+#
+name: INPUT_VIDEO_1
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: DF 00 00 00

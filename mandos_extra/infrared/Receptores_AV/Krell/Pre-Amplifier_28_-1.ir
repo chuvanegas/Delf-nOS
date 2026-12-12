@@ -1,0 +1,104 @@
+Filetype: IR signals file
+Version: 1
+#
+name: SUB
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 01 00 00 00
+#
+name: REAR
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 02 00 00 00
+#
+name: CNTR
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 06 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 07 00 00 00
+#
+name: Down
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 0B 00 00 00
+#
+name: MENU
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 0C 00 00 00
+#
+name: Right
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 0D 00 00 00
+#
+name: ENTER
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 0E 00 00 00
+#
+name: Left
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 0F 00 00 00
+#
+name: TAPE
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 10 00 00 00
+#
+name: Up
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 11 00 00 00
+#
+name: PREV
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 12 00 00 00
+#
+name: PRE-AMP_POWER
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 13 00 00 00
+#
+name: BAL
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 1A 00 00 00
+#
+name: M1
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 33 00 00 00
+#
+name: ST
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 35 00 00 00
+#
+name: PL
+type: parsed
+protocol: RC5
+address: 1C 00 00 00
+command: 3E 00 00 00

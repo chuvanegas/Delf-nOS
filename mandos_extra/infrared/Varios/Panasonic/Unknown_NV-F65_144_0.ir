@@ -1,0 +1,182 @@
+Filetype: IR signals file
+Version: 1
+#
+name: STOP
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 00 00 00 00
+#
+name: pause_still
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 60 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: A0 00 00 00
+#
+name: rev_play
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: B0 00 00 00
+#
+name: still_adv
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: C0 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: F0 00 00 00
+#
+name: 1
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 00 01 00 00
+#
+name: 2
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 10 01 00 00
+#
+name: 3
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 20 01 00 00
+#
+name: 4
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 30 01 00 00
+#
+name: 5
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 40 01 00 00
+#
+name: 6
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 50 01 00 00
+#
+name: 7
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 60 01 00 00
+#
+name: 8
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 70 01 00 00
+#
+name: 9
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 80 01 00 00
+#
+name: 0
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 90 01 00 00
+#
+name: AUDIO
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 30 03 00 00
+#
+name: +_--
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: B0 03 00 00
+#
+name: vtr
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: D0 03 00 00
+#
+name: time_search
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 01
+command: 40 00 00 00
+#
+name: mem_rep
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 01
+command: 30 01 00 00
+#
+name: reset
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 01
+command: 40 01 00 00
+#
+name: TIME
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 01
+command: 60 01 00 00
+#
+name: KPPLUS
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 02
+command: E0 00 00 00
+#
+name: KPMINUS
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 02
+command: F0 00 00 00
+#
+name: monitor
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 02
+command: 10 01 00 00
+#
+name: AGAIN
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 00 03 00 00
+#
+name: memory
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 10 03 00 00
+#
+name: SLEEP
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 20 03 00 00
+#
+name: REWIND
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 30 03 00 00

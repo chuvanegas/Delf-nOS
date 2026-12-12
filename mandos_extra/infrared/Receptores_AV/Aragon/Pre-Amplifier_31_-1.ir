@@ -1,0 +1,416 @@
+Filetype: IR signals file
+Version: 1
+#
+name: ANALOG
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 01 00 00 00
+#
+name: DTS_NEO
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 02 00 00 00
+#
+name: CLUB
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 03 00 00 00
+#
+name: INPUT_GAIN+
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 04 00 00 00
+#
+name: 5_CH_STEREO
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 05 00 00 00
+#
+name: PARTY
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 06 00 00 00
+#
+name: MONO
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 07 00 00 00
+#
+name: INPUT_GAIN-
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 08 00 00 00
+#
+name: VID_SW_AUX
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 09 00 00 00
+#
+name: VID_SW_CD_LD
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 09 00 00 00
+#
+name: VID_SW_DVD
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 09 00 00 00
+#
+name: VID_SW_TAPE
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 09 00 00 00
+#
+name: VID_SW_TV
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 09 00 00 00
+#
+name: VID_SW_VCR
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 09 00 00 00
+#
+name: VID_SW_VIDEO
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 09 00 00 00
+#
+name: ADVANCED_SETUP
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 0A 00 00 00
+#
+name: PL_MODE_PANORAMA
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 0B 00 00 00
+#
+name: AM
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 0C 00 00 00
+#
+name: FM
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 0D 00 00 00
+#
+name: THX_RE_EQ_OFF
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 0E 00 00 00
+#
+name: THX_RE_EQ_ON
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 0F 00 00 00
+#
+name: OTF_ADJ_CENTER+
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 10 00 00 00
+#
+name: OTF_ADJ_CENTER-
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 11 00 00 00
+#
+name: OTF_ADJ_SUBWOOFER+
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 12 00 00 00
+#
+name: OTF_ADJ_SUBWOOFER-
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 13 00 00 00
+#
+name: THX_THX_ON
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 14 00 00 00
+#
+name: Ok
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 15 00 00 00
+#
+name: THX_THX_OFF
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 16 00 00 00
+#
+name: PL_MODE_MUSIC
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 17 00 00 00
+#
+name: PL_MODE_MOVIE
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 18 00 00 00
+#
+name: PL_CENTER+
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 19 00 00 00
+#
+name: DIGITAL
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 1A 00 00 00
+#
+name: 8_CHANNEL_INPUT
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 1B 00 00 00
+#
+name: PRO_LOGIC_II
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 1C 00 00 00
+#
+name: STEREO
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 1D 00 00 00
+#
+name: SETUP
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 1E 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 1F 00 00 00
+#
+name: Ch_next
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 20 00 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 21 00 00 00
+#
+name: Left
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 22 00 00 00
+#
+name: Right
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 23 00 00 00
+#
+name: Up
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 24 00 00 00
+#
+name: Down
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 25 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 26 00 00 00
+#
+name: PL_MODE_MATRIX
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 27 00 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 28 00 00 00
+#
+name: PL_MODE_PRO_LOGIC
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 29 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 2A 00 00 00
+#
+name: PL_CENTER-
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 2B 00 00 00
+#
+name: 1
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 2C 00 00 00
+#
+name: 2
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 2D 00 00 00
+#
+name: 3
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 2E 00 00 00
+#
+name: 4
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 2F 00 00 00
+#
+name: 5
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 30 00 00 00
+#
+name: 6
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 31 00 00 00
+#
+name: 7
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 32 00 00 00
+#
+name: 8
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 33 00 00 00
+#
+name: 9
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 34 00 00 00
+#
+name: 10
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 35 00 00 00
+#
+name: INPUT_TV
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 36 00 00 00
+#
+name: INPUT_DVD
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 37 00 00 00
+#
+name: INPUT_VIDEO
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 38 00 00 00
+#
+name: INPUT_VCR
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 39 00 00 00
+#
+name: INPUT_CD_LD
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 3A 00 00 00
+#
+name: INPUT_TAPE
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 3B 00 00 00
+#
+name: INPUT_AUX
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 3C 00 00 00
+#
+name: INPUT_TUNER
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 3D 00 00 00
+#
+name: DIRECT
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 3E 00 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: RC5
+address: 1F 00 00 00
+command: 3F 00 00 00

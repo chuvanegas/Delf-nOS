@@ -1,0 +1,614 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 0
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 00 00 00 00
+#
+name: 1
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 01 00 00 00
+#
+name: 2
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 02 00 00 00
+#
+name: 3
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 03 00 00 00
+#
+name: 4
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 04 00 00 00
+#
+name: 5
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 05 00 00 00
+#
+name: 6
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 06 00 00 00
+#
+name: 7
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 07 00 00 00
+#
+name: 8
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 08 00 00 00
+#
+name: 9
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 09 00 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 0C 00 00 00
+#
+name: OFF_POWER
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 0C 00 00 00
+#
+name: OFF
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 0C 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 0D 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 10 00 00 00
+#
+name: VOLUME_UP
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 10 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 11 00 00 00
+#
+name: VOLUME_DOWN
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 11 00 00 00
+#
+name: REPAET_A-B
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 1D 00 00 00
+#
+name: REPEAT
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 1D 00 00 00
+#
+name: L_PAGE
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 20 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 20 00 00 00
+#
+name: L_PAGE
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 21 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 21 00 00 00
+#
+name: SUBTITLE
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 28 00 00 00
+#
+name: STORE
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 2E 00 00 00
+#
+name: PAUSE_PHASE
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 30 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 30 00 00 00
+#
+name: CLEAR
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 31 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 34 00 00 00
+#
+name: PLAY_AUDIO
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 35 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 35 00 00 00
+#
+name: STOP_OPEN
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 36 00 00 00
+#
+name: STOP
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 36 00 00 00
+#
+name: RECORD
+type: parsed
+protocol: RC5
+address: 13 00 00 00
+command: 37 00 00 00
+#
+name: RECORD_RED
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 08 00 00 00
+#
+name: BAND_GREEN
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 09 00 00 00
+#
+name: ANGLE_YELLOW
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 0A 00 00 00
+#
+name: OSD_BLUE
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 0B 00 00 00
+#
+name: INPUT_LD
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 0C 00 00 00
+#
+name: GAME
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 0C 00 00 00
+#
+name: INPUT_LD
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 0C 00 00 00
+#
+name: LD
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 0C 00 00 00
+#
+name: Left
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 10 00 00 00
+#
+name: Up
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 10 00 00 00
+#
+name: Down
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 11 00 00 00
+#
+name: MENU_SETUP
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 12 00 00 00
+#
+name: DSP_PRESET_STORE
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 13 00 00 00
+#
+name: STORE
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 13 00 00 00
+#
+name: RETURN
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 13 00 00 00
+#
+name: Up
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 15 00 00 00
+#
+name: CURSOE_LEFT
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 15 00 00 00
+#
+name: Left
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 15 00 00 00
+#
+name: Right
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 16 00 00 00
+#
+name: CLEAR
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 17 00 00 00
+#
+name: Ok
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 17 00 00 00
+#
+name: DSP
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 1D 00 00 00
+#
+name: UP
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 1E 00 00 00
+#
+name: DOWN
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 1F 00 00 00
+#
+name: LEFT
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 20 00 00 00
+#
+name: RIGHT
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 21 00 00 00
+#
+name: INPUT_CD
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2B 00 00 00
+#
+name: CD
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2B 00 00 00
+#
+name: INPUT_CD
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2B 00 00 00
+#
+name: INPUT_RADIO
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2C 00 00 00
+#
+name: RADIO
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2C 00 00 00
+#
+name: INPUT_TAPE_1
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2D 00 00 00
+#
+name: TAPE
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2D 00 00 00
+#
+name: INPUT_TAPE_1
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2D 00 00 00
+#
+name: TAPE_1
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2D 00 00 00
+#
+name: INPUT_TAPE_2
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2E 00 00 00
+#
+name: SAT
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2E 00 00 00
+#
+name: INPUT_TAPE_2
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2E 00 00 00
+#
+name: TAPE_2
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2E 00 00 00
+#
+name: INPUT_CABLE
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2F 00 00 00
+#
+name: CABLE
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2F 00 00 00
+#
+name: INPUT_CABLE
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 2F 00 00 00
+#
+name: INPUT_VCR_1
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 30 00 00 00
+#
+name: VCR1
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 30 00 00 00
+#
+name: INPUT_VCR_1
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 30 00 00 00
+#
+name: VCR_1
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 30 00 00 00
+#
+name: INPUT_VCR_2
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 31 00 00 00
+#
+name: VCR2
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 31 00 00 00
+#
+name: INPUT_VCR_2
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 31 00 00 00
+#
+name: VCR_2
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 31 00 00 00
+#
+name: INPUT_LP
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 32 00 00 00
+#
+name: LP
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 32 00 00 00
+#
+name: AUX
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 32 00 00 00
+#
+name: INPUT_LP
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 32 00 00 00
+#
+name: INPUT_TV
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 33 00 00 00
+#
+name: TV
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 33 00 00 00
+#
+name: INPUT_TV
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 33 00 00 00
+#
+name: INPUT_DVD
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 34 00 00 00
+#
+name: DVD
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 34 00 00 00
+#
+name: INPUT_DVD
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 34 00 00 00
+#
+name: INPUT_CDR
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 35 00 00 00
+#
+name: DISC
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 35 00 00 00
+#
+name: INPUT_CDR
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 35 00 00 00
+#
+name: CDR
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 35 00 00 00
+#
+name: DSP_PRESETS
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 39 00 00 00
+#
+name: TOP_MENU
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 39 00 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: RC5X
+address: 13 00 00 00
+command: 3A 00 00 00

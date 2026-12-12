@@ -1,0 +1,410 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 1
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 00 00 00 00
+#
+name: 2
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 01 00 00 00
+#
+name: 3
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 02 00 00 00
+#
+name: 4
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 03 00 00 00
+#
+name: 5
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 04 00 00 00
+#
+name: 6
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 05 00 00 00
+#
+name: 7
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 06 00 00 00
+#
+name: 8
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 07 00 00 00
+#
+name: 9
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 08 00 00 00
+#
+name: 0
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 09 00 00 00
+#
+name: ENTER_JUMP
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 0B 00 00 00
+#
+name: ENTER
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 0B 00 00 00
+#
+name: JUMP
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 0B 00 00 00
+#
+name: Ch_next
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 10 00 00 00
+#
+name: Ch_next
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 10 00 00 00
+#
+name: CHANNEL_PAGE_UP
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 10 00 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 11 00 00 00
+#
+name: CHANNEL
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 11 00 00 00
+#
+name: CHANNEL_PAGE_DOWN
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 11 00 00 00
+#
+name: POWER
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 15 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 19 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1A 00 00 00
+#
+name: BACK
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1B 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1B 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1B 00 00 00
+#
+name: BACK
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1B 00 00 00
+#
+name: REW
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1B 00 00 00
+#
+name: FORWARD
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1C 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1C 00 00 00
+#
+name: FAST_FWD
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1C 00 00 00
+#
+name: FF
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1C 00 00 00
+#
+name: RECORD_ON_OFF
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1D 00 00 00
+#
+name: RECORD
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1D 00 00 00
+#
+name: REC_ON_OFF
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 1D 00 00 00
+#
+name: SLOW
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 23 00 00 00
+#
+name: SLOW
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 23 00 00 00
+#
+name: SLOW_MOTION-
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 23 00 00 00
+#
+name: LIST
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 2B 00 00 00
+#
+name: REPLAY
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 5B 00 00 00
+#
+name: Ok
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 5E 00 00 00
+#
+name: SE3ECT
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 5E 00 00 00
+#
+name: SELECT
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 5E 00 00 00
+#
+name: MENU_UP_ARROW
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 5F 00 00 00
+#
+name: UP
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 5F 00 00 00
+#
+name: Up
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 5F 00 00 00
+#
+name: MENU_DOWN_ARROW
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 60 00 00 00
+#
+name: DOWN
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 60 00 00 00
+#
+name: Down
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 60 00 00 00
+#
+name: MENU_RIGHT_ARROW
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 61 00 00 00
+#
+name: RIGHT
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 61 00 00 00
+#
+name: Right
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 61 00 00 00
+#
+name: MENU_LEFT_ARROW
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 62 00 00 00
+#
+name: LEFT
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 62 00 00 00
+#
+name: Left
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 62 00 00 00
+#
+name: CLEAR
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 63 00 00 00
+#
+name: TIVO
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 6F 00 00 00
+#
+name: TIVO_CENTRAL
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 6F 00 00 00
+#
+name: TIVO_MAN
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 6F 00 00 00
+#
+name: TIVO_BUTTON
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 6F 00 00 00
+#
+name: THUMBS_UP
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 70 00 00 00
+#
+name: THUMB_UP
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 70 00 00 00
+#
+name: THUMBS_DOWN
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 71 00 00 00
+#
+name: THUMB_DOWN
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 71 00 00 00
+#
+name: ADVANCE
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 72 00 00 00
+#
+name: ADVANCE
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 72 00 00 00
+#
+name: GUIDE_LIVE_TV
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 73 00 00 00
+#
+name: GUIDE
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 73 00 00 00
+#
+name: GUIDE_LIVE_TV
+type: parsed
+protocol: SIRC20
+address: 5A 13 00 00
+command: 73 00 00 00

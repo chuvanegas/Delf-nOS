@@ -1,0 +1,572 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 0
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 00 00 00 00
+#
+name: 1
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 01 00 00 00
+#
+name: 2
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 02 00 00 00
+#
+name: 3
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 03 00 00 00
+#
+name: 4
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 04 00 00 00
+#
+name: 5
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 05 00 00 00
+#
+name: 6
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 06 00 00 00
+#
+name: 7
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 07 00 00 00
+#
+name: 8
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 08 00 00 00
+#
+name: 9
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 09 00 00 00
+#
+name: DIGITAL_ANALOG
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 0C 00 00 00
+#
+name: DIGITAL_ANALOG_CX
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 0C 00 00 00
+#
+name: DIGITAL
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 0C 00 00 00
+#
+name: FILE
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 0D 00 00 00
+#
+name: CX
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 0E 00 00 00
+#
+name: FWD
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 10 00 00 00
+#
+name: FFWD
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 10 00 00 00
+#
+name: REV
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 11 00 00 00
+#
+name: REW
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 11 00 00 00
+#
+name: MENU
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 13 00 00 00
+#
+name: CHAPTER
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 13 00 00 00
+#
+name: STOP_OPEN
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 16 00 00 00
+#
+name: STOP
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 16 00 00 00
+#
+name: STOP_OPEN
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 16 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 17 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 17 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 18 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 18 00 00 00
+#
+name: OPEN_CLOSE
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 19 00 00 00
+#
+name: LAST_MEMORY
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 19 00 00 00
+#
+name: POWER
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 1C 00 00 00
+#
+name: AUTO_EDIT
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 1D 00 00 00
+#
+name: AUDIO_MONITOR
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 1E 00 00 00
+#
+name: AUDIO_D_A
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 1E 00 00 00
+#
+name: AUDIO
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 1E 00 00 00
+#
+name: +10
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 1F 00 00 00
+#
+name: JOG_FWD
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 20 00 00 00
+#
+name: JOG_FWD
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 20 00 00 00
+#
+name: JOG_REV
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 24 00 00 00
+#
+name: JOG_REV
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 24 00 00 00
+#
+name: SCAN_X2_FWD
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 28 00 00 00
+#
+name: SCAN_FWD
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 28 00 00 00
+#
+name: SCAN_FWD_CLEAR_SCAN
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 28 00 00 00
+#
+name: SCAN_FWD_SLOW_SP
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 28 00 00 00
+#
+name: SCAN_FWD_LOW_SCAN
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 29 00 00 00
+#
+name: SCAN_FWD_MED-SLOW
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 29 00 00 00
+#
+name: SCAN_FWD_MED-HIGH
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2A 00 00 00
+#
+name: SCAN_FWD_HIGH_SCAN
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2B 00 00 00
+#
+name: SHUTTLE_FWD_F_S
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2B 00 00 00
+#
+name: SHUTTLE_FWD
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2B 00 00 00
+#
+name: SCAN_FWD_FULL_SP
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2B 00 00 00
+#
+name: SCAN_X2_REV
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2C 00 00 00
+#
+name: SCAN_REV_CLEAR_SCAN
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2C 00 00 00
+#
+name: SCAN_REV_SLOW_SP
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2C 00 00 00
+#
+name: SCAN_REV_LOW_SCAN
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2D 00 00 00
+#
+name: SCAN_REV_MED-SLOW
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2D 00 00 00
+#
+name: SCAN_REV_MED-HIGH
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2E 00 00 00
+#
+name: SCAN_REV_HIGH_SCAN
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2F 00 00 00
+#
+name: SHUTTLE_REV_F_S
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2F 00 00 00
+#
+name: SHUTTLE_REW
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2F 00 00 00
+#
+name: SCAN_REV_FULL_SP
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 2F 00 00 00
+#
+name: DIGITAL_LEVEL
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 37 00 00 00
+#
+name: AUDIO_COMPRESS
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 37 00 00 00
+#
+name: ENTER
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 42 00 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 43 00 00 00
+#
+name: REPEAT_B
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 44 00 00 00
+#
+name: REPEAT_A
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 44 00 00 00
+#
+name: C_CANCEL
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 45 00 00 00
+#
+name: CANCEL
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 45 00 00 00
+#
+name: SEARCH-
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 46 00 00 00
+#
+name: SEARCH+
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 47 00 00 00
+#
+name: REPEAT_A
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 48 00 00 00
+#
+name: REPEAT_B
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 48 00 00 00
+#
+name: PROGRAM
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 4C 00 00 00
+#
+name: SIDE_A
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 4D 00 00 00
+#
+name: DISC_SIDE_A
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 4D 00 00 00
+#
+name: SIDE_B
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 4E 00 00 00
+#
+name: DISC_SIDE_B
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 4E 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 50 00 00 00
+#
+name: STEP
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 50 00 00 00
+#
+name: FS_FWD_SRCH
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 52 00 00 00
+#
+name: FS
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 52 00 00 00
+#
+name: SRCH_FWD_FS
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 52 00 00 00
+#
+name: RS_REV_SRCH
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 53 00 00 00
+#
+name: RS
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 53 00 00 00
+#
+name: SRCH_REV_RS
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 53 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 54 00 00 00
+#
+name: STEP
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 54 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 55 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 58 00 00 00
+#
+name: HILITE_INTRO_SCAN
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 5A 00 00 00
+#
+name: STROBE
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 5B 00 00 00
+#
+name: STILL_W_SOUND
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 5B 00 00 00
+#
+name: ONE_SHOT_MEMORY
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 5D 00 00 00
+#
+name: RANDOM
+type: parsed
+protocol: Pioneer
+address: A8 00 00 00
+command: 5E 00 00 00

@@ -1,0 +1,326 @@
+Filetype: IR signals file
+Version: 1
+#
+name: STOP
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 00 00 00 00
+#
+name: STOP_DOWN_ARROW
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 00 00 00 00
+#
+name: EJECT
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 10 00 00 00
+#
+name: REWIND
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 20 00 00 00
+#
+name: REW_LEFT_ARROW
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 20 00 00 00
+#
+name: FAST_FORWARD
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 30 00 00 00
+#
+name: FF_RIGHT_ARROW
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 30 00 00 00
+#
+name: FF_RIGHT_ARROW
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 30 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 60 00 00 00
+#
+name: PAUSE_SLOW
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 60 00 00 00
+#
+name: RECORD_TIME
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 80 00 00 00
+#
+name: RECORD
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 80 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: A0 00 00 00
+#
+name: PLAY_UP_ARROW
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: A0 00 00 00
+#
+name: STILL_ADV
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: C0 00 00 00
+#
+name: SEARCH
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: F0 00 00 00
+#
+name: SLOW
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: F0 00 00 00
+#
+name: SLOW_MOTION+
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: F0 00 00 00
+#
+name: 1
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 00 01 00 00
+#
+name: 2
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 10 01 00 00
+#
+name: 3
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 20 01 00 00
+#
+name: 4
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 30 01 00 00
+#
+name: 5
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 40 01 00 00
+#
+name: 6
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 50 01 00 00
+#
+name: 7
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 60 01 00 00
+#
+name: 8
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 70 01 00 00
+#
+name: 9
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 80 01 00 00
+#
+name: 0
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 90 01 00 00
+#
+name: SPATIALIZER
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 10 03 00 00
+#
+name: AUDIO_OUT
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 30 03 00 00
+#
+name: CHANNEL_TRACKING+
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 40 03 00 00
+#
+name: CHANNEL_UP
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 40 03 00 00
+#
+name: CHANNEL_+_TRACKING+
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 40 03 00 00
+#
+name: CHANNEL_TRACKING-
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 50 03 00 00
+#
+name: CHANNEL_DOWN
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 50 03 00 00
+#
+name: CHANNEL_-_TRACKING-
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 50 03 00 00
+#
+name: VCR_TV
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 60 03 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: 90 03 00 00
+#
+name: POWER
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: D0 03 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: E0 03 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 00
+command: F0 03 00 00
+#
+name: INDEX_M_A_SKIP
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 01
+command: 00 00 00 00
+#
+name: SEARCH_M_A_SKIP_ENT
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 01
+command: 00 00 00 00
+#
+name: INDEX
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 01
+command: 90 00 00 00
+#
+name: INDEX
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 01
+command: A0 00 00 00
+#
+name: COUNTER_RESET
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 01
+command: 40 01 00 00
+#
+name: FRAME
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 02
+command: E0 00 00 00
+#
+name: FRAME
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 02
+command: F0 00 00 00
+#
+name: INPUT_SELECT
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 00 00 00 00
+#
+name: INPUT
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 00 00 00 00
+#
+name: 100
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 50 02 00 00
+#
+name: SAP_HI-FI
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 60 02 00 00
+#
+name: ZERO_C_A_SKIP
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 50 03 00 00
+#
+name: C_A_SKIP
+type: parsed
+protocol: Kaseikyo
+address: 90 02 20 03
+command: 80 03 00 00

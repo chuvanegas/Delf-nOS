@@ -1,0 +1,38 @@
+Filetype: IR signals file
+Version: 1
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: 87 7E 00 00
+command: 19 E6 00 00
+#
+name: RECORD
+type: parsed
+protocol: NECext
+address: 87 7E 00 00
+command: 1A E5 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 87 7E 00 00
+command: 1C E3 00 00
+#
+name: FF
+type: parsed
+protocol: NECext
+address: 87 7E 00 00
+command: 1D E2 00 00
+#
+name: REW
+type: parsed
+protocol: NECext
+address: 87 7E 00 00
+command: 1E E1 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: 87 7E 00 00
+command: 1F E0 00 00

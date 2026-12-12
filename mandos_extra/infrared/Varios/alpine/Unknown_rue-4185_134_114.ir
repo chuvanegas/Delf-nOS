@@ -1,0 +1,80 @@
+Filetype: IR signals file
+Version: 1
+#
+name: cd_chg
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 03 FC 00 00
+#
+name: A_Proc
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 06 F9 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 07 F8 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 09 F6 00 00
+#
+name: CYCLEWINDOWS
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 0A F5 00 00
+#
+name: Band_Prog
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 0D F2 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 0E F1 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 0F F0 00 00
+#
+name: NEXT
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 12 ED 00 00
+#
+name: Back_Track
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 13 EC 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 14 EB 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 15 EA 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 86 72 00 00
+command: 16 E9 00 00

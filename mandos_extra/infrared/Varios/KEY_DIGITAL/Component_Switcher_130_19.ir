@@ -1,0 +1,170 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 01 FE 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 02 FD 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 03 FC 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 04 FB 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 05 FA 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 06 F9 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 07 F8 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 08 F7 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 09 F6 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 52 AD 00 00
+#
+name: INPUT_1
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 52 AD 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 53 AC 00 00
+#
+name: INPUT_2
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 53 AC 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 54 AB 00 00
+#
+name: INPUT_3
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 54 AB 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 55 AA 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 55 AA 00 00
+#
+name: INPUT_4
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 55 AA 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 57 A8 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 58 A7 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 59 A6 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 5A A5 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 5C A3 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 61 9E 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 66 99 00 00
+#
+name: R1
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 71 8E 00 00
+#
+name: R2
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 72 8D 00 00
+#
+name: R3
+type: parsed
+protocol: NECext
+address: 82 13 00 00
+command: 73 8C 00 00

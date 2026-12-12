@@ -1,0 +1,704 @@
+Filetype: IR signals file
+Version: 1
+#
+name: TV_DSS
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 01 FE 00 00
+#
+name: INPUT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 01 FE 00 00
+#
+name: Ch_next
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 02 FD 00 00
+#
+name: CH
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 02 FD 00 00
+#
+name: CHAN_UP
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 02 FD 00 00
+#
+name: Ch_prev
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 03 FC 00 00
+#
+name: CH_V
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 03 FC 00 00
+#
+name: CHAN_DN
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 03 FC 00 00
+#
+name: 0_ALL
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 04 FB 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 04 FB 00 00
+#
+name: 1_MOVIES
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 05 FA 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 05 FA 00 00
+#
+name: 2_SPORTS
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 06 F9 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 06 F9 00 00
+#
+name: 3_NEWS
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 07 F8 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 07 F8 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 08 F7 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 09 F6 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 0A F5 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 0B F4 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 0C F3 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 0D F2 00 00
+#
+name: ACTION
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 0E F1 00 00
+#
+name: EXIT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 0F F0 00 00
+#
+name: ALTERNATE_AUDIO
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 0F F0 00 00
+#
+name: CLEAR
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 0F F0 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 10 EF 00 00
+#
+name: Down
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 10 EF 00 00
+#
+name: V
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 10 EF 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 10 EF 00 00
+#
+name: ARROW_DN
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 10 EF 00 00
+#
+name: FAV_LIST
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 11 EE 00 00
+#
+name: FAVORITE
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 11 EE 00 00
+#
+name: FAV_LIST
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 11 EE 00 00
+#
+name: FAV1
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 11 EE 00 00
+#
+name: FAV
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 11 EE 00 00
+#
+name: GUIDE_MENU
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 12 ED 00 00
+#
+name: GUIDE
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 12 ED 00 00
+#
+name: GUIDE_MENU
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 12 ED 00 00
+#
+name: GUILDE
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 12 ED 00 00
+#
+name: INFO
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 13 EC 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 14 EB 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 14 EB 00 00
+#
+name: LEFT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 14 EB 00 00
+#
+name: Left
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 14 EB 00 00
+#
+name: DSS_POWER
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 15 EA 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 15 EA 00 00
+#
+name: PREV_CH_SERVICES
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 16 E9 00 00
+#
+name: PREVIOUS_CHANNEL
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 16 E9 00 00
+#
+name: PREV_CH
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 16 E9 00 00
+#
+name: PREV_CH_SERVICES
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 16 E9 00 00
+#
+name: PREVIOUS_CHAN
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 16 E9 00 00
+#
+name: PREV_CHANNEL
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 16 E9 00 00
+#
+name: PREV_CHANNEL
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 16 E9 00 00
+#
+name: PREV_CHAN
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 16 E9 00 00
+#
+name: PREVIOUS_CH
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 16 E9 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 17 E8 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 17 E8 00 00
+#
+name: RIGHT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 17 E8 00 00
+#
+name: Right
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 17 E8 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 18 E7 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 18 E7 00 00
+#
+name: CURSOR_SELECT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 18 E7 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 19 E6 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 19 E6 00 00
+#
+name: Up
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 19 E6 00 00
+#
+name: FREEZE
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 20 DF 00 00
+#
+name: SURF
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 2F D0 00 00
+#
+name: CC_DATE
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 30 CF 00 00
+#
+name: RATIO
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 31 CE 00 00
+#
+name: DOT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 36 C9 00 00
+#
+name: --_ALPHA
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 36 C9 00 00
+#
+name: -
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 36 C9 00 00
+#
+name: HD_OUTPUT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 37 C8 00 00
+#
+name: HD_OUTPUT_ON
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 37 C8 00 00
+#
+name: HDSD
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 37 C8 00 00
+#
+name: SD_OUTPUT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 38 C7 00 00
+#
+name: STANDARD_OUTPUT_ON
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 38 C7 00 00
+#
+name: 1080I
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 40 BF 00 00
+#
+name: 720P
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 41 BE 00 00
+#
+name: 480P
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 42 BD 00 00
+#
+name: 480I
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 43 BC 00 00
+#
+name: NATIVE
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 44 BB 00 00
+#
+name: VARIABLE_1
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 45 BA 00 00
+#
+name: VARIABLE_2
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 46 B9 00 00
+#
+name: VARIABLE_3
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 47 B8 00 00
+#
+name: OFF
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 48 B7 00 00
+#
+name: SYSTEM_OFF
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 49 B6 00 00
+#
+name: ON
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 4A B5 00 00
+#
+name: FACTORY_TEST
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 4B B4 00 00
+#
+name: SPECIAL_DIAGNOSTICS
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 4C B3 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 70 8F 00 00
+#
+name: ALPHA
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 75 8A 00 00
+#
+name: INPUT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 81 7E 00 00
+#
+name: CHANNEL_UP
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 82 7D 00 00
+#
+name: CHANNEL_DOWN
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 83 7C 00 00
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 84 7B 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 85 7A 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 86 79 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 87 78 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 88 77 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 89 76 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 8A 75 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 8B 74 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 8C 73 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 8D 72 00 00
+#
+name: CLEAR
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 8F 70 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 90 6F 00 00
+#
+name: GUIDE
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 92 6D 00 00
+#
+name: INFO
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 93 6C 00 00
+#
+name: LEFT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 94 6B 00 00
+#
+name: PR_CHANNEL
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 96 69 00 00
+#
+name: RIGHT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 97 68 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 98 67 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: 99 66 00 00
+#
+name: -
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: B6 49 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: 0C FB 00 00
+command: F0 0F 00 00

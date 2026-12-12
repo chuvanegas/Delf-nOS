@@ -1,0 +1,164 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 1_MUTE_UNMUTE_80_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 01 FE 00 00
+#
+name: 5_VOL_-_40_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 02 FD 00 00
+#
+name: 4_VOL_+_C0_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 03 FC 00 00
+#
+name: 6_AM_FM_60_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 06 F9 00 00
+#
+name: 7_AM_30_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 0C F3 00 00
+#
+name: 12_VIDEO_2_B0_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 0D F2 00 00
+#
+name: 11_VIDEO_1_70_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 0E F1 00 00
+#
+name: 13_AUX_F0_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 0F F0 00 00
+#
+name: 8_FM_08_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 10 EF 00 00
+#
+name: 23_SKIP_REV_18_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 18 E7 00 00
+#
+name: 24_SKIP_FWD_98_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 19 E6 00 00
+#
+name: 25_STOP_58_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 1A E5 00 00
+#
+name: 18_PAUSE_D8_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 1B E4 00 00
+#
+name: 26_AM_FM_PRESET_+_B8
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 1D E2 00 00
+#
+name: 27_AM_FM_PRESET_-_F8
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 1F E0 00 00
+#
+name: 29_RANDOM_DISK_52_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 4A B5 00 00
+#
+name: 14_OFF_32_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 4C B3 00 00
+#
+name: 15_TAPE_4A_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 52 AD 00 00
+#
+name: 16_CD_CA_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 53 AC 00 00
+#
+name: 28_DISK_-_2A_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 54 AB 00 00
+#
+name: 19_PLAY_AA_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 55 AA 00 00
+#
+name: 18_PAUSE_6A_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 56 A9 00 00
+#
+name: 20_FAST_REV_EA_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 57 A8 00 00
+#
+name: 21_FAST_FWD_1A_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 58 A7 00 00
+#
+name: 22_RANDOM_3A_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 5C A3 00 00
+#
+name: 17_NEXT_DISK_BA_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: 5D A2 00 00
+#
+name: 30_MUTE_ALL_FB_AB
+type: parsed
+protocol: NECext
+address: BA D5 00 00
+command: DF 20 00 00

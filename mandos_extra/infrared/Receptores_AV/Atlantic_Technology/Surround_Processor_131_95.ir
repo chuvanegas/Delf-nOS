@@ -1,0 +1,122 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 0
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 00 FF 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 01 FE 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 02 FD 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 03 FC 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 04 FB 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 05 FA 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 06 F9 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 07 F8 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 08 F7 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 09 F6 00 00
+#
+name: STEREO
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 10 EF 00 00
+#
+name: AUX_2
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 13 EC 00 00
+#
+name: TEST
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 1F E0 00 00
+#
+name: THEATER_COMP
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 40 BF 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 46 B9 00 00
+#
+name: AM_FM
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 4A B5 00 00
+#
+name: AUX_1
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 52 AD 00 00
+#
+name: BYPASS
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 58 A7 00 00
+#
+name: TRIM
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 5C A3 00 00
+#
+name: TONE
+type: parsed
+protocol: NECext
+address: 83 5F 00 00
+command: 5E A1 00 00

@@ -1,0 +1,1790 @@
+Filetype: IR signals file
+Version: 1
+#
+name: CD_SCAN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 06 00 00 00
+#
+name: CD_LD_SCAN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 06 00 00 00
+#
+name: CD_ANY_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 06 00 00 00
+#
+name: REW
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 06 00 00 00
+#
+name: CD_SCAN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 07 00 00 00
+#
+name: CD_LD_SCAN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 07 00 00 00
+#
+name: CD_ANY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 07 00 00 00
+#
+name: FF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 07 00 00 00
+#
+name: CD_DISC
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 08 00 00 00
+#
+name: DISC
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 08 00 00 00
+#
+name: CD_DISC_SKIP_AUTO
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 08 00 00 00
+#
+name: CD_FUNCTION
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 08 00 00 00
+#
+name: CENTER_LEVEL_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0A 00 00 00
+#
+name: AUDIO_REV_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0A 00 00 00
+#
+name: SURROUND_CENTER
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0B 00 00 00
+#
+name: Ok
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0B 00 00 00
+#
+name: CENTER_LEVEL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0B 00 00 00
+#
+name: AUDIO_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0B 00 00 00
+#
+name: +10
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0D 00 00 00
+#
+name: TUNER_CD_+10
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0D 00 00 00
+#
+name: CD_+10
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0D 00 00 00
+#
+name: TUNER_CD_LD_+10
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0D 00 00 00
+#
+name: CD_AUDIO_+10
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0D 00 00 00
+#
+name: 10+
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0D 00 00 00
+#
+name: EQ_EFFECT
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0F 00 00 00
+#
+name: EQUALIZER_EFFECT
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 0F 00 00 00
+#
+name: M
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 1C 00 00 00
+#
+name: MENU_ON_SCREEN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 1D 00 00 00
+#
+name: M1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 40 00 00 00
+#
+name: M2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 41 00 00 00
+#
+name: SURROUND_MEMORY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 44 00 00 00
+#
+name: MEMORY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 44 00 00 00
+#
+name: MEMO
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 44 00 00 00
+#
+name: SURROUND_M_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 45 00 00 00
+#
+name: M_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 45 00 00 00
+#
+name: M_1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 45 00 00 00
+#
+name: M_2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 46 00 00 00
+#
+name: M_3
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 47 00 00 00
+#
+name: DELAY_TIME_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 4C 00 00 00
+#
+name: AUDIO_ANY_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 4C 00 00 00
+#
+name: V_DELAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 4C 00 00 00
+#
+name: SURROUND_DELAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 4D 00 00 00
+#
+name: DELAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 4D 00 00 00
+#
+name: DELAY_TIME
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 4D 00 00 00
+#
+name: AUDIO_ANY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 4D 00 00 00
+#
+name: CENTER_MODE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 55 00 00 00
+#
+name: SURROUND_TONE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 56 00 00 00
+#
+name: TEST_TONE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 56 00 00 00
+#
+name: TEST_TONE_ON_OFF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 56 00 00 00
+#
+name: SURROUND_TEST_ZONE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 56 00 00 00
+#
+name: AUDIO_FUNCTION
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 56 00 00 00
+#
+name: ON_OFF_TEST_TONE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 56 00 00 00
+#
+name: TEST_TONE_MODE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 57 00 00 00
+#
+name: MODE_TEST_TONE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 57 00 00 00
+#
+name: VIDEO_4
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 59 00 00 00
+#
+name: 0
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 80 00 00 00
+#
+name: TUNER_CD_0
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 80 00 00 00
+#
+name: CD_0
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 80 00 00 00
+#
+name: TUNER_CD_LD_0
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 80 00 00 00
+#
+name: CD_AUDIO_0
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 80 00 00 00
+#
+name: 1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 81 00 00 00
+#
+name: TUNER_CD_1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 81 00 00 00
+#
+name: CD_1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 81 00 00 00
+#
+name: TUNER_CD_LD_1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 81 00 00 00
+#
+name: CD_AUDIO_1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 81 00 00 00
+#
+name: 2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 82 00 00 00
+#
+name: TUNER_CD_2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 82 00 00 00
+#
+name: CD_2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 82 00 00 00
+#
+name: TUNER_CD_LD_2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 82 00 00 00
+#
+name: CD_AUDIO_2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 82 00 00 00
+#
+name: 3
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 83 00 00 00
+#
+name: TUNER_CD_3
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 83 00 00 00
+#
+name: CD_3
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 83 00 00 00
+#
+name: TUNER_CD_LD_3
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 83 00 00 00
+#
+name: CD_AUDIO_3
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 83 00 00 00
+#
+name: 4
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 84 00 00 00
+#
+name: TUNER_CD_4
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 84 00 00 00
+#
+name: CD_4
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 84 00 00 00
+#
+name: TUNER_CD_LD_4
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 84 00 00 00
+#
+name: CD_AUDIO_4
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 84 00 00 00
+#
+name: 5
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 85 00 00 00
+#
+name: TUNER_CD_5
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 85 00 00 00
+#
+name: CD_5
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 85 00 00 00
+#
+name: TUNER_CD_LD_5
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 85 00 00 00
+#
+name: CD_AUDIO_5
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 85 00 00 00
+#
+name: 6
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 86 00 00 00
+#
+name: TUNER_CD_6
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 86 00 00 00
+#
+name: CD_6
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 86 00 00 00
+#
+name: TUNER_CD_LD_6
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 86 00 00 00
+#
+name: CD_AUDIO_6
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 86 00 00 00
+#
+name: 7
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 87 00 00 00
+#
+name: TUNER_CD_7
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 87 00 00 00
+#
+name: CD_7
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 87 00 00 00
+#
+name: TUNER_CD_LD_7
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 87 00 00 00
+#
+name: CD_AUDIO_7
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 87 00 00 00
+#
+name: 8
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 88 00 00 00
+#
+name: TUNER_CD_8
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 88 00 00 00
+#
+name: CD_8
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 88 00 00 00
+#
+name: TUNER_CD_LD_8
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 88 00 00 00
+#
+name: CD_AUDIO_8
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 88 00 00 00
+#
+name: 9
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 89 00 00 00
+#
+name: TUNER_CD_9
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 89 00 00 00
+#
+name: CD_9
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 89 00 00 00
+#
+name: TUNER_CD_LD_9
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 89 00 00 00
+#
+name: CD_AUDIO_9
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 89 00 00 00
+#
+name: VIDEO_3
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8A 00 00 00
+#
+name: TUNER_P_CALL_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8C 00 00 00
+#
+name: PRESET-
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8C 00 00 00
+#
+name: TUNER_P_SCAN_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8C 00 00 00
+#
+name: P_CALL_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8C 00 00 00
+#
+name: RCVR_P_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8C 00 00 00
+#
+name: PRESET_DOWN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8C 00 00 00
+#
+name: AM
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8E 00 00 00
+#
+name: TUNER_BAND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8F 00 00 00
+#
+name: BAND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8F 00 00 00
+#
+name: RCVR_BAND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8F 00 00 00
+#
+name: FM
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8F 00 00 00
+#
+name: AM-FM
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 8F 00 00 00
+#
+name: PHONO
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 90 00 00 00
+#
+name: TUNER
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 91 00 00 00
+#
+name: CD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 92 00 00 00
+#
+name: CD_LD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 92 00 00 00
+#
+name: VIDEO2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 93 00 00 00
+#
+name: VIDEO_2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 93 00 00 00
+#
+name: TAPE1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 94 00 00 00
+#
+name: TAPE_1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 94 00 00 00
+#
+name: TAPE2_MONITOR
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 95 00 00 00
+#
+name: TAPE_2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 95 00 00 00
+#
+name: TAPE2_MONITOR
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 95 00 00 00
+#
+name: TAPE2
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 95 00 00 00
+#
+name: TAPE_2_MONITOR
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 95 00 00 00
+#
+name: VIDEO1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 96 00 00 00
+#
+name: VIDEO_1
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 96 00 00 00
+#
+name: TUNER_P_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 99 00 00 00
+#
+name: TUNER_P_SCAN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 99 00 00 00
+#
+name: TUNER_P_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 99 00 00 00
+#
+name: PRESET+
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 99 00 00 00
+#
+name: P_SCAN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 99 00 00 00
+#
+name: TUNER_P_SCAN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 99 00 00 00
+#
+name: P_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 99 00 00 00
+#
+name: RCVR_P_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 99 00 00 00
+#
+name: PRESET_UP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 99 00 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9A 00 00 00
+#
+name: VOLUME_CONTROL_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9A 00 00 00
+#
+name: VOLUME_CTRL_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9A 00 00 00
+#
+name: MAIN_VOLUME_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9A 00 00 00
+#
+name: VOL_CONTROL_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9A 00 00 00
+#
+name: VOLUME_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9A 00 00 00
+#
+name: VOL_DOWN
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9A 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9B 00 00 00
+#
+name: VOLUME_CONTROL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9B 00 00 00
+#
+name: VOLUME_CTRL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9B 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9B 00 00 00
+#
+name: MAIN_VOLUME
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9B 00 00 00
+#
+name: VOL_CONTROL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9B 00 00 00
+#
+name: VOLUME
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9B 00 00 00
+#
+name: VOL_UP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9B 00 00 00
+#
+name: MUTE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9C 00 00 00
+#
+name: MUTING
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9C 00 00 00
+#
+name: POWER
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9D 00 00 00
+#
+name: RCVR_POWER
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9D 00 00 00
+#
+name: CD_AUDIO_POWER
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9D 00 00 00
+#
+name: AUDIO_POWER
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9D 00 00 00
+#
+name: CDOE2_POWER_OFF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9D 00 00 00
+#
+name: CODE_5_POWER_ON
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9D 00 00 00
+#
+name: CODE2_POWER_ON
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9D 00 00 00
+#
+name: CODE5_POWER_OFF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9D 00 00 00
+#
+name: TUNER_DIRECT
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9E 00 00 00
+#
+name: DIRECT
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9E 00 00 00
+#
+name: 1-10_11-20
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: 9F 00 00 00
+#
+name: PHONO_STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C0 00 00 00
+#
+name: PHONO_R_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C1 00 00 00
+#
+name: PHONO_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C1 00 00 00
+#
+name: EQ_M_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C5 00 00 00
+#
+name: EQ
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C5 00 00 00
+#
+name: EQUALIZER_M_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C5 00 00 00
+#
+name: REAR_LEVEL_V
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C6 00 00 00
+#
+name: AUDIO_SKIP_REV
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C6 00 00 00
+#
+name: SURROUND_REAR
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C7 00 00 00
+#
+name: REAR
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C7 00 00 00
+#
+name: REAR_LEVEL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C7 00 00 00
+#
+name: AUDIO_SKIP_FWD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C7 00 00 00
+#
+name: CD_STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C9 00 00 00
+#
+name: STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C9 00 00 00
+#
+name: CD_STOP_BAND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C9 00 00 00
+#
+name: CD_LD_STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: C9 00 00 00
+#
+name: CD_PLAY_PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CB 00 00 00
+#
+name: CD_PLAY_PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CB 00 00 00
+#
+name: CD_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CB 00 00 00
+#
+name: CD_LD_PLAY_PA
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CB 00 00 00
+#
+name: CD_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CB 00 00 00
+#
+name: PLAY_PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CB 00 00 00
+#
+name: CD_SKIP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CE 00 00 00
+#
+name: CD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CE 00 00 00
+#
+name: CD_SKIP_REV
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CE 00 00 00
+#
+name: CD_TUNING
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CE 00 00 00
+#
+name: CD_LD_SKIP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CE 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CE 00 00 00
+#
+name: CD_SKIP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CF 00 00 00
+#
+name: CD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CF 00 00 00
+#
+name: CD_SKIP_FWD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CF 00 00 00
+#
+name: CD_TUNING
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CF 00 00 00
+#
+name: CD_LD_SKIP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CF 00 00 00
+#
+name: SKIP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: CF 00 00 00
+#
+name: TAPEA_R_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D0 00 00 00
+#
+name: TAPEA_REV_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D0 00 00 00
+#
+name: TAPE_A_REV_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D0 00 00 00
+#
+name: TAPE_A_R_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D0 00 00 00
+#
+name: TAPE_A_PLAY_REV
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D0 00 00 00
+#
+name: A_PLAY_R
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D0 00 00 00
+#
+name: TAPEA_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D1 00 00 00
+#
+name: TAPE_A_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D1 00 00 00
+#
+name: TAPE_A_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D1 00 00 00
+#
+name: A_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D1 00 00 00
+#
+name: TAPEA_REW
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D2 00 00 00
+#
+name: TAPEA
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D2 00 00 00
+#
+name: TAPE_A_REW
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D2 00 00 00
+#
+name: TAPEA_TUNING
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D2 00 00 00
+#
+name: TAPE_A_REW_I
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D2 00 00 00
+#
+name: A_REW
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D2 00 00 00
+#
+name: TAPEA_FFWD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D3 00 00 00
+#
+name: TAPEA
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D3 00 00 00
+#
+name: TAPEA_FF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D3 00 00 00
+#
+name: TAPE_A_FF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D3 00 00 00
+#
+name: TAPEA_TUNING
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D3 00 00 00
+#
+name: TAPE_A_FFWD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D3 00 00 00
+#
+name: TAPE_A_FFWD_I
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D3 00 00 00
+#
+name: A_FF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D3 00 00 00
+#
+name: TAPEA_PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D4 00 00 00
+#
+name: TAPEA_PAUSE_AUTO
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D4 00 00 00
+#
+name: TAPE_A_PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D4 00 00 00
+#
+name: A_PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D4 00 00 00
+#
+name: TAPEA_STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D5 00 00 00
+#
+name: TAPE_A_STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D5 00 00 00
+#
+name: TAPEA_STOP_BAND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D5 00 00 00
+#
+name: A_STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D5 00 00 00
+#
+name: TAPEA_RECORD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D6 00 00 00
+#
+name: TAPEA_REC
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D6 00 00 00
+#
+name: TAPE_A_REC
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D6 00 00 00
+#
+name: TAPE_A_RECORD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D6 00 00 00
+#
+name: A_REC
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D6 00 00 00
+#
+name: SURROUND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D7 00 00 00
+#
+name: SURROUND_MODE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D7 00 00 00
+#
+name: SURR_MODE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D7 00 00 00
+#
+name: BYPASS
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D7 00 00 00
+#
+name: STEREO
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D7 00 00 00
+#
+name: BYPASS_SURROUND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D7 00 00 00
+#
+name: TAPEB_R_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D8 00 00 00
+#
+name: TAPEB_REV_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D8 00 00 00
+#
+name: PLAY_REV
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D8 00 00 00
+#
+name: TAPEB_R_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D8 00 00 00
+#
+name: TAPE_B_REV_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D8 00 00 00
+#
+name: TAPE_B_R_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D8 00 00 00
+#
+name: TAPE_B_PLAY_REV
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D8 00 00 00
+#
+name: B_PLAY_R
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D8 00 00 00
+#
+name: TAPEB_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D9 00 00 00
+#
+name: PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D9 00 00 00
+#
+name: TAPE_B_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D9 00 00 00
+#
+name: TAPEB_PLAY_P_CALL
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D9 00 00 00
+#
+name: TAPE_B_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D9 00 00 00
+#
+name: B_PLAY
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: D9 00 00 00
+#
+name: TAPEB_REW
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DA 00 00 00
+#
+name: TAPEB
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DA 00 00 00
+#
+name: REWIND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DA 00 00 00
+#
+name: TAPE_B_REW
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DA 00 00 00
+#
+name: TAPEB_TUNING
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DA 00 00 00
+#
+name: TAPE_B_REW_I
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DA 00 00 00
+#
+name: B_REW
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DA 00 00 00
+#
+name: TAPEB_FFWD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DB 00 00 00
+#
+name: TAPEB
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DB 00 00 00
+#
+name: FFWD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DB 00 00 00
+#
+name: TAPEB_FF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DB 00 00 00
+#
+name: TAPE_B_FF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DB 00 00 00
+#
+name: TAPEB_TUNING
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DB 00 00 00
+#
+name: TAPE_B_FFWD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DB 00 00 00
+#
+name: TAPE_B_FFWD_I
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DB 00 00 00
+#
+name: B_FF
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DB 00 00 00
+#
+name: TAPEB_PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DC 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DC 00 00 00
+#
+name: TAPEB_PAUSE_AUTO
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DC 00 00 00
+#
+name: TAPE_B_PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DC 00 00 00
+#
+name: B_PAUSE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DC 00 00 00
+#
+name: TAPEB_STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DD 00 00 00
+#
+name: TAPE_B_STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DD 00 00 00
+#
+name: TAPEB_STOP_BAND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DD 00 00 00
+#
+name: B_STOP
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DD 00 00 00
+#
+name: TAPEB_RECORD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DE 00 00 00
+#
+name: TAPEB_REC
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DE 00 00 00
+#
+name: TAPEB_REC_ARM
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DE 00 00 00
+#
+name: REC
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DE 00 00 00
+#
+name: TAPE_B_REC_ARM
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DE 00 00 00
+#
+name: TAPE_B_REC
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DE 00 00 00
+#
+name: TAPE_B_RECORD
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DE 00 00 00
+#
+name: B_REC
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DE 00 00 00
+#
+name: SURR_MODE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DF 00 00 00
+#
+name: SURROUND_MODE
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DF 00 00 00
+#
+name: SURROUND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DF 00 00 00
+#
+name: MODE_SURROUND
+type: parsed
+protocol: NEC
+address: B8 00 00 00
+command: DF 00 00 00

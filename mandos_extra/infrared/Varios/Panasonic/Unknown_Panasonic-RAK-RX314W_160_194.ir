@@ -1,0 +1,224 @@
+Filetype: IR signals file
+Version: 1
+#
+name: cdstop
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 0C 00 00 00
+#
+name: AGAIN
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 1C 00 00 00
+#
+name: random
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 2C 00 00 00
+#
+name: cdrev
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 4C 00 00 00
+#
+name: cdfwd
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 5C 00 00 00
+#
+name: cdpause
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 6C 00 00 00
+#
+name: cdplay
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 7C 00 00 00
+#
+name: program
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: BC 00 00 00
+#
+name: CANCEL
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: DC 00 00 00
+#
+name: display
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: FC 00 00 00
+#
+name: 1
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 0C 01 00 00
+#
+name: 2
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 1C 01 00 00
+#
+name: 3
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 2C 01 00 00
+#
+name: 4
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 3C 01 00 00
+#
+name: 5
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 4C 01 00 00
+#
+name: 6
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 5C 01 00 00
+#
+name: 7
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 6C 01 00 00
+#
+name: 8
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 7C 01 00 00
+#
+name: 9
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 8C 01 00 00
+#
+name: ten
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 9C 01 00 00
+#
+name: +ten
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: FC 01 00 00
+#
+name: tapestop
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 0C 02 00 00
+#
+name: taperev
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 2C 02 00 00
+#
+name: tapefwd
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 3C 02 00 00
+#
+name: taperec
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 4C 02 00 00
+#
+name: tapeplayleft
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 5C 02 00 00
+#
+name: tapeplayright
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 6C 02 00 00
+#
+name: tapedeck
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: DC 02 00 00
+#
+name: tapereverse_mode
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: EC 02 00 00
+#
+name: tapecounter_reset
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: FC 02 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 0C 03 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 1C 03 00 00
+#
+name: CD
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 6C 03 00 00
+#
+name: band
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 8C 03 00 00
+#
+name: SLEEP
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: CC 03 00 00
+#
+name: POWER
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: FC 03 00 00
+#
+name: fmmode
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 4C 02 00 00

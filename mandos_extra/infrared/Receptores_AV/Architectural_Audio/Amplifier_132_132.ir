@@ -1,0 +1,26 @@
+Filetype: IR signals file
+Version: 1
+#
+name: Vol_dn
+type: parsed
+protocol: Samsung32
+address: 84 00 00 00
+command: 05 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: Samsung32
+address: 84 00 00 00
+command: 0D 00 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: Samsung32
+address: 84 00 00 00
+command: 1C 00 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: Samsung32
+address: 84 00 00 00
+command: 1E 00 00 00

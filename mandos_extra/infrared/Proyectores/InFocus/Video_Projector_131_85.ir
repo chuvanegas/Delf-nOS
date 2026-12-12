@@ -1,0 +1,92 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+#
+name: PICTURE_MODE
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+#
+name: PICTURE+
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 86 79 00 00
+#
+name: PICTURE-
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 87 78 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 88 77 00 00
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 89 76 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8A 75 00 00
+#
+name: INPUT_SELECT
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8B 74 00 00
+#
+name: PICTURE_RESET
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+#
+name: FOCUS_PATTERN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8D 72 00 00
+#
+name: FOCUS_V
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8E 71 00 00
+#
+name: FOCUS
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8F 70 00 00
+#
+name: AUTO_FOCUS
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+#
+name: ZOOM_WIDE
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 91 6E 00 00
+#
+name: ZOOM_NARROW
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00

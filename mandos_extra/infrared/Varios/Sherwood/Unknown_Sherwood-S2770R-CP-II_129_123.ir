@@ -1,0 +1,254 @@
+Filetype: IR signals file
+Version: 1
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 00 FF 00 00
+#
+name: turntable-stop
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 01 FE 00 00
+#
+name: turntable-play
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 02 FD 00 00
+#
+name: tuner-shift
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 03 FC 00 00
+#
+name: vid-sound-select
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 07 F8 00 00
+#
+name: tuner-1_9
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 08 F7 00 00
+#
+name: tuner-2_10
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 09 F6 00 00
+#
+name: tuner-3_11
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 0A F5 00 00
+#
+name: tuner-4_12
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 0B F4 00 00
+#
+name: tuner-5_13
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 0C F3 00 00
+#
+name: tuner-6_14
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 0D F2 00 00
+#
+name: tuner-7_15
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 0E F1 00 00
+#
+name: tuner-8_16
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 0F F0 00 00
+#
+name: cas-A-rew
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 10 EF 00 00
+#
+name: cas-A-ff
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 11 EE 00 00
+#
+name: cas-A-play-reverse
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 12 ED 00 00
+#
+name: cas-A-play-front
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 13 EC 00 00
+#
+name: cas-A-record
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 18 E7 00 00
+#
+name: cas-A-pause
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 19 E6 00 00
+#
+name: cas-A-stop
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 1A E5 00 00
+#
+name: cas-B-stop
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 1B E4 00 00
+#
+name: cas-B-rew
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 1C E3 00 00
+#
+name: cas-B-ff
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 1D E2 00 00
+#
+name: cas-B-play-reverse
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 1E E1 00 00
+#
+name: cas-B-play-front
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 1F E0 00 00
+#
+name: cdp-prev
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 40 BF 00 00
+#
+name: cdp-next
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 41 BE 00 00
+#
+name: cdp-stop
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 42 BD 00 00
+#
+name: cdp-play
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 43 BC 00 00
+#
+name: cdp-pause
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 44 BB 00 00
+#
+name: cdp-repeat
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 45 BA 00 00
+#
+name: tape-monitor
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 47 B8 00 00
+#
+name: eq-select-1
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 48 B7 00 00
+#
+name: eq-select-2
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 49 B6 00 00
+#
+name: eq-select-3
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 4A B5 00 00
+#
+name: eq-select-4
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 4B B4 00 00
+#
+name: input-select-vcr
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 59 A6 00 00
+#
+name: input-select-tv
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 5A A5 00 00
+#
+name: input-select-vid2
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 5B A4 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 5D A2 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 5E A1 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 81 7B 00 00
+command: 5F A0 00 00

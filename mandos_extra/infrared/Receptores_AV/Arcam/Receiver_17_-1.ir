@@ -1,0 +1,338 @@
+Filetype: IR signals file
+Version: 1
+#
+name: ZONE_2_SAT_INPUT
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 00 00 00 00
+#
+name: NUMBER_0_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 00 00 00 00
+#
+name: PRESET_1
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 01 00 00 00
+#
+name: NUMBER_1_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 01 00 00 00
+#
+name: PRESET_2
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 02 00 00 00
+#
+name: ZONE_2_AV_INPUT
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 02 00 00 00
+#
+name: NUMBER_2_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 02 00 00 00
+#
+name: PRESET_3
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 03 00 00 00
+#
+name: ZONE_2_TUNER_INPUT
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 03 00 00 00
+#
+name: NUMBER_3_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 03 00 00 00
+#
+name: PRESET_4
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 04 00 00 00
+#
+name: ZONE_2_DVD_INPUT
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 04 00 00 00
+#
+name: NUMBER_4_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 04 00 00 00
+#
+name: PRESET_5
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 05 00 00 00
+#
+name: NUMBER_5_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 05 00 00 00
+#
+name: PRESET_6
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 06 00 00 00
+#
+name: ZONE_2_VCR_INPUT
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 06 00 00 00
+#
+name: NUMBER_6_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 06 00 00 00
+#
+name: PRESET_7
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 07 00 00 00
+#
+name: ZONE_2_CD_INPUT
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 07 00 00 00
+#
+name: NUMBER_7_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 07 00 00 00
+#
+name: PRESET_8
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 08 00 00 00
+#
+name: ZONE_2_PVR_INPUT
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 08 00 00 00
+#
+name: NUMBER_8_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 08 00 00 00
+#
+name: PRESET_9
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 09 00 00 00
+#
+name: ZONE_2_DVD-A_INP
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 09 00 00 00
+#
+name: NUMBER_9_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 09 00 00 00
+#
+name: ZONE_2_POWER_TOG
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 0C 00 00 00
+#
+name: ZONE_2_MUTE_TOG
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 0D 00 00 00
+#
+name: ZONE_2_VOLUME_UP
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 10 00 00 00
+#
+name: ZONE_2_VOLUME_DN
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 11 00 00 00
+#
+name: TUNE_UP
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 1E 00 00 00
+#
+name: TUNE_DOWN
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 1F 00 00 00
+#
+name: PRE_SIRIUS_+_TUN
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 20 00 00 00
+#
+name: PRE_SIRIUS_-_TUN
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 21 00 00 00
+#
+name: SEEK_UP
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 22 00 00 00
+#
+name: SEEK_DOWN
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 23 00 00 00
+#
+name: PAGE_DOWN_TUNE
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 25 00 00 00
+#
+name: PAGE_UP_TUNER
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 26 00 00 00
+#
+name: DELETE_PRESET
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 29 00 00 00
+#
+name: ZONE_2_PRESET_TOG
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 36 00 00 00
+#
+name: ZONE_2_PRESET_UP
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 38 00 00 00
+#
+name: ZONE_2_PRESET_DN
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 39 00 00 00
+#
+name: TUNING_+_RIGHT
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 0D 00 00 00
+#
+name: TUNING_-_LEFT
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 0E 00 00 00
+#
+name: PRESET_DOWN_TUNER
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 15 00 00 00
+#
+name: PRESET_UP_TUNE
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 16 00 00 00
+#
+name: PRESET_10
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 2E 00 00 00
+#
+name: PRESET_11
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 2F 00 00 00
+#
+name: PRESET_12
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 30 00 00 00
+#
+name: PRESET_13
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 31 00 00 00
+#
+name: PRESET_14
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 32 00 00 00
+#
+name: ZONE_2_MUTE
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 37 00 00 00
+#
+name: ZONE_2_MUTE_OFF
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 38 00 00 00
+#
+name: ZONE_2_ON
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 3B 00 00 00
+#
+name: ZONE_2_STAND_BY
+type: parsed
+protocol: RC5X
+address: 11 00 00 00
+command: 3C 00 00 00

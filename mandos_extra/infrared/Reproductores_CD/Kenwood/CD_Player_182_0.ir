@@ -1,0 +1,398 @@
+Filetype: IR signals file
+Version: 1
+#
+name: LEFT
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 08 F7 00 00
+#
+name: SEARCH
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 08 F7 00 00
+#
+name: RIGHT
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 09 F6 00 00
+#
+name: SEARCH
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 09 F6 00 00
+#
+name: V_DOWN
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 0A F5 00 00
+#
+name: SEARCH_V_DOWN
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 0A F5 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 0B F4 00 00
+#
+name: SEARCH
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 0B F4 00 00
+#
+name: A
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 41 BE 00 00
+#
+name: SEARCH_A
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 41 BE 00 00
+#
+name: B
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 42 BD 00 00
+#
+name: SEARCH_B
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 42 BD 00 00
+#
+name: C
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 43 BC 00 00
+#
+name: SEARCH_C
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 43 BC 00 00
+#
+name: D
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 44 BB 00 00
+#
+name: SEARCH_D
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 44 BB 00 00
+#
+name: E
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 45 BA 00 00
+#
+name: SEARCH_E
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 45 BA 00 00
+#
+name: F
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 46 B9 00 00
+#
+name: SEARCH_F
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 46 B9 00 00
+#
+name: G
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 47 B8 00 00
+#
+name: SEARCH_G
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 47 B8 00 00
+#
+name: H
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 48 B7 00 00
+#
+name: SEARCH_H
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 48 B7 00 00
+#
+name: I
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 49 B6 00 00
+#
+name: SEARCH_I
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 49 B6 00 00
+#
+name: J
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4A B5 00 00
+#
+name: SEARCH_J
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4A B5 00 00
+#
+name: K
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4B B4 00 00
+#
+name: SEARCH_K
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4B B4 00 00
+#
+name: L
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4C B3 00 00
+#
+name: SEARCH_L
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4C B3 00 00
+#
+name: M
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4D B2 00 00
+#
+name: SEARCH_M
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4D B2 00 00
+#
+name: N
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4E B1 00 00
+#
+name: SEARCH_N
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4E B1 00 00
+#
+name: O
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4F B0 00 00
+#
+name: SEARCH_O
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 4F B0 00 00
+#
+name: P
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 50 AF 00 00
+#
+name: SEARCH_P
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 50 AF 00 00
+#
+name: Q
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 51 AE 00 00
+#
+name: SEARCH_Q
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 51 AE 00 00
+#
+name: R
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 52 AD 00 00
+#
+name: SEARCH_R
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 52 AD 00 00
+#
+name: S
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 53 AC 00 00
+#
+name: SEARCH_S
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 53 AC 00 00
+#
+name: T
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 54 AB 00 00
+#
+name: SEARCH_T
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 54 AB 00 00
+#
+name: U
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 55 AA 00 00
+#
+name: SEARCH_U
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 55 AA 00 00
+#
+name: V
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 56 A9 00 00
+#
+name: SEARCH_V
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 56 A9 00 00
+#
+name: W
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 57 A8 00 00
+#
+name: SEARCH_W
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 57 A8 00 00
+#
+name: X
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 58 A7 00 00
+#
+name: SEARCH_X
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 58 A7 00 00
+#
+name: Y
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 59 A6 00 00
+#
+name: SEARCH_Y
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 59 A6 00 00
+#
+name: Z
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 5A A5 00 00
+#
+name: SEARCH_Z
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 5A A5 00 00
+#
+name: SEARCH
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 8A 75 00 00
+#
+name: +
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 8B 74 00 00
+#
+name: SEARCH+
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 8B 74 00 00
+#
+name: -
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 8D 72 00 00
+#
+name: SEARCH-
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 8D 72 00 00
+#
+name: SEARCH
+type: parsed
+protocol: NECext
+address: B6 00 00 00
+command: 8F 70 00 00

@@ -1,0 +1,416 @@
+Filetype: IR signals file
+Version: 1
+#
+name: DVD
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 01 00 00 00
+#
+name: VIDEO_1
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 02 00 00 00
+#
+name: TUNER
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 03 00 00 00
+#
+name: AUX
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 04 00 00 00
+#
+name: CD
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 05 00 00 00
+#
+name: VIDEO_2
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 06 00 00 00
+#
+name: REC_1
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 07 00 00 00
+#
+name: REC_2
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 08 00 00 00
+#
+name: TUNER
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 00 00 00 00
+#
+name: DVD
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 01 00 00 00
+#
+name: VIDEO_1
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 02 00 00 00
+#
+name: VIDEO_2
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 03 00 00 00
+#
+name: REC_1
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 04 00 00 00
+#
+name: AUX
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 05 00 00 00
+#
+name: CD
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 06 00 00 00
+#
+name: REC_2
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 07 00 00 00
+#
+name: VIDEO_3
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 09 00 00 00
+#
+name: POWER_TOGGLE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0A 00 00 00
+#
+name: MUTE_TOGGLE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0B 00 00 00
+#
+name: UP
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0C 00 00 00
+#
+name: DOWN
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0D 00 00 00
+#
+name: ANALOG_STEREO_DIR
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0E 00 00 00
+#
+name: DIGITAL_STEREO_MODE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0F 00 00 00
+#
+name: DD_DTS_MODES
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 10 00 00 00
+#
+name: PLIIX_NEO_DSP
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 11 00 00 00
+#
+name: DYNAMIC_RANGE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 12 00 00 00
+#
+name: SUB_ON_OFF_TOGGLE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 13 00 00 00
+#
+name: TUNER_PTY
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 14 00 00 00
+#
+name: TUNER_APS
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 15 00 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 16 00 00 00
+#
+name: TUNER_STEREO_MONO
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 17 00 00 00
+#
+name: TUNER_STORE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 18 00 00 00
+#
+name: TUNER_MODE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 19 00 00 00
+#
+name: LEFT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 1A 00 00 00
+#
+name: ENTER
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 1B 00 00 00
+#
+name: RIGHT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 1C 00 00 00
+#
+name: OSD_ON_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 1D 00 00 00
+#
+name: BASS_TREBLE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 1E 00 00 00
+#
+name: 7_1_DIRECT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 1F 00 00 00
+#
+name: CYCLE_AUDIO_INPUT_MO
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 20 00 00 00
+#
+name: CYCLE_VIDEO_INPUT_MO
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 21 00 00 00
+#
+name: AM_FM
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 22 00 00 00
+#
+name: CYCLE_SOURCE_SELECT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 23 00 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 24 00 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 25 00 00 00
+#
+name: MUTE_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 26 00 00 00
+#
+name: MUTE_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 27 00 00 00
+#
+name: STEREO_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 28 00 00 00
+#
+name: STEREO_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 29 00 00 00
+#
+name: SUB_ON
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2A 00 00 00
+#
+name: SUB_OFF
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2B 00 00 00
+#
+name: FM_MODE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2C 00 00 00
+#
+name: AM_MODE
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2D 00 00 00
+#
+name: ANALOG_AUDIO_INPUT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2E 00 00 00
+#
+name: DIGITAL_AUDIO_INPUT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 2F 00 00 00
+#
+name: COMPOSITE_VID_INPUT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 30 00 00 00
+#
+name: S-VIDEO_INPUT
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 31 00 00 00
+#
+name: SUB_LEVEL_UP
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 33 00 00 00
+#
+name: SUB_LEVEL_DOWN
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 34 00 00 00
+#
+name: TUNER_PRESET_1
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 35 00 00 00
+#
+name: TUNER_PRESET_2
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 36 00 00 00
+#
+name: TUNER_PRESET_3
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 37 00 00 00
+#
+name: TUNER_PRESET_4
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 38 00 00 00
+#
+name: TUNER_PRESET_5
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 39 00 00 00
+#
+name: TUNER_PRESET_6
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3A 00 00 00
+#
+name: TUNER_PRESET_7
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3B 00 00 00
+#
+name: TUNER_PRESET_8
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3C 00 00 00
+#
+name: TUNER_PRESET_9
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3D 00 00 00
+#
+name: TUNER_PRESET_10
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 3E 00 00 00

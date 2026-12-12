@@ -1,0 +1,230 @@
+Filetype: IR signals file
+Version: 1
+#
+name: 0
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 00 FF 00 00
+#
+name: 1
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 01 FE 00 00
+#
+name: 2
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 02 FD 00 00
+#
+name: 3
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 03 FC 00 00
+#
+name: 4
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 04 FB 00 00
+#
+name: 5
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 05 FA 00 00
+#
+name: 6
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 06 F9 00 00
+#
+name: 7
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 07 F8 00 00
+#
+name: 8
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 08 F7 00 00
+#
+name: 9
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 09 F6 00 00
+#
+name: PAGE_CHANNEL-
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 40 BF 00 00
+#
+name: PAGE_CHANNEL+
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 41 BE 00 00
+#
+name: GUIDE
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 42 BD 00 00
+#
+name: OPTIONS_MENU
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 43 BC 00 00
+#
+name: SETUP
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 44 BB 00 00
+#
+name: EXIT
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 45 BA 00 00
+#
+name: INFO
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 49 B6 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 4A B5 00 00
+#
+name: OPENGLOBE
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 4F B0 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 50 AF 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 51 AE 00 00
+#
+name: LEFT
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 52 AD 00 00
+#
+name: RIGHT
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 53 AC 00 00
+#
+name: SELECT
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 54 AB 00 00
+#
+name: DAY_+_PLAY
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 58 A7 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 59 A6 00 00
+#
+name: DAY_-_STOP
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 5A A5 00 00
+#
+name: BACKSPACE_PG_DN
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 5B A4 00 00
+#
+name: SPACE_PAGE_UP
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 5C A3 00 00
+#
+name: REC
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 5F A0 00 00
+#
+name: POWER_ON
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 80 7F 00 00
+#
+name: POWER_OFF
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: 81 7E 00 00
+#
+name: MUSIC
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: C0 3F 00 00
+#
+name: RADIO
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: C1 3E 00 00
+#
+name: MOVIES
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: C2 3D 00 00
+#
+name: PASS_THOUGH_FAV
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: C3 3C 00 00
+#
+name: E-MAIL
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: C5 3A 00 00
+#
+name: WEB_LAST_CH
+type: parsed
+protocol: NECext
+address: B6 58 00 00
+command: C6 39 00 00

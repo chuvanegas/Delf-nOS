@@ -1,0 +1,200 @@
+Filetype: IR signals file
+Version: 1
+#
+name: STOP
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 02 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 22 00 00 00
+#
+name: SLOW_SEARCH
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 22 00 00 00
+#
+name: SCAN
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 32 00 00 00
+#
+name: SLOW_SEARCH
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 32 00 00 00
+#
+name: PAUSE
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 62 00 00 00
+#
+name: AUDIO
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 32 03 00 00
+#
+name: Up
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 42 03 00 00
+#
+name: UP_ON
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 42 03 00 00
+#
+name: Down
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 52 03 00 00
+#
+name: DOWN_OFF
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 52 03 00 00
+#
+name: Right
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 62 03 00 00
+#
+name: RIGHT
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 62 03 00 00
+#
+name: Left
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 72 03 00 00
+#
+name: LEFT
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 00
+command: 72 03 00 00
+#
+name: REPEAT
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 01
+command: 72 00 00 00
+#
+name: A-B_REPEAT
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 01
+command: 82 00 00 00
+#
+name: DISPLAY
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 01
+command: 72 01 00 00
+#
+name: CLEAR
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 02 00 00 00
+#
+name: DISC_MANAGER
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 12 02 00 00
+#
+name: DISC
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 42 02 00 00
+#
+name: TITLE
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: B2 02 00 00
+#
+name: MARKER
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: C2 02 00 00
+#
+name: ANGLE
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: D2 02 00 00
+#
+name: SUBTITLE
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: E2 02 00 00
+#
+name: SETUP
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: 52 03 00 00
+#
+name: PLAY_MODE
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 02
+command: B2 03 00 00
+#
+name: MENU
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 02 00 00 00
+#
+name: EXIT
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 42 00 00 00
+#
+name: RETURN
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 42 00 00 00
+#
+name: ENTER
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 62 00 00 00
+#
+name: SELECT
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: 62 00 00 00
+#
+name: DISC_SKIP
+type: parsed
+protocol: Kaseikyo
+address: A2 02 20 03
+command: B2 02 00 00

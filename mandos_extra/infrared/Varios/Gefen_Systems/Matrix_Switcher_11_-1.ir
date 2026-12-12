@@ -1,0 +1,194 @@
+Filetype: IR signals file
+Version: 1
+#
+name: OUT1-IN1
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 00 00 00 00
+#
+name: SOURCE1_INPUT1
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 00 00 00 00
+#
+name: OUT1-IN2
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 01 00 00 00
+#
+name: SOURCE1_INPUT2
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 01 00 00 00
+#
+name: OUT1-IN3
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 02 00 00 00
+#
+name: SOURCE1_INPUT3
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 02 00 00 00
+#
+name: OUT1-IN4
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 03 00 00 00
+#
+name: SOURCE1_INPUT4
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 03 00 00 00
+#
+name: OUT2-IN1
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 04 00 00 00
+#
+name: SOURCE2_INPUT1
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 04 00 00 00
+#
+name: OUT2-IN2
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 05 00 00 00
+#
+name: SOURCE2_INPUT2
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 05 00 00 00
+#
+name: OUT2-IN3
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 06 00 00 00
+#
+name: SOURCE2_INPUT3
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 06 00 00 00
+#
+name: OUT2-IN4
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 07 00 00 00
+#
+name: SOURCE2_INPUT4
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 07 00 00 00
+#
+name: OUT3-IN1
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 08 00 00 00
+#
+name: SOURCE3_INPUT1
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 08 00 00 00
+#
+name: OUT3-IN2
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 09 00 00 00
+#
+name: SOURCE3_INPUT2
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 09 00 00 00
+#
+name: OUT3-IN3
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 32 00 00 00
+#
+name: SOURCE3_INPUT3
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 32 00 00 00
+#
+name: OUT3-IN4
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 33 00 00 00
+#
+name: SOURCE3_INPUT4
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 33 00 00 00
+#
+name: OUT4-IN1
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 34 00 00 00
+#
+name: SOURCE4_INPUT1
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 34 00 00 00
+#
+name: OUT4-IN2
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 35 00 00 00
+#
+name: SOURCE4_INPUT2
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 35 00 00 00
+#
+name: OUT4-IN3
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 36 00 00 00
+#
+name: SOURCE4_INPUT3
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 36 00 00 00
+#
+name: OUT4-IN4
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 37 00 00 00
+#
+name: SOURCE4_INPUT4
+type: parsed
+protocol: RC5X
+address: 0B 00 00 00
+command: 37 00 00 00

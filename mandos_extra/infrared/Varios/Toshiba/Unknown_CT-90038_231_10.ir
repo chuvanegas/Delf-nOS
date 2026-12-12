@@ -1,0 +1,92 @@
+Filetype: IR signals file
+Version: 1
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 0B F4 00 00
+#
+name: rgb
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 0D F2 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 11 EE 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 12 ED 00 00
+#
+name: ENTER
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 13 EC 00 00
+#
+name: MENU
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 1B E4 00 00
+#
+name: reset
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 1D E2 00 00
+#
+name: key
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 1F E0 00 00
+#
+name: UP
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 40 BF 00 00
+#
+name: DOWN
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 41 BE 00 00
+#
+name: LEFT
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 42 BD 00 00
+#
+name: RIGHT
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 43 BC 00 00
+#
+name: KPPLUS
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 44 BB 00 00
+#
+name: freeze
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 45 BA 00 00
+#
+name: KPMINUS
+type: parsed
+protocol: NECext
+address: E7 0A 00 00
+command: 46 B9 00 00

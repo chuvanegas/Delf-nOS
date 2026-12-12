@@ -1,0 +1,32 @@
+Filetype: IR signals file
+Version: 1
+#
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 33 AA 00 00
+command: 00 FF 00 00
+#
+name: SKIP
+type: parsed
+protocol: NECext
+address: 33 AA 00 00
+command: 04 FB 00 00
+#
+name: PLAY_PAUSE
+type: parsed
+protocol: NECext
+address: 33 AA 00 00
+command: 08 F7 00 00
+#
+name: SKIP
+type: parsed
+protocol: NECext
+address: 33 AA 00 00
+command: 0C F3 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 33 AA 00 00
+command: 17 E8 00 00

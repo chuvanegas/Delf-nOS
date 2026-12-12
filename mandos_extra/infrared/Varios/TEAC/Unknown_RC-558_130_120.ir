@@ -1,0 +1,86 @@
+Filetype: IR signals file
+Version: 1
+#
+name: counter_clear
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 0A F5 00 00
+#
+name: auto_monitor
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 0C F3 00 00
+#
+name: STOP
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 10 EF 00 00
+#
+name: PAUSE
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 11 EE 00 00
+#
+name: FORWARD
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 12 ED 00 00
+#
+name: PLAY
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 13 EC 00 00
+#
+name: BACK
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 15 EA 00 00
+#
+name: RECORD
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 16 E9 00 00
+#
+name: RECORD
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 17 E8 00 00
+#
+name: display
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 1F E0 00 00
+#
+name: RTZ
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 49 B6 00 00
+#
+name: CD_sync_left
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 54 AB 00 00
+#
+name: CPS_forward
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 5C A3 00 00
+#
+name: CPS_back
+type: parsed
+protocol: NECext
+address: 82 78 00 00
+command: 5D A2 00 00

@@ -1,0 +1,128 @@
+Filetype: IR signals file
+Version: 1
+#
+name: FUNCTION
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 02 FD 00 00
+#
+name: TEST_TONE
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 03 FC 00 00
+#
+name: SPEAKER_SETUP
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 04 FB 00 00
+#
+name: FRONT
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 05 FA 00 00
+#
+name: CANCEL
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 08 F7 00 00
+#
+name: REAR
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 09 F6 00 00
+#
+name: FL_VOL
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 0A F5 00 00
+#
+name: OK
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 0C F3 00 00
+#
+name: CENTRE
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 0D F2 00 00
+#
+name: RL_VOL
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 0E F1 00 00
+#
+name: SW_VOL
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 0F F0 00 00
+#
+name: FR_VOL
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 10 EF 00 00
+#
+name: SUB
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 11 EE 00 00
+#
+name: RR_VOL
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 12 ED 00 00
+#
+name: C_VOL
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 14 EB 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 15 EA 00 00
+#
+name: SURROUND_MODE
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 17 E8 00 00
+#
+name: POWER
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 19 E6 00 00
+#
+name: VOLUME_SETUP
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 1B E4 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 1C E3 00 00
+#
+name: INPUT
+type: parsed
+protocol: NECext
+address: 51 AF 00 00
+command: 1F E0 00 00

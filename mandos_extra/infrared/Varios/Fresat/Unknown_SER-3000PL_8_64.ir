@@ -1,0 +1,164 @@
+Filetype: IR signals file
+Version: 1
+#
+name: X_KEY_2_LNB
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 00 FF 00 00
+#
+name: STORE
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 02 FD 00 00
+#
+name: NEXT
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 03 FC 00 00
+#
+name: SLEEP
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 04 FB 00 00
+#
+name: TV_SAT
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 05 FA 00 00
+#
+name: N_W
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 07 F8 00 00
+#
+name: N1
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 08 F7 00 00
+#
+name: N2
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 09 F6 00 00
+#
+name: N3
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 0A F5 00 00
+#
+name: VOLUMEUP
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 0B F4 00 00
+#
+name: N4
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 0C F3 00 00
+#
+name: N5
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 0D F2 00 00
+#
+name: N6
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 0E F1 00 00
+#
+name: VOLUMEDOWN
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 0F F0 00 00
+#
+name: B_W
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 10 EF 00 00
+#
+name: N8
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 11 EE 00 00
+#
+name: N0
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 12 ED 00 00
+#
+name: VIDEO
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 14 EB 00 00
+#
+name: N9
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 15 EA 00 00
+#
+name: AUDIO
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 16 E9 00 00
+#
+name: V_H
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 17 E8 00 00
+#
+name: CHANNELDOWN
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 18 E7 00 00
+#
+name: CHANNELUP
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 19 E6 00 00
+#
+name: C_KU
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 1A E5 00 00
+#
+name: SKEW
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 1B E4 00 00
+#
+name: MUTE
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 1E E1 00 00
+#
+name: N7
+type: parsed
+protocol: NECext
+address: 08 40 00 00
+command: 1F E0 00 00

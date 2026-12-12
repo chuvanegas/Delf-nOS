@@ -1,0 +1,32 @@
+Filetype: IR signals file
+Version: 1
+#
+name: LD
+type: parsed
+protocol: RC5
+address: 0C 00 00 00
+command: 3F 00 00 00
+#
+name: LASER_DISC
+type: parsed
+protocol: RC5
+address: 0C 00 00 00
+command: 3F 00 00 00
+#
+name: INPUT_LD
+type: parsed
+protocol: RC5
+address: 0C 00 00 00
+command: 3F 00 00 00
+#
+name: LD_DISC_B_-
+type: parsed
+protocol: RC5X
+address: 0C 00 00 00
+command: 32 00 00 00
+#
+name: LD_DISC_+_A
+type: parsed
+protocol: RC5X
+address: 0C 00 00 00
+command: 33 00 00 00

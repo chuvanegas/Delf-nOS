@@ -1,0 +1,92 @@
+name: Base universal IR (DelfinIA)
+
+# Junta TODAS las bases publicas de codigos IR y arma la base universal de DelfinIA:
+# por tipo de equipo y marca, todos los codigos conocidos de cada boton (Home, Netflix,
+# flechas...), sin repetir y los mas comunes primero. Es la que usa DelfinIA para teles
+# con control Bluetooth (LG Magic Remote, Samsung SmartRemote...).
+#
+# Fuentes: mandos_extra/infrared (base de DelfinOS), Flipper-IRDB, probonopd/irdb
+# (convertida con scripts/fuentes_ir.py) y las listas "Mando universal" de los firmwares
+# oficial, RogueMaster, Momentum y Unleashed.
+# Sale como delfinos-base-universal.zip en el Release "base-universal".
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/base_universal.py'
+      - 'scripts/fuentes_ir.py'
+      - 'mandos_extra/**'
+      - '.github/workflows/build-universal.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: base-universal-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Traer DelfínOS
+        uses: actions/checkout@v4
+
+      - name: Bajar las fuentes
+        run: |
+          set -e
+          mkdir -p /tmp/f && cd /tmp/f
+          git clone -q --depth 1 https://github.com/UberGuidoZ/Flipper-IRDB.git flipper-irdb
+          git clone -q --depth 1 https://github.com/probonopd/irdb.git irdb
+          ass=applications/main/infrared/resources/infrared/assets
+          for r in "flipperdevices/flipperzero-firmware dev oficial" \
+                   "RogueMaster/flipperzero-firmware-wPlugins 420 roguemaster" \
+                   "Next-Flip/Momentum-Firmware dev momentum" \
+                   "DarkFlippers/unleashed-firmware dev unleashed"; do
+            set -- $r
+            git clone -q --depth 1 --filter=blob:none --sparse -b "$2" "https://github.com/$1.git" "$3"
+            git -C "$3" sparse-checkout set "$ass"
+          done
+
+      - name: Convertir y armar la base universal
+        run: |
+          set -e
+          ass=applications/main/infrared/resources/infrared/assets
+          python3 scripts/fuentes_ir.py irdb /tmp/f/irdb/codes /tmp/conv/irdb
+          for fw in oficial roguemaster momentum unleashed; do
+            python3 scripts/fuentes_ir.py universales "/tmp/f/$fw/$ass" "$fw" /tmp/conv/universales
+          done
+          python3 scripts/base_universal.py paquete/infrared/DelfinOS_Universal \
+            mandos_extra/infrared /tmp/f/flipper-irdb /tmp/conv/irdb /tmp/conv/universales \
+            | tee resumen.txt
+          cat > paquete/LEEME.txt <<'EOF'
+          BASE UNIVERSAL IR DE DELFINIA
+
+          Copia la carpeta "infrared" de este zip a la raiz de la tarjeta SD
+          (queda en /ext/infrared/DelfinOS_Universal). No borra ni pisa nada de lo que
+          ya tengas en /ext/infrared: es una carpeta nueva.
+
+          DelfinIA-IR 3.4 o mas nueva la usa sola: al buscar un boton prueba PRIMERO
+          estos codigos (todos los conocidos de esa marca, sin repetir) y despues la base
+          completa, sin volver a mandar los que ya probo.
+          EOF
+          cd paquete && zip -qr9 ../delfinos-base-universal.zip . && cd ..
+          du -h delfinos-base-universal.zip
+          { echo '## Base universal IR'; echo '```'; cat resumen.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: delfinos-base-universal
+          path: delfinos-base-universal.zip
+
+      - name: Publicar en el Release "base-universal"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view base-universal >/dev/null 2>&1 || gh release create base-universal \
+            --title "Base universal IR (DelfinIA)" --latest=false \
+            --notes "Todos los codigos IR conocidos por marca y boton (Home, Netflix, flechas...), sin repetir. Baja delfinos-base-universal.zip y copia la carpeta infrared a la raiz de la SD: queda en /ext/infrared/DelfinOS_Universal. DelfinIA 3.4+ la usa sola. Se rearma cada vez que cambia la base o el generador."
+          gh release upload base-universal delfinos-base-universal.zip --clobber

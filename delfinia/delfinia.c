@@ -38,6 +38,13 @@
 
 #define IR_DIR "/ext/infrared"
 #define SAVE_DIR "/ext/infrared/DelfinOS_Guardados"
+// Base universal: por tipo de equipo y marca, TODOS los codigos conocidos de cada
+// boton (Home, Netflix, flechas...) sin repetir. Se prueba antes que la base completa.
+// Sirve para teles con control Bluetooth (LG Magic Remote, Samsung SmartRemote...):
+// el control no se puede leer, pero la tele igual entiende los codigos IR de su marca.
+#define UNI_DIR "/ext/infrared/DelfinOS_Universal"
+#define VISTOS_N 2048 // codigos ya enviados en esta busqueda (no se mandan dos veces)
+#define NOMBRES_N 16 // nombres distintos de un mismo boton dentro de un archivo
 
 #define EVT_TX_DONE 1u
 #define EVT_PAUSE 2u
@@ -45,7 +52,7 @@
 #define EVT_REMOTE_OK 4u
 #define EVT_REMOTE_DEL 5u
 
-#define DELFINIA_VER "3.3"
+#define DELFINIA_VER "3.4"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -207,24 +214,9 @@ typedef struct {
 static const Dispositivo DISPOSITIVOS[] = {
     {"Televisor",
      {"Televisores", NULL, NULL},
-     {P_POWER,
-      P_VOLUP,
-      P_VOLDN,
-      P_CHUP,
-      P_CHDN,
-      P_MUTE,
-      P_MENU,
-      P_OK,
-      P_UP,
-      P_DOWN,
-      P_LEFT,
-      P_RIGHT,
-      P_SRC,
-      P_INFO,
-      P_NETFLIX,
-      P_PRIME,
-      P_DISNEY,
-      P_YOUTUBE,
+     {P_POWER,  P_VOLUP,    P_VOLDN, P_CHUP,    P_CHDN,  P_MUTE,  P_HOME,  P_BACK,
+      P_MENU,   P_OK,       P_UP,    P_DOWN,    P_LEFT,  P_RIGHT, P_SRC,   P_INFO,
+      P_SETTINGS, P_GUIDE,  P_PLAY,  P_NETFLIX, P_PRIME, P_DISNEY, P_YOUTUBE, P_HBO,
       -1},
      NULL},
     {"TV Android / Google",
@@ -305,6 +297,8 @@ typedef struct {
     char marca[28];
     char modelo[42];
     char sig[36]; // nombre de la senal que coincidio en ese archivo
+    uint16_t nth; // cual de las senales con ese nombre (un archivo puede tener varias)
+    bool uni; // vino de la base universal
 } Hist;
 
 // Una senal IR cargada desde un archivo.
@@ -357,6 +351,8 @@ typedef struct {
     uint8_t hist_n;
     uint8_t hist_head;
     uint8_t cand; // candidato elegido
+    uint32_t* vistos; // huellas de lo ya enviado en esta busqueda (tabla hash)
+    uint16_t vistos_n;
 
     char remotes[MAXREM][64];
     uint8_t remote_n;
@@ -423,7 +419,12 @@ static void popup_msg(DelfinIA* app, const char* titulo, const char* texto, uint
 }
 
 // Carga una senal concreta (por nombre) de un archivo .ir.
-static void cargar_senal(DelfinIA* app, const char* path, const char* signame, Senal* out) {
+static void cargar_senal(
+    DelfinIA* app,
+    const char* path,
+    const char* signame,
+    uint16_t nth,
+    Senal* out) {
     memset(out, 0, sizeof(*out));
     FlipperFormat* ff = flipper_format_buffered_file_alloc(app->storage);
     if(!flipper_format_buffered_file_open_existing(ff, path)) {
@@ -434,9 +435,11 @@ static void cargar_senal(DelfinIA* app, const char* path, const char* signame, S
     FuriString* type = furi_string_alloc();
     FuriString* proto = furi_string_alloc();
 
+    uint16_t visto = 0;
     while(flipper_format_read_string(ff, "name", name)) {
         if(!flipper_format_read_string(ff, "type", type)) break;
         if(strcmp(furi_string_get_cstr(name), signame) != 0) continue;
+        if(visto++ < nth) continue; // no es esta: es otra con el mismo nombre
 
         if(strcmp(furi_string_get_cstr(type), "parsed") == 0) {
             if(!flipper_format_read_string(ff, "protocol", proto)) break;
@@ -554,8 +557,12 @@ static void registrar_hist(
     const char* path,
     const char* marca,
     const char* modelo,
-    const char* sig) {
+    const char* sig,
+    uint16_t nth,
+    bool uni) {
     uint8_t i = (uint8_t)(app->hist_head % HIST);
+    app->hist[i].nth = nth;
+    app->hist[i].uni = uni;
     snprintf(app->hist[i].path, sizeof(app->hist[i].path), "%s", path);
     snprintf(app->hist[i].marca, sizeof(app->hist[i].marca), "%s", marca ? marca : "");
     snprintf(app->hist[i].modelo, sizeof(app->hist[i].modelo), "%s", modelo ? modelo : "");
@@ -566,11 +573,44 @@ static void registrar_hist(
 
 // ---------- brute force (worker) ----------
 
+// Huella de un codigo (FNV-1a) para no mandar dos veces el mismo en una busqueda.
+static uint32_t huella(uint32_t h, const void* d, size_t n) {
+    const uint8_t* p = d;
+    for(size_t i = 0; i < n; i++) {
+        h ^= p[i];
+        h *= 16777619u;
+    }
+    return h;
+}
+
+// true si ese codigo ya se envio en esta busqueda; si no, lo anota.
+static bool ya_enviado(DelfinIA* app, uint32_t h) {
+    if(!app->vistos) return false;
+    if(h == 0) h = 1;
+    for(uint32_t k = 0; k < VISTOS_N; k++) {
+        uint32_t* c = &app->vistos[(h + k) & (VISTOS_N - 1)];
+        if(*c == h) return true;
+        if(*c == 0) {
+            if(app->vistos_n < VISTOS_N * 3 / 4) {
+                *c = h;
+                app->vistos_n++;
+            }
+            return false;
+        }
+    }
+    return false;
+}
+
+// Envia todas las senales del archivo que sean el boton buscado, saltando las que
+// ya se mandaron en esta busqueda (la base universal y la completa se pisan mucho).
+// uni = true: archivo de la base universal (todas las senales son de la misma marca,
+// asi que en la lista "Reacciono?" se distinguen por protocolo y direccion).
 static void enviar_desde_archivo(
     DelfinIA* app,
     const char* path,
     const char* marca,
-    const char* modelo) {
+    const char* modelo,
+    bool uni) {
     FlipperFormat* ff = flipper_format_buffered_file_alloc(app->storage);
     if(!flipper_format_buffered_file_open_existing(ff, path)) {
         flipper_format_free(ff);
@@ -579,14 +619,29 @@ static void enviar_desde_archivo(
     FuriString* name = furi_string_alloc();
     FuriString* type = furi_string_alloc();
     FuriString* proto = furi_string_alloc();
+    // cuantas veces aparecio cada nombre (para volver a encontrar la N-esima)
+    uint32_t nom_h[NOMBRES_N];
+    uint16_t nom_c[NOMBRES_N];
+    uint8_t nom_n = 0;
+    char etiqueta[42];
 
     while(!app->stop && flipper_format_read_string(ff, "name", name)) {
         if(!flipper_format_read_string(ff, "type", type)) break;
-        if(!coincide(furi_string_get_cstr(name), app->btn)) continue;
+        const char* nm = furi_string_get_cstr(name);
+        if(!coincide(nm, app->btn)) continue;
 
-        if(!tx_gate(app)) break;
-        registrar_hist(app, path, marca, modelo, furi_string_get_cstr(name));
-        tx_progress(app, marca, modelo);
+        uint32_t hn = huella(2166136261u, nm, strlen(nm));
+        uint16_t nth = 0;
+        uint8_t j = 0;
+        for(; j < nom_n; j++)
+            if(nom_h[j] == hn) break;
+        if(j < nom_n) {
+            nth = nom_c[j]++;
+        } else if(nom_n < NOMBRES_N) {
+            nom_h[nom_n] = hn;
+            nom_c[nom_n] = 1;
+            nom_n++;
+        }
 
         if(strcmp(furi_string_get_cstr(type), "parsed") == 0) {
             if(!flipper_format_read_string(ff, "protocol", proto)) continue;
@@ -599,6 +654,25 @@ static void enviar_desde_archivo(
             uint8_t a[4] = {0}, c[4] = {0};
             if(!flipper_format_read_hex(ff, "address", a, alen)) continue;
             if(!flipper_format_read_hex(ff, "command", c, clen)) continue;
+            uint32_t h = huella(2166136261u, &p, sizeof(p));
+            h = huella(h, a, sizeof(a));
+            h = huella(h, c, sizeof(c));
+            if(ya_enviado(app, h)) continue;
+
+            if(!tx_gate(app)) break;
+            if(uni) {
+                snprintf(
+                    etiqueta,
+                    sizeof(etiqueta),
+                    "%s %02X%02X #%u",
+                    furi_string_get_cstr(proto),
+                    a[0],
+                    a[1],
+                    (unsigned)(nth + 1));
+                modelo = etiqueta;
+            }
+            registrar_hist(app, path, marca, modelo, nm, nth, uni);
+            tx_progress(app, marca, modelo);
             InfraredMessage m = {
                 .protocol = p,
                 .address = (uint32_t)a[0] | ((uint32_t)a[1] << 8) | ((uint32_t)a[2] << 16) |
@@ -621,9 +695,20 @@ static void enviar_desde_archivo(
             if(flipper_format_get_value_count(ff, "data", &cnt) && cnt > 0 && cnt <= RAW_MAX) {
                 uint32_t* timings = malloc(cnt * sizeof(uint32_t));
                 if(timings && flipper_format_read_uint32(ff, "data", timings, (uint16_t)cnt)) {
-                    infrared_send_raw_ext(timings, cnt, true, freq, duty);
-                    app->sent++;
-                    tx_gap(app);
+                    uint32_t h = huella(2166136261u, &freq, sizeof(freq));
+                    h = huella(h, timings, cnt * sizeof(uint32_t));
+                    if(!ya_enviado(app, h) && tx_gate(app)) {
+                        if(uni) {
+                            snprintf(
+                                etiqueta, sizeof(etiqueta), "RAW #%u", (unsigned)(nth + 1));
+                            modelo = etiqueta;
+                        }
+                        registrar_hist(app, path, marca, modelo, nm, nth, uni);
+                        tx_progress(app, marca, modelo);
+                        infrared_send_raw_ext(timings, cnt, true, freq, duty);
+                        app->sent++;
+                        tx_gap(app);
+                    }
                 }
                 if(timings) free(timings);
             }
@@ -718,7 +803,7 @@ static void enviar_en_carpeta_d(DelfinIA* app, const char* path, const char* mar
                 modelo[ml] = 0;
                 FuriString* child = furi_string_alloc_printf("%s/%s", path, name);
                 enviar_desde_archivo(
-                    app, furi_string_get_cstr(child), marca ? marca : "(raiz)", modelo);
+                    app, furi_string_get_cstr(child), marca ? marca : "(raiz)", modelo, false);
                 furi_string_free(child);
             }
         }
@@ -781,10 +866,104 @@ static void enviar_en_carpeta(DelfinIA* app, const char* path, const char* marca
     enviar_en_carpeta_d(app, path, marca, 0);
 }
 
+// Compara nombres de marca ignorando mayusculas y todo lo que no sea letra o
+// numero ("LG" == "lg" == "L.G."), igual que al armar la base universal.
+static bool misma_marca(const char* a, const char* b) {
+    for(;;) {
+        while(*a && !isalnum((unsigned char)*a)) a++;
+        while(*b && !isalnum((unsigned char)*b)) b++;
+        if(!*a || !*b) return *a == *b;
+        if(tolower((unsigned char)*a) != tolower((unsigned char)*b)) return false;
+        a++;
+        b++;
+    }
+}
+
+// Base universal de una categoria: <UNI_DIR>/<Categoria>/<Marca>.ir.
+// marca != NULL: solo el archivo de esa marca. marca == NULL: todas, primero
+// "Universal" (las listas de los firmwares), luego las marcas conocidas y al final el resto.
+static void enviar_universal(DelfinIA* app, const char* path, const char* marca) {
+    File* dir = storage_file_alloc(app->storage);
+    if(!storage_dir_open(dir, path)) {
+        storage_file_free(dir);
+        return;
+    }
+    char* arena = NULL; // "LG\0Samsung\0..." (sin ".ir")
+    size_t arena_len = 0, arena_cap = 0, n = 0;
+    FileInfo info;
+    char name[96];
+    while(!app->stop && storage_dir_read(dir, &info, name, sizeof(name))) {
+        if(name[0] == '.' || (info.flags & FSF_DIRECTORY)) continue;
+        size_t l = strlen(name);
+        if(l <= 3 || strcmp(name + l - 3, ".ir") != 0) continue;
+        name[l - 3] = 0;
+        if(marca && !misma_marca(name, marca)) continue;
+        size_t need = l - 2;
+        if(arena_len + need > arena_cap) {
+            size_t nc = arena_cap ? arena_cap * 2 : 512;
+            while(nc < arena_len + need) nc *= 2;
+            char* t = realloc(arena, nc);
+            if(!t) continue;
+            arena = t;
+            arena_cap = nc;
+        }
+        memcpy(arena + arena_len, name, need);
+        arena_len += need;
+        n++;
+    }
+    storage_dir_close(dir);
+    storage_file_free(dir);
+    if(n == 0) {
+        if(arena) free(arena);
+        return;
+    }
+
+    size_t* off = malloc(n * sizeof(size_t));
+    uint8_t* hecho = calloc(n, 1);
+    if(off && hecho) {
+        size_t o = 0;
+        for(size_t i = 0; i < n; i++) {
+            off[i] = o;
+            o += strlen(arena + o) + 1;
+        }
+        // pase 0: "Universal"; pase 1: marcas populares; pase 2: el resto
+        for(int pase = 0; pase < 3 && !app->stop; pase++) {
+            for(int k = 0; (pase != 1 || MARCAS_POP[k]) && !app->stop; k++) {
+                for(size_t i = 0; i < n && !app->stop; i++) {
+                    if(hecho[i]) continue;
+                    const char* m = arena + off[i];
+                    if(pase == 0 && !misma_marca(m, "Universal")) continue;
+                    if(pase == 1 && !misma_marca(m, MARCAS_POP[k])) continue;
+                    hecho[i] = 1;
+                    FuriString* f = furi_string_alloc_printf("%s/%s.ir", path, m);
+                    enviar_desde_archivo(app, furi_string_get_cstr(f), m, "Universal", true);
+                    furi_string_free(f);
+                }
+                if(pase != 1) break; // pases 0 y 2 recorren una sola vez
+            }
+        }
+    }
+    if(off) free(off);
+    if(hecho) free(hecho);
+    free(arena);
+}
+
 static int32_t tx_worker(void* ctx) {
     DelfinIA* app = ctx;
     const Dispositivo* d = &DISPOSITIVOS[app->dev];
     bool filtrar = app->marca_filtro[0] != 0;
+    // Tabla de lo ya enviado: asi la base completa no repite lo que ya probo la universal.
+    app->vistos = calloc(VISTOS_N, sizeof(uint32_t));
+    app->vistos_n = 0;
+
+    // 1) Base universal (si esta en la SD): todos los codigos de la marca, sin repetir.
+    for(int i = 0; i < 3 && d->folders[i] && !app->stop; i++) {
+        FuriString* base = furi_string_alloc_printf("%s/%s", UNI_DIR, d->folders[i]);
+        enviar_universal(app, furi_string_get_cstr(base), filtrar ? app->marca_filtro : NULL);
+        furi_string_free(base);
+    }
+
+    // 2) Base completa (mando por mando), saltando lo que ya se mando.
     for(int i = 0; i < 3 && d->folders[i] && !app->stop; i++) {
         FuriString* base;
         if(filtrar) {
@@ -798,6 +977,10 @@ static int32_t tx_worker(void* ctx) {
             enviar_en_carpeta(app, furi_string_get_cstr(base), NULL);
         }
         furi_string_free(base);
+    }
+    if(app->vistos) {
+        free(app->vistos);
+        app->vistos = NULL;
     }
     view_dispatcher_send_custom_event(app->view_dispatcher, EVT_TX_DONE);
     return 0;
@@ -879,7 +1062,7 @@ static bool escribir_senal(DelfinIA* app, const char* nombre_boton, Senal* s) {
 static void guardar_boton(DelfinIA* app, uint8_t idx) {
     Hist* h = &app->hist[idx];
     Senal s;
-    cargar_senal(app, h->path, h->sig, &s);
+    cargar_senal(app, h->path, h->sig, h->nth, &s);
     bool ok = s.ok && escribir_senal(app, BOTONES[app->btn].canon, &s);
     if(s.data) free(s.data);
 
@@ -893,8 +1076,83 @@ static void guardar_boton(DelfinIA* app, uint8_t idx) {
     }
 }
 
+// Desde la base universal, "mando completo" = todos los botones de esa marca que
+// usan el MISMO protocolo y direccion que el codigo que funciono (la misma familia de
+// control). Un boton por nombre: el mas comun, que en la base universal va primero.
+static bool guardar_familia(DelfinIA* app, Hist* h, char* dst, size_t dst_len) {
+    Senal ref;
+    cargar_senal(app, h->path, h->sig, h->nth, &ref);
+    if(ref.data) free(ref.data);
+    if(!ref.ok || ref.raw) return false;
+
+    storage_common_mkdir(app->storage, SAVE_DIR);
+    snprintf(dst, dst_len, "%s/%s_%s_%02X%02X.ir", SAVE_DIR, h->marca, ref.protocol, ref.addr[0], ref.addr[1]);
+    for(int n = 2; storage_common_exists(app->storage, dst) && n <= 9; n++)
+        snprintf(
+            dst, dst_len, "%s/%s_%s_%02X%02X_%d.ir", SAVE_DIR, h->marca, ref.protocol, ref.addr[0], ref.addr[1], n);
+
+    FlipperFormat* in = flipper_format_buffered_file_alloc(app->storage);
+    FlipperFormat* out = flipper_format_file_alloc(app->storage);
+    bool ok = flipper_format_buffered_file_open_existing(in, h->path) &&
+              flipper_format_file_open_always(out, dst) &&
+              flipper_format_write_header_cstr(out, "IR signals file", 1);
+    uint16_t escritos = 0;
+    if(ok) {
+        FuriString* name = furi_string_alloc();
+        FuriString* type = furi_string_alloc();
+        FuriString* proto = furi_string_alloc();
+        uint32_t ya[MAXSIG];
+        uint8_t ya_n = 0;
+        while(flipper_format_read_string(in, "name", name)) {
+            if(!flipper_format_read_string(in, "type", type)) break;
+            if(strcmp(furi_string_get_cstr(type), "parsed") != 0) continue;
+            if(!flipper_format_read_string(in, "protocol", proto)) continue;
+            if(strcmp(furi_string_get_cstr(proto), ref.protocol) != 0) continue;
+            uint8_t a[4] = {0}, c[4] = {0};
+            if(!flipper_format_read_hex(in, "address", a, ref.alen)) continue;
+            if(!flipper_format_read_hex(in, "command", c, ref.clen)) continue;
+            if(memcmp(a, ref.addr, ref.alen) != 0) continue;
+            const char* nm = furi_string_get_cstr(name);
+            uint32_t hn = huella(2166136261u, nm, strlen(nm));
+            bool repetido = false;
+            for(uint8_t k = 0; k < ya_n; k++)
+                if(ya[k] == hn) repetido = true;
+            if(repetido || ya_n >= MAXSIG) continue;
+            ya[ya_n++] = hn;
+            flipper_format_write_comment_cstr(out, "DelfinIA (base universal)");
+            flipper_format_write_string_cstr(out, "name", nm);
+            flipper_format_write_string_cstr(out, "type", "parsed");
+            flipper_format_write_string_cstr(out, "protocol", ref.protocol);
+            flipper_format_write_hex(out, "address", a, ref.alen);
+            flipper_format_write_hex(out, "command", c, ref.clen);
+            escritos++;
+        }
+        furi_string_free(name);
+        furi_string_free(type);
+        furi_string_free(proto);
+    }
+    flipper_format_buffered_file_close(in);
+    flipper_format_free(in);
+    flipper_format_free(out);
+    return ok && escritos > 0;
+}
+
 static void guardar_completo(DelfinIA* app, uint8_t idx) {
     Hist* h = &app->hist[idx];
+    if(h->uni) {
+        char dst[220];
+        bool ok = guardar_familia(app, h, dst, sizeof(dst));
+        detener_worker(app);
+        if(ok) {
+            const char* corto = strrchr(dst, '/');
+            char t[160];
+            snprintf(t, sizeof(t), "Mando completo:\n%s\nBACK = otro boton", corto ? corto + 1 : dst);
+            popup_msg(app, "Guardado!", t, ST_SAVED);
+        } else {
+            popup_msg(app, "No se pudo", "Usa 'Guardar este\nboton'. BACK = volver", ST_SAVED);
+        }
+        return;
+    }
     storage_common_mkdir(app->storage, SAVE_DIR);
     char dst[220];
     snprintf(dst, sizeof(dst), "%s/%s_%s.ir", SAVE_DIR, h->marca, h->modelo);
@@ -916,7 +1174,7 @@ static void guardar_completo(DelfinIA* app, uint8_t idx) {
 static void probar_candidato(DelfinIA* app, uint8_t idx) {
     Hist* h = &app->hist[idx];
     Senal s;
-    cargar_senal(app, h->path, h->sig, &s);
+    cargar_senal(app, h->path, h->sig, h->nth, &s);
     if(s.ok) {
         for(int k = 0; k < 2 && !app->stop; k++) {
             enviar_senal(&s);
@@ -1052,7 +1310,7 @@ static void enviar_boton_guardado(DelfinIA* app, const char* signame) {
     char path[200];
     snprintf(path, sizeof(path), "%s/%s.ir", SAVE_DIR, app->remotes[app->sel_remote]);
     Senal s;
-    cargar_senal(app, path, signame, &s);
+    cargar_senal(app, path, signame, 0, &s);
     if(s.ok) enviar_senal_veces(&s, 6); // repetir para que el equipo responda
     if(s.data) free(s.data);
 }
@@ -1468,19 +1726,28 @@ static void menu_marcas(DelfinIA* app) {
     bool truncado = false;
 
     if(filtro) {
+        // r = 0: carpetas de marca de la base completa; r = 1: <Marca>.ir de la universal
+        for(int r = 0; r < 2 && !truncado; r++)
         for(int i = 0; i < 3 && d->folders[i] && !truncado; i++) {
-            FuriString* base = furi_string_alloc_printf("%s/%s", IR_DIR, d->folders[i]);
+            FuriString* base =
+                furi_string_alloc_printf("%s/%s", r ? UNI_DIR : IR_DIR, d->folders[i]);
             File* dir = storage_file_alloc(app->storage);
             if(storage_dir_open(dir, furi_string_get_cstr(base))) {
                 FileInfo info;
                 char name[64];
                 while(storage_dir_read(dir, &info, name, sizeof(name))) {
                     if(name[0] == '.') continue;
-                    if(!(info.flags & FSF_DIRECTORY)) continue;
+                    if(r == 0 && !(info.flags & FSF_DIRECTORY)) continue;
+                    if(r == 1) {
+                        size_t l = strlen(name);
+                        if((info.flags & FSF_DIRECTORY) || l <= 3 || strcmp(name + l - 3, ".ir") != 0)
+                            continue;
+                        name[l - 3] = 0;
+                    }
                     if(!contiene_ci(name, app->marca_busq)) continue;
                     bool dup = false;
                     for(uint8_t k = 0; k < app->hit_n; k++)
-                        if(strcmp(app->marca_hits[k], name) == 0) {
+                        if(misma_marca(app->marca_hits[k], name)) {
                             dup = true;
                             break;
                         }

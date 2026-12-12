@@ -1146,7 +1146,7 @@ static void guardar_completo(DelfinIA* app, uint8_t idx) {
         if(ok) {
             const char* corto = strrchr(dst, '/');
             char t[160];
-            snprintf(t, sizeof(t), "Mando completo:\n%s\nBACK = otro boton", corto ? corto + 1 : dst);
+            snprintf(t, sizeof(t), "Mando completo:\n%.100s\nBACK = otro boton", corto ? corto + 1 : dst);
             popup_msg(app, "Guardado!", t, ST_SAVED);
         } else {
             popup_msg(app, "No se pudo", "Usa 'Guardar este\nboton'. BACK = volver", ST_SAVED);

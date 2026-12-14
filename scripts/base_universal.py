@@ -183,6 +183,7 @@ def generar(bases, destino, c_texto):
     destino = Path(destino)
     resumen = {}
     for categoria, marcas in sorted(datos.items()):
+        por_boton_marcas = defaultdict(list)  # canon -> [(codigos, archivo)]
         for marca, por_boton in sorted(marcas.items()):
             texto, total = texto_marca(categoria, marca, por_boton, botones)
             if not total:
@@ -192,7 +193,25 @@ def generar(bases, destino, c_texto):
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(texto, encoding="utf-8")
             resumen[(categoria, marca)] = total
+            for canon, (parsed, raw) in por_boton.items():
+                n = len(parsed) or min(len(raw), MAX_RAW)
+                if n:
+                    por_boton_marcas[canon].append((n, seguro))
+        escribir_indice(destino / categoria, botones, por_boton_marcas)
     return resumen
+
+
+def escribir_indice(carpeta, botones, por_boton_marcas):
+    """<Categoria>/_botones/<Boton>.txt: las marcas que TIENEN ese boton (una por linea,
+    las de mas codigos primero). DelfinIA abre solo esas en vez de todos los archivos;
+    si el boton no existe en la categoria, el archivo queda vacio y termina al instante."""
+    if not carpeta.is_dir():
+        return
+    idx = carpeta / "_botones"
+    idx.mkdir(exist_ok=True)
+    for canon, _exact, _syns in botones:
+        lista = sorted(por_boton_marcas.get(canon, []), key=lambda t: (-t[0], t[1].lower()))
+        (idx / f"{canon}.txt").write_text("".join(f"{m}\n" for _, m in lista), encoding="utf-8")
 
 
 def main(argv):

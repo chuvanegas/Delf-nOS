@@ -92,3 +92,15 @@ def test_junta_varias_bases_y_une_la_misma_marca(tmp_path):
     assert resumen == {("Televisores", "LG"): 2}
     sig = bu.leer_ir((tmp_path / "out" / "Televisores" / "LG.ir").read_text())
     assert [s["name"] for s in sig] == ["Power", "Netflix"]
+
+
+def test_indice_por_boton(tmp_path):
+    base = tmp_path / "base"
+    escribir(base / "Televisores" / "LG" / "a.ir", senal("Power", "08"), senal("Netflix", "56"))
+    escribir(base / "Televisores" / "Sony" / "b.ir", senal("Power", "15", "SIRC", "01 00 00 00"),
+             senal("Power", "2E", "SIRC", "01 00 00 00"))
+    bu.generar(base, tmp_path / "out", C_MINI)
+    idx = tmp_path / "out" / "Televisores" / "_botones"
+    assert (idx / "Power.txt").read_text() == "Sony\nLG\n"  # Sony tiene 2 codigos de Power
+    assert (idx / "Netflix.txt").read_text() == "LG\n"
+    assert (idx / "Up.txt").read_text() == ""  # nadie lo tiene: vacio

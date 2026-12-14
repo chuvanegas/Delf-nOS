@@ -67,7 +67,7 @@ jobs:
           (queda en /ext/infrared/DelfinOS_Universal). No borra ni pisa nada de lo que
           ya tengas en /ext/infrared: es una carpeta nueva.
 
-          DelfinIA-IR 3.4 o mas nueva la usa sola: al buscar un boton prueba PRIMERO
+          DelfinIA-IR 3.5 o mas nueva la usa sola: al buscar un boton prueba PRIMERO
           estos codigos (todos los conocidos de esa marca, sin repetir) y despues la base
           completa, sin volver a mandar los que ya probo.
           EOF

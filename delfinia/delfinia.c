@@ -52,7 +52,7 @@
 #define EVT_REMOTE_OK 4u
 #define EVT_REMOTE_DEL 5u
 
-#define DELFINIA_VER "3.4"
+#define DELFINIA_VER "3.5"
 #define TX_GAP_MS 140
 #define RAW_MAX 2048
 #define HIST 6
@@ -352,6 +352,7 @@ typedef struct {
     uint8_t hist_head;
     uint8_t cand; // candidato elegido
     uint32_t* vistos; // huellas de lo ya enviado en esta busqueda (tabla hash)
+    bool hay_base; // se encontro alguna base para este equipo
     uint16_t vistos_n;
 
     char remotes[MAXREM][64];
@@ -801,6 +802,7 @@ static void enviar_en_carpeta_d(DelfinIA* app, const char* path, const char* mar
                 if(ml >= sizeof(modelo)) ml = sizeof(modelo) - 1;
                 memcpy(modelo, name, ml);
                 modelo[ml] = 0;
+                tx_progress(app, marca ? marca : "(raiz)", modelo);
                 FuriString* child = furi_string_alloc_printf("%s/%s", path, name);
                 enviar_desde_archivo(
                     app, furi_string_get_cstr(child), marca ? marca : "(raiz)", modelo, false);
@@ -882,40 +884,86 @@ static bool misma_marca(const char* a, const char* b) {
 // Base universal de una categoria: <UNI_DIR>/<Categoria>/<Marca>.ir.
 // marca != NULL: solo el archivo de esa marca. marca == NULL: todas, primero
 // "Universal" (las listas de los firmwares), luego las marcas conocidas y al final el resto.
-static void enviar_universal(DelfinIA* app, const char* path, const char* marca) {
-    File* dir = storage_file_alloc(app->storage);
-    if(!storage_dir_open(dir, path)) {
-        storage_file_free(dir);
-        return;
+// Lee <path>/_botones/<Boton>.txt (marcas que TIENEN ese boton, una por linea) y las
+// deja en 'arena' separadas por \0. Asi "Todas" abre solo esas marcas, no cientos de
+// archivos que no tienen el boton. Devuelve false si no hay indice (base vieja).
+static bool leer_indice(DelfinIA* app, const char* path, char** arena, size_t* n) {
+    FuriString* f = furi_string_alloc_printf("%s/_botones/%s.txt", path, BOTONES[app->btn].canon);
+    File* file = storage_file_alloc(app->storage);
+    bool ok = storage_file_open(file, furi_string_get_cstr(f), FSAM_READ, FSOM_OPEN_EXISTING);
+    furi_string_free(f);
+    if(ok) {
+        uint64_t sz = storage_file_size(file);
+        if(sz > 32768) sz = 32768;
+        char* buf = malloc((size_t)sz + 1);
+        size_t rd = buf ? storage_file_read(file, buf, (uint16_t)sz) : 0;
+        if(buf) {
+            buf[rd] = 0;
+            // "LG\nSony\n" -> "LG\0Sony\0", sin lineas vacias
+            size_t w = 0;
+            *n = 0;
+            for(size_t i = 0; i < rd; i++) {
+                char c = buf[i];
+                if(c == '\r') continue;
+                if(c == '\n') {
+                    if(w > 0 && buf[w - 1] != 0) {
+                        buf[w++] = 0;
+                        (*n)++;
+                    }
+                } else {
+                    buf[w++] = c;
+                }
+            }
+            if(w > 0 && buf[w - 1] != 0) {
+                buf[w++] = 0;
+                (*n)++;
+            }
+            *arena = buf;
+        } else {
+            ok = false;
+        }
     }
+    storage_file_close(file);
+    storage_file_free(file);
+    return ok;
+}
+
+// Devuelve cuantos archivos de marca encontro (0 = esa marca no esta en la universal).
+static size_t enviar_universal(DelfinIA* app, const char* path, const char* marca) {
     char* arena = NULL; // "LG\0Samsung\0..." (sin ".ir")
     size_t arena_len = 0, arena_cap = 0, n = 0;
-    FileInfo info;
-    char name[96];
-    while(!app->stop && storage_dir_read(dir, &info, name, sizeof(name))) {
-        if(name[0] == '.' || (info.flags & FSF_DIRECTORY)) continue;
-        size_t l = strlen(name);
-        if(l <= 3 || strcmp(name + l - 3, ".ir") != 0) continue;
-        name[l - 3] = 0;
-        if(marca && !misma_marca(name, marca)) continue;
-        size_t need = l - 2;
-        if(arena_len + need > arena_cap) {
-            size_t nc = arena_cap ? arena_cap * 2 : 512;
-            while(nc < arena_len + need) nc *= 2;
-            char* t = realloc(arena, nc);
-            if(!t) continue;
-            arena = t;
-            arena_cap = nc;
+    if(marca || !leer_indice(app, path, &arena, &n)) {
+        // sin indice (base vieja) o con marca elegida: listar los <Marca>.ir de la carpeta
+        File* dir = storage_file_alloc(app->storage);
+        if(storage_dir_open(dir, path)) {
+            FileInfo info;
+            char name[96];
+            while(!app->stop && storage_dir_read(dir, &info, name, sizeof(name))) {
+                if(name[0] == '.' || (info.flags & FSF_DIRECTORY)) continue;
+                size_t l = strlen(name);
+                if(l <= 3 || strcmp(name + l - 3, ".ir") != 0) continue;
+                name[l - 3] = 0;
+                if(marca && !misma_marca(name, marca)) continue;
+                size_t need = l - 2;
+                if(arena_len + need > arena_cap) {
+                    size_t nc = arena_cap ? arena_cap * 2 : 512;
+                    while(nc < arena_len + need) nc *= 2;
+                    char* t = realloc(arena, nc);
+                    if(!t) continue;
+                    arena = t;
+                    arena_cap = nc;
+                }
+                memcpy(arena + arena_len, name, need);
+                arena_len += need;
+                n++;
+            }
         }
-        memcpy(arena + arena_len, name, need);
-        arena_len += need;
-        n++;
+        storage_dir_close(dir);
+        storage_file_free(dir);
     }
-    storage_dir_close(dir);
-    storage_file_free(dir);
     if(n == 0) {
         if(arena) free(arena);
-        return;
+        return 0;
     }
 
     size_t* off = malloc(n * sizeof(size_t));
@@ -935,6 +983,7 @@ static void enviar_universal(DelfinIA* app, const char* path, const char* marca)
                     if(pase == 0 && !misma_marca(m, "Universal")) continue;
                     if(pase == 1 && !misma_marca(m, MARCAS_POP[k])) continue;
                     hecho[i] = 1;
+                    tx_progress(app, m, "revisando...");
                     FuriString* f = furi_string_alloc_printf("%s/%s.ir", path, m);
                     enviar_desde_archivo(app, furi_string_get_cstr(f), m, "Universal", true);
                     furi_string_free(f);
@@ -946,6 +995,7 @@ static void enviar_universal(DelfinIA* app, const char* path, const char* marca)
     if(off) free(off);
     if(hecho) free(hecho);
     free(arena);
+    return n;
 }
 
 static int32_t tx_worker(void* ctx) {
@@ -956,24 +1006,39 @@ static int32_t tx_worker(void* ctx) {
     app->vistos = calloc(VISTOS_N, sizeof(uint32_t));
     app->vistos_n = 0;
 
+    app->hay_base = false;
+    bool con_universal[3] = {false, false, false};
+
     // 1) Base universal (si esta en la SD): todos los codigos de la marca, sin repetir.
     for(int i = 0; i < 3 && d->folders[i] && !app->stop; i++) {
         FuriString* base = furi_string_alloc_printf("%s/%s", UNI_DIR, d->folders[i]);
-        enviar_universal(app, furi_string_get_cstr(base), filtrar ? app->marca_filtro : NULL);
+        if(storage_common_exists(app->storage, furi_string_get_cstr(base))) {
+            app->hay_base = true;
+            size_t n = enviar_universal(
+                app, furi_string_get_cstr(base), filtrar ? app->marca_filtro : NULL);
+            // con marca elegida que no esta en la universal (p.ej. un mando propio),
+            // se busca igual en la base completa
+            con_universal[i] = !filtrar || n > 0;
+        }
         furi_string_free(base);
     }
 
-    // 2) Base completa (mando por mando), saltando lo que ya se mando.
+    // 2) Base completa (mando por mando), SOLO si esa categoria no esta en la universal:
+    //    la universal ya trae todos sus codigos, recorrerla otra vez solo hacia lento.
     for(int i = 0; i < 3 && d->folders[i] && !app->stop; i++) {
+        if(con_universal[i]) continue;
         FuriString* base;
         if(filtrar) {
             // solo la carpeta de la marca elegida (si existe en esta categoria)
             base = furi_string_alloc_printf(
                 "%s/%s/%s", IR_DIR, d->folders[i], app->marca_filtro);
-            if(storage_common_exists(app->storage, furi_string_get_cstr(base)))
+            if(storage_common_exists(app->storage, furi_string_get_cstr(base))) {
+                app->hay_base = true;
                 enviar_en_carpeta(app, furi_string_get_cstr(base), app->marca_filtro);
+            }
         } else {
             base = furi_string_alloc_printf("%s/%s", IR_DIR, d->folders[i]);
+            if(storage_common_exists(app->storage, furi_string_get_cstr(base))) app->hay_base = true;
             enviar_en_carpeta(app, furi_string_get_cstr(base), NULL);
         }
         furi_string_free(base);
@@ -2111,19 +2176,28 @@ static bool custom_event_cb(void* context, uint32_t event) {
         furi_thread_join(app->worker);
         furi_thread_free(app->worker);
         app->worker = NULL;
-        if(app->sent == 0) {
+        if(!app->hay_base) {
             popup_msg(
                 app,
                 "Sin base",
                 "Falta la base IR en\n/ext/infrared. BACK",
                 ST_RESULT);
-        } else {
-            char t[80];
+        } else if(app->sent == 0) {
+            char t[96];
             snprintf(
                 t,
                 sizeof(t),
-                "Probe %lu codigos.\nNo reacciono? proba\notra categoria. BACK",
-                (unsigned long)app->sent);
+                "No hay codigos de\n'%s' para este\nequipo. BACK",
+                BOTONES[app->btn].canon);
+            popup_msg(app, "Sin codigos", t, ST_RESULT);
+        } else {
+            char t[120];
+            snprintf(
+                t,
+                sizeof(t),
+                "Probe TODOS: %lu codigos\nde '%s' (sin repetir).\nNo reacciono? BACK",
+                (unsigned long)app->sent,
+                BOTONES[app->btn].canon);
             popup_msg(app, "Termino", t, ST_RESULT);
         }
         return true;

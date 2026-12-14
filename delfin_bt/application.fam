@@ -6,7 +6,7 @@ App(
     stack_size=4 * 1024,
     fap_category="Bluetooth",
     fap_author="Chu",
-    fap_version="1.2",
+    fap_version="2.0",
     fap_icon="icon.png",
     fap_libs=["ble_profile"],
     fap_file_assets="profiles_db",

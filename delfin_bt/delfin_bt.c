@@ -129,6 +129,10 @@ typedef struct {
 
     char text_buf[64];
     int16_t mdx, mdy; // acumulador raton (no usado, reservado)
+    bool kb_volver; // el teclado se abrio desde el control: volver ahi
+    uint8_t page; // vista control: 0 = Navegar (cruz), 1 = Teclas (grilla)
+    uint8_t sel; // tecla elegida en la grilla
+    int8_t pressed; // tecla apretada ahora (para iluminarla), -1 = ninguna
 } DelfinBT;
 
 typedef struct {
@@ -138,6 +142,8 @@ typedef struct {
 static void menu_main(DelfinBT* app);
 static void menu_cb(void* context, uint32_t index);
 static void abrir_emparejar(DelfinBT* app);
+static void abrir_control(DelfinBT* app, uint8_t page);
+static void abrir_teclado(DelfinBT* app);
 static void text_done(void* context);
 
 // =================== BLE / envio de teclas ===================
@@ -387,7 +393,7 @@ static void menu_main(DelfinBT* app) {
     submenu_set_header(app->submenu, hdr);
     submenu_add_item(app->submenu, "Emparejar con la TV", IDX_PAIR, menu_cb, app);
     submenu_add_item(app->submenu, "Control (navegar)", IDX_CTRL, menu_cb, app);
-    submenu_add_item(app->submenu, "Botones extra", IDX_EXTRAS, menu_cb, app);
+    submenu_add_item(app->submenu, "Todas las teclas", IDX_EXTRAS, menu_cb, app);
     submenu_add_item(app->submenu, "Teclado: escribir", IDX_KB, menu_cb, app);
     submenu_add_item(app->submenu, "Raton / puntero", IDX_MOUSE, menu_cb, app);
     char pl[48];
@@ -396,34 +402,6 @@ static void menu_main(DelfinBT* app) {
     submenu_add_item(app->submenu, "Reconectar (anunciar)", IDX_RECONN, menu_cb, app);
     submenu_add_item(app->submenu, "Olvidar emparejamiento", IDX_FORGET, menu_cb, app);
     app->state = ST_MENU;
-    view_dispatcher_switch_to_view(app->vd, VIEW_MENU);
-}
-
-// Botones extra (taps)
-typedef struct {
-    const char* label;
-    BtnId btn;
-} ExtraItem;
-static const ExtraItem EXTRAS[] = {
-    {"Power (apagar/prender)", B_POWER},
-    {"Home (inicio)", B_HOME},
-    {"Menu", B_MENU},
-    {"Buscar / Asistente", B_SEARCH},
-    {"Play / Pausa", B_PLAY},
-    {"Silenciar", B_MUTE},
-    {"Siguiente >>", B_NEXT},
-    {"Anterior <<", B_PREV},
-    {"Atras", B_BACK},
-};
-#define N_EXTRAS (sizeof(EXTRAS) / sizeof(EXTRAS[0]))
-
-static void menu_extras(DelfinBT* app) {
-    submenu_reset(app->submenu);
-    submenu_set_header(app->submenu, "Botones extra (OK=enviar)");
-    for(uint32_t i = 0; i < N_EXTRAS; i++)
-        submenu_add_item(app->submenu, EXTRAS[i].label, i, menu_cb, app);
-    submenu_add_item(app->submenu, "Volver", IDX_BACKITEM, menu_cb, app);
-    app->state = ST_EXTRAS;
     view_dispatcher_switch_to_view(app->vd, VIEW_MENU);
 }
 
@@ -446,18 +424,11 @@ static void menu_cb(void* context, uint32_t index) {
     switch(app->state) {
     case ST_MENU:
         if(index == IDX_CTRL) {
-            app->state = ST_REMOTE;
-            with_view_model(app->remote_view, VModel * m, { m->app = app; }, true);
-            view_dispatcher_switch_to_view(app->vd, VIEW_REMOTE);
+            abrir_control(app, 0);
         } else if(index == IDX_EXTRAS) {
-            menu_extras(app);
+            abrir_control(app, 1);
         } else if(index == IDX_KB) {
-            app->text_buf[0] = 0;
-            text_input_set_header_text(app->text_input, "Escribi y OK para enviar");
-            text_input_set_result_callback(
-                app->text_input, text_done, app, app->text_buf, sizeof(app->text_buf), true);
-            app->state = ST_KB;
-            view_dispatcher_switch_to_view(app->vd, VIEW_TEXT);
+            abrir_teclado(app);
         } else if(index == IDX_MOUSE) {
             app->state = ST_MOUSE;
             with_view_model(app->mouse_view, VModel * m, { m->app = app; }, true);
@@ -474,12 +445,6 @@ static void menu_cb(void* context, uint32_t index) {
             abrir_emparejar(app);
         }
         break;
-    case ST_EXTRAS:
-        if(index == IDX_BACKITEM)
-            menu_main(app);
-        else if(index < N_EXTRAS)
-            send_btn(app, EXTRAS[index].btn);
-        break;
     case ST_PROFILES:
         if(index == IDX_BACKITEM || index >= app->prof_n) {
             menu_main(app);
@@ -493,11 +458,257 @@ static void menu_cb(void* context, uint32_t index) {
     }
 }
 
-// =================== vista CONTROL (navegacion) ===================
+// =================== vista CONTROL ===================
+// Dos paginas en la misma vista:
+//  0 "Navegar": cruz grande (flechas y OK van directo a la TV) + guia de lo que
+//    hace cada tecla al MANTENERLA. Atras = Atras en la TV.
+//  1 "Teclas": grilla de 12 teclas con iconos; flechas eligen, OK envia
+//    (mantener OK repite, sirve para el volumen). Atras = volver a Navegar.
+// En las dos: mantener Atras = menu.
 
-static void draw_key(Canvas* c, int x, int y, int w, int h, const char* t) {
-    canvas_draw_rframe(c, x, y, w, h, 3);
-    canvas_draw_str_aligned(c, x + w / 2, y + h / 2, AlignCenter, AlignCenter, t);
+typedef enum {
+    IC_POWER,
+    IC_HOME,
+    IC_BACK,
+    IC_MENU,
+    IC_VOLUP,
+    IC_VOLDN,
+    IC_MUTE,
+    IC_PLAY,
+    IC_PREV,
+    IC_NEXT,
+    IC_SEARCH,
+    IC_KEYB,
+} Icono;
+
+typedef struct {
+    const char* label;
+    Icono icon;
+    int8_t btn; // BtnId, o -1 = abrir teclado
+} Tecla;
+
+#define GRID_COLS 4
+#define GRID_ROWS 3
+static const Tecla TECLAS[GRID_COLS * GRID_ROWS] = {
+    {"Encender / Apagar", IC_POWER, B_POWER},
+    {"Inicio (Home)", IC_HOME, B_HOME},
+    {"Atras", IC_BACK, B_BACK},
+    {"Menu", IC_MENU, B_MENU},
+    {"Volumen +", IC_VOLUP, B_VOLUP},
+    {"Volumen -", IC_VOLDN, B_VOLDN},
+    {"Silencio", IC_MUTE, B_MUTE},
+    {"Play / Pausa", IC_PLAY, B_PLAY},
+    {"Anterior", IC_PREV, B_PREV},
+    {"Siguiente", IC_NEXT, B_NEXT},
+    {"Buscar / Voz", IC_SEARCH, B_SEARCH},
+    {"Teclado (escribir)", IC_KEYB, -1},
+};
+
+// teclas de la pagina Navegar (para iluminar la que se aprieta)
+enum { NP_UP = 0, NP_DOWN, NP_LEFT, NP_RIGHT, NP_OK };
+
+static void abrir_control(DelfinBT* app, uint8_t page) {
+    app->page = page;
+    app->pressed = -1;
+    app->state = ST_REMOTE;
+    with_view_model(app->remote_view, VModel * m, { m->app = app; }, true);
+    view_dispatcher_switch_to_view(app->vd, VIEW_REMOTE);
+}
+
+static void abrir_teclado(DelfinBT* app) {
+    app->kb_volver = app->state == ST_REMOTE;
+    app->text_buf[0] = 0;
+    text_input_set_header_text(app->text_input, "Escribi y OK para enviar");
+    text_input_set_result_callback(
+        app->text_input, text_done, app, app->text_buf, sizeof(app->text_buf), true);
+    app->state = ST_KB;
+    view_dispatcher_switch_to_view(app->vd, VIEW_TEXT);
+}
+
+// ---- iconos dibujados (unos 11x11, centrados en cx,cy) ----
+
+static void ic_parlante(Canvas* c, int x, int y) {
+    canvas_draw_box(c, x - 6, y - 2, 3, 5);
+    canvas_draw_line(c, x - 3, y - 2, x, y - 5);
+    canvas_draw_line(c, x, y - 5, x, y + 5);
+    canvas_draw_line(c, x, y + 5, x - 3, y + 2);
+}
+
+static void dibujar_icono(Canvas* c, Icono ic, int x, int y) {
+    switch(ic) {
+    case IC_POWER:
+        canvas_draw_circle(c, x, y + 1, 5);
+        canvas_draw_line(c, x, y - 6, x, y + 1);
+        canvas_draw_line(c, x + 1, y - 6, x + 1, y + 1);
+        break;
+    case IC_HOME:
+        canvas_draw_line(c, x - 6, y, x, y - 6);
+        canvas_draw_line(c, x, y - 6, x + 6, y);
+        canvas_draw_frame(c, x - 4, y, 9, 6);
+        canvas_draw_box(c, x - 1, y + 2, 3, 4);
+        break;
+    case IC_BACK:
+        canvas_draw_line(c, x - 5, y - 2, x + 2, y - 2);
+        canvas_draw_line(c, x - 5, y - 2, x - 2, y - 5);
+        canvas_draw_line(c, x - 5, y - 2, x - 2, y + 1);
+        canvas_draw_line(c, x + 2, y - 2, x + 5, y + 1);
+        canvas_draw_line(c, x + 5, y + 1, x + 2, y + 4);
+        canvas_draw_line(c, x + 2, y + 4, x - 3, y + 4);
+        break;
+    case IC_MENU:
+        canvas_draw_box(c, x - 5, y - 4, 11, 2);
+        canvas_draw_box(c, x - 5, y, 11, 2);
+        canvas_draw_box(c, x - 5, y + 4, 11, 2);
+        break;
+    case IC_VOLUP:
+        ic_parlante(c, x - 1, y);
+        canvas_draw_line(c, x + 2, y, x + 6, y);
+        canvas_draw_line(c, x + 4, y - 2, x + 4, y + 2);
+        break;
+    case IC_VOLDN:
+        ic_parlante(c, x - 1, y);
+        canvas_draw_line(c, x + 2, y, x + 6, y);
+        break;
+    case IC_MUTE:
+        ic_parlante(c, x - 1, y);
+        canvas_draw_line(c, x + 2, y - 2, x + 6, y + 2);
+        canvas_draw_line(c, x + 2, y + 2, x + 6, y - 2);
+        break;
+    case IC_PLAY:
+        for(int i = 0; i < 5; i++) canvas_draw_line(c, x - 6 + i, y - 5 + i, x - 6 + i, y + 5 - i);
+        canvas_draw_box(c, x + 1, y - 4, 2, 9);
+        canvas_draw_box(c, x + 4, y - 4, 2, 9);
+        break;
+    case IC_PREV:
+        canvas_draw_box(c, x - 6, y - 4, 2, 9);
+        for(int i = 0; i < 5; i++) canvas_draw_line(c, x - 4 + i, y - i, x - 4 + i, y + i);
+        for(int i = 0; i < 5; i++) canvas_draw_line(c, x + 1 + i, y - i, x + 1 + i, y + i);
+        break;
+    case IC_NEXT:
+        for(int i = 0; i < 5; i++) canvas_draw_line(c, x - 6 + i, y - 4 + i, x - 6 + i, y + 4 - i);
+        for(int i = 0; i < 5; i++) canvas_draw_line(c, x - 1 + i, y - 4 + i, x - 1 + i, y + 4 - i);
+        canvas_draw_box(c, x + 4, y - 4, 2, 9);
+        break;
+    case IC_SEARCH:
+        canvas_draw_circle(c, x - 1, y - 1, 4);
+        canvas_draw_line(c, x + 2, y + 2, x + 5, y + 5);
+        canvas_draw_line(c, x + 3, y + 2, x + 6, y + 5);
+        break;
+    case IC_KEYB:
+        canvas_draw_rframe(c, x - 7, y - 4, 15, 10, 2);
+        for(int i = 0; i < 4; i++) {
+            canvas_draw_dot(c, x - 4 + i * 3, y - 1);
+            canvas_draw_dot(c, x - 4 + i * 3, y + 1);
+        }
+        canvas_draw_line(c, x - 3, y + 3, x + 3, y + 3);
+        break;
+    }
+}
+
+// Barra de arriba: titulo + estado de la TV (pastilla negra = conectado)
+static void barra(Canvas* c, DelfinBT* app, const char* titulo) {
+    canvas_set_color(c, ColorBlack);
+    canvas_set_font(c, FontSecondary);
+    bool ok = app->status == BtStatusConnected;
+    const char* t = ok ? "TV conectada" : "Sin TV";
+    int w = canvas_string_width(c, t) + 8;
+    // titulo en negrita si entra; si no, en letra chica para no pisar el estado
+    canvas_set_font(c, FontPrimary);
+    if(canvas_string_width(c, titulo) > 127 - w - 4) canvas_set_font(c, FontSecondary);
+    canvas_draw_str(c, 2, 9, titulo);
+    canvas_set_font(c, FontSecondary);
+    if(ok) {
+        canvas_draw_rbox(c, 127 - w, 0, w, 11, 3);
+        canvas_set_color(c, ColorWhite);
+    } else {
+        canvas_draw_rframe(c, 127 - w, 0, w, 11, 3);
+    }
+    canvas_draw_str_aligned(c, 127 - w / 2, 6, AlignCenter, AlignCenter, t);
+    canvas_set_color(c, ColorBlack);
+}
+
+// una flecha (triangulo) de la cruz: llena si esta apretada, contorno si no.
+// dir: 0 arriba, 1 abajo, 2 izquierda, 3 derecha. (x,y) = centro.
+static void flecha(Canvas* c, int x, int y, int dir, bool lleno) {
+    // punta y los dos extremos de la base
+    int px, py, ax, ay, bx, by;
+    switch(dir) {
+    case 0: px = x; py = y - 3; ax = x - 5; ay = y + 2; bx = x + 5; by = y + 2; break;
+    case 1: px = x; py = y + 3; ax = x - 5; ay = y - 2; bx = x + 5; by = y - 2; break;
+    case 2: px = x - 3; py = y; ax = x + 2; ay = y - 5; bx = x + 2; by = y + 5; break;
+    default: px = x + 3; py = y; ax = x - 2; ay = y - 5; bx = x - 2; by = y + 5; break;
+    }
+    if(lleno) {
+        // relleno: lineas desde la punta a cada punto de la base
+        if(ay == by)
+            for(int i = ax; i <= bx; i++) canvas_draw_line(c, px, py, i, ay);
+        else
+            for(int i = ay; i <= by; i++) canvas_draw_line(c, px, py, ax, i);
+    } else {
+        canvas_draw_line(c, px, py, ax, ay);
+        canvas_draw_line(c, px, py, bx, by);
+        canvas_draw_line(c, ax, ay, bx, by);
+    }
+}
+
+// pastilla de la guia: [tecla] texto
+static void guia(Canvas* c, int x, int y, const char* tecla, const char* texto) {
+    int w = canvas_string_width(c, tecla) + 5;
+    canvas_draw_rbox(c, x, y - 7, w, 9, 2);
+    canvas_set_color(c, ColorWhite);
+    canvas_draw_str(c, x + 3, y, tecla);
+    canvas_set_color(c, ColorBlack);
+    canvas_draw_str(c, x + w + 2, y, texto);
+}
+
+static void dibujar_navegar(Canvas* c, DelfinBT* app) {
+    barra(c, app, "Control");
+    // cruz: aro grande con flechas y OK al centro
+    const int cx = 28, cy = 38;
+    canvas_draw_circle(c, cx, cy, 24);
+    canvas_draw_circle(c, cx, cy, 23);
+    flecha(c, cx, cy - 16, 0, app->pressed == NP_UP);
+    flecha(c, cx, cy + 16, 1, app->pressed == NP_DOWN);
+    flecha(c, cx - 16, cy, 2, app->pressed == NP_LEFT);
+    flecha(c, cx + 16, cy, 3, app->pressed == NP_RIGHT);
+    if(app->pressed == NP_OK) {
+        canvas_draw_disc(c, cx, cy, 9);
+        canvas_set_color(c, ColorWhite);
+        canvas_draw_str_aligned(c, cx, cy, AlignCenter, AlignCenter, "OK");
+        canvas_set_color(c, ColorBlack);
+    } else {
+        canvas_draw_circle(c, cx, cy, 9);
+        canvas_draw_str_aligned(c, cx, cy, AlignCenter, AlignCenter, "OK");
+    }
+    // guia: lo que hace cada tecla al mantenerla
+    canvas_set_font(c, FontSecondary);
+    canvas_draw_str(c, 58, 20, "Mantener:");
+    guia(c, 58, 30, "^", "Vol+");
+    guia(c, 94, 30, "v", "Vol-");
+    guia(c, 58, 41, "<", "Mute");
+    guia(c, 94, 41, ">", "Home");
+    guia(c, 58, 52, "OK", "Mas teclas");
+    guia(c, 58, 63, "Atras", "Volver");
+}
+
+static void dibujar_teclas(Canvas* c, DelfinBT* app) {
+    barra(c, app, TECLAS[app->sel].label);
+    const int cw = 32, ch = 17, y0 = 13;
+    for(int i = 0; i < GRID_COLS * GRID_ROWS; i++) {
+        int x = (i % GRID_COLS) * cw, y = y0 + (i / GRID_COLS) * ch;
+        int cx = x + cw / 2, cy = y + ch / 2;
+        bool sel = i == app->sel;
+        bool apretada = sel && app->pressed >= 0;
+        if(sel) {
+            canvas_draw_rbox(c, x + 1, y + 1, cw - 2, ch - 2, 3);
+            canvas_set_color(c, ColorWhite);
+            if(apretada) canvas_draw_rframe(c, x + 3, y + 3, cw - 6, ch - 6, 2);
+        } else {
+            canvas_draw_rframe(c, x + 1, y + 1, cw - 2, ch - 2, 3);
+        }
+        dibujar_icono(c, TECLAS[i].icon, cx, cy);
+        canvas_set_color(c, ColorBlack);
+    }
 }
 
 static void remote_draw(Canvas* canvas, void* model) {
@@ -505,85 +716,94 @@ static void remote_draw(Canvas* canvas, void* model) {
     DelfinBT* app = vm->app;
     if(!app) return;
     canvas_clear(canvas);
-    canvas_set_color(canvas, ColorBlack);
-    canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 2, 10, "Control TV");
-    canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str_aligned(canvas, 126, 7, AlignRight, AlignCenter, status_txt(app->status));
-    canvas_draw_line(canvas, 0, 13, 127, 13);
+    if(app->page == 0)
+        dibujar_navegar(canvas, app);
+    else
+        dibujar_teclas(canvas, app);
+}
 
-    // D-pad (cruz) a la izquierda
-    int cx = 24, cy = 40;
-    draw_key(canvas, cx - 6, cy - 21, 13, 13, "^"); // up
-    draw_key(canvas, cx - 6, cy + 8, 13, 13, "v"); // down
-    draw_key(canvas, cx - 21, cy - 6, 13, 13, "<"); // left
-    draw_key(canvas, cx + 8, cy - 6, 13, 13, ">"); // right
-    canvas_draw_rbox(canvas, cx - 6, cy - 6, 13, 13, 3); // OK relleno
-    canvas_set_color(canvas, ColorWhite);
-    canvas_draw_str_aligned(canvas, cx, cy, AlignCenter, AlignCenter, "OK");
-    canvas_set_color(canvas, ColorBlack);
+static void refrescar_control(DelfinBT* app) {
+    with_view_model(app->remote_view, VModel * m, { m->app = app; }, true);
+}
 
-    // leyenda de "mantener" a la derecha
-    int x = 56;
-    canvas_draw_str(canvas, x, 24, "Manten:");
-    canvas_draw_str(canvas, x, 35, "^Vol+  v Vol-");
-    canvas_draw_str(canvas, x, 46, "<Mute  > Home");
-    canvas_draw_str(canvas, x, 57, "OK=Play  Atras=Sali");
+static bool input_navegar(DelfinBT* app, InputEvent* e) {
+    int8_t np = -1;
+    BtnId corto = B_COUNT, largo = B_COUNT;
+    switch(e->key) {
+    case InputKeyUp: np = NP_UP; corto = B_UP; largo = B_VOLUP; break;
+    case InputKeyDown: np = NP_DOWN; corto = B_DOWN; largo = B_VOLDN; break;
+    case InputKeyLeft: np = NP_LEFT; corto = B_LEFT; largo = B_MUTE; break;
+    case InputKeyRight: np = NP_RIGHT; corto = B_RIGHT; largo = B_HOME; break;
+    case InputKeyOk: np = NP_OK; corto = B_OK; break;
+    default: return false;
+    }
+    if(e->type == InputTypePress) {
+        app->pressed = np;
+    } else if(e->type == InputTypeRelease) {
+        app->pressed = -1;
+    } else if(e->type == InputTypeShort) {
+        send_btn(app, corto);
+    } else if(e->type == InputTypeLong) {
+        if(e->key == InputKeyOk) {
+            app->page = 1; // OK mantenido = todas las teclas
+            app->pressed = -1;
+        } else {
+            send_btn(app, largo);
+        }
+    } else if(e->type == InputTypeRepeat) {
+        // flechas: repetir movimiento; mantener arriba/abajo: subir/bajar volumen
+        if(e->key == InputKeyUp || e->key == InputKeyDown) send_btn(app, largo);
+    }
+    refrescar_control(app);
+    return true;
+}
+
+static bool input_teclas(DelfinBT* app, InputEvent* e) {
+    if(e->key == InputKeyOk) {
+        if(e->type == InputTypePress) app->pressed = 0;
+        if(e->type == InputTypeRelease) app->pressed = -1;
+        int8_t b = TECLAS[app->sel].btn;
+        if(e->type == InputTypeShort || e->type == InputTypeRepeat) {
+            if(b < 0) {
+                if(e->type == InputTypeShort) {
+                    app->pressed = -1;
+                    abrir_teclado(app);
+                    return true;
+                }
+            } else {
+                send_btn(app, (BtnId)b);
+            }
+        }
+        refrescar_control(app);
+        return true;
+    }
+    if(e->type != InputTypeShort && e->type != InputTypeRepeat) return true;
+    int col = app->sel % GRID_COLS, row = app->sel / GRID_COLS;
+    if(e->key == InputKeyLeft) col = (col + GRID_COLS - 1) % GRID_COLS;
+    if(e->key == InputKeyRight) col = (col + 1) % GRID_COLS;
+    if(e->key == InputKeyUp) row = (row + GRID_ROWS - 1) % GRID_ROWS;
+    if(e->key == InputKeyDown) row = (row + 1) % GRID_ROWS;
+    app->sel = (uint8_t)(row * GRID_COLS + col);
+    refrescar_control(app);
+    return true;
 }
 
 static bool remote_input(InputEvent* e, void* context) {
     DelfinBT* app = context;
-    bool shortp = (e->type == InputTypeShort);
-    bool repeat = (e->type == InputTypeRepeat);
-    bool longp = (e->type == InputTypeLong);
-
     if(e->key == InputKeyBack) {
-        if(longp) {
-            menu_main(app); // mantener Atras = salir al menu
-            return true;
+        if(e->type == InputTypeLong) {
+            menu_main(app); // mantener Atras = menu
+        } else if(e->type == InputTypeShort) {
+            if(app->page == 1) {
+                app->page = 0; // de la grilla vuelve a Navegar
+                refrescar_control(app);
+            } else {
+                send_btn(app, B_BACK); // Atras corto = Atras en la TV
+            }
         }
-        if(shortp) {
-            send_btn(app, B_BACK); // Atras corto = Back en la TV
-            return true;
-        }
         return true;
     }
-    if(e->key == InputKeyUp) {
-        if(shortp || repeat)
-            send_btn(app, B_UP);
-        else if(longp)
-            send_btn(app, B_VOLUP);
-        return true;
-    }
-    if(e->key == InputKeyDown) {
-        if(shortp || repeat)
-            send_btn(app, B_DOWN);
-        else if(longp)
-            send_btn(app, B_VOLDN);
-        return true;
-    }
-    if(e->key == InputKeyLeft) {
-        if(shortp || repeat)
-            send_btn(app, B_LEFT);
-        else if(longp)
-            send_btn(app, B_MUTE);
-        return true;
-    }
-    if(e->key == InputKeyRight) {
-        if(shortp || repeat)
-            send_btn(app, B_RIGHT);
-        else if(longp)
-            send_btn(app, B_HOME);
-        return true;
-    }
-    if(e->key == InputKeyOk) {
-        if(shortp)
-            send_btn(app, B_OK);
-        else if(longp)
-            send_btn(app, B_PLAY);
-        return true;
-    }
-    return true;
+    return app->page == 0 ? input_navegar(app, e) : input_teclas(app, e);
 }
 
 // =================== vista EMPAREJAR ===================
@@ -636,9 +856,7 @@ static bool pair_input(InputEvent* e, void* context) {
     if(e->type != InputTypeShort) return e->key != InputKeyBack;
     if(e->key == InputKeyOk) {
         if(app->status == BtStatusConnected) {
-            app->state = ST_REMOTE;
-            with_view_model(app->remote_view, VModel * m, { m->app = app; }, true);
-            view_dispatcher_switch_to_view(app->vd, VIEW_REMOTE);
+            abrir_control(app, 0);
         } else {
             reanunciar(app, false);
             with_view_model(app->pair_view, VModel * m, { m->app = app; }, true);
@@ -704,7 +922,10 @@ static bool mouse_input(InputEvent* e, void* context) {
 static void text_done(void* context) {
     DelfinBT* app = context;
     type_text(app, app->text_buf);
-    menu_main(app);
+    if(app->kb_volver)
+        abrir_control(app, app->page);
+    else
+        menu_main(app);
 }
 
 // =================== navegacion / eventos ===================

@@ -40,6 +40,12 @@
 
 // ---- eventos ----
 #define EVT_STATUS 100u
+#define EVT_READV 101u
+
+// El firmware anuncia RAPIDO (cada 0,1 s) solo 30 s; despues pasa a cada 1-2,5 s y
+// muchas TV / sticks ya no lo ven en su busqueda. En la pantalla Emparejar se
+// reinicia el anuncio rapido cada 20 s hasta que la TV se conecta.
+#define READV_MS 20000
 
 // ---- estados (para el back) ----
 typedef enum {
@@ -108,6 +114,7 @@ typedef struct {
     View* pair_view;
     NotificationApp* notif;
     char bt_name[32]; // nombre con que aparece en la TV
+    FuriTimer* readv_timer;
 
     AppState state;
 
@@ -191,6 +198,7 @@ static void status_cb(BtStatus status, void* context) {
 // Vuelve a anunciarse de cero (igual que la app oficial "Bluetooth Remote"):
 // corta la conexion, para el anuncio y lo arranca otra vez. Antes solo se llamaba a
 // "empezar a anunciar" y, si ya estaba anunciando, no pasaba nada.
+// (ver reanunciar_rapido para mantenerlo visible sin cortar nada)
 // olvidar = true: ademas borra los emparejamientos guardados (si la TV ya no lo
 // reconoce, hay que borrarlo tambien en la TV).
 static void reanunciar(DelfinBT* app, bool olvidar) {
@@ -201,6 +209,19 @@ static void reanunciar(DelfinBT* app, bool olvidar) {
     if(olvidar) bt_forget_bonded_devices(app->bt);
     furi_hal_bt_start_advertising();
     app->status = bt_get_status(app->bt);
+}
+
+// Vuelve al anuncio RAPIDO sin desconectar nada (solo si no hay TV conectada).
+static void reanunciar_rapido(DelfinBT* app) {
+    if(!app->profile || app->status == BtStatusConnected) return;
+    furi_hal_bt_stop_advertising();
+    furi_hal_bt_start_advertising();
+    app->status = bt_get_status(app->bt);
+}
+
+static void readv_timer_cb(void* context) {
+    DelfinBT* app = context;
+    view_dispatcher_send_custom_event(app->vd, EVT_READV);
 }
 
 // =================== base de datos de perfiles ===================
@@ -568,6 +589,7 @@ static bool remote_input(InputEvent* e, void* context) {
 // =================== vista EMPAREJAR ===================
 
 static void abrir_emparejar(DelfinBT* app) {
+    reanunciar_rapido(app);
     app->state = ST_PAIR;
     with_view_model(app->pair_view, VModel * m, { m->app = app; }, true);
     view_dispatcher_switch_to_view(app->vd, VIEW_PAIR);
@@ -689,6 +711,13 @@ static void text_done(void* context) {
 
 static bool custom_event_cb(void* context, uint32_t event) {
     DelfinBT* app = context;
+    if(event == EVT_READV) {
+        if(app->state == ST_PAIR) {
+            reanunciar_rapido(app);
+            with_view_model(app->pair_view, VModel * m, { m->app = app; }, true);
+        }
+        return true;
+    }
     if(event == EVT_STATUS) {
         if(app->state == ST_MENU) {
             menu_main(app);
@@ -807,11 +836,16 @@ int32_t delfin_bt_app(void* p) {
         app->status = bt_get_status(app->bt);
     }
 
+    app->readv_timer = furi_timer_alloc(readv_timer_cb, FuriTimerTypePeriodic, app);
+    furi_timer_start(app->readv_timer, READV_MS);
+
     // Se abre directo en "Emparejar": muestra el nombre a buscar en la TV.
     abrir_emparejar(app);
     view_dispatcher_run(app->vd);
 
     // ---- teardown ----
+    furi_timer_stop(app->readv_timer);
+    furi_timer_free(app->readv_timer);
     bt_set_status_changed_callback(app->bt, NULL, NULL);
     bt_disconnect(app->bt);
     furi_delay_ms(200);

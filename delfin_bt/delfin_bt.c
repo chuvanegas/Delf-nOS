@@ -8,6 +8,8 @@
 
 #include <furi.h>
 #include <furi_hal_bt.h>
+#include <furi_hal_version.h>
+#include <notification/notification_messages.h>
 #include <furi_hal_usb_hid.h> // codigos HID (teclado/consumer/raton) + hid_asciimap
 #include <gui/gui.h>
 #include <gui/view_dispatcher.h>
@@ -34,6 +36,7 @@
 #define VIEW_MOUSE 2
 #define VIEW_TEXT 3
 #define VIEW_POPUP 4
+#define VIEW_PAIR 5
 
 // ---- eventos ----
 #define EVT_STATUS 100u
@@ -47,6 +50,7 @@ typedef enum {
     ST_KB,
     ST_PROFILES,
     ST_POPUP,
+    ST_PAIR,
 } AppState;
 
 // ---- botones logicos ----
@@ -85,6 +89,7 @@ typedef struct {
 #define IDX_PROFILE 4u
 #define IDX_RECONN 5u
 #define IDX_FORGET 6u
+#define IDX_PAIR 7u
 #define IDX_BACKITEM 900u
 
 typedef struct {
@@ -100,6 +105,9 @@ typedef struct {
     Popup* popup;
     View* remote_view;
     View* mouse_view;
+    View* pair_view;
+    NotificationApp* notif;
+    char bt_name[32]; // nombre con que aparece en la TV
 
     AppState state;
 
@@ -122,6 +130,7 @@ typedef struct {
 
 static void menu_main(DelfinBT* app);
 static void menu_cb(void* context, uint32_t index);
+static void abrir_emparejar(DelfinBT* app);
 static void text_done(void* context);
 
 // =================== BLE / envio de teclas ===================
@@ -162,9 +171,9 @@ static const char* status_txt(BtStatus s) {
     case BtStatusConnected:
         return "Conectado";
     case BtStatusAdvertising:
-        return "Empareja en TV";
+        return "Buscame en la TV";
     case BtStatusOff:
-        return "BT apagado";
+        return "Sin anunciar";
     default:
         return "No disp.";
     }
@@ -172,8 +181,26 @@ static const char* status_txt(BtStatus s) {
 
 static void status_cb(BtStatus status, void* context) {
     DelfinBT* app = context;
+    BtStatus antes = app->status;
     app->status = status;
+    if(status == BtStatusConnected && antes != BtStatusConnected && app->notif)
+        notification_message(app->notif, &sequence_success);
     view_dispatcher_send_custom_event(app->vd, EVT_STATUS);
+}
+
+// Vuelve a anunciarse de cero (igual que la app oficial "Bluetooth Remote"):
+// corta la conexion, para el anuncio y lo arranca otra vez. Antes solo se llamaba a
+// "empezar a anunciar" y, si ya estaba anunciando, no pasaba nada.
+// olvidar = true: ademas borra los emparejamientos guardados (si la TV ya no lo
+// reconoce, hay que borrarlo tambien en la TV).
+static void reanunciar(DelfinBT* app, bool olvidar) {
+    if(!app->profile) return;
+    bt_disconnect(app->bt);
+    furi_delay_ms(200); // el 2do nucleo guarda las claves
+    furi_hal_bt_stop_advertising();
+    if(olvidar) bt_forget_bonded_devices(app->bt);
+    furi_hal_bt_start_advertising();
+    app->status = bt_get_status(app->bt);
 }
 
 // =================== base de datos de perfiles ===================
@@ -337,6 +364,7 @@ static void menu_main(DelfinBT* app) {
     char hdr[48];
     snprintf(hdr, sizeof(hdr), "BT: %s", status_txt(app->status));
     submenu_set_header(app->submenu, hdr);
+    submenu_add_item(app->submenu, "Emparejar con la TV", IDX_PAIR, menu_cb, app);
     submenu_add_item(app->submenu, "Control (navegar)", IDX_CTRL, menu_cb, app);
     submenu_add_item(app->submenu, "Botones extra", IDX_EXTRAS, menu_cb, app);
     submenu_add_item(app->submenu, "Teclado: escribir", IDX_KB, menu_cb, app);
@@ -344,7 +372,7 @@ static void menu_main(DelfinBT* app) {
     char pl[48];
     snprintf(pl, sizeof(pl), "Perfil: %s", app->active_name);
     submenu_add_item(app->submenu, pl, IDX_PROFILE, menu_cb, app);
-    submenu_add_item(app->submenu, "Reconectar / anunciar", IDX_RECONN, menu_cb, app);
+    submenu_add_item(app->submenu, "Reconectar (anunciar)", IDX_RECONN, menu_cb, app);
     submenu_add_item(app->submenu, "Olvidar emparejamiento", IDX_FORGET, menu_cb, app);
     app->state = ST_MENU;
     view_dispatcher_switch_to_view(app->vd, VIEW_MENU);
@@ -415,16 +443,14 @@ static void menu_cb(void* context, uint32_t index) {
             view_dispatcher_switch_to_view(app->vd, VIEW_MOUSE);
         } else if(index == IDX_PROFILE) {
             menu_profiles(app);
+        } else if(index == IDX_PAIR) {
+            abrir_emparejar(app);
         } else if(index == IDX_RECONN) {
-            bt_disconnect(app->bt);
-            furi_delay_ms(200);
-            furi_hal_bt_start_advertising();
-            menu_main(app);
+            reanunciar(app, false);
+            abrir_emparejar(app);
         } else if(index == IDX_FORGET) {
-            bt_forget_bonded_devices(app->bt);
-            furi_delay_ms(100);
-            furi_hal_bt_start_advertising();
-            menu_main(app);
+            reanunciar(app, true);
+            abrir_emparejar(app);
         }
         break;
     case ST_EXTRAS:
@@ -539,6 +565,72 @@ static bool remote_input(InputEvent* e, void* context) {
     return true;
 }
 
+// =================== vista EMPAREJAR ===================
+
+static void abrir_emparejar(DelfinBT* app) {
+    app->state = ST_PAIR;
+    with_view_model(app->pair_view, VModel * m, { m->app = app; }, true);
+    view_dispatcher_switch_to_view(app->vd, VIEW_PAIR);
+}
+
+static void pair_draw(Canvas* canvas, void* model) {
+    VModel* vm = model;
+    DelfinBT* app = vm->app;
+    if(!app) return;
+    canvas_clear(canvas);
+    canvas_set_color(canvas, ColorBlack);
+    canvas_set_font(canvas, FontPrimary);
+    if(!app->profile) {
+        canvas_draw_str(canvas, 2, 10, "Bluetooth no inicio");
+        canvas_set_font(canvas, FontSecondary);
+        canvas_draw_str(canvas, 2, 26, "Activa Bluetooth en");
+        canvas_draw_str(canvas, 2, 36, "Ajustes del Flipper y");
+        canvas_draw_str(canvas, 2, 46, "abri la app de nuevo.");
+        return;
+    }
+    if(app->status == BtStatusConnected) {
+        canvas_draw_str_aligned(canvas, 64, 14, AlignCenter, AlignCenter, "Conectado!");
+        canvas_set_font(canvas, FontSecondary);
+        canvas_draw_str_aligned(canvas, 64, 30, AlignCenter, AlignCenter, "La TV ya te reconoce.");
+        canvas_draw_str_aligned(canvas, 64, 44, AlignCenter, AlignCenter, "OK = usar el control");
+        canvas_draw_str_aligned(canvas, 64, 56, AlignCenter, AlignCenter, "Atras = menu");
+        return;
+    }
+    canvas_draw_str(canvas, 2, 9, "Emparejar");
+    canvas_set_font(canvas, FontSecondary);
+    canvas_draw_str_aligned(canvas, 126, 5, AlignRight, AlignCenter, status_txt(app->status));
+    canvas_draw_line(canvas, 0, 12, 127, 12);
+    canvas_draw_str(canvas, 2, 21, "TV: Ajustes > Bluetooth /");
+    canvas_draw_str(canvas, 2, 30, "Accesorios > Agregar:");
+    canvas_set_font(canvas, FontPrimary);
+    canvas_draw_str_aligned(canvas, 64, 40, AlignCenter, AlignCenter, app->bt_name);
+    canvas_set_font(canvas, FontSecondary);
+    canvas_draw_str(canvas, 2, 53, "Pide codigo? OK aca");
+    canvas_draw_str(canvas, 2, 62, "OK=anunciar  <=olvidar");
+}
+
+static bool pair_input(InputEvent* e, void* context) {
+    DelfinBT* app = context;
+    if(e->type != InputTypeShort) return e->key != InputKeyBack;
+    if(e->key == InputKeyOk) {
+        if(app->status == BtStatusConnected) {
+            app->state = ST_REMOTE;
+            with_view_model(app->remote_view, VModel * m, { m->app = app; }, true);
+            view_dispatcher_switch_to_view(app->vd, VIEW_REMOTE);
+        } else {
+            reanunciar(app, false);
+            with_view_model(app->pair_view, VModel * m, { m->app = app; }, true);
+        }
+        return true;
+    }
+    if(e->key == InputKeyLeft) {
+        reanunciar(app, true);
+        with_view_model(app->pair_view, VModel * m, { m->app = app; }, true);
+        return true;
+    }
+    return false; // Atras lo maneja back_cb
+}
+
 // =================== vista RATON ===================
 
 static void mouse_draw(Canvas* canvas, void* model) {
@@ -604,6 +696,8 @@ static bool custom_event_cb(void* context, uint32_t event) {
             with_view_model(app->remote_view, VModel * m, { m->app = app; }, true);
         } else if(app->state == ST_MOUSE) {
             with_view_model(app->mouse_view, VModel * m, { m->app = app; }, true);
+        } else if(app->state == ST_PAIR) {
+            with_view_model(app->pair_view, VModel * m, { m->app = app; }, true);
         }
         return true;
     }
@@ -622,6 +716,7 @@ static bool back_cb(void* context) {
     case ST_PROFILES:
     case ST_KB:
     case ST_POPUP:
+    case ST_PAIR:
         menu_main(app);
         return true;
     default:
@@ -639,6 +734,7 @@ int32_t delfin_bt_app(void* p) {
     memset(app, 0, sizeof(DelfinBT));
 
     app->gui = furi_record_open(RECORD_GUI);
+    app->notif = furi_record_open(RECORD_NOTIFICATION);
     app->storage = furi_record_open(RECORD_STORAGE);
     storage_common_mkdir(app->storage, USER_DIR);
     storage_common_mkdir(app->storage, USER_DIR "/profiles");
@@ -660,6 +756,7 @@ int32_t delfin_bt_app(void* p) {
     app->popup = popup_alloc();
     app->remote_view = view_alloc();
     app->mouse_view = view_alloc();
+    app->pair_view = view_alloc();
 
     // los submenus usan menu_cb: lo seteamos reemplazando el callback temporal
     // (se pasa menu_cb al agregar items). Rehacemos menu_main con el callback real.
@@ -673,6 +770,11 @@ int32_t delfin_bt_app(void* p) {
     view_set_draw_callback(app->mouse_view, mouse_draw);
     view_set_input_callback(app->mouse_view, mouse_input);
 
+    view_set_context(app->pair_view, app);
+    view_allocate_model(app->pair_view, ViewModelTypeLocking, sizeof(VModel));
+    view_set_draw_callback(app->pair_view, pair_draw);
+    view_set_input_callback(app->pair_view, pair_input);
+
     text_input_set_result_callback(
         app->text_input, text_done, app, app->text_buf, sizeof(app->text_buf), true);
 
@@ -684,6 +786,7 @@ int32_t delfin_bt_app(void* p) {
     view_dispatcher_add_view(app->vd, VIEW_POPUP, popup_get_view(app->popup));
     view_dispatcher_add_view(app->vd, VIEW_REMOTE, app->remote_view);
     view_dispatcher_add_view(app->vd, VIEW_MOUSE, app->mouse_view);
+    view_dispatcher_add_view(app->vd, VIEW_PAIR, app->pair_view);
     view_dispatcher_attach_to_gui(app->vd, app->gui, ViewDispatcherTypeFullscreen);
 
     // ---- BLE HID ----
@@ -694,12 +797,18 @@ int32_t delfin_bt_app(void* p) {
     bt_keys_storage_set_storage_path(app->bt, KEYS_PATH);
     BleProfileHidParams params = {.device_name_prefix = DEV_NAME, .mac_xor = 0x44};
     app->profile = bt_profile_start(app->bt, ble_profile_hid, &params);
+    const char* fname = furi_hal_version_get_name_ptr();
+    snprintf(app->bt_name, sizeof(app->bt_name), "%s %s", DEV_NAME, fname ? fname : "");
     if(app->profile) {
-        furi_hal_bt_start_advertising();
+        // El aviso de estado se registra ANTES de anunciar: si no, se perdia el
+        // "anunciando" y la pantalla quedaba en "BT apagado" aunque funcionara.
         bt_set_status_changed_callback(app->bt, status_cb, app);
+        furi_hal_bt_start_advertising();
+        app->status = bt_get_status(app->bt);
     }
 
-    menu_main(app);
+    // Se abre directo en "Emparejar": muestra el nombre a buscar en la TV.
+    abrir_emparejar(app);
     view_dispatcher_run(app->vd);
 
     // ---- teardown ----
@@ -715,12 +824,15 @@ int32_t delfin_bt_app(void* p) {
     view_dispatcher_remove_view(app->vd, VIEW_POPUP);
     view_dispatcher_remove_view(app->vd, VIEW_REMOTE);
     view_dispatcher_remove_view(app->vd, VIEW_MOUSE);
+    view_dispatcher_remove_view(app->vd, VIEW_PAIR);
     submenu_free(app->submenu);
     text_input_free(app->text_input);
     popup_free(app->popup);
     view_free(app->remote_view);
     view_free(app->mouse_view);
+    view_free(app->pair_view);
     view_dispatcher_free(app->vd);
+    furi_record_close(RECORD_NOTIFICATION);
     furi_record_close(RECORD_STORAGE);
     furi_record_close(RECORD_GUI);
     free(app);

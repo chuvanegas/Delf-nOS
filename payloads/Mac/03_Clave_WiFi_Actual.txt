@@ -1,0 +1,12 @@
+REM DelfinOS BadUSB - Mac - Ver la clave del WiFi conectado
+REM Muestra la contrasena de la red WiFi actual. macOS pedira tu usuario y
+REM contrasena de Mac para abrir el Llavero: es normal, es TU equipo.
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING SSID=$(networksetup -getairportnetwork en0 | awk -F': ' '{print $2}'); echo "Red: $SSID"; security find-generic-password -ga "$SSID" -w
+ENTER

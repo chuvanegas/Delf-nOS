@@ -1,0 +1,8 @@
+REM DelfinOS BadUSB - Windows - Restablecer este PC (reinstalar Windows)
+REM Abre el asistente para reinstalar Windows conservando o borrando archivos.
+REM No borra nada solo: tu eliges en el asistente.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING systemreset
+ENTER

@@ -1,0 +1,13 @@
+REM DelfinOS BadUSB - Windows - Reparar archivos del sistema (DISM + SFC)
+REM Consola de administrador: repara la imagen de Windows y los archivos de
+REM sistema danados. Tarda varios minutos. Aprueba el permiso (Si).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell Start-Process cmd -Verb RunAs
+ENTER
+DELAY 1500
+ALT y
+DELAY 1800
+STRING DISM /Online /Cleanup-Image /RestoreHealth & sfc /scannow
+ENTER

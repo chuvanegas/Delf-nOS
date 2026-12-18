@@ -1,0 +1,10 @@
+REM DelfinOS BadUSB - Mac - Abrir Terminal
+REM Bloque base: abre Spotlight y la app Terminal. Los demas scripts Mac
+REM lo usan al principio.
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1200

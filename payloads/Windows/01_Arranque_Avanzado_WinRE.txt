@@ -1,0 +1,10 @@
+REM DelfinOS BadUSB - Windows - Arranque avanzado (WinRE)
+REM Reinicia el equipo al menu azul de Recuperacion de Windows. Desde ahi:
+REM Solucionar problemas > Modo seguro, Restaurar, Reparar inicio, UEFI,
+REM Restablecer este PC, o arrancar desde un USB de instalacion.
+REM USO: solo en TU equipo. Guarda tu trabajo: reinicia enseguida.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING shutdown /r /o /t 0
+ENTER

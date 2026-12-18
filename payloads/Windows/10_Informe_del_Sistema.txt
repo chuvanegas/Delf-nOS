@@ -1,0 +1,11 @@
+REM DelfinOS BadUSB - Windows - Informe completo del equipo
+REM Guarda en el Escritorio (Info_Sistema.txt) marca, modelo, Windows, serie,
+REM RAM, disco, etc. Util antes de reinstalar o para soporte.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING cmd
+ENTER
+DELAY 900
+STRING systeminfo > "%USERPROFILE%\Desktop\Info_Sistema.txt" & notepad "%USERPROFILE%\Desktop\Info_Sistema.txt"
+ENTER

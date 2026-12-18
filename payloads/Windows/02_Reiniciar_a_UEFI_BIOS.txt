@@ -1,0 +1,14 @@
+REM DelfinOS BadUSB - Windows - Reiniciar a la BIOS/UEFI
+REM Abre una consola de ADMINISTRADOR y reinicia directo a la configuracion
+REM del firmware (UEFI/BIOS). Ahi cambias el orden de arranque para instalar
+REM desde USB o DVD. Si aparece el aviso de permiso, aprueba (Si).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell Start-Process cmd -Verb RunAs
+ENTER
+DELAY 1500
+ALT y
+DELAY 1800
+STRING shutdown /r /fw /t 0
+ENTER

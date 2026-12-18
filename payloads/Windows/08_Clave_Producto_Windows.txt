@@ -1,0 +1,11 @@
+REM DelfinOS BadUSB - Windows - Ver la clave de producto (licencia) de Windows
+REM Lee la clave OEM grabada en la BIOS y la guarda en el Escritorio
+REM (Clave_Windows.txt). No necesita permiso de administrador.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 1300
+STRING $k=(Get-WmiObject -query 'select * from SoftwareLicensingService').OA3xOriginalProductKey; if(!$k){$k='Sin clave OEM en la BIOS (licencia digital o por volumen)'}; Set-Content "$env:USERPROFILE\Desktop\Clave_Windows.txt" $k; notepad "$env:USERPROFILE\Desktop\Clave_Windows.txt"
+ENTER

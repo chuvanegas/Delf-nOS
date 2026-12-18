@@ -1,0 +1,12 @@
+REM DelfinOS BadUSB - Mac - Informe del equipo
+REM Guarda en el Escritorio (Info_Mac.txt) modelo, chip, macOS, serie, RAM y
+REM disco, y lo abre. No pide contrasena.
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING system_profiler SPHardwareDataType SPSoftwareDataType SPStorageDataType > ~/Desktop/Info_Mac.txt; open ~/Desktop/Info_Mac.txt
+ENTER

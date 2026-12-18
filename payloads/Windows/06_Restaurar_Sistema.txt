@@ -1,0 +1,7 @@
+REM DelfinOS BadUSB - Windows - Restaurar sistema a un punto anterior
+REM Abre Restaurar sistema (rstrui) para volver a un punto de restauracion.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING rstrui
+ENTER

@@ -1,0 +1,30 @@
+BadUSB DelfinOS — WINDOWS (recuperacion y mantenimiento)
+========================================================
+Scripts para arreglar, recuperar y reinstalar TU PROPIO equipo Windows, o uno
+que te autorizaron a reparar. El Flipper actua como teclado USB y escribe los
+comandos solo. Conecta el Flipper, abre Bad USB, elige el script y pulsa el
+boton de ejecutar.
+
+ARRANQUE / INICIO
+  01  Arranque avanzado (WinRE) ... menu azul: modo seguro, restaurar, reparar
+      inicio, UEFI, restablecer, o arrancar desde un USB de instalacion.
+  02  Reiniciar a la BIOS/UEFI ... para cambiar el orden de arranque e instalar
+      desde USB/DVD ("modo instalacion").
+  03  Activar Modo Seguro (con red)
+  04  Desactivar Modo Seguro
+REINSTALAR / REPARAR
+  05  Restablecer este PC (reinstala Windows)
+  06  Restaurar sistema a un punto anterior
+  07  Reparar archivos del sistema (DISM + SFC)
+CLAVES / INFO
+  08  Clave de producto (licencia) de Windows  -> Escritorio\Clave_Windows.txt
+  09  Claves WiFi guardadas                     -> Escritorio\Claves_WiFi\*.xml
+  10  Informe completo del equipo               -> Escritorio\Info_Sistema.txt
+
+IMPORTANTE
+- Teclado: en Bad USB usa la distribucion de teclado "US (QWERTY)" para que los
+  comandos se escriban bien (los simbolos \ { } $ " cambian con el teclado ES).
+- Permisos: los scripts 02, 03, 04, 07 y 09 abren una consola de ADMINISTRADOR.
+  Cuando Windows pregunte "Quieres permitir...", pulsa Si (o clic en Si).
+- 01 y 02 REINICIAN el equipo: guarda tu trabajo antes.
+- Uso responsable: solo en equipos tuyos o con permiso del dueno.

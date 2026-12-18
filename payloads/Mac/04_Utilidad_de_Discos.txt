@@ -1,0 +1,8 @@
+REM DelfinOS BadUSB - Mac - Abrir Utilidad de Discos
+REM Para borrar, formatear o reparar discos antes de reinstalar macOS.
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Utilidad de Discos
+DELAY 700
+ENTER

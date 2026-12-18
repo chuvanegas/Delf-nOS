@@ -1,0 +1,16 @@
+REM DelfinOS BadUSB - Windows - Activar Modo Seguro (con red)
+REM Deja el equipo arrancando en Modo Seguro hasta que lo desactives con el
+REM script 04. Pide permiso de administrador: aprueba (Si). Reinicia al final.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell Start-Process cmd -Verb RunAs
+ENTER
+DELAY 1500
+ALT y
+DELAY 1800
+STRING bcdedit /set {current} safeboot network
+ENTER
+DELAY 500
+STRING shutdown /r /t 0
+ENTER

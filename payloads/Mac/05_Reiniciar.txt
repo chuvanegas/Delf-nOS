@@ -1,0 +1,12 @@
+REM DelfinOS BadUSB - Mac - Reiniciar el equipo
+REM Reinicia macOS. Para entrar a Recuperacion ve el LEEME de esta carpeta:
+REM en Mac la Recuperacion se entra con el teclado/boton al encender, no por USB.
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING osascript -e 'tell app "System Events" to restart'
+ENTER

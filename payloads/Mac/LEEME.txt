@@ -1,0 +1,24 @@
+BadUSB DelfinOS — MAC (recuperacion y mantenimiento)
+====================================================
+Scripts para TU PROPIO Mac (o uno que te autorizaron a reparar). El Flipper
+escribe los comandos como un teclado USB.
+
+  01  Abrir Terminal (bloque base)
+  02  Informe del equipo          -> Escritorio/Info_Mac.txt
+  03  Ver la clave del WiFi conectado (macOS pedira tu contrasena de Mac)
+  04  Abrir Utilidad de Discos (para formatear/reparar antes de reinstalar)
+  05  Reiniciar
+
+RECUPERACION DE macOS (importante)
+  En Mac, el modo Recuperacion y el arranque desde USB NO se pueden lanzar por
+  USB: se entran con el teclado/boton AL ENCENDER, antes de que cargue el
+  sistema. Hazlo a mano:
+   - Mac con chip Apple (M1/M2/M3...): apaga, manten pulsado el boton de ENCENDIDO
+     hasta que diga "Cargando opciones de arranque" > Opciones.
+   - Mac Intel: enciende y manten Comando (CMD) + R para Recuperacion.
+  Desde Recuperacion puedes reinstalar macOS, usar Utilidad de Discos o Terminal.
+
+IMPORTANTE
+- Teclado: usa la distribucion "US" en Bad USB.
+- macOS pedira tu usuario/contrasena para ver claves del Llavero: es normal.
+- Uso responsable: solo en equipos tuyos o con permiso del dueno.

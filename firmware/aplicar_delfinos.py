@@ -148,10 +148,18 @@ def payloads_badusb(fw):
         return  # esta versión no trae payloads empacados; se saltan
     destino.mkdir(parents=True, exist_ok=True)
     n = 0
+    # .txt sueltos (demos) en la raiz de DelfinOS, y subcarpetas por sistema
+    # (Windows/, Mac/) con los scripts de recuperacion y mantenimiento.
     for f in sorted(origen.glob("*.txt")):
         shutil.copy2(f, destino / f.name)
         n += 1
-    print(f"   ✓ {n} payloads de demostración BadUSB (educativos)")
+    for sub in sorted(d for d in origen.iterdir() if d.is_dir()):
+        dsub = destino / sub.name
+        dsub.mkdir(parents=True, exist_ok=True)
+        for f in sorted(sub.glob("*.txt")):
+            shutil.copy2(f, dsub / f.name)
+            n += 1
+    print(f"   ✓ {n} payloads BadUSB (demos + recuperacion Windows/Mac)")
 
 
 def paso(n, texto):

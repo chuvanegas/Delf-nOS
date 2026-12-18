@@ -1,0 +1,16 @@
+REM DelfinOS BadUSB - Windows - Desactivar Modo Seguro
+REM Quita el arranque en Modo Seguro y reinicia normal. Pide permiso de
+REM administrador: aprueba (Si).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell Start-Process cmd -Verb RunAs
+ENTER
+DELAY 1500
+ALT y
+DELAY 1800
+STRING bcdedit /deletevalue {current} safeboot
+ENTER
+DELAY 500
+STRING shutdown /r /t 0
+ENTER

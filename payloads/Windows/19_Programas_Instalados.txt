@@ -1,0 +1,11 @@
+REM DelfinOS BadUSB - Windows - Lista de programas instalados
+REM Guarda en el Escritorio (Programas_Instalados.txt) todos los programas con
+REM su version. Util antes de formatear para saber que reinstalar.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 1300
+STRING Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where DisplayName | Select DisplayName,DisplayVersion,Publisher | Sort DisplayName | Out-File "$env:USERPROFILE\Desktop\Programas_Instalados.txt"; notepad "$env:USERPROFILE\Desktop\Programas_Instalados.txt"
+ENTER

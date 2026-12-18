@@ -1,0 +1,12 @@
+REM DelfinOS BadUSB - Mac - Salud y verificacion del disco
+REM Muestra el estado SMART del disco y verifica el volumen de arranque.
+REM Guarda el resultado en el Escritorio (Disco_Mac.txt).
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING (diskutil info disk0 | grep -i smart; echo; diskutil verifyVolume /) | tee ~/Desktop/Disco_Mac.txt; open ~/Desktop/Disco_Mac.txt
+ENTER

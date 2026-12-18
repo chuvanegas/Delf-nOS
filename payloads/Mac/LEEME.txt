@@ -8,6 +8,11 @@ escribe los comandos como un teclado USB.
   03  Ver la clave del WiFi conectado (macOS pedira tu contrasena de Mac)
   04  Abrir Utilidad de Discos (para formatear/reparar antes de reinstalar)
   05  Reiniciar
+  06  Diagnostico completo del equipo   -> Escritorio/Diagnostico_Mac.txt
+  07  Salud de la bateria               -> Escritorio/Bateria_Mac.txt
+  08  Salud y verificacion del disco    -> Escritorio/Disco_Mac.txt
+  09  Diagnostico de red e internet     -> Escritorio/Red_Mac.txt
+  10  Almacenamiento y discos           -> Escritorio/Almacenamiento_Mac.txt
 
 RECUPERACION DE macOS (importante)
   En Mac, el modo Recuperacion y el arranque desde USB NO se pueden lanzar por

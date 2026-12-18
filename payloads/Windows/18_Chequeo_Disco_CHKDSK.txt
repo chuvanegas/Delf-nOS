@@ -1,0 +1,13 @@
+REM DelfinOS BadUSB - Windows - Chequear y reparar el disco (CHKDSK)
+REM Consola de administrador: revisa errores del disco C: y los repara. Si el
+REM disco esta en uso, propone hacerlo al reiniciar (responde S). Aprueba (Si).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell Start-Process cmd -Verb RunAs
+ENTER
+DELAY 1500
+ALT y
+DELAY 1800
+STRING chkdsk C: /scan
+ENTER

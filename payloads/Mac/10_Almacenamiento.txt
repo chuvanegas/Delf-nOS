@@ -1,0 +1,12 @@
+REM DelfinOS BadUSB - Mac - Almacenamiento y discos
+REM Muestra el espacio libre y la lista de discos y particiones. Lo guarda en
+REM el Escritorio (Almacenamiento_Mac.txt).
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING (df -h; echo; diskutil list) > ~/Desktop/Almacenamiento_Mac.txt; open ~/Desktop/Almacenamiento_Mac.txt
+ENTER

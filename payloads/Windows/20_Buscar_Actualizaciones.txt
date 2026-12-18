@@ -1,0 +1,7 @@
+REM DelfinOS BadUSB - Windows - Buscar actualizaciones de Windows
+REM Abre Windows Update para revisar e instalar actualizaciones.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING ms-settings:windowsupdate
+ENTER

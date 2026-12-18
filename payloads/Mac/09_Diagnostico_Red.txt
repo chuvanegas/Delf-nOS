@@ -1,0 +1,12 @@
+REM DelfinOS BadUSB - Mac - Diagnostico de red e internet
+REM Guarda en el Escritorio (Red_Mac.txt) la configuracion de red, prueba de
+REM ping a internet y los puertos de red disponibles.
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING (ifconfig; echo; ping -c 4 8.8.8.8; echo; networksetup -listallhardwareports) > ~/Desktop/Red_Mac.txt; open ~/Desktop/Red_Mac.txt
+ENTER

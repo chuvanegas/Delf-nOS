@@ -1,0 +1,12 @@
+REM DelfinOS BadUSB - Mac - Salud de la bateria
+REM Muestra condicion, ciclos de carga y capacidad de la bateria, y lo guarda
+REM en el Escritorio (Bateria_Mac.txt).
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING (pmset -g batteryhealth; echo; system_profiler SPPowerDataType) | tee ~/Desktop/Bateria_Mac.txt; open ~/Desktop/Bateria_Mac.txt
+ENTER

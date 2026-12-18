@@ -1,0 +1,11 @@
+REM DelfinOS BadUSB - Windows - Estado de activacion / licencia
+REM Muestra si Windows esta activado y hasta cuando, y lo guarda en el
+REM Escritorio (Activacion.txt).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING cmd
+ENTER
+DELAY 900
+STRING cscript //nologo %WINDIR%\System32\slmgr.vbs /dlv > "%USERPROFILE%\Desktop\Activacion.txt" & notepad "%USERPROFILE%\Desktop\Activacion.txt"
+ENTER

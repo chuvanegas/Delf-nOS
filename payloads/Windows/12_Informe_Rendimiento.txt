@@ -1,0 +1,14 @@
+REM DelfinOS BadUSB - Windows - Informe de estado y rendimiento del sistema
+REM Revisa a fondo el equipo (hardware, drivers, disco, servicios, errores) y
+REM genera un informe. Tarda ~1 minuto en recopilar. Abre una consola de
+REM administrador: aprueba (Si). El informe se abre solo al terminar.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell Start-Process cmd -Verb RunAs
+ENTER
+DELAY 1500
+ALT y
+DELAY 1800
+STRING perfmon /report
+ENTER

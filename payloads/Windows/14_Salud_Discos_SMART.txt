@@ -1,0 +1,11 @@
+REM DelfinOS BadUSB - Windows - Salud de los discos (SMART)
+REM Muestra si cada disco esta Sano (Healthy) o Fallando, tipo y tamano, y lo
+REM guarda en el Escritorio (Salud_Discos.txt).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 1300
+STRING Get-PhysicalDisk | Select FriendlyName,MediaType,HealthStatus,OperationalStatus,@{n='GB';e={[int]($_.Size/1GB)}} | Format-Table -Auto | Out-File "$env:USERPROFILE\Desktop\Salud_Discos.txt"; notepad "$env:USERPROFILE\Desktop\Salud_Discos.txt"
+ENTER

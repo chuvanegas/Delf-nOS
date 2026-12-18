@@ -1,0 +1,13 @@
+REM DelfinOS BadUSB - Windows - Diagnostico de hardware (DirectX)
+REM Genera un informe completo de equipo, pantalla, sonido y controladores
+REM y lo guarda en el Escritorio (Diagnostico_Hardware.txt).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING dxdiag /t %USERPROFILE%\Desktop\Diagnostico_Hardware.txt
+ENTER
+DELAY 4000
+GUI r
+DELAY 700
+STRING notepad %USERPROFILE%\Desktop\Diagnostico_Hardware.txt
+ENTER

@@ -1,0 +1,8 @@
+REM DelfinOS BadUSB - Windows - Salud de la bateria (laptops)
+REM Genera un informe con la capacidad real vs. la de fabrica y el desgaste.
+REM Se guarda y abre en el Escritorio (Bateria.html).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell -Command "powercfg /batteryreport /output \"$env:USERPROFILE\Desktop\Bateria.html\"; Start-Process \"$env:USERPROFILE\Desktop\Bateria.html\""
+ENTER

@@ -1,0 +1,12 @@
+REM DelfinOS BadUSB - Mac - Diagnostico completo del equipo
+REM Guarda en el Escritorio (Diagnostico_Mac.txt) hardware, memoria, energia,
+REM almacenamiento, red y software, y lo abre. No pide contrasena.
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING system_profiler SPHardwareDataType SPMemoryDataType SPPowerDataType SPStorageDataType SPNetworkDataType SPSoftwareDataType > ~/Desktop/Diagnostico_Mac.txt; open ~/Desktop/Diagnostico_Mac.txt
+ENTER

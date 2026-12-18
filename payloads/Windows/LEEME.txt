@@ -20,11 +20,22 @@ CLAVES / INFO
   08  Clave de producto (licencia) de Windows  -> Escritorio\Clave_Windows.txt
   09  Claves WiFi guardadas                     -> Escritorio\Claves_WiFi\*.xml
   10  Informe completo del equipo               -> Escritorio\Info_Sistema.txt
+DIAGNOSTICO (revisar que todo funcione)
+  11  Diagnostico de hardware (DirectX)         -> Escritorio\Diagnostico_Hardware.txt
+  12  Informe de estado y rendimiento (admin)   -> se abre al terminar
+  13  Salud de la bateria (laptops)             -> Escritorio\Bateria.html
+  14  Salud de los discos (SMART)               -> Escritorio\Salud_Discos.txt
+  15  Diagnostico de memoria RAM (REINICIA)
+  16  Diagnostico de red e internet             -> Escritorio\Diagnostico_Red.txt
+  17  Estado de activacion / licencia           -> Escritorio\Activacion.txt
+  18  Chequear y reparar el disco CHKDSK (admin)
+  19  Lista de programas instalados             -> Escritorio\Programas_Instalados.txt
+  20  Buscar actualizaciones de Windows
 
 IMPORTANTE
 - Teclado: en Bad USB usa la distribucion de teclado "US (QWERTY)" para que los
   comandos se escriban bien (los simbolos \ { } $ " cambian con el teclado ES).
-- Permisos: los scripts 02, 03, 04, 07 y 09 abren una consola de ADMINISTRADOR.
+- Permisos: 02, 03, 04, 07, 09, 12 y 18 abren una consola de ADMINISTRADOR.
   Cuando Windows pregunte "Quieres permitir...", pulsa Si (o clic en Si).
 - 01 y 02 REINICIAN el equipo: guarda tu trabajo antes.
 - Uso responsable: solo en equipos tuyos o con permiso del dueno.

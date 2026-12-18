@@ -1,0 +1,9 @@
+REM DelfinOS BadUSB - Windows - Diagnostico de memoria RAM
+REM Abre la Herramienta de diagnostico de memoria de Windows. OJO: al aceptar
+REM REINICIA el equipo y prueba la RAM antes de cargar Windows (varios minutos).
+REM Guarda tu trabajo. Confirma con la tecla Intro cuando aparezca el aviso.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING mdsched
+ENTER

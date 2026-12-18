@@ -1,0 +1,11 @@
+REM DelfinOS BadUSB - Windows - Diagnostico de red e internet
+REM Guarda en el Escritorio (Diagnostico_Red.txt) tu configuracion de red,
+REM prueba de ping a internet y resolucion de dominios.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING cmd
+ENTER
+DELAY 900
+STRING (ipconfig /all & echo. & ping -n 4 8.8.8.8 & echo. & nslookup google.com) > "%USERPROFILE%\Desktop\Diagnostico_Red.txt" & notepad "%USERPROFILE%\Desktop\Diagnostico_Red.txt"
+ENTER

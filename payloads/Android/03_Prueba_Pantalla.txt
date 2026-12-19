@@ -1,0 +1,5 @@
+REM DelfinOS BadUSB - Android - Prueba de pantalla (pixeles)
+REM Abre PRIMERO la app Telefono. Lanza la prueba de pantalla para ver pixeles
+REM muertos o manchas. (Depende del fabricante.)
+DEFAULTDELAY 400
+STRING *#*#0*#*#*

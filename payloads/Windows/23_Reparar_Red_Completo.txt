@@ -1,0 +1,13 @@
+REM DelfinOS BadUSB - Windows - Reparar la red (DNS, Winsock, TCP/IP)
+REM Vacia la cache DNS y reinicia la pila de red. Consola de administrador:
+REM aprueba (Si). Conviene REINICIAR el equipo despues.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell Start-Process cmd -Verb RunAs
+ENTER
+DELAY 1500
+ALT y
+DELAY 1800
+STRING ipconfig /flushdns & netsh winsock reset & netsh int ip reset & ipconfig /release & ipconfig /renew
+ENTER

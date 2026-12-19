@@ -1,0 +1,5 @@
+REM DelfinOS BadUSB - Android - Menu de informacion y pruebas
+REM Abre PRIMERO la app Telefono. Entra al menu oculto de informacion: estado,
+REM bateria, uso, red WiFi y estadisticas. (No existe en todos los Android.)
+DEFAULTDELAY 400
+STRING *#*#4636#*#*

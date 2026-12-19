@@ -1,0 +1,12 @@
+REM DelfinOS BadUSB - Mac - Primera ayuda / reparar el disco
+REM Verifica y repara el volumen de arranque (como First Aid de Utilidad de
+REM Discos). Guarda el resultado en el Escritorio (Reparar_Disco.txt).
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING diskutil verifyVolume / | tee ~/Desktop/Reparar_Disco.txt; open ~/Desktop/Reparar_Disco.txt
+ENTER

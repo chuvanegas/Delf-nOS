@@ -1,0 +1,5 @@
+REM DelfinOS BadUSB - Android - Menu de pruebas de hardware (Samsung)
+REM Solo Samsung/Galaxy. Abre PRIMERO la app Telefono. Entra al menu de pruebas
+REM (pantalla, tactil, sensores, camara, altavoz, vibracion).
+DEFAULTDELAY 400
+STRING *#0*#

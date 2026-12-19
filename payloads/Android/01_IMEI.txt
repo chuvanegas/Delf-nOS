@@ -1,0 +1,5 @@
+REM DelfinOS BadUSB - Android - Ver IMEI
+REM Abre PRIMERO la app Telefono (el teclado para marcar). Este script escribe
+REM el codigo y muestra el/los IMEI del equipo.
+DEFAULTDELAY 400
+STRING *#06#

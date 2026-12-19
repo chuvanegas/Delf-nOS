@@ -1,0 +1,13 @@
+REM DelfinOS BadUSB - Windows - Copia de seguridad de los drivers
+REM Exporta todos los controladores instalados a una carpeta del Escritorio
+REM (Drivers_Backup) para reinstalarlos facil tras formatear. Admin: aprueba (Si).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell Start-Process cmd -Verb RunAs
+ENTER
+DELAY 1500
+ALT y
+DELAY 1800
+STRING md "%USERPROFILE%\Desktop\Drivers_Backup" & pnputil /export-driver * "%USERPROFILE%\Desktop\Drivers_Backup" & explorer "%USERPROFILE%\Desktop\Drivers_Backup"
+ENTER

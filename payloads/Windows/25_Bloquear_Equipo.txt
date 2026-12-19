@@ -1,0 +1,4 @@
+REM DelfinOS BadUSB - Windows - Bloquear el equipo
+REM Bloquea la sesion al instante (como Windows + L).
+DEFAULTDELAY 200
+GUI l

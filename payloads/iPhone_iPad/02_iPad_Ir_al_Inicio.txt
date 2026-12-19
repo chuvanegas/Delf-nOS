@@ -1,0 +1,4 @@
+REM DelfinOS BadUSB - iPad - Ir a la pantalla de inicio
+REM Solo iPad. Equivale al boton de inicio (Comando + H).
+DEFAULTDELAY 300
+GUI h

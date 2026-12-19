@@ -1,0 +1,13 @@
+REM DelfinOS BadUSB - Windows - Crear punto de restauracion
+REM Crea un punto de restauracion antes de hacer cambios, para poder volver
+REM atras si algo sale mal. Consola de administrador: aprueba (Si).
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING powershell Start-Process powershell -Verb RunAs
+ENTER
+DELAY 1500
+ALT y
+DELAY 2000
+STRING Enable-ComputerRestore -Drive "C:\"; Checkpoint-Computer -Description "DelfinOS" -RestorePointType MODIFY_SETTINGS
+ENTER

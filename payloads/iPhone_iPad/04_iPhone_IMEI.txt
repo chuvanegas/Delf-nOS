@@ -1,0 +1,5 @@
+REM DelfinOS BadUSB - iPhone - Ver IMEI
+REM Abre PRIMERO la app Telefono (teclado para marcar). En iPhone es de lo poco
+REM que acepta por teclado USB. Muestra el IMEI en pantalla.
+DEFAULTDELAY 400
+STRING *#06#

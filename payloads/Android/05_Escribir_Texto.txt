@@ -1,0 +1,6 @@
+REM DelfinOS BadUSB - Android - Escribir texto (teclado)
+REM Toca PRIMERO un campo de texto (buscador, nota, mensaje). Comprueba que el
+REM Flipper escribe como teclado por el adaptador USB-OTG.
+DEFAULTDELAY 400
+STRING DelfinOS: teclado USB funcionando
+ENTER

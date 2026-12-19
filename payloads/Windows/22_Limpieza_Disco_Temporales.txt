@@ -1,0 +1,10 @@
+REM DelfinOS BadUSB - Windows - Limpieza de disco y archivos temporales
+REM Borra los archivos temporales del usuario y abre el Liberador de espacio.
+DEFAULTDELAY 300
+GUI r
+DELAY 700
+STRING cmd
+ENTER
+DELAY 900
+STRING del /q /f /s %TEMP%\* & cleanmgr
+ENTER

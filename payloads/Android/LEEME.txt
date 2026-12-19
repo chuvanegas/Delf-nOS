@@ -1,0 +1,39 @@
+BadUSB DelfinOS — ANDROID
+=========================
+El Flipper actua como TECLADO USB. Necesitas un adaptador USB-OTG (USB-C) para
+conectarlo al telefono. En Bad USB pon el teclado en "US".
+
+QUE FUNCIONA BIEN
+- Escribir texto en cualquier campo (buscadores, notas, formularios): script 05.
+- Codigos de diagnostico: ABRE PRIMERO la app Telefono (marcador) y luego corre
+  el script; el codigo se ejecuta solo al terminar.
+
+CODIGOS DE DIAGNOSTICO (marcar en la app Telefono)
+  *#06#            IMEI del equipo
+  *#*#4636#*#*     Info y pruebas: estado, bateria, uso, WiFi
+  *#*#0*#*#*       Prueba de pantalla y sensores
+  *#*#232338#*#*   Direccion MAC del WiFi
+  *#*#232339#*#*   Prueba de WiFi
+  *#*#0289#*#*     Prueba de audio/vibracion
+  *#*#2664#*#*     Prueba de pantalla tactil
+  *#0*#            (Samsung) Menu de pruebas de hardware
+
+FUNCIONES DE INICIO (combos de botones, con el equipo APAGADO)
+  Estas NO se pueden hacer por USB: son botones fisicos al encender.
+  - Modo Recuperacion (Recovery):
+      Generico:  Encendido + Volumen ARRIBA
+      Samsung (USB conectado): Volumen ARRIBA + Bixby/Encendido
+      Xiaomi/Redmi: Encendido + Volumen ARRIBA
+      Motorola:  Encendido + Volumen ABAJO, elegir "Recovery"
+      Pixel:     Encendido + Volumen ABAJO (bootloader) y elegir Recovery
+  - Bootloader / Fastboot: Encendido + Volumen ABAJO
+  - Modo Seguro (equipo encendido): manten pulsado Apagar en pantalla hasta que
+    ofrezca "Reiniciar en modo seguro".
+  - Reinicio forzado: manten Encendido + Volumen ABAJO ~10 segundos.
+  - Borrado de fabrica: entra a Recovery > "Wipe data/factory reset".
+
+OPCIONES DE DESARROLLADOR / DEPURACION USB
+  Ajustes > Acerca del telefono > toca 7 veces "Numero de compilacion".
+  Luego Ajustes > Sistema > Opciones de desarrollador > Depuracion USB.
+
+Uso responsable: solo en equipos tuyos o con permiso del dueno.

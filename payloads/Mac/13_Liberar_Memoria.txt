@@ -1,0 +1,11 @@
+REM DelfinOS BadUSB - Mac - Liberar memoria RAM inactiva
+REM Libera memoria para que el Mac vaya mas fluido. Pedira tu contrasena (sudo).
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING sudo purge; echo "Memoria liberada"
+ENTER

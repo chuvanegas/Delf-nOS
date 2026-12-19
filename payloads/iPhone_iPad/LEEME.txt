@@ -1,0 +1,39 @@
+BadUSB DelfinOS — iPhone / iPad
+===============================
+IMPORTANTE, LA VERDAD:
+- iPhone (iOS) IGNORA casi todo el teclado USB. No hay consola ni comandos como
+  en PC. Por USB solo sirve, y no siempre, marcar *#06# (IMEI) con la app
+  Telefono abierta. Todo lo demas en iPhone se hace con COMBOS DE BOTONES.
+- iPad (iPadOS) SI responde a un teclado USB: Spotlight, inicio, cambiar app,
+  escribir. Esos scripts (01-03) son para iPad.
+Conexion: adaptador Lightning/USB-C a USB (el "adaptador de camara"). Teclado "US".
+
+SCRIPTS
+  01  iPad: buscar/abrir con Spotlight (Comando + Espacio)
+  02  iPad: ir al inicio (Comando + H)
+  03  iPad: cambiar de app (Comando + Tab)
+  04  iPhone/iPad: ver IMEI (*#06# con la app Telefono abierta)
+
+FUNCIONES DE INICIO DEL iPHONE (combos de botones, NO por USB)
+  - Reinicio forzado:
+      iPhone 8 o mas nuevo (y SE 2/3): sube volumen, baja volumen, y manten
+        el boton lateral hasta ver la manzana.
+      iPhone 7: manten Bajar volumen + boton lateral.
+      iPhone 6s/SE1: manten Inicio + boton lateral.
+  - Modo Recuperacion (para restaurar con un PC/Mac con Finder o iTunes):
+      Conecta al computador y haz el reinicio forzado, pero NO sueltes hasta ver
+      la pantalla de "conectar a computador" (cable hacia el portatil).
+  - Modo DFU (restauracion profunda): conecta al PC; en iPhone 8+: sube volumen,
+      baja volumen, manten lateral 10 seg, sin soltar lateral baja tambien
+      volumen 5 seg, suelta el lateral y manten solo Bajar volumen 10 seg. La
+      pantalla queda NEGRA (si muestra el logo, empieza de nuevo).
+  - Apagar: manten Lateral + un boton de Volumen hasta el deslizador.
+  iOS no tiene "modo seguro" como Android.
+
+DIAGNOSTICO DEL iPHONE (sin USB)
+  - IMEI tambien en: Ajustes > General > Informacion.
+  - Salud de bateria: Ajustes > Bateria > Salud y carga.
+  - Diagnostico Apple: lo ejecuta un tecnico o el soporte de Apple de forma
+    remota; no hay codigos ocultos como en Android.
+
+Uso responsable: solo en equipos tuyos o con permiso del dueno.

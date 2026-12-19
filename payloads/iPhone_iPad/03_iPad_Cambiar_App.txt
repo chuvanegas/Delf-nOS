@@ -1,0 +1,4 @@
+REM DelfinOS BadUSB - iPad - Cambiar de aplicacion
+REM Solo iPad. Abre el cambiador de apps (Comando + Tab).
+DEFAULTDELAY 300
+GUI TAB

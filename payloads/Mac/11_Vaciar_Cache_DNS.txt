@@ -1,0 +1,11 @@
+REM DelfinOS BadUSB - Mac - Vaciar la cache de DNS
+REM Arregla problemas al abrir paginas. Pedira tu contrasena de Mac (sudo).
+DEFAULTDELAY 300
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 1300
+STRING sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; echo "Cache DNS vaciada"
+ENTER

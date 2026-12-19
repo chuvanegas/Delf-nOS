@@ -1,0 +1,8 @@
+REM DelfinOS BadUSB - iPad - Buscar con Spotlight
+REM Solo iPad (iPadOS responde al teclado USB). Abre la busqueda y escribe.
+REM Conecta por el adaptador de camara/USB-C. Teclado "US" en Bad USB.
+DEFAULTDELAY 400
+GUI SPACE
+DELAY 600
+STRING Ajustes
+ENTER
